@@ -60,6 +60,8 @@ def setup_logging(
             "root": {"level": "DEBUG", "handlers": ["console", "file"]},
         }
     )
+    # Предупреждения библиотек (warnings.warn) тоже попадают в журнал.
+    logging.captureWarnings(True)
     logging.getLogger(__name__).debug(
         "Логирование настроено: консоль=%s, файл=%s", console_level, log_file
     )
