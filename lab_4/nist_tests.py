@@ -19,17 +19,22 @@ RUNS_PRETEST_FACTOR = 2
 
 def load_bit_sequence(filepath: str) -> str:
     """
-    Функция для чтения битовой последовательности
+    Читает битовую последовательность из текстового файла.
+
+    :param filepath: путь к файлу с последовательностью из 0 и 1
+    :return: последовательность без пробельных символов по краям
     """
-    with open(filepath, "r", encoding="utf-8") as file:
+    with open(filepath, encoding="utf-8") as file:
         return file.read().strip()
 
 
-def frequency_test(filename: str) -> float:
+def frequency_test(bit_sequence: str) -> float:
     """
-    Частотный тест
+    Частотный побитовый тест.
+
+    :param bit_sequence: строка из символов 0 и 1
+    :return: P-значение теста
     """
-    bit_sequence = load_bit_sequence(filename)
     sequence_length = len(bit_sequence)
 
     if sequence_length == 0:
@@ -45,11 +50,13 @@ def frequency_test(filename: str) -> float:
     return p_value
 
 
-def bit_test(filename: str) -> float:
+def bit_test(bit_sequence: str) -> float:
     """
-    Тест на серии бит
+    Тест на одинаковые подряд идущие биты.
+
+    :param bit_sequence: строка из символов 0 и 1
+    :return: P-значение теста
     """
-    bit_sequence = load_bit_sequence(filename)
     sequence_length = len(bit_sequence)
 
     ones_probability = bit_sequence.count("1") / sequence_length
@@ -78,12 +85,13 @@ def bit_test(filename: str) -> float:
     return p_value
 
 
-def count_max_runs(filename: str) -> dict:
+def count_max_runs(bit_sequence: str) -> dict:
     """
-    Подсчитывает распределение по максимальной длине единиц
-    """
-    bit_sequence = load_bit_sequence(filename)
+    Распределяет блоки по длине самой длинной серии единиц в них.
 
+    :param bit_sequence: строка из символов 0 и 1
+    :return: словарь «категория -> число блоков»
+    """
     runs_distribution = {1: 0, 2: 0, 3: 0, 4: 0}
 
     for i in range(0, len(bit_sequence), RUN_BLOCK_SIZE):
@@ -114,7 +122,10 @@ def count_max_runs(filename: str) -> dict:
 
 def calculate_chi_square(runs_counts: dict) -> float:
     """
-    Вычисляет статистику хи-квадрат для распределения серий
+    Вычисляет статистику хи-квадрат для распределения серий.
+
+    :param runs_counts: результат count_max_runs
+    :return: значение статистики хи-квадрат
     """
     blocks_count = sum(runs_counts.values())
     chi_square_stat = 0.0
@@ -130,22 +141,27 @@ def calculate_chi_square(runs_counts: dict) -> float:
     return chi_square_stat
 
 
-def len_one_test(filename: str) -> float:
+def len_one_test(bit_sequence: str) -> float:
     """
-    Тест на максимальную серию единиц
+    Тест на самую длинную последовательность единиц в блоке.
+
+    :param bit_sequence: строка из символов 0 и 1
+    :return: P-значение теста
     """
-    runs_counts = count_max_runs(filename)
+    runs_counts = count_max_runs(bit_sequence)
     chi_square_stat = calculate_chi_square(runs_counts)
 
     p_value = gammaincc(RUN_DEGREES_OF_FREEDOM / 2, chi_square_stat / 2)
     return p_value
 
 
-def spectral_test(filename: str) -> float:
+def spectral_test(bit_sequence: str) -> float:
     """
-    Спектральный тест
+    Спектральный тест (дискретное преобразование Фурье).
+
+    :param bit_sequence: строка из символов 0 и 1
+    :return: P-значение теста
     """
-    bit_sequence = load_bit_sequence(filename)
     sequence_length = len(bit_sequence)
 
     bipolar_sequence = np.array([2 * int(bit) - 1 for bit in bit_sequence])
@@ -173,9 +189,9 @@ def spectral_test(filename: str) -> float:
 
 
 def main() -> None:
-    cpp_output = "output_cpp.txt"
-    python_output = "output_py.txt"
-    java_output = "output_java.txt"
+    cpp_output = load_bit_sequence("output_cpp.txt")
+    python_output = load_bit_sequence("output_py.txt")
+    java_output = load_bit_sequence("output_java.txt")
 
     print("Тесты:\n")
 
