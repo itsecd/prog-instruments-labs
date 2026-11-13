@@ -3,6 +3,19 @@ import math
 import numpy as np
 from scipy.special import gammaincc
 
+# Параметры теста на самую длинную серию единиц (NIST SP 800-22, n = 128).
+RUN_BLOCK_SIZE = 8
+RUN_CATEGORIES = 4
+RUN_DEGREES_OF_FREEDOM = 3
+RUN_EXPECTED_PROBABILITIES = {1: 0.2148, 2: 0.3672, 3: 0.2305, 4: 0.1875}
+
+# Параметры спектрального теста.
+SPECTRAL_PEAK_SHARE = 0.95
+SPECTRAL_THRESHOLD_ALPHA = 1 - SPECTRAL_PEAK_SHARE
+
+# Предварительное условие теста на серии: |pi - 1/2| < tau, tau = 2 / sqrt(n).
+RUNS_PRETEST_FACTOR = 2
+
 
 def load_bit_sequence(filepath: str) -> str:
     """
@@ -41,7 +54,8 @@ def bit_test(filename: str) -> float:
 
     ones_probability = bit_sequence.count("1") / sequence_length
 
-    if abs(ones_probability - 0.5) >= (2 / math.sqrt(sequence_length)):
+    pretest_limit = RUNS_PRETEST_FACTOR / math.sqrt(sequence_length)
+    if abs(ones_probability - 0.5) >= pretest_limit:
         return 0.0
 
     transitions_count = 0
@@ -69,12 +83,11 @@ def count_max_runs(filename: str) -> dict:
     Подсчитывает распределение по максимальной длине единиц
     """
     bit_sequence = load_bit_sequence(filename)
-    block_size = 8
 
     runs_distribution = {1: 0, 2: 0, 3: 0, 4: 0}
 
-    for i in range(0, 128, block_size):
-        block = bit_sequence[i : i + block_size]
+    for i in range(0, len(bit_sequence), RUN_BLOCK_SIZE):
+        block = bit_sequence[i : i + RUN_BLOCK_SIZE]
 
         max_run_length = 0
         current_run_length = 0
@@ -103,11 +116,13 @@ def calculate_chi_square(runs_counts: dict) -> float:
     """
     Вычисляет статистику хи-квадрат для распределения серий
     """
-    expected_probabilities = {1: 0.2148, 2: 0.3672, 3: 0.2305, 4: 0.1875}
+    blocks_count = sum(runs_counts.values())
     chi_square_stat = 0.0
 
-    for category in range(1, 5):
-        expected_count = 16 * expected_probabilities[category]
+    for category in range(1, RUN_CATEGORIES + 1):
+        expected_count = (
+            blocks_count * RUN_EXPECTED_PROBABILITIES[category]
+        )
         chi_square_stat += (
             (runs_counts[category] - expected_count) ** 2
         ) / expected_count
@@ -122,7 +137,7 @@ def len_one_test(filename: str) -> float:
     runs_counts = count_max_runs(filename)
     chi_square_stat = calculate_chi_square(runs_counts)
 
-    p_value = gammaincc(3 / 2.0, chi_square_stat / 2.0)
+    p_value = gammaincc(RUN_DEGREES_OF_FREEDOM / 2, chi_square_stat / 2)
     return p_value
 
 
@@ -138,13 +153,18 @@ def spectral_test(filename: str) -> float:
     fft_result = np.fft.fft(bipolar_sequence)
     magnitudes = np.abs(fft_result)[: sequence_length // 2]
 
-    threshold = np.sqrt(np.log(1 / 0.05) * sequence_length)
+    threshold = np.sqrt(
+        np.log(1 / SPECTRAL_THRESHOLD_ALPHA) * sequence_length
+    )
 
-    expected_peaks = 0.95 * sequence_length / 2
+    expected_peaks = SPECTRAL_PEAK_SHARE * sequence_length / 2
     observed_peaks = np.sum(magnitudes < threshold)
 
     z_score = (observed_peaks - expected_peaks) / np.sqrt(
-        sequence_length * 0.95 * 0.05 / 4
+        sequence_length
+        * SPECTRAL_PEAK_SHARE
+        * SPECTRAL_THRESHOLD_ALPHA
+        / 4
     )
 
     p_value = math.erfc(np.abs(z_score) / np.sqrt(2))
