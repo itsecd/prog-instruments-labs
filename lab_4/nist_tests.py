@@ -26,9 +26,16 @@ def load_bit_sequence(filepath: str | Path) -> str:
 
     :param filepath: путь к файлу с последовательностью из 0 и 1
     :return: последовательность без пробельных символов по краям
+    :raises ValueError: если файл пуст или содержит что-то кроме 0 и 1
     """
     with open(filepath, encoding="utf-8") as file:
-        return file.read().strip()
+        bit_sequence = file.read().strip()
+
+    if not bit_sequence:
+        raise ValueError(f"Файл {filepath} не содержит последовательности")
+    if set(bit_sequence) - {"0", "1"}:
+        raise ValueError(f"В файле {filepath} есть символы, кроме 0 и 1")
+    return bit_sequence
 
 
 def frequency_test(bit_sequence: str) -> float:
@@ -58,6 +65,9 @@ def bit_test(bit_sequence: str) -> float:
     :return: P-значение теста
     """
     sequence_length = len(bit_sequence)
+
+    if sequence_length == 0:
+        return 0.0
 
     ones_probability = bit_sequence.count("1") / sequence_length
 
