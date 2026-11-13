@@ -1,4 +1,5 @@
 import math
+from itertools import pairwise
 
 import numpy as np
 from scipy.special import gammaincc
@@ -41,13 +42,10 @@ def frequency_test(bit_sequence: str) -> float:
         return 0.0
 
     ones_count = bit_sequence.count("1")
-    zeros_count = bit_sequence.count("0")
+    zeros_count = sequence_length - ones_count
 
-    deviation = abs(ones_count - zeros_count)
-    s_statistic = deviation / math.sqrt(sequence_length)
-
-    p_value = math.erfc(s_statistic / math.sqrt(2))
-    return p_value
+    s_statistic = abs(ones_count - zeros_count) / math.sqrt(sequence_length)
+    return math.erfc(s_statistic / math.sqrt(2))
 
 
 def bit_test(bit_sequence: str) -> float:
@@ -65,62 +63,53 @@ def bit_test(bit_sequence: str) -> float:
     if abs(ones_probability - 0.5) >= pretest_limit:
         return 0.0
 
-    transitions_count = 0
-    for i in range(sequence_length - 1):
-        if bit_sequence[i] != bit_sequence[i + 1]:
-            transitions_count += 1
+    transitions_count = sum(
+        current != following
+        for current, following in pairwise(bit_sequence)
+    )
 
+    variance_factor = ones_probability * (1 - ones_probability)
     numerator = abs(
-        transitions_count
-        - 2 * sequence_length * ones_probability * (1 - ones_probability)
+        transitions_count - 2 * sequence_length * variance_factor
     )
-    denominator = (
-        2
-        * math.sqrt(2 * sequence_length)
-        * ones_probability
-        * (1 - ones_probability)
-    )
+    denominator = 2 * math.sqrt(2 * sequence_length) * variance_factor
 
     p_value = math.erfc(numerator / denominator)
     return p_value
 
 
-def count_max_runs(bit_sequence: str) -> dict:
+def longest_run_of_ones(block: str) -> int:
+    """
+    Находит длину самой длинной серии единиц в блоке.
+
+    :param block: строка из символов 0 и 1
+    :return: длина серии, 0 если единиц нет
+    """
+    return max((len(run) for run in block.split("0")), default=0)
+
+
+def count_max_runs(bit_sequence: str) -> dict[int, int]:
     """
     Распределяет блоки по длине самой длинной серии единиц в них.
+
+    Блоки с серией 0 или 1 попадают в категорию 1, а с серией не короче
+    RUN_CATEGORIES — в последнюю категорию.
 
     :param bit_sequence: строка из символов 0 и 1
     :return: словарь «категория -> число блоков»
     """
-    runs_distribution = {1: 0, 2: 0, 3: 0, 4: 0}
+    runs_distribution = dict.fromkeys(range(1, RUN_CATEGORIES + 1), 0)
 
-    for i in range(0, len(bit_sequence), RUN_BLOCK_SIZE):
-        block = bit_sequence[i : i + RUN_BLOCK_SIZE]
-
-        max_run_length = 0
-        current_run_length = 0
-
-        for bit in block:
-            if bit == "1":
-                current_run_length += 1
-                if current_run_length > max_run_length:
-                    max_run_length = current_run_length
-            else:
-                current_run_length = 0
-
-        if max_run_length <= 1:
-            runs_distribution[1] += 1
-        elif max_run_length == 2:
-            runs_distribution[2] += 1
-        elif max_run_length == 3:
-            runs_distribution[3] += 1
-        elif max_run_length >= 4:
-            runs_distribution[4] += 1
+    for start in range(0, len(bit_sequence), RUN_BLOCK_SIZE):
+        block = bit_sequence[start : start + RUN_BLOCK_SIZE]
+        run_length = longest_run_of_ones(block)
+        category = min(max(run_length, 1), RUN_CATEGORIES)
+        runs_distribution[category] += 1
 
     return runs_distribution
 
 
-def calculate_chi_square(runs_counts: dict) -> float:
+def calculate_chi_square(runs_counts: dict[int, int]) -> float:
     """
     Вычисляет статистику хи-квадрат для распределения серий.
 
