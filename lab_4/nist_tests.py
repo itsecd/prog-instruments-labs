@@ -1,5 +1,7 @@
 import math
+from collections.abc import Callable
 from itertools import pairwise
+from pathlib import Path
 
 import numpy as np
 from scipy.special import gammaincc
@@ -18,7 +20,7 @@ SPECTRAL_THRESHOLD_ALPHA = 1 - SPECTRAL_PEAK_SHARE
 RUNS_PRETEST_FACTOR = 2
 
 
-def load_bit_sequence(filepath: str) -> str:
+def load_bit_sequence(filepath: str | Path) -> str:
     """
     Читает битовую последовательность из текстового файла.
 
@@ -177,32 +179,41 @@ def spectral_test(bit_sequence: str) -> float:
     return p_value
 
 
-def main() -> None:
-    cpp_output = load_bit_sequence("output_cpp.txt")
-    python_output = load_bit_sequence("output_py.txt")
-    java_output = load_bit_sequence("output_java.txt")
+BASE_DIR = Path(__file__).resolve().parent
 
+SEQUENCE_FILES = {
+    "C++": BASE_DIR / "output_cpp.txt",
+    "Python": BASE_DIR / "output_py.txt",
+    "Java": BASE_DIR / "output_java.txt",
+}
+
+TESTS: dict[str, Callable[[str], float]] = {
+    "Частотный тест": frequency_test,
+    "Тест на серии бит": bit_test,
+    "Тест на максимальную серию единиц": len_one_test,
+    "Спектральный тест": spectral_test,
+}
+
+
+def run_all_tests(bit_sequence: str) -> dict[str, float]:
+    """
+    Прогоняет последовательность через все тесты из TESTS.
+
+    :param bit_sequence: строка из символов 0 и 1
+    :return: словарь «название теста -> P-значение»
+    """
+    return {name: float(test(bit_sequence)) for name, test in TESTS.items()}
+
+
+def main() -> None:
+    """Запускает все тесты для каждой сгенерированной последовательности."""
     print("Тесты:\n")
 
-    print("C++:\n")
-    print(f"Частотный тест: {frequency_test(cpp_output)}\n")
-    print(f"Тест на серии бит: {bit_test(cpp_output)}\n")
-    print(f"Тест на максимальную серию единиц: {len_one_test(cpp_output)}\n")
-    print(f"Спектральный тест: {spectral_test(cpp_output)}\n")
-
-    print("Python:\n")
-    print(f"Частотный тест: {frequency_test(python_output)}\n")
-    print(f"Тест на серии бит: {bit_test(python_output)}\n")
-    print(
-        f"Тест на максимальную серию единиц: {len_one_test(python_output)}\n"
-    )
-    print(f"Спектральный тест: {spectral_test(python_output)}\n")
-
-    print("Java:\n")
-    print(f"Частотный тест: {frequency_test(java_output)}\n")
-    print(f"Тест на серии бит: {bit_test(java_output)}\n")
-    print(f"Тест на максимальную серию единиц: {len_one_test(java_output)}\n")
-    print(f"Спектральный тест: {spectral_test(java_output)}\n")
+    for language, path in SEQUENCE_FILES.items():
+        print(f"{language}:\n")
+        results = run_all_tests(load_bit_sequence(path))
+        for test_name, p_value in results.items():
+            print(f"{test_name}: {p_value}\n")
 
 
 if __name__ == "__main__":
