@@ -2,8 +2,9 @@ import logging
 import os
 import time
 
+from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES
 from cryptography.hazmat.primitives import padding as symmetric_padding
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.primitives.ciphers import Cipher, modes
 
 from io_utils import load_blob, dump_blob
 
@@ -48,7 +49,7 @@ def encrypt_file_3des(input_file_path: str, output_file_path: str, key: bytes) -
     padded_plaintext = padder.update(plaintext) + padder.finalize()
 
     iv = os.urandom(8)
-    cipher = Cipher(algorithms.TripleDES(key), modes.CBC(iv))
+    cipher = Cipher(TripleDES(key), modes.CBC(iv))
 
     encryptor = cipher.encryptor()
     ciphertext = encryptor.update(padded_plaintext) + encryptor.finalize()
@@ -86,7 +87,7 @@ def decrypt_file_3des(input_file_path: str, output_file_path: str, key: bytes) -
         )
         raise ValueError(f"Файл {input_file_path} повреждён или не зашифрован.")
 
-    cipher = Cipher(algorithms.TripleDES(key), modes.CBC(iv))
+    cipher = Cipher(TripleDES(key), modes.CBC(iv))
     decryptor = cipher.decryptor()
     padded_plaintext = decryptor.update(ciphertext) + decryptor.finalize()
 
