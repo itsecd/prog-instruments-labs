@@ -14,10 +14,14 @@ def read_json_file(json_file : str) -> tuple[dict[str, str] | None, str | None]:
         with open(json_file, 'r', encoding='utf-8') as f:
             json_data = json.load(f)
             return json_data, None
-    except FileNotFoundError as e:
-        return None, f"Ошибка: Запрашиваемый файл формата json не найден '{json_file}': {e}"
+    except FileNotFoundError:
+        return None, "Файл настроек не найден"
+    except json.JSONDecodeError:
+        return None, "Некорректный формат JSON-файла"
+    except OSError:
+        return None, "Не удалось прочитать файл настроек"
 
-def load_settings(settings_file : str = "settings.json")->tuple[dict[str, str] | None, str | None]:
+def load_settings(settings_file : str = "settings.json")->tuple[dict | None, str | None]:
     """
     Загружает настройки из JSON-файла
     Если файл не найден или неполный, возвращает None и сообщение об ошибке
@@ -25,11 +29,17 @@ def load_settings(settings_file : str = "settings.json")->tuple[dict[str, str] |
     :return: полученные настройки и сообщение об ошибке - пустое если всё хорошо
     """
 
-    settings = read_json_file(settings_file)
+    settings, error = read_json_file(settings_file)
     if settings is None:
-        return None, f"Файл с настройками {settings_file} пуст"
+        return None, error
 
-    return settings
+    if error is not None:
+        return None, error
+
+    if not isinstance(settings, dict) or not settings:
+        return None, "Некорректные или пустые настройки"
+
+    return settings, None
 
 
 def write_in_file_pem(path : str, pem : bytes)->None:
@@ -39,27 +49,30 @@ def write_in_file_pem(path : str, pem : bytes)->None:
     :param pem: Формат ключа
     :return: Ничего
     """
-    try:
-        with open(path, 'wb') as f:
-            f.write(pem)
-    except FileNotFoundError as e:
-        print(f"Ошибка: файл {path} не найден")
+
+    with open(path, 'wb') as f:
+        f.write(pem)
 
 
-def read_pem_file(path : str)->rsa.RSAPrivateKey | rsa.RSAPublicKey:
+
+def read_pem_file(path : str, public: bool = False)->rsa.RSAPrivateKey | rsa.RSAPublicKey:
     """
     Чтение pem файла
     :param path: Путь к файлу
     :return: RSA ключ (открытый или закрытый)
     """
-    try:
-        with open(path, 'rb') as f:
-            key = serialization.load_pem_private_key(f.read(), password=None)
-        return key
-    except FileNotFoundError as e:
-        print(f"Ошибка: файл {path} не найден")
+    with open(path, 'rb') as f:
+        pem_data = f.read()
 
-def read_and_write_in_file(path : str, mode : str, data : bytes = None)-> None | bytes:
+    if public:
+        return serialization.load_pem_public_key(pem_data)
+
+    return serialization.load_pem_private_key(
+        pem_data,
+        password=None
+    )
+
+def read_and_write_in_file(path : str, mode : str, data : bytes | None = None)-> None | bytes:
     """
     Чтение или запись в файл
     :param path: Путь к файлу
@@ -67,12 +80,18 @@ def read_and_write_in_file(path : str, mode : str, data : bytes = None)-> None |
     :param data: Данные для запись в файл (необязательно)
     :return: Прочитанные данные либо ничего
     """
-    try:
-        with open(path, mode) as f:
-            if mode == 'wb':
-                f.write(data)
-            if mode == 'rb':
-                info = f.read()
-                return info
-    except FileNotFoundError as e:
-        print(f"Ошибка: файл {path} не найден")
+
+    if mode == 'wb':
+        if data is None:
+            raise ValueError("No data provided for writing")
+
+        with open(path, 'wb') as f:
+            f.write(data)
+
+        return None
+
+    if mode == 'rb':
+        with open(path, 'rb') as f:
+            return f.read()
+
+    raise ValueError("Unsupported file mode")
