@@ -102,7 +102,7 @@ def deserialize_rsa_public_key(path : str)->rsa.RSAPublicKey:
     """
     print(f"Десериализация открытого RSA ключа из '{path}'...")
     try:
-        public_key = read_pem_file(path)
+        public_key = read_pem_file(path, public=True)
         print("Открытый RSA ключ десериализован")
         return public_key
     except FileNotFoundError:
