@@ -1,10 +1,16 @@
-
 import json
+import logging
+
+
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import serialization
 
 
-def read_json_file(json_file : str) -> tuple[dict[str, str] | None, str | None]:
+logger = logging.getLogger("hybrid_crypto.management")
+
+
+
+def read_json_file(json_file : str) -> tuple[dict | None, str | None]:
     """
     Чтение JSON-файла
     :param json_file: Путь к JSON-файлу
@@ -15,10 +21,16 @@ def read_json_file(json_file : str) -> tuple[dict[str, str] | None, str | None]:
             json_data = json.load(f)
             return json_data, None
     except FileNotFoundError:
+        logger.error("JSON file reading failed: file not found")
         return None, "Файл настроек не найден"
     except json.JSONDecodeError:
+        logger.error("JSON file reading failed: invalid JSON format")
         return None, "Некорректный формат JSON-файла"
-    except OSError:
+    except OSError as error:
+        logger.error(
+            "JSON file reading failed: error_type=%s",
+            type(error).__name__,
+        )
         return None, "Не удалось прочитать файл настроек"
 
 def load_settings(settings_file : str = "settings.json")->tuple[dict | None, str | None]:
@@ -30,14 +42,16 @@ def load_settings(settings_file : str = "settings.json")->tuple[dict | None, str
     """
 
     settings, error = read_json_file(settings_file)
-    if settings is None:
-        return None, error
-
     if error is not None:
         return None, error
 
     if not isinstance(settings, dict) or not settings:
+        logger.error(
+            "Settings loading failed: empty or invalid configuration"
+        )
         return None, "Некорректные или пустые настройки"
+
+    logger.debug("Application settings loaded successfully")
 
     return settings, None
 
