@@ -1,3 +1,6 @@
+import logging
+from time import perf_counter
+
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import rsa, padding as asymmetric_padding
@@ -6,7 +9,7 @@ from cryptography.hazmat.primitives import serialization
 from management import load_settings, write_in_file_pem, read_pem_file
 
 
-
+logger = logging.getLogger("hybrid_crypto.asymmetric_encryption")
 
 def generate_rsa_keys(settings_file : str = "settings.json")->tuple[rsa.RSAPrivateKey, rsa.RSAPublicKey]:
     """
@@ -14,18 +17,38 @@ def generate_rsa_keys(settings_file : str = "settings.json")->tuple[rsa.RSAPriva
     :param settings_file: Путь к файлу настроек
     :return: Пара RSA ключей (открытый и закрытый)
     """
-    print("Генерация RSA ключей (закрытого и открытого)...")
+    logger.debug("RSA key generation started")
 
-    settings = load_settings(settings_file)
+    start_time = perf_counter()
 
-    private_key = rsa.generate_private_key(
-        public_exponent=65537,
-        key_size=int(settings[0]["rsa_key_size"])
-    )
-    public_key = private_key.public_key()
+    try:
+        settings, error = load_settings(settings_file)
 
-    print("RSA ключи сгенерированы.")
-    return private_key, public_key
+        if error is not None:
+            raise ValueError("Invalid application settings")
+
+        private_key = rsa.generate_private_key(
+            public_exponent=65537,
+            key_size=int(settings["rsa_key_size"]),
+        )
+        public_key = private_key.public_key()
+
+        duration_ms = (perf_counter() - start_time) * 1000
+
+        logger.info(
+            "RSA key pair generated: key_size=%d duration_ms=%.2f",
+            private_key.key_size,
+            duration_ms,
+        )
+
+        return private_key, public_key
+
+    except Exception as error:
+        logger.error(
+            "RSA key generation failed: error_type=%s",
+            type(error).__name__,
+        )
+        raise
 
 
 def serialize_rsa_private_key(private_key : rsa.RSAPrivateKey, path : str)->bool:
@@ -35,7 +58,7 @@ def serialize_rsa_private_key(private_key : rsa.RSAPrivateKey, path : str)->bool
     :param path: Путь для закрытого RSA ключа
     :return: Успешно ли прошла сериализация: да или нет
     """
-    print(f"Сериализация закрытого RSA ключа в '{path}'...")
+    logger.debug("RSA private key serialization started")
 
     try:
         pem = private_key.private_bytes(
@@ -44,10 +67,13 @@ def serialize_rsa_private_key(private_key : rsa.RSAPrivateKey, path : str)->bool
             encryption_algorithm=serialization.NoEncryption()
         )
         write_in_file_pem(path, pem)
-        print("Закрытый RSA ключ сериализован")
+        logger.info("RSA private key saved successfully")
         return True
-    except Exception as e:
-        print(f"Ошибка при сериализации закрытого RSA ключа: {e}")
+    except Exception as error:
+        logger.error(
+            "RSA private key serialization failed: error_type=%s",
+            type(error).__name__,
+        )
         return False
 
 
@@ -58,72 +84,82 @@ def serialize_rsa_public_key(public_key : rsa.RSAPublicKey, path : str)->bool:
     :param path: Путь для открытого RSA ключа
     :return: Успешно ли прошла сериализация: да или нет
     """
-    print(f"Сериализация открытого RSA ключа в '{path}'...")
+    logger.debug("RSA public key serialization started")
+
     try:
         pem = public_key.public_bytes(
             encoding=serialization.Encoding.PEM,
             format=serialization.PublicFormat.SubjectPublicKeyInfo
         )
         write_in_file_pem(path, pem)
-        print("Открытый RSA ключ сериализован")
+        logger.info("RSA public key saved successfully")
         return True
-    except Exception as e:
-        print(f"Ошибка при сериализации открытого RSA ключа: {e}")
+    except Exception as error:
+        logger.error(
+            "RSA public key serialization failed: error_type=%s",
+            type(error).__name__,
+        )
         return False
 
 
-def deserialize_rsa_private_key(path : str)->rsa.RSAPrivateKey:
+def deserialize_rsa_private_key(path : str)->rsa.RSAPrivateKey | None:
     """
     Десериализует закрытый RSA ключ из PEM-файла
     :param path: Путь к PEM-файлу закрытого RSA ключа
     :return: Закрытый RSA ключ
     """
-    print(f"Десериализация закрытого RSA ключа из '{path}'...")
+    logger.debug("RSA private key deserialization started")
     try:
         private_key = read_pem_file(path)
-        print("Закрытый RSA ключ десериализован")
+        logger.debug("RSA private key loaded successfully")
         return private_key
     except FileNotFoundError:
-        print(f"Ошибка: Файл закрытого RSA ключа '{path}' не найден")
+        logger.error("RSA private key loading failed: file not found")
         return None
     except ValueError:
-        print(f"Ошибка: Неверный формат файла закрытого RSA ключа '{path}'")
+        logger.error("RSA private key loading failed: invalid PEM format")
         return None
-    except Exception as e:
-        print(f"Ошибка при десериализации закрытого RSA ключа: {e}")
+    except Exception as error:
+        logger.error(
+            "RSA private key loading failed: error_type=%s",
+            type(error).__name__,
+        )
         return None
 
 
-def deserialize_rsa_public_key(path : str)->rsa.RSAPublicKey:
+def deserialize_rsa_public_key(path : str)->rsa.RSAPublicKey | None:
     """
     Десериализует открытый RSA ключ из PEM-файла
     :param path: Путь к PEM-файлу открытого RSA ключа
     :return: Открытый RSA ключ
     """
-    print(f"Десериализация открытого RSA ключа из '{path}'...")
+    logger.debug("RSA public key deserialization started")
     try:
         public_key = read_pem_file(path, public=True)
-        print("Открытый RSA ключ десериализован")
+        logger.debug("RSA public key loaded successfully")
         return public_key
     except FileNotFoundError:
-        print(f"Ошибка: Файл открытого RSA ключа '{path}' не найден")
+        logger.error("RSA public key loading failed: file not found")
         return None
     except ValueError:
-        print(f"Ошибка: Неверный формат файла открытого RSA ключа '{path}'")
+        logger.error("RSA public key loading failed: invalid PEM format")
         return None
-    except Exception as e:
-        print(f"Ошибка при десериализации открытого RSA ключа: {e}")
+    except Exception as error:
+        logger.error(
+            "RSA public key loading failed: error_type=%s",
+            type(error).__name__,
+        )
         return None
 
 
-def encrypt_symmetric_key_rsa(symmetric_key : bytes, public_key : rsa.RSAPublicKey)->bytes:
+def encrypt_symmetric_key_rsa(symmetric_key : bytes, public_key : rsa.RSAPublicKey)->bytes | None:
     """
     Шифрует симметричный ключ с использованием открытого RSA ключа с паддингом OAEP
     :param symmetric_key: Симметричный ключ, который будет зашифрован RSA-открытым ключом
     :param public_key: Открытый RSA ключ
     :return: Зашифрованный симметричный ключ
     """
-    print("Шифрование симметричного ключа RSA открытым ключом...")
+    logger.debug("RSA encryption of symmetric key started")
     try:
         encrypted_key = public_key.encrypt(
             symmetric_key,
@@ -133,21 +169,24 @@ def encrypt_symmetric_key_rsa(symmetric_key : bytes, public_key : rsa.RSAPublicK
                 label=None
             )
         )
-        print("Симметричный ключ зашифрован RSA")
+        logger.info("Symmetric key encrypted successfully using RSA")
         return encrypted_key
-    except Exception as e:
-        print(f"Ошибка при шифровании симметричного ключа: {e}")
+    except Exception as error:
+        logger.error(
+            "RSA encryption of symmetric key failed: error_type=%s",
+            type(error).__name__,
+        )
         return None
 
 
-def decrypt_symmetric_key_rsa(encrypted_symmetric_key : bytes, private_key : rsa.RSAPrivateKey)->bytes:
+def decrypt_symmetric_key_rsa(encrypted_symmetric_key : bytes, private_key : rsa.RSAPrivateKey)->bytes | None:
     """
     Расшифровывает RSA-зашифрованный симметричный ключ с использованием закрытого RSA ключа с паддингом OAEP
     :param encrypted_symmetric_key: RSA-зашифрованный симметричный ключ
     :param private_key: Закрытый RSA ключ
     :return: Расшифрованный симметричный ключ
     """
-    print("Расшифрование симметричного ключа RSA закрытым ключом...")
+    logger.debug("RSA decryption of symmetric key started")
     try:
         decrypted_key = private_key.decrypt(
             encrypted_symmetric_key,
@@ -157,11 +196,17 @@ def decrypt_symmetric_key_rsa(encrypted_symmetric_key : bytes, private_key : rsa
                 label=None
             )
         )
-        print("Симметричный ключ расшифрован RSA")
+        logger.info("Symmetric key decrypted successfully using RSA")
         return decrypted_key
     except ValueError:
-        print("Ошибка расшифрования симметричного ключа: Неверный закрытый ключ или поврежденные данные")
+        logger.error(
+            "RSA decryption of symmetric key failed: "
+            "invalid private key or encrypted data"
+        )
         return None
-    except Exception as e:
-        print(f"Ошибка при расшифровании симметричного ключа: {e}")
+    except Exception as error:
+        logger.error(
+            "RSA decryption of symmetric key failed: error_type=%s",
+            type(error).__name__,
+        )
         return None
