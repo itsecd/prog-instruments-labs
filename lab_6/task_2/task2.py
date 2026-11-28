@@ -1,5 +1,4 @@
 import json
-import sys
 
 
 def load_key(key_file):
@@ -8,11 +7,9 @@ def load_key(key_file):
         with open(key_file, 'r', encoding='utf-8') as f:
             return json.load(f)
     except FileNotFoundError:
-        print(f"Ошибка: Файл {key_file} не найден")
-        sys.exit(1)
+        raise FileNotFoundError(f"Ошибка: Файл {key_file} не найден")
     except json.JSONDecodeError:
-        print(f"Ошибка: Файл {key_file} содержит некорректный JSON")
-        sys.exit(1)
+        raise ValueError(f"Ошибка: Файл {key_file} содержит некорректный JSON")
 
 
 def decrypt_text(encrypted_text, key):
@@ -43,8 +40,7 @@ def main():
         with open(input_file, 'r', encoding='utf-8') as f:
             encrypted_text = f.read()
     except FileNotFoundError:
-        print(f"Ошибка: Файл {input_file} не найден")
-        sys.exit(1)
+        raise FileNotFoundError(f"Ошибка: Файл {input_file} не найден")
 
     print("Дешифруем текст.")
     decrypted_text = decrypt_text(encrypted_text, key)
