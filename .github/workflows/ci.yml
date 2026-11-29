@@ -1,9 +1,8 @@
 name: CI Quality Checks
 
 on:
-  pull_request:
-    branches: [main, master]
   push:
+  pull_request:
     branches: [main, master]
 
 jobs:
