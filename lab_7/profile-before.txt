@@ -1,0 +1,420 @@
+         21346710 function calls (21182479 primitive calls) in 60.470 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     19/1    0.000    0.000   60.470   60.470 {built-in method builtins.exec}
+        1    0.002    0.002   60.470   60.470 benchmark.py:1(<module>)
+       50    0.000    0.000   60.368    1.207 main.py:515(get_matrix)
+       50    0.001    0.000   60.367    1.207 main.py:148(make)
+       50    0.002    0.000   50.677    1.014 main.py:238(best_mask_pattern)
+      450    0.013    0.000   36.029    0.080 main.py:162(makeImpl)
+      450    9.564    0.021   21.462    0.048 main.py:474(map_data)
+      400    0.006    0.000   16.608    0.042 util.py:187(lost_point)
+       50    0.003    0.000   14.481    0.290 util.py:550(create_data)
+       50    0.342    0.007   11.859    0.237 util.py:498(create_bytes)
+54090/1150    5.272    0.000   11.173    0.010 base.py:274(__mod__)
+      400    5.698    0.014   10.604    0.027 util.py:270(_lost_point_level3)
+      200    0.288    0.001   10.261    0.051 util.py:444(write)
+   209950    2.704    0.000   10.032    0.000 util.py:482(put)
+  150/100    0.005    0.000    7.727    0.077 main.py:208(best_fit)
+  1680200    4.858    0.000    7.328    0.000 util.py:489(put_bit)
+  5471996    7.169    0.000    7.169    0.000 {built-in method builtins.next}
+      400    2.787    0.007    5.241    0.013 util.py:243(_lost_point_level2)
+2851/2501    0.008    0.000    5.160    0.002 main.py:101(version)
+   682600    2.747    0.000    4.513    0.000 util.py:154(<lambda>)
+2044784/1934098    2.823    0.000    3.116    0.000 {built-in method builtins.len}
+  1641140    2.181    0.000    2.181    0.000 base.py:234(glog)
+  1535260    2.041    0.000    2.041    0.000 base.py:240(gexp)
+  1365200    1.801    0.000    1.801    0.000 util.py:150(<lambda>)
+  1365200    1.766    0.000    1.766    0.000 {built-in method math.floor}
+   682600    0.959    0.000    0.959    0.000 util.py:158(<lambda>)
+   682600    0.952    0.000    0.952    0.000 util.py:160(<lambda>)
+   682600    0.950    0.000    0.950    0.000 util.py:156(<lambda>)
+   682600    0.910    0.000    0.910    0.000 util.py:146(<lambda>)
+   682600    0.908    0.000    0.908    0.000 util.py:152(<lambda>)
+   682600    0.904    0.000    0.904    0.000 util.py:148(<lambda>)
+      400    0.602    0.002    0.728    0.002 util.py:200(_lost_point_level1)
+   334804    0.449    0.000    0.449    0.000 {method 'append' of 'list' objects}
+   110480    0.292    0.000    0.437    0.000 base.py:262(__len__)
+   105880    0.280    0.000    0.420    0.000 base.py:259(__iter__)
+   250680    0.331    0.000    0.331    0.000 {built-in method builtins.iter}
+   189820    0.259    0.000    0.259    0.000 base.py:256(__getitem__)
+    55240    0.182    0.000    0.255    0.000 base.py:245(__init__)
+     1010    0.094    0.000    0.162    0.000 {built-in method builtins.sum}
+        5    0.000    0.000    0.091    0.018 __init__.py:1(<module>)
+     23/1    0.000    0.000    0.089    0.089 <frozen importlib._bootstrap>:1360(_find_and_load)
+     23/1    0.000    0.000    0.089    0.089 <frozen importlib._bootstrap>:1308(_find_and_load_unlocked)
+     21/1    0.000    0.000    0.088    0.088 <frozen importlib._bootstrap>:914(_load_unlocked)
+     18/1    0.000    0.000    0.088    0.088 <frozen importlib._bootstrap_external>:757(exec_module)
+     80/3    0.000    0.000    0.088    0.029 <frozen importlib._bootstrap>:483(_call_with_frames_removed)
+51858/51857    0.076    0.000    0.085    0.000 {method 'extend' of 'list' objects}
+        1    0.000    0.000    0.083    0.083 main.py:1(<module>)
+     18/7    0.000    0.000    0.063    0.009 {built-in method builtins.__import__}
+    47200    0.062    0.000    0.062    0.000 util.py:235(<genexpr>)
+      5/3    0.000    0.000    0.054    0.018 <frozen importlib._bootstrap>:1409(_handle_fromlist)
+        1    0.001    0.001    0.048    0.048 util.py:1(<module>)
+      210    0.015    0.000    0.040    0.000 base.py:297(rs_blocks)
+      450    0.004    0.000    0.034    0.000 main.py:434(setup_type_number)
+      450    0.012    0.000    0.028    0.000 util.py:122(BCH_type_number)
+      400    0.004    0.000    0.027    0.000 util.py:346(_lost_point_level4)
+    11600    0.022    0.000    0.022    0.000 util.py:129(BCH_digit)
+       18    0.000    0.000    0.020    0.001 <frozen importlib._bootstrap_external>:830(get_code)
+     4585    0.012    0.000    0.019    0.000 <string>:1(<lambda>)
+      450    0.004    0.000    0.017    0.000 main.py:445(setup_type_info)
+      450    0.015    0.000    0.015    0.000 main.py:51(copy_2d_array)
+      450    0.006    0.000    0.013    0.000 util.py:114(BCH_type_info)
+       16    0.000    0.000    0.013    0.001 <frozen importlib._bootstrap_external>:822(source_to_code)
+       16    0.012    0.001    0.012    0.001 {built-in method builtins.compile}
+       50    0.000    0.000    0.010    0.000 main.py:132(add_data)
+      100    0.001    0.000    0.009    0.000 util.py:354(optimal_data_chunks)
+        1    0.000    0.000    0.009    0.009 typing.py:1(<module>)
+       23    0.001    0.000    0.008    0.000 <frozen importlib._bootstrap>:1243(_find_spec)
+4661/4652    0.007    0.000    0.008    0.000 {built-in method __new__ of type object at 0x7f3d973f5380}
+        3    0.000    0.000    0.008    0.003 base.py:1(<module>)
+       22    0.000    0.000    0.006    0.000 <frozen importlib._bootstrap_external>:1288(find_spec)
+       22    0.000    0.000    0.006    0.000 <frozen importlib._bootstrap_external>:1259(_get_spec)
+       49    0.001    0.000    0.005    0.000 {built-in method builtins.__build_class__}
+       48    0.001    0.000    0.005    0.000 <frozen importlib._bootstrap_external>:1361(find_spec)
+      201    0.001    0.000    0.005    0.000 __init__.py:330(_compile)
+     3435    0.005    0.000    0.005    0.000 util.py:100(_data_count)
+      200    0.000    0.000    0.004    0.000 util.py:380(_optimal_split)
+     2357    0.004    0.000    0.004    0.000 {built-in method builtins.max}
+      101    0.000    0.000    0.004    0.000 __init__.py:287(compile)
+     2851    0.004    0.000    0.004    0.000 typing.py:2308(cast)
+      100    0.000    0.000    0.004    0.000 __init__.py:174(search)
+       16    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:975(_cache_bytecode)
+       41    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap>:466(_lock_unlock_module)
+       64    0.001    0.000    0.003    0.000 <frozen importlib._bootstrap>:304(acquire)
+       16    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:980(set_data)
+        1    0.000    0.000    0.003    0.003 pure.py:1(<module>)
+        3    0.000    0.000    0.003    0.001 _compiler.py:757(compile)
+       36    0.000    0.000    0.003    0.000 typing.py:1549(__init__)
+      260    0.002    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:131(_path_join)
+      298    0.001    0.000    0.003    0.000 typing.py:1289(__setattr__)
+       21    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap>:809(module_from_spec)
+        3    0.000    0.000    0.002    0.001 _parser.py:963(parse)
+        3    0.000    0.000    0.002    0.001 _parser.py:452(_parse_sub)
+       16    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap_external>:200(_write_atomic)
+        3    0.001    0.000    0.002    0.001 _parser.py:512(_parse)
+      100    0.002    0.000    0.002    0.000 {method 'search' of 're.Pattern' objects}
+       42    0.000    0.000    0.002    0.000 typing.py:1228(__init__)
+      310    0.001    0.000    0.002    0.000 typing.py:1215(_is_dunder)
+       23    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap>:419(__enter__)
+       21    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap>:736(_init_module_attrs)
+     1200    0.002    0.000    0.002    0.000 util.py:559(<genexpr>)
+       36    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:239(cache_from_source)
+        9    0.000    0.000    0.001    0.000 typing.py:1985(__new__)
+       10    0.000    0.000    0.001    0.000 <frozen abc>:105(__new__)
+       64    0.001    0.000    0.001    0.000 <frozen importlib._bootstrap>:372(release)
+       50    0.001    0.000    0.001    0.000 main.py:78(__init__)
+       64    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:162(__enter__)
+      742    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+      148    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:145(_path_stat)
+       36    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:951(get_data)
+        8    0.000    0.000    0.001    0.000 typing.py:2136(__init_subclass__)
+       38    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:635(cached)
+        2    0.000    0.000    0.001    0.000 typing.py:2976(__new__)
+      450    0.001    0.000    0.001    0.000 util.py:141(mask_func)
+      200    0.001    0.000    0.001    0.000 main.py:107(version)
+       20    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:369(_get_cached)
+       16    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:522(_code_to_timestamp_pyc)
+        1    0.000    0.000    0.001    0.001 bisect.py:1(<module>)
+        8    0.000    0.000    0.001    0.000 {method '__init_subclass__' of 'object' objects}
+        1    0.000    0.000    0.001    0.001 pil.py:1(<module>)
+      200    0.001    0.000    0.001    0.000 util.py:441(__len__)
+        8    0.000    0.000    0.001    0.000 typing.py:385(decorator)
+        1    0.000    0.000    0.001    0.001 png.py:1(<module>)
+       57    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:137(_path_split)
+       51    0.000    0.000    0.001    0.000 __init__.py:305(escape)
+       64    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:124(setdefault)
+      556    0.001    0.000    0.001    0.000 {method 'rstrip' of 'str' objects}
+      400    0.001    0.000    0.001    0.000 {built-in method builtins.abs}
+      148    0.001    0.000    0.001    0.000 {built-in method posix.stat}
+       17    0.000    0.000    0.001    0.000 functools.py:35(update_wrapper)
+      488    0.001    0.000    0.001    0.000 {method 'startswith' of 'str' objects}
+        8    0.000    0.000    0.001    0.000 typing.py:380(_tp_cache)
+       64    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:429(_get_module_lock)
+       61    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:155(_path_is_mode_type)
+        6    0.000    0.000    0.001    0.000 typing.py:1348(__init__)
+        5    0.000    0.000    0.001    0.000 typing.py:396(inner)
+        2    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:509(_compile_bytecode)
+        3    0.000    0.000    0.001    0.000 _compiler.py:590(_code)
+       23    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:423(__exit__)
+       54    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:1237(_path_importer_cache)
+        4    0.000    0.000    0.001    0.000 typing.py:1116(_generic_class_getitem)
+       16    0.001    0.000    0.001    0.000 {built-in method posix.replace}
+        2    0.001    0.000    0.001    0.000 {built-in method marshal.loads}
+       36    0.001    0.000    0.001    0.000 {method '__exit__' of '_io._IOBase' objects}
+        1    0.000    0.000    0.001    0.001 typing.py:2923(<generic parameters of SupportsAbs>)
+       20    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:1356(_get_spec)
+      331    0.000    0.000    0.001    0.000 {built-in method builtins.getattr}
+        2    0.000    0.000    0.001    0.000 typing.py:2945(_make_nmtuple)
+      350    0.001    0.000    0.001    0.000 util.py:182(check_version)
+       35    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:164(_path_isfile)
+       16    0.001    0.000    0.001    0.000 {built-in method posix.open}
+      350    0.001    0.000    0.001    0.000 util.py:164(mode_sizes_for_version)
+        2    0.000    0.000    0.000    0.000 __init__.py:361(namedtuple)
+       50    0.000    0.000    0.000    0.000 util.py:394(to_bytestring)
+      300    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+      350    0.000    0.000    0.000    0.000 util.py:486(__len__)
+        9    0.000    0.000    0.000    0.000 typing.py:2004(__init__)
+      150    0.000    0.000    0.000    0.000 {built-in method _bisect.bisect_left}
+       13    0.000    0.000    0.000    0.000 typing.py:1177(_generic_init_subclass)
+        1    0.000    0.000    0.000    0.000 typing.py:2934(<generic parameters of SupportsRound>)
+      104    0.000    0.000    0.000    0.000 _parser.py:261(get)
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1224(_path_hooks)
+        9    0.000    0.000    0.000    0.000 functools.py:593(decorating_function)
+       50    0.000    0.000    0.000    0.000 util.py:173(length_in_bits)
+      6/3    0.000    0.000    0.000    0.000 _compiler.py:39(_compile)
+       36    0.000    0.000    0.000    0.000 {built-in method _io.open_code}
+        9    0.000    0.000    0.000    0.000 typing.py:1850(_get_protocol_attrs)
+       20    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:560(spec_from_file_location)
+       90    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1229(__exit__)
+      254    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:494(_verbose_message)
+       12    0.000    0.000    0.000    0.000 typing.py:260(_collect_type_parameters)
+       90    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1225(__enter__)
+       16    0.000    0.000    0.000    0.000 {built-in method marshal.dumps}
+       26    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:169(_path_isdir)
+      151    0.000    0.000    0.000    0.000 {method 'encode' of 'str' objects}
+      114    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:139(<genexpr>)
+       64    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:74(__new__)
+       64    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:82(remove)
+      200    0.000    0.000    0.000    0.000 util.py:471(__init__)
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1453(path_hook_for_FileFinder)
+       64    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:173(__exit__)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1055(create_module)
+      177    0.000    0.000    0.000    0.000 {built-in method _imp.release_lock}
+      175    0.000    0.000    0.000    0.000 {method 'endswith' of 'str' objects}
+       51    0.000    0.000    0.000    0.000 {method 'translate' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 {built-in method _imp.create_dynamic}
+      177    0.000    0.000    0.000    0.000 {built-in method _imp.acquire_lock}
+       23    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:448(cb)
+       50    0.000    0.000    0.000    0.000 main.py:118(mask_pattern)
+       23    0.000    0.000    0.000    0.000 __init__.py:101(find_spec)
+       48    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:79(_pack_uint32)
+      135    0.000    0.000    0.000    0.000 {method 'get' of 'dict' objects}
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1335(__init__)
+      123    0.000    0.000    0.000    0.000 {method 'pop' of 'dict' objects}
+       16    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:381(_calc_mode)
+       15    0.000    0.000    0.000    0.000 typing.py:184(_type_check)
+       20    0.000    0.000    0.000    0.000 {method 'read' of '_io.BufferedReader' objects}
+      138    0.000    0.000    0.000    0.000 {method 'rpartition' of 'str' objects}
+      128    0.000    0.000    0.000    0.000 {method '__enter__' of '_thread.RLock' objects}
+       25    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:190(_path_abspath)
+        5    0.000    0.000    0.000    0.000 {built-in method posix.mkdir}
+       22    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1131(find_spec)
+      128    0.000    0.000    0.000    0.000 {method '__exit__' of '_thread.RLock' objects}
+      128    0.000    0.000    0.000    0.000 {built-in method builtins.setattr}
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:970(path_stats)
+       12    0.000    0.000    0.000    0.000 _parser.py:312(_class_escape)
+      128    0.000    0.000    0.000    0.000 {built-in method _thread.get_ident}
+       62    0.000    0.000    0.000    0.000 {built-in method builtins.hasattr}
+      111    0.000    0.000    0.000    0.000 _parser.py:240(__next)
+      105    0.000    0.000    0.000    0.000 _parser.py:256(match)
+        3    0.000    0.000    0.000    0.000 _compiler.py:525(_compile_info)
+        1    0.000    0.000    0.000    0.000 typing.py:526(_SpecialForm)
+       23    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:985(find_spec)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.eval}
+        3    0.000    0.000    0.000    0.000 _compiler.py:248(_optimize_charset)
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1412(_fill_cache)
+       64    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:79(__init__)
+       90    0.000    0.000    0.000    0.000 {built-in method builtins.ord}
+       26    0.000    0.000    0.000    0.000 _parser.py:168(__getitem__)
+       12    0.000    0.000    0.000    0.000 typing.py:1279(__getattr__)
+       25    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:185(_path_isabs)
+       23    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:232(__init__)
+        1    0.000    0.000    0.000    0.000 typing.py:1673(_TupleType)
+       79    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}
+        2    0.000    0.000    0.000    0.000 annotationlib.py:718(call_annotate_function)
+       50    0.000    0.000    0.000    0.000 main.py:28(_check_box_size)
+       64    0.000    0.000    0.000    0.000 {built-in method _weakref._remove_dead_weakref}
+        3    0.000    0.000    0.000    0.000 enum.py:1595(__and__)
+        6    0.000    0.000    0.000    0.000 typing.py:1029(_is_unpacked_typevartuple)
+        1    0.000    0.000    0.000    0.000 typing.py:1640(_CallableType)
+       50    0.000    0.000    0.000    0.000 util.py:422(__init__)
+        1    0.000    0.000    0.000    0.000 typing.py:1318(_GenericAlias)
+       62    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+       50    0.000    0.000    0.000    0.000 main.py:123(clear)
+       64    0.000    0.000    0.000    0.000 {method 'extend' of 'bytearray' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:1548(_SpecialGenericAlias)
+        7    0.000    0.000    0.000    0.000 typing.py:2266(runtime_checkable)
+        1    0.000    0.000    0.000    0.000 main.py:409(setup_position_adjust_pattern)
+       64    0.000    0.000    0.000    0.000 {method 'remove' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:1609(__init__)
+       16    0.000    0.000    0.000    0.000 {built-in method _io.open}
+       57    0.000    0.000    0.000    0.000 {method 'rfind' of 'str' objects}
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:401(_check_name_wrapper)
+       64    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:158(__init__)
+       22    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:648(parent)
+       19    0.000    0.000    0.000    0.000 typing.py:175(_type_convert)
+        5    0.000    0.000    0.000    0.000 <frozen zipimport>:67(__init__)
+        5    0.000    0.000    0.000    0.000 {built-in method posix.listdir}
+       56    0.000    0.000    0.000    0.000 {built-in method posix.fspath}
+       48    0.000    0.000    0.000    0.000 {method 'to_bytes' of 'int' objects}
+       50    0.000    0.000    0.000    0.000 main.py:33(_check_border)
+       50    0.000    0.000    0.000    0.000 main.py:40(_check_mask_pattern)
+       50    0.000    0.000    0.000    0.000 main.py:114(mask_pattern)
+       48    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:71(_relax_case)
+        1    0.000    0.000    0.000    0.000 typing.py:3505(IO)
+      6/3    0.000    0.000    0.000    0.000 _parser.py:178(getwidth)
+       36    0.000    0.000    0.000    0.000 {method '__enter__' of '_io._IOBase' objects}
+        9    0.000    0.000    0.000    0.000 enum.py:1577(_get_value)
+       39    0.000    0.000    0.000    0.000 <frozen abc>:7(abstractmethod)
+        1    0.000    0.000    0.000    0.000 functools.py:726(cache)
+       16    0.000    0.000    0.000    0.000 {method 'write' of '_io.BufferedWriter' objects}
+       10    0.000    0.000    0.000    0.000 {built-in method _abc._abc_init}
+        3    0.000    0.000    0.000    0.000 main.py:190(setup_position_probe_pattern)
+       40    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1341(<genexpr>)
+       12    0.000    0.000    0.000    0.000 _parser.py:164(__len__)
+        6    0.000    0.000    0.000    0.000 typing.py:1525(__mro_entries__)
+        3    0.000    0.000    0.000    0.000 _compiler.py:412(_simple)
+       23    0.000    0.000    0.000    0.000 {built-in method _imp.is_builtin}
+        9    0.000    0.000    0.000    0.000 functools.py:553(lru_cache)
+        1    0.000    0.000    0.000    0.000 main.py:74(QRCode)
+       22    0.000    0.000    0.000    0.000 {built-in method _imp.find_frozen}
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1063(exec_module)
+        7    0.000    0.000    0.000    0.000 {built-in method posix.getcwd}
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:48(_new_module)
+       13    0.000    0.000    0.000    0.000 {built-in method sys.intern}
+       23    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:602(__init__)
+       23    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:415(__init__)
+       17    0.000    0.000    0.000    0.000 {method 'update' of 'dict' objects}
+       23    0.000    0.000    0.000    0.000 {built-in method _thread.allocate_lock}
+        8    0.000    0.000    0.000    0.000 typing.py:1130(<genexpr>)
+        8    0.000    0.000    0.000    0.000 _parser.py:293(tell)
+        8    0.000    0.000    0.000    0.000 typing.py:1362(__eq__)
+        1    0.000    0.000    0.000    0.000 typing.py:564(__getitem__)
+        8    0.000    0.000    0.000    0.000 {built-in method builtins.locals}
+        2    0.000    0.000    0.000    0.000 {built-in method _imp.source_hash}
+        3    0.000    0.000    0.000    0.000 _compiler.py:221(_compile_charset)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:424(_classify_pyc)
+       21    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:656(has_location)
+        1    0.000    0.000    0.000    0.000 typing.py:743(Optional)
+        2    0.000    0.000    0.000    0.000 _compiler.py:400(_mk_bitmap)
+       19    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:921(__init__)
+        1    0.000    0.000    0.000    0.000 typing.py:3618(TextIO)
+        6    0.000    0.000    0.000    0.000 _parser.py:83(groups)
+       17    0.000    0.000    0.000    0.000 typing.py:529(__init__)
+        3    0.000    0.000    0.000    0.000 _parser.py:231(__init__)
+        6    0.000    0.000    0.000    0.000 _compiler.py:587(isstring)
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:754(create_module)
+        2    0.000    0.000    0.000    0.000 _parser.py:449(_uniq)
+       16    0.000    0.000    0.000    0.000 typing.py:2141(<genexpr>)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:946(get_filename)
+       16    0.000    0.000    0.000    0.000 {built-in method builtins.id}
+        1    0.000    0.000    0.000    0.000 exceptions.py:1(<module>)
+        8    0.000    0.000    0.000    0.000 {method 'format' of 'str' objects}
+        5    0.000    0.000    0.000    0.000 _parser.py:176(append)
+        5    0.000    0.000    0.000    0.000 typing.py:3839(__getattr__)
+       13    0.000    0.000    0.000    0.000 {method '__contains__' of 'frozenset' objects}
+       15    0.000    0.000    0.000    0.000 {built-in method builtins.issubclass}
+        2    0.000    0.000    0.000    0.000 annotationlib.py:874(_build_closure)
+        3    0.000    0.000    0.000    0.000 enum.py:677(__call__)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:665(spec_from_loader)
+       13    0.000    0.000    0.000    0.000 {method 'isidentifier' of 'str' objects}
+       13    0.000    0.000    0.000    0.000 __init__.py:435(<genexpr>)
+       13    0.000    0.000    0.000    0.000 typing.py:501(__init_subclass__)
+        4    0.000    0.000    0.000    0.000 typing.py:1139(<genexpr>)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:992(create_module)
+       11    0.000    0.000    0.000    0.000 {method 'find' of 'bytearray' objects}
+        1    0.000    0.000    0.000    0.000 main.py:398(setup_timing_pattern)
+       12    0.000    0.000    0.000    0.000 typing.py:1352(<genexpr>)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:89(_unpack_uint32)
+        8    0.000    0.000    0.000    0.000 functools.py:65(wraps)
+        2    0.000    0.000    0.000    0.000 typing.py:2663(overload)
+        1    0.000    0.000    0.000    0.000 base.py:13(BaseImage)
+        2    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+        2    0.000    0.000    0.000    0.000 typing.py:310(_check_generic_specialization)
+       10    0.000    0.000    0.000    0.000 {built-in method builtins.callable}
+        3    0.000    0.000    0.000    0.000 _parser.py:947(fix_flags)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1000(exec_module)
+        8    0.000    0.000    0.000    0.000 {method 'get' of 'mappingproxy' objects}
+        2    0.000    0.000    0.000    0.000 annotationlib.py:916(get_annotate_from_class_namespace)
+        8    0.000    0.000    0.000    0.000 __init__.py:108(<lambda>)
+        2    0.000    0.000    0.000    0.000 _compiler.py:450(_get_literal_prefix)
+        2    0.000    0.000    0.000    0.000 annotationlib.py:673(__init__)
+        1    0.000    0.000    0.000    0.000 typing.py:2912(SupportsIndex)
+        1    0.000    0.000    0.000    0.000 typing.py:3604(BinaryIO)
+        2    0.000    0.000    0.000    0.000 typing.py:1036(_is_typevar_like)
+        2    0.000    0.000    0.000    0.000 _parser.py:372(_escape)
+        6    0.000    0.000    0.000    0.000 _parser.py:113(__init__)
+        2    0.000    0.000    0.000    0.000 _compiler.py:481(_get_charset_prefix)
+        2    0.000    0.000    0.000    0.000 copyreg.py:12(pickle)
+        1    0.000    0.000    0.000    0.000 typing.py:2901(SupportsBytes)
+        1    0.000    0.000    0.000    0.000 base.py:8(QRModuleDrawer)
+        5    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:2923(SupportsAbs)
+        1    0.000    0.000    0.000    0.000 {built-in method _imp.create_builtin}
+        2    0.000    0.000    0.000    0.000 {built-in method _imp.exec_dynamic}
+        1    0.000    0.000    0.000    0.000 typing.py:166(__getattr__)
+        1    0.000    0.000    0.000    0.000 typing.py:3672(_IdentityCallable)
+        1    0.000    0.000    0.000    0.000 typing.py:2868(SupportsInt)
+        4    0.000    0.000    0.000    0.000 _compiler.py:442(_get_iscased)
+        3    0.000    0.000    0.000    0.000 {built-in method _sre.compile}
+        2    0.000    0.000    0.000    0.000 {method '__typing_prepare_subst__' of 'typing.TypeVar' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:2890(SupportsComplex)
+        1    0.000    0.000    0.000    0.000 typing.py:2879(SupportsFloat)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:504(_requires_builtin_wrapper)
+        1    0.000    0.000    0.000    0.000 {built-in method _imp.exec_builtin}
+        4    0.000    0.000    0.000    0.000 typing.py:2985(<genexpr>)
+        2    0.000    0.000    0.000    0.000 main.py:55(__annotate__)
+        3    0.000    0.000    0.000    0.000 enum.py:1147(__new__)
+        3    0.000    0.000    0.000    0.000 _parser.py:77(__init__)
+        1    0.000    0.000    0.000    0.000 typing.py:2934(SupportsRound)
+        1    0.000    0.000    0.000    0.000 typing.py:1799(_UnpackGenericAlias)
+        3    0.000    0.000    0.000    0.000 _parser.py:172(__setitem__)
+        4    0.000    0.000    0.000    0.000 {method 'has_default' of 'typing.TypeVar' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:2152(_AnnotatedAlias)
+        1    0.000    0.000    0.000    0.000 typing.py:424(_Sentinel)
+        1    0.000    0.000    0.000    0.000 typing.py:3764(<generic parameters of override>)
+        1    0.000    0.000    0.000    0.000 util.py:415(QRData)
+        1    0.000    0.000    0.000    0.000 typing.py:3435(NewType)
+        1    0.000    0.000    0.000    0.000 base.py:110(BaseImageWithDrawer)
+        2    0.000    0.000    0.000    0.000 {method 'translate' of 'bytearray' objects}
+        1    0.000    0.000    0.000    0.000 LUT.py:1(<module>)
+        2    0.000    0.000    0.000    0.000 typing.py:3120(_namedtuple_mro_entries)
+        1    0.000    0.000    0.000    0.000 main.py:55(ActiveWithNeighbors)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1044(__init__)
+        2    0.000    0.000    0.000    0.000 base.py:292(__annotate__)
+        1    0.000    0.000    0.000    0.000 util.py:470(BitBuffer)
+        2    0.000    0.000    0.000    0.000 annotationlib.py:694(transmogrify)
+        1    0.000    0.000    0.000    0.000 typing.py:1218(_BaseGenericAlias)
+        2    0.000    0.000    0.000    0.000 {built-in method _imp._fix_co_filename}
+        1    0.000    0.000    0.000    0.000 pure.py:7(PyPNGImage)
+        1    0.000    0.000    0.000    0.000 base.py:244(Polynomial)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:485(_validate_hash_pyc)
+        1    0.000    0.000    0.000    0.000 typing.py:1687(_UnionGenericAliasMeta)
+        2    0.000    0.000    0.000    0.000 {method 'setter' of 'property' objects}
+        2    0.000    0.000    0.000    0.000 {method 'index' of 'tuple' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:3149(_TypedDictMeta)
+        2    0.000    0.000    0.000    0.000 {method 'values' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 typing.py:3653(<generic parameters of reveal_type>)
+        2    0.000    0.000    0.000    0.000 {built-in method from_bytes}
+        1    0.000    0.000    0.000    0.000 typing.py:576(_AnyMeta)
+        1    0.000    0.000    0.000    0.000 util.py:137(pattern_position)
+        1    0.000    0.000    0.000    0.000 constants.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 base.py:292(RSBlock)
+        1    0.000    0.000    0.000    0.000 typing.py:1982(_ProtocolMeta)
+        1    0.000    0.000    0.000    0.000 typing.py:2975(NamedTupleMeta)
+        1    0.000    0.000    0.000    0.000 typing.py:2099(Protocol)
+        1    0.000    0.000    0.000    0.000 typing.py:1728(_LiteralGenericAlias)
+        1    0.000    0.000    0.000    0.000 typing.py:3673(<generic parameters of __call__>)
+        1    0.000    0.000    0.000    0.000 typing.py:496(_Final)
+        1    0.000    0.000    0.000    0.000 exceptions.py:1(DataOverflowError)
+        1    0.000    0.000    0.000    0.000 <string>:1(<module>)
+        1    0.000    0.000    0.000    0.000 typing.py:588(Any)
+        1    0.000    0.000    0.000    0.000 typing.py:506(_NotIterable)
+        1    0.000    0.000    0.000    0.000 typing.py:543(__repr__)
+        1    0.000    0.000    0.000    0.000 typing.py:165(_LazyAnnotationLib)
+        1    0.000    0.000    0.000    0.000 typing.py:1739(_ConcatenateGenericAlias)
+        1    0.000    0.000    0.000    0.000 typing.py:569(_TypedCacheSpecialForm)
+        1    0.000    0.000    0.000    0.000 typing.py:1709(_UnionGenericAlias)
+        1    0.000    0.000    0.000    0.000 typing.py:1608(_DeprecatedGenericAlias)
+        1    0.000    0.000    0.000    0.000 typing.py:1828(_TypingEllipsis)
+        1    0.000    0.000    0.000    0.000 typing.py:1623(_CallableGenericAlias)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1017(is_package)
+
+
