@@ -1,0 +1,3 @@
+Before: 0.2929 s
+After: 0.0166 s
+Speedup: 17.69x
