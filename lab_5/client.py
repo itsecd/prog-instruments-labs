@@ -1,4 +1,8 @@
+import logging
 import random
+
+logger = logging.getLogger(__name__)
+
 
 class TelemetryClient(object):
 
@@ -17,18 +21,25 @@ class TelemetryClient(object):
 
     def connect(self, telemetry_server_connection_string):
         if (telemetry_server_connection_string is None or telemetry_server_connection_string == ""):
+            logger.error("Connection string is empty")
             raise Exception()
 
         # Fake the connection with 20% chances of success
         success = random.randint(1, 10) <= 2
 
         self._online_status = success
+        if success:
+            logger.info("Connected to telemetry server")
+        else:
+            logger.warning("Connection attempt failed")
 
     def disconnect(self):
         self._online_status = False
+        logger.debug("Disconnected from telemetry server")
 
     def send(self, message):
         if (message is None or message == ""):
+            logger.error("Attempt to send an empty message")
             raise Exception()
 
         # The simulation of Send() actually just remember if the last message sent was a diagnostic message.
@@ -37,6 +48,7 @@ class TelemetryClient(object):
             self._diagnosticMessageJustSent = True
         else:
             self._diagnosticMessageJustSent = False
+        logger.debug("Message sent, diagnostic request: %s", self._diagnosticMessageJustSent)
 
 
     def receive(self):
@@ -67,4 +79,5 @@ Remote Rtrn Count........... 00"""
                 message += chr((random.randint(0, 40) + 86))
                 i -= 1
 
+        logger.debug("Message received, length: %d characters", len(message))
         return message
