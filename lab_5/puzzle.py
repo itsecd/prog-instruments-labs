@@ -86,7 +86,13 @@ class ImagePuzzle:
         self.original = img
         width, height = img.shape[1], img.shape[0]
         channels = img.shape[2]
-        print(f"Загружено изображение: {width}x{height} пикселей, {channels} каналов")
+        logger.info(
+            "Загружено изображение %s: %dx%d пикселей, каналов: %d",
+            filepath,
+            width,
+            height,
+            channels,
+        )
         return img
 
     def split_image(self, n: int) -> List[np.ndarray]:
@@ -100,7 +106,12 @@ class ImagePuzzle:
 
         tiles = [self.original[region] for region in tile_regions(n, self.tile_size)]
 
-        print(f"Создано {self.tile_count} частей размером {tile_w}x{tile_h}")
+        logger.info(
+            "Создано %d частей размером %dx%d",
+            self.tile_count,
+            tile_w,
+            tile_h,
+        )
         return tiles
 
     def shuffle_and_build(self, tiles: List[np.ndarray], n: int) -> np.ndarray:
@@ -113,6 +124,7 @@ class ImagePuzzle:
             result[region] = shuffled[index]
 
         self.puzzle = result
+        logger.info("Пазл собран из %d перемешанных частей", len(tiles))
         return result
 
     def save_result(self, output_dir: str, filename: str = "puzzle_result.jpg") -> str:
@@ -121,11 +133,11 @@ class ImagePuzzle:
 
         if not os.path.exists(output_dir):
             os.makedirs(output_dir, exist_ok=True)
-            print(f"Создана директория: {output_dir}")
+            logger.info("Создана директория %s", output_dir)
 
         if not cv2.imwrite(output_path, self.puzzle):
             raise IOError(f"Не удалось сохранить: {output_path}")
-        print(f"Изображение сохранено: {output_path}")
+        logger.info("Изображение сохранено в %s", output_path)
         return output_path
 
     def show_comparison(self) -> None:
@@ -147,6 +159,7 @@ class ImagePuzzle:
         plt.suptitle('Сравнение: оригинал и пазл', fontsize=16)
         plt.tight_layout()
         plt.show()
+        logger.info("Показано сравнение оригинала и пазла")
 
 
 def get_n_from_user() -> int:
@@ -159,6 +172,7 @@ def get_n_from_user() -> int:
             elif n > 20:
                 print("Максимум 20 частей. Попробуйте снова.")
             else:
+                logger.info("Выбрано количество частей: %d×%d", n, n)
                 return n
         except ValueError:
             print("Введите целое число.")
@@ -166,11 +180,11 @@ def get_n_from_user() -> int:
 
 def show_summary(input_path: str, output_dir: str, n: int) -> None:
     """Показывает сводку параметров."""
-    print("\nПараметры обработки:")
-    print(f"  Исходный файл: {input_path}")
-    print(f"  Выходная директория: {output_dir}")
-    print(f"  Количество частей: {n}×{n}")
-    print(f"  Всего частей: {n * n}\n")
+    logger.info("Параметры обработки:")
+    logger.info("  Исходный файл: %s", input_path)
+    logger.info("  Выходная директория: %s", output_dir)
+    logger.info("  Количество частей: %d×%d", n, n)
+    logger.info("  Всего частей: %d", n * n)
 
 
 def get_args() -> Tuple[str, str]:
@@ -191,7 +205,7 @@ def process_image(input_path: str, output_dir: str) -> None:
     n = get_n_from_user()
     show_summary(input_path, output_dir, n)
     tiles = puzzle_maker.split_image(n)
-    print("Перемешивание и сборка частей...")
+    logger.info("Перемешивание и сборка частей...")
     puzzle_maker.shuffle_and_build(tiles, n)
     puzzle_maker.save_result(output_dir)
     puzzle_maker.show_comparison()
@@ -201,9 +215,11 @@ def process_image(input_path: str, output_dir: str) -> None:
 def main() -> None:
     """Основная функция программы."""
     configure_logging()
-    logger.info("Запуск приложения")
+    logger.info("Запуск приложения (Python %s)", sys.version.split()[0])
     try:
         input_path, output_dir = get_args()
+        logger.info("Входной файл: %s", input_path)
+        logger.info("Выходная директория: %s", output_dir)
         process_image(input_path, output_dir)
     except FileNotFoundError as e:
         print(f"Ошибка файла: {e}")
