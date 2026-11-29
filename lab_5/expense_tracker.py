@@ -14,14 +14,18 @@ Examples:
 from __future__ import annotations
 import argparse
 import csv
+import logging
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Iterable, Dict, List, Optional
 from datetime import date, datetime
 from collections import defaultdict
 
+from logging_config import setup_logging
+
 DATA_FILE = Path(__file__).with_name("expenses.csv")
 CSV_FIELDS = ("date", "amount", "category", "note")
+LOGGER = logging.getLogger("expense_tracker")
 def parse_expense_date(value: str | None) -> date:
     """Parse expense date or use today's date."""
     if not value:
@@ -30,6 +34,7 @@ def parse_expense_date(value: str | None) -> date:
     try:
         return datetime.strptime(value, "%Y-%m-%d").date()
     except ValueError as error:
+        LOGGER.warning("Invalid expense date rejected")
         raise SystemExit(
             f"Invalid --date format (use YYYY-MM-DD): {error}"
         )
@@ -45,6 +50,7 @@ class Expense:
         # Parse/validate date
         d = parse_expense_date(args.date)
         if args.amount <= 0:
+            LOGGER.warning("Non-positive expense amount rejected")
             raise SystemExit("--amount must be positive.")
         return Expense(
             date=d.isoformat(),
@@ -58,6 +64,7 @@ def ensure_file_exists() -> None:
         with DATA_FILE.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
             writer.writeheader()
+        LOGGER.info("Expense CSV file created")
 
 def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
     expense_date = row.get("date")
@@ -65,11 +72,13 @@ def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
     category = row.get("category")
 
     if not expense_date or not amount or not category:
+        LOGGER.warning("CSV row skipped: missing required fields")
         return None
 
     try:
         amount_value = float(amount)
     except (TypeError, ValueError):
+        LOGGER.warning("CSV row skipped: invalid amount")
         return None
 
     return Expense(
@@ -80,6 +89,7 @@ def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
     )
 
 def read_expenses() -> List[Expense]:
+    LOGGER.debug("Starting CSV read")
     ensure_file_exists()
     items: List[Expense] = []
 
@@ -91,6 +101,7 @@ def read_expenses() -> List[Expense]:
             if expense is not None:
                 items.append(expense)
 
+    LOGGER.info("Loaded %d expense records", len(items))
     return items
 
 def write_expense(expense: Expense) -> None:
@@ -98,6 +109,7 @@ def write_expense(expense: Expense) -> None:
     with DATA_FILE.open("a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         writer.writerow(asdict(expense))
+    LOGGER.info("Expense record saved")
 
 def cmd_add(args: argparse.Namespace) -> None:
     exp = Expense.from_args(args)
@@ -113,6 +125,7 @@ def cmd_list(args: argparse.Namespace) -> None:
     print("-" * 60)
     for e in items:
         print(f"{e.date:<12} {e.amount:>10.2f}  {e.category:<15}  {e.note}")
+    LOGGER.info("Displayed %d expense records", len(items))
 
 def summarize_by_category(items: Iterable[Expense]) -> Dict[str, float]:
     totals: Dict[str, float] = defaultdict(float)
@@ -150,6 +163,7 @@ def cmd_summary(args: argparse.Namespace) -> None:
         grand += v
     print("-" * 40)
     print(f"{'TOTAL':<15} ${grand:>10.2f}")
+    LOGGER.info("Generated summary by %s", args.by)
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Expense Tracker CLI")
@@ -172,9 +186,16 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 def main() -> None:
+    setup_logging()
     parser = build_parser()
     args = parser.parse_args()
-    args.func(args)
+    LOGGER.info("Starting command: %s", args.command)
+    try:
+        args.func(args)
+    except OSError:
+        LOGGER.exception("File operation failed")
+        raise
+    LOGGER.info("Completed command: %s", args.command)
 
 if __name__ == "__main__":
     main()
