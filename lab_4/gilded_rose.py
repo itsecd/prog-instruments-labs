@@ -7,6 +7,9 @@ BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
 MIN_QUALITY = 0
 MAX_QUALITY = 50
 
+BACKSTAGE_FIRST_THRESHOLD = 11
+BACKSTAGE_SECOND_THRESHOLD = 6
+
 
 class GildedRose(object):
     def __init__(self, items):
@@ -34,9 +37,9 @@ class GildedRose(object):
 
     def _update_backstage_passes(self, item):
         self._increase_quality(item)
-        if item.sell_in < 11:
+        if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
             self._increase_quality(item)
-        if item.sell_in < 6:
+        if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
             self._increase_quality(item)
         item.sell_in -= 1
         if item.sell_in < 0:
