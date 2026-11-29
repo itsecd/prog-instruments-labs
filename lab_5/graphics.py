@@ -62,7 +62,7 @@ def create_graph(df: pd.DataFrame) -> Union[plt.Figure, None]:
         logger.debug("Гистограмма успешно сгенерирована")
         return fig
     except Exception as e:
-        logger.error(f"Ошибка при построении графика: {e}")
+        logger.error("Ошибка при построении графика: %s", e)
         return None
 
 
@@ -70,9 +70,9 @@ def save_dataframe_to_csv(df: pd.DataFrame, filename: str = 'brightness_analysis
     """Сохранение DataFrame в CSV файл."""
     try:
         df.to_csv(filename, index=False, encoding='utf-8')
-        logger.info(f"Результаты сохранены в файл: {filename}")
+        logger.info("Результаты сохранены в файл: %s", filename)
     except Exception as e:
-        logger.error(f"Ошибка сохранения CSV {filename}: {e}")
+        logger.error("Ошибка сохранения CSV %s: %s", filename, e)
 
 
 def save_plot_to_file(fig: plt.Figure, filename: str) -> None:
@@ -80,6 +80,6 @@ def save_plot_to_file(fig: plt.Figure, filename: str) -> None:
     if fig is not None:
         try:
             fig.savefig(filename, dpi=300, bbox_inches='tight')
-            logger.info(f"График сохранен в файл: {filename}")
+            logger.info("График сохранен в файл: %s", filename)
         except Exception as e:
-            logger.error(f"Ошибка сохранения графика {filename}: {e}")
+            logger.error("Ошибка сохранения графика %s: %s", filename, e)

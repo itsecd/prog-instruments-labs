@@ -13,29 +13,29 @@ logger = logging.getLogger(__name__)
 def load_image_paths(csv_file: str) -> List[str]:
     """Загрузка путей к изображениям через итератор."""
     if not os.path.exists(csv_file):
-        logger.error(f"CSV файл не найден: {csv_file}")
+        logger.error("CSV файл не найден: %s", csv_file)
         return []
     
     try:
         iterator = ImagePathIterator(csv_file)
 
         if len(iterator) == 0:
-            logger.warning(f"В файле {csv_file} не найдено валидных путей")
+            logger.warning("В файле %s не найдено валидных путей", csv_file)
             return []
 
         image_paths = list(iterator)
-        logger.info(f"Успешно загружено {len(image_paths)} путей к изображениям")
+        logger.info("Успешно загружено %d путей к изображениям", len(image_paths))
         return image_paths
 
     except Exception as e:
-        logger.exception(f"Не удалось загрузить пути из {csv_file}: {e}")
+        logger.exception("Не удалось загрузить пути из %s: %s", csv_file, e)
         return []
 
 
 def brightness_range_calculating(image_path: str) -> Union[float, None]:
     """Вычисление диапазона яркости для одного изображения."""
     if not os.path.exists(image_path):
-        logger.warning(f"Изображение не найдено: {image_path}")
+        logger.warning("Изображение не найдено: %s", image_path)
         return None
 
     try:
@@ -52,7 +52,7 @@ def brightness_range_calculating(image_path: str) -> Union[float, None]:
             return float(max(channel_ranges))
              
     except Exception as e:
-        logger.error(f"Ошибка обработки изображения {image_path}: {e}")
+        logger.error("Ошибка обработки изображения %s: %s", image_path, e)
         return None
 
 
@@ -61,7 +61,7 @@ def process_brightness(image_paths: List[str], original_csv: str, brightness_ran
     try:
         original_df = pd.read_csv(original_csv, encoding='utf-8')
     except Exception as e:
-        logger.critical(f"Не удалось прочитать исходный CSV {original_csv}: {e}")
+        logger.critical("Не удалось прочитать исходный CSV %s: %s", original_csv, e)
         return pd.DataFrame()
     
     results = []
@@ -91,7 +91,7 @@ def process_brightness(image_paths: List[str], original_csv: str, brightness_ran
                 results.append(result_row)
                 successful += 1
 
-    logger.info(f"Обработано {successful} из {len(image_paths)} изображений")
+    logger.info("Обработано %d из %d изображений", successful, len(image_paths))
     
     if not results:
         logger.warning("Нет успешно обработанных изображений для формирования DataFrame")
@@ -102,13 +102,13 @@ def process_brightness(image_paths: List[str], original_csv: str, brightness_ran
 
 def sort_by_brightness(df: pd.DataFrame, ascending: bool = True) -> pd.DataFrame:
     """Сортировка по яркости"""
-    logger.debug(f"Сортировка DataFrame по яркости (ascending={ascending})")
+    logger.debug("Сортировка DataFrame по яркости (ascending=%s)", ascending)
     return df.sort_values('Brightness_range', ascending=ascending)
 
 
 def filter_by_brightness(df: pd.DataFrame, min_range: float = None, max_range: float = None) -> pd.DataFrame:
     """Фильтрация диапазона яркости"""
-    logger.debug(f"Фильтрация DataFrame: min_range={min_range}, max_range={max_range}")
+    logger.debug("Фильтрация DataFrame: min_range=%s, max_range=%s", min_range, max_range)
     filtered_df = df.copy()
 
     if min_range is not None:
@@ -134,7 +134,7 @@ def create_brightness_ranges(ranges_str: str) -> Dict[str, Tuple[int, int]]:
                 min_val, max_val = map(int, range_item.split('-'))
                 ranges_dict[range_item] = (min_val, max_val)
             except ValueError:
-                logger.warning(f"Некорректный формат диапазона: {range_item}")
+                logger.warning("Некорректный формат диапазона: %s", range_item)
                 continue
     
     return ranges_dict

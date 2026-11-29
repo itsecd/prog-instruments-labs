@@ -37,12 +37,12 @@ class ImagePathIterator:
                         file_path = row['Absolute path']
                         if os.path.exists(file_path):
                             self.image_paths.append(file_path)
-                logger.debug(f"Загружено {len(self.image_paths)} путей из {self.annotation_file}")
+                logger.debug("Загружено %d путей из %s", len(self.image_paths), self.annotation_file)
             except FileNotFoundError:
-                logger.error(f"Файл аннотации не найден: {self.annotation_file}")
+                logger.error("Файл аннотации не найден: %s", self.annotation_file)
                 return
             except Exception as e:
-                logger.exception(f"Ошибка при чтении файла аннотации {self.annotation_file}: {e}")
+                logger.exception("Ошибка при чтении файла аннотации %s: %s", self.annotation_file, e)
         else:
             if os.path.exists(self.folder_path) and os.path.isdir(self.folder_path):
                 image_extensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp']
@@ -56,9 +56,9 @@ class ImagePathIterator:
                             if file_ext in image_extensions:
                                 abs_path = os.path.abspath(file_path)
                                 self.image_paths.append(abs_path)
-                logger.debug(f"Загружено {len(self.image_paths)} путей из папки {self.folder_path}")
+                logger.debug("Загружено %d путей из папки %s", len(self.image_paths), self.folder_path)
             else:
-                logger.warning(f"Папка не найдена или не является директорией: {self.folder_path}")
+                logger.warning("Папка не найдена или не является директорией: %s", self.folder_path)
 
     def __iter__(self) -> Iterator[str]:
         """Возвращает итератор."""
