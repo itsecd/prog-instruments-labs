@@ -473,23 +473,25 @@ class QRCode(Generic[GenericImage]):
 
     def map_data(self, data, mask_pattern):
         inc = -1
-        row = self.modules_count - 1
+        modules = self.modules
+        modules_count = self.modules_count
+        row = modules_count - 1
         bitIndex = 7
         byteIndex = 0
 
         mask_func = util.mask_func(mask_pattern)
-
         data_len = len(data)
 
-        for col in range(self.modules_count - 1, 0, -2):
+        for col in range(modules_count - 1, 0, -2):
             if col <= 6:
                 col -= 1
 
             col_range = (col, col - 1)
 
             while True:
+                module_row = modules[row]
                 for c in col_range:
-                    if self.modules[row][c] is None:
+                    if module_row[c] is None:
                         dark = False
 
                         if byteIndex < data_len:
@@ -498,7 +500,7 @@ class QRCode(Generic[GenericImage]):
                         if mask_func(row, c):
                             dark = not dark
 
-                        self.modules[row][c] = dark
+                        module_row[c] = dark
                         bitIndex -= 1
 
                         if bitIndex == -1:
@@ -507,7 +509,7 @@ class QRCode(Generic[GenericImage]):
 
                 row += inc
 
-                if row < 0 or self.modules_count <= row:
+                if row < 0 or modules_count <= row:
                     row -= inc
                     inc = -inc
                     break
