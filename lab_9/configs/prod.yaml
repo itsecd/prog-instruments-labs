@@ -1,0 +1,4 @@
+password:
+  length: 24
+  number: 5
+  punctuation: true
