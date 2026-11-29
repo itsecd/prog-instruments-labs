@@ -37,19 +37,37 @@ def main() -> None:
         print(f"Error: Could not access the folder: {error}")
         return
 
+   
+    size_groups = {}
+
     for file_path in files:
         try:
             if not file_path.is_file():
                 continue
 
-            fingerprint = calculate_hash(file_path)
-            if fingerprint in seen:
-                duplicates.append((file_path, seen[fingerprint]))
-            else:
-                seen[fingerprint] = file_path
+            file_size = file_path.stat().st_size
+            size_groups.setdefault(file_size, []).append(file_path)
+
         except OSError as error:
             errors += 1
             print(f"Could not scan {file_path.name}: {error}")
+
+    for group in size_groups.values():
+        if len(group) < 2:
+            continue
+
+        for file_path in group:
+            try:
+                fingerprint = calculate_hash(file_path)
+
+                if fingerprint in seen:
+                    duplicates.append((file_path, seen[fingerprint]))
+                else:
+                    seen[fingerprint] = file_path
+
+            except OSError as error:
+                errors += 1
+                print(f"Could not scan {file_path.name}: {error}")
 
     total_duplicate_bytes = 0
     report_lines = [
