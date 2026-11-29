@@ -20,31 +20,39 @@ class GildedRose(object):
         if item.quality < MAX_QUALITY:
             item.quality += 1
 
+    def _update_normal_item(self, item):
+        self._decrease_quality(item)
+        item.sell_in -= 1
+        if item.sell_in < 0:
+            self._decrease_quality(item)
+
+    def _update_aged_brie(self, item):
+        self._increase_quality(item)
+        item.sell_in -= 1
+        if item.sell_in < 0:
+            self._increase_quality(item)
+
+    def _update_backstage_passes(self, item):
+        self._increase_quality(item)
+        if item.sell_in < 11:
+            self._increase_quality(item)
+        if item.sell_in < 6:
+            self._increase_quality(item)
+        item.sell_in -= 1
+        if item.sell_in < 0:
+            item.quality = 0
+
     def update_quality(self):
         for item in self.items:
             if item.name == SULFURAS:
                 continue
 
-            if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
-                self._decrease_quality(item)
+            if item.name == AGED_BRIE:
+                self._update_aged_brie(item)
+            elif item.name == BACKSTAGE_PASSES:
+                self._update_backstage_passes(item)
             else:
-                self._increase_quality(item)
-                if item.name == BACKSTAGE_PASSES:
-                    if item.sell_in < 11:
-                        self._increase_quality(item)
-                    if item.sell_in < 6:
-                        self._increase_quality(item)
-
-            item.sell_in = item.sell_in - 1
-
-            if item.sell_in < 0:
-                if item.name != AGED_BRIE:
-                    if item.name != BACKSTAGE_PASSES:
-                        self._decrease_quality(item)
-                    else:
-                        item.quality = 0
-                else:
-                    self._increase_quality(item)
+                self._update_normal_item(item)
 
 
 class Item:
