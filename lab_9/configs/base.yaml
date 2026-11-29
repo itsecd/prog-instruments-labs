@@ -1,0 +1,8 @@
+password:
+  length: 12
+  number: 10
+  punctuation: false
+  digits: true
+  letters: true
+  case: both
+  limit_punctuation: ''
