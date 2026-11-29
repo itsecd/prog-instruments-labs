@@ -46,16 +46,15 @@ class GildedRose(object):
             item.quality = 0
 
     def update_quality(self):
+        updaters = {
+            AGED_BRIE: self._update_aged_brie,
+            BACKSTAGE_PASSES: self._update_backstage_passes,
+        }
         for item in self.items:
             if item.name == SULFURAS:
                 continue
-
-            if item.name == AGED_BRIE:
-                self._update_aged_brie(item)
-            elif item.name == BACKSTAGE_PASSES:
-                self._update_backstage_passes(item)
-            else:
-                self._update_normal_item(item)
+            updater = updaters.get(item.name, self._update_normal_item)
+            updater(item)
 
 
 class Item:
