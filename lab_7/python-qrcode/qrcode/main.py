@@ -18,6 +18,14 @@ ModulesType = list[list[Optional[bool]]]
 # Cache modules generated just based on the QR Code version
 precomputed_qr_blanks: dict[int, ModulesType] = {}
 
+_MASK_PERIOD = 12
+_MASK_ROWS = tuple(
+    tuple(
+        bytes(mask_func(row, col) for col in range(_MASK_PERIOD)) * 15
+        for row in range(_MASK_PERIOD)
+    )
+    for mask_func in map(util.mask_func, range(8))
+)
 
 def make(data=None, **kwargs):
     qr = QRCode(**kwargs)
@@ -479,7 +487,7 @@ class QRCode(Generic[GenericImage]):
         bitIndex = 7
         byteIndex = 0
 
-        mask_func = util.mask_func(mask_pattern)
+        mask_rows = _MASK_ROWS[mask_pattern]
         data_len = len(data)
 
         for col in range(modules_count - 1, 0, -2):
@@ -490,6 +498,8 @@ class QRCode(Generic[GenericImage]):
 
             while True:
                 module_row = modules[row]
+                mask_row = mask_rows[row % _MASK_PERIOD]
+
                 for c in col_range:
                     if module_row[c] is None:
                         dark = False
@@ -497,7 +507,7 @@ class QRCode(Generic[GenericImage]):
                         if byteIndex < data_len:
                             dark = ((data[byteIndex] >> bitIndex) & 1) == 1
 
-                        if mask_func(row, c):
+                        if mask_row[c]:
                             dark = not dark
 
                         module_row[c] = dark
