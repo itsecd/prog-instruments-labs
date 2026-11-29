@@ -1,17 +1,18 @@
-.PHONY: help install lint format typecheck test fullcheck fulltest precommit
+.PHONY: help install lint format format-check typecheck test fullcheck fulltest precommit
 
 PYTHON ?= python
 
 help:
-	@echo "Р”РѕСЃС‚СѓРїРЅС‹Рµ РєРѕРјР°РЅРґС‹:"
-	@echo "  make install    - РЈСЃС‚Р°РЅРѕРІРёС‚СЊ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё"
-	@echo "  make lint       - Р—Р°РїСѓСЃС‚РёС‚СЊ Р»РёРЅС‚РµСЂ (Ruff)"
-	@echo "  make format     - РћС‚С„РѕСЂРјР°С‚РёСЂРѕРІР°С‚СЊ РєРѕРґ"
-	@echo "  make typecheck  - РџСЂРѕРІРµСЂРёС‚СЊ С‚РёРїС‹ (Pyright)"
-	@echo "  make test       - Р—Р°РїСѓСЃС‚РёС‚СЊ С‚РµСЃС‚С‹ (Pytest)"
-	@echo "  make fullcheck  - РџСЂРѕРІРµСЂРёС‚СЊ С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРёРµ, Р»РёРЅС‚РµСЂ Рё С‚РёРїС‹"
-	@echo "  make fulltest   - Р’СЃРµ РїСЂРѕРІРµСЂРєРё + Р·Р°РїСѓСЃРє С‚РµСЃС‚РѕРІ"
-	@echo "  make precommit  - РЈСЃС‚Р°РЅРѕРІРёС‚СЊ git-С…СѓРєРё"
+	@echo "Доступные команды:"
+	@echo "  make install      - Установить зависимости"
+	@echo "  make lint         - Запустить линтер (Ruff)"
+	@echo "  make format       - Отформатировать код"
+	@echo "  make format-check - Проверить форматирование без изменений"
+	@echo "  make typecheck    - Проверить типы (Pyright)"
+	@echo "  make test         - Запустить тесты (Pytest)"
+	@echo "  make fullcheck    - Проверить форматирование, линтер и типы"
+	@echo "  make fulltest     - Все проверки + запуск тестов"
+	@echo "  make precommit    - Установить git-хуки"
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -23,16 +24,16 @@ format:
 	$(PYTHON) -m ruff check --fix .
 	$(PYTHON) -m ruff format .
 
+format-check:
+	$(PYTHON) -m ruff format --check .
+
 typecheck:
 	$(PYTHON) -m pyright .
 
 test:
 	$(PYTHON) -m pytest .
 
-fullcheck:
-	$(PYTHON) -m ruff check .
-	$(PYTHON) -m ruff format --check .
-	$(PYTHON) -m pyright .
+fullcheck: lint format-check typecheck
 
 fulltest: fullcheck test
 

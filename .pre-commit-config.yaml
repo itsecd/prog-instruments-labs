@@ -1,40 +1,24 @@
-.PHONY: help install lint format typecheck test fullcheck fulltest precommit
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
 
-PYTHON ?= python
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright
+        entry: python -m pyright lab_1
+        language: system
+        types: [python]
+        pass_filenames: false
 
-help:
-	@echo "Доступные команды:"
-	@echo "  make install    - Установить зависимости"
-	@echo "  make lint       - Запустить линтер (Ruff)"
-	@echo "  make format     - Отформатировать код"
-	@echo "  make typecheck  - Проверить типы (Pyright)"
-	@echo "  make test       - Запустить тесты (Pytest)"
-	@echo "  make fullcheck  - Проверить форматирование, линтер и типы"
-	@echo "  make fulltest   - Все проверки + запуск тестов"
-	@echo "  make precommit  - Установить git-хуки"
-
-install:
-	$(PYTHON) -m pip install -r requirements.txt
-
-lint:
-	$(PYTHON) -m ruff check .
-
-format:
-	$(PYTHON) -m ruff check --fix .
-	$(PYTHON) -m ruff format .
-
-typecheck:
-	$(PYTHON) -m pyright .
-
-test:
-	$(PYTHON) -m pytest .
-
-fullcheck:
-	$(PYTHON) -m ruff check .
-	$(PYTHON) -m ruff format --check .
-	$(PYTHON) -m pyright .
-
-fulltest: fullcheck test
-
-precommit:
-	$(PYTHON) -m pre_commit install --hook-type pre-commit --hook-type pre-push
+      - id: pytest
+        name: pytest
+        entry: python -m pytest lab_1
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [pre-push]
