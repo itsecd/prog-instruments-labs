@@ -1,5 +1,12 @@
 #Menu of Functions
 import sys
+import logging
+
+logging.basicConfig(
+  filename="atm.log",
+  level=logging.INFO,
+  format="%(asctime)s | %(levelname)s | %(message)s",
+)
 balance_a=0
 gas_a= 30
 water_a = 100
@@ -15,6 +22,7 @@ pin_code= "1234"
 pin_try= input ("Please enter you pin to access your bank account > ")
 while pin_code!=pin_try:
   tries=tries-1
+  logging.warning("Incorrect PIN. Attempts remaining: %d", tries)
   if (tries==2):
     print ("Wrong Pin! You have 2 attempts remaining.")
     pin_try= input ("Please, enter your pin: ")
@@ -23,10 +31,11 @@ while pin_code!=pin_try:
     pin_try= input ("Please, enter your pin: ")
   elif (tries==0):
    print ("Your attempts overed. Bank account locked! Please contact with your bank.")
+   logging.warning("Login blocked after 3 incorrect PIN attempts")
    sys.exit
-   SystemExit()
 print ()
 print ("Your Pin Code correct!")
+logging.info("Login successful")
 print ("----------------------")
   
 def Balance():# first function
@@ -46,6 +55,7 @@ def Deposit ():# second function
   print ()
   print ("%.2f" %deposittoaccount , "deposited to your bank account.")
   balance_a=balance_a +deposittoaccount
+  logging.info("Cash deposit completed")
   Balance()
   
 def Withdraw():#third function
@@ -59,9 +69,11 @@ def Withdraw():#third function
     print()
     print ("%.2f"%decrease+" has been deducted from your bank account.")
     balance_a= balance_a-decrease
+    logging.info("Cash withdrawal completed")
   else:
     print()
     print ("Insufficient balance for this transaction!")
+    logging.warning("Cash withdrawal declined: insufficient balance")
   Balance()
 
 def PayBillOnline():#fourth function
@@ -152,5 +164,6 @@ while repeat =="yes":
     PayBillOnline()
   if choice=="5":
     print("Thanks for using the Bank ATM program. Good Bye!")
+    logging.info("ATM session finished")
     repeat="no"
     SystemExit()
