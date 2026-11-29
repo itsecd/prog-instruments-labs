@@ -5,7 +5,6 @@ import pytest
 from main import find_invalid_rows
 
 
-# Các cột theo đúng thứ tự mà chương trình yêu cầu
 HEADER = [
     "telephone",
     "http_status_message",
@@ -20,7 +19,6 @@ HEADER = [
 ]
 
 
-# Một dòng dữ liệu hợp lệ theo các regex trong main.py
 VALID_ROW = {
     "telephone": "+7-(123)-456-78-90",
     "http_status_message": "200 OK",
