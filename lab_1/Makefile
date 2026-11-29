@@ -1,13 +1,37 @@
+RUFF ?= ruff
+PYRIGHT ?= pyright
+PYTHON ?= python
+PRE_COMMIT ?= pre-commit
 
-.PHONY: check lint format format-check typecheck run
+.PHONY: check lint format format-check typecheck run precommit
 
 check: lint format-check typecheck
-lint: ; .venv/bin/ruff check --config ruff.toml expense_tracker.py
-format: ; .venv/bin/ruff format --config ruff.toml expense_tracker.py
-format-check: ; .venv/bin/ruff format --check --config ruff.toml expense_tracker.py
-typecheck: ; .venv/bin/pyright --project pyrightconfig.json
-run: ; .venv/bin/python expense_tracker.py --help
 
+lint:
+	$(RUFF) check \
+		--config ruff.toml \
+		expense_tracker.py
 
-.PHONY: precommit
-precommit: ; cd .. && lab_1/.venv/bin/pre-commit install -t pre-commit -t pre-push --config lab_1/.pre-commit-config.yaml
+format:
+	$(RUFF) format \
+		--config ruff.toml \
+		expense_tracker.py
+
+format-check:
+	$(RUFF) format \
+		--check \
+		--config ruff.toml \
+		expense_tracker.py
+
+typecheck:
+	$(PYRIGHT) \
+		--project pyrightconfig.json
+
+run:
+	$(PYTHON) expense_tracker.py --help
+
+precommit:
+	$(PRE_COMMIT) install \
+		--hook-type pre-commit \
+		--hook-type pre-push \
+		--config "$(CURDIR)/.pre-commit-config.yaml"
