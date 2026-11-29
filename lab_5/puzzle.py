@@ -166,7 +166,9 @@ def get_n_from_user() -> int:
     """Запрашивает у пользователя количество делений."""
     while True:
         try:
-            n = int(input("Введите количество частей для деления (например, 3 для 3×3): "))
+            n = int(
+                input("Введите количество частей для деления (например, 3 для 3×3): ")
+            )
             if n < 2:
                 logger.warning("Минимум 2 части. Попробуйте снова.")
             elif n > 20:
@@ -216,6 +218,7 @@ def process_image(input_path: str, output_dir: str) -> None:
 def main() -> None:
     """Основная функция программы."""
     configure_logging()
+    logger.info("Логи записываются в %s", LOG_FILE)
     logger.info("Запуск приложения (Python %s)", sys.version.split()[0])
     try:
         input_path, output_dir = get_args()
