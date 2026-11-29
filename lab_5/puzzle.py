@@ -4,15 +4,51 @@
 Разделяет изображение на N×N частей и собирает в случайном порядке.
 """
 
+import logging
 import os
 import random
 import sys
+from logging.handlers import RotatingFileHandler
 from math import isqrt
+from pathlib import Path
 from typing import Iterator, List, Tuple
 
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+
+LOG_DIR = Path(__file__).resolve().parent / "logs"
+LOG_FILE = LOG_DIR / "puzzle.log"
+LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+MAX_LOG_BYTES = 1_000_000
+BACKUP_COUNT = 3
+
+logger = logging.getLogger("puzzle")
+
+
+def configure_logging() -> None:
+    """Настраивает вывод логов в консоль и файл с ротацией."""
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+    formatter = logging.Formatter(LOG_FORMAT, datefmt=DATE_FORMAT)
+
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
+
+    file_handler = RotatingFileHandler(
+        LOG_FILE,
+        maxBytes=MAX_LOG_BYTES,
+        backupCount=BACKUP_COUNT,
+        encoding="utf-8",
+    )
+    file_handler.setFormatter(formatter)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        handlers=[console_handler, file_handler],
+        force=True,
+    )
 
 
 def tile_regions(
@@ -149,6 +185,7 @@ def get_args() -> Tuple[str, str]:
 
 def process_image(input_path: str, output_dir: str) -> None:
     """Создаёт, сохраняет и показывает пазл для указанного изображения."""
+    logger.info("Начата обработка %s", input_path)
     puzzle_maker = ImagePuzzle()
     puzzle_maker.load_image(input_path)
     n = get_n_from_user()
@@ -158,11 +195,13 @@ def process_image(input_path: str, output_dir: str) -> None:
     puzzle_maker.shuffle_and_build(tiles, n)
     puzzle_maker.save_result(output_dir)
     puzzle_maker.show_comparison()
-    print("Обработка завершена успешно!")
+    logger.info("Обработка завершена успешно")
 
 
 def main() -> None:
     """Основная функция программы."""
+    configure_logging()
+    logger.info("Запуск приложения")
     try:
         input_path, output_dir = get_args()
         process_image(input_path, output_dir)
