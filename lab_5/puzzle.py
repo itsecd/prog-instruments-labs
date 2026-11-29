@@ -168,14 +168,14 @@ def get_n_from_user() -> int:
         try:
             n = int(input("Введите количество частей для деления (например, 3 для 3×3): "))
             if n < 2:
-                print("Минимум 2 части. Попробуйте снова.")
+                logger.warning("Минимум 2 части. Попробуйте снова.")
             elif n > 20:
-                print("Максимум 20 частей. Попробуйте снова.")
+                logger.warning("Максимум 20 частей. Попробуйте снова.")
             else:
                 logger.info("Выбрано количество частей: %d×%d", n, n)
                 return n
         except ValueError:
-            print("Введите целое число.")
+            logger.warning("Введите целое число.")
 
 
 def show_summary(input_path: str, output_dir: str, n: int) -> None:
@@ -190,6 +190,7 @@ def show_summary(input_path: str, output_dir: str, n: int) -> None:
 def get_args() -> Tuple[str, str]:
     """Получает аргументы командной строки."""
     if len(sys.argv) != 3:
+        logger.error("Неверное количество аргументов: %d", len(sys.argv) - 1)
         print("Использование: python puzzle.py <input_image> <output_dir>")
         print("Пример: python puzzle.py photo.jpg ./results")
         sys.exit(1)
@@ -222,19 +223,19 @@ def main() -> None:
         logger.info("Выходная директория: %s", output_dir)
         process_image(input_path, output_dir)
     except FileNotFoundError as e:
-        print(f"Ошибка файла: {e}")
+        logger.error("Ошибка файла: %s", e)
         sys.exit(1)
     except ValueError as e:
-        print(f"Ошибка значения: {e}")
+        logger.error("Ошибка значения: %s", e)
         sys.exit(1)
     except IOError as e:
-        print(f"Ошибка ввода-вывода: {e}")
+        logger.error("Ошибка ввода-вывода: %s", e)
         sys.exit(1)
     except KeyboardInterrupt:
-        print("\nПроцесс прерван пользователем.")
+        logger.warning("Процесс прерван пользователем")
         sys.exit(0)
-    except Exception as e:
-        print(f"Неожиданная ошибка: {e}")
+    except Exception:
+        logger.exception("Неожиданная ошибка")
         sys.exit(1)
 
 
