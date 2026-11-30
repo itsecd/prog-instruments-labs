@@ -1,0 +1,11 @@
+paths:
+  input: data.txt
+  output: filtered_forms.txt
+
+filters:
+  name_prefix: "А"
+  allowed_genders:
+    - "Ж"
+    - "ж"
+    - "Женский"
+    - "женский"
