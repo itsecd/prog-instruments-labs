@@ -1,4 +1,10 @@
-from lab_1 import create_key, create_full_alphabet
+from lab_1 import (
+    create_key, 
+    create_full_alphabet, 
+    create_polybius, 
+    polybius_cipher,
+    decryption
+)
 import pytest
 
 def test_create_key_lowercases():
@@ -25,10 +31,48 @@ def test_create_full_alphabet_basic():
     ]
 )
 def test_create_full_alphabet_parametrized(alphabet, key, expected):
-    """
-    Параметризованный тест для проверки различных вариаций ключа и алфавита.
-    Считается нетривиальным тестом.
-    """
-    # Имитируем результат работы create_key
     key_chars = list(key.lower()) 
     assert create_full_alphabet(alphabet, key_chars) == expected
+
+def test_create_polybius_structure():
+    alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя. ,"
+    full_alpha = create_full_alphabet(alphabet, [])
+    codes = create_polybius(full_alpha) 
+    assert len(codes) == 36
+    assert codes["а"] == "11"
+    assert codes["ё"] == "21"
+    assert codes[" "] == "65" 
+    assert codes[","] == "66"  
+
+
+def test_polybius_cipher_basic():
+    alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя. ,"
+    full_alpha = create_full_alphabet(alphabet, [])
+    codes = create_polybius(full_alpha)
+    assert polybius_cipher("абв", codes) == "111213"
+
+def test_polybius_cipher_ignores_unknown():
+    alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя. ,"
+    full_alpha = create_full_alphabet(alphabet, [])
+    codes = create_polybius(full_alpha)
+    assert polybius_cipher("аA1б", codes) == "1112"
+
+
+
+@pytest.mark.parametrize(
+    "original_text, key",
+    [
+        ("привет", "ключ"),
+        ("шифр полибия", ""),
+        ("а", "я"),
+        ("тест, тест. тест", "программирование"),
+    ]
+)
+def test_roundtrip_encryption_decryption(original_text, key):
+    alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя. ,"
+    key_chars = create_key(key)
+    full_alpha = create_full_alphabet(alphabet, key_chars)
+    codes = create_polybius(full_alpha)
+    encrypted = polybius_cipher(original_text, codes)  
+    decrypted = decryption(codes, encrypted)
+    assert decrypted == original_text.lower()
