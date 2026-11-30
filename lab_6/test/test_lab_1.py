@@ -3,9 +3,11 @@ from lab_1 import (
     create_full_alphabet, 
     create_polybius, 
     polybius_cipher,
-    decryption
+    decryption,
+    read_file, write_result_to_file
 )
 import pytest
+from unittest.mock import patch, mock_open
 
 def test_create_key_lowercases():
     assert create_key("КЛЮЧ") == ["к", "л", "ю", "ч"]
@@ -57,8 +59,6 @@ def test_polybius_cipher_ignores_unknown():
     codes = create_polybius(full_alpha)
     assert polybius_cipher("аA1б", codes) == "1112"
 
-
-
 @pytest.mark.parametrize(
     "original_text, key",
     [
@@ -68,6 +68,7 @@ def test_polybius_cipher_ignores_unknown():
         ("тест, тест. тест", "программирование"),
     ]
 )
+
 def test_roundtrip_encryption_decryption(original_text, key):
     alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя. ,"
     key_chars = create_key(key)
@@ -76,3 +77,23 @@ def test_roundtrip_encryption_decryption(original_text, key):
     encrypted = polybius_cipher(original_text, codes)  
     decrypted = decryption(codes, encrypted)
     assert decrypted == original_text.lower()
+
+@patch("builtins.open", new_callable=mock_open, read_data="секретный текст")
+def test_read_file_success(mock_file):
+    result = read_file("fake_path.txt")
+    assert result == "секретный текст"
+    mock_file.assert_called_once_with("fake_path.txt", "r", encoding="utf-8")
+
+@patch("builtins.open", side_effect=FileNotFoundError)
+def test_read_file_not_found(mock_file, capsys):
+    result = read_file("non_existent.txt")
+    assert result is None
+    captured = capsys.readouterr()
+    assert "Ошибка: Файл не найден" in captured.out
+
+@patch("builtins.open", new_callable=mock_open)
+def test_write_result_to_file_success(mock_file):
+    write_result_to_file("зашифрованный текст", "output.txt")
+    mock_file.assert_called_once_with("output.txt", "w", encoding="utf-8")
+    handle = mock_file()
+    handle.write.assert_called_once_with("зашифрованный текст")
