@@ -2,7 +2,45 @@ import pandas as pd
 from PIL import Image
 import matplotlib.pyplot as plt
 import sys
+import logging
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
 from typing import Optional, Tuple
+
+
+
+LOGGER = logging.getLogger(__name__)
+
+
+def configure_logging() -> None:
+    """Send INFO+ to the console and DEBUG+ to a rotating file."""
+    LOGGER.setLevel(logging.DEBUG)
+    LOGGER.propagate = False
+
+    # Avoid duplicated output if this entry point is called again.
+    for handler in LOGGER.handlers[:]:
+        LOGGER.removeHandler(handler)
+        handler.close()
+
+    formatter = logging.Formatter(
+        "%(asctime)s.%(msecs)03d | %(levelname)-8s | %(name)s | "
+        "%(funcName)s | %(message)s",
+        datefmt="%Y-%m-%dT%H:%M:%S",
+    )
+
+    console_handler = logging.StreamHandler(sys.stderr)
+    console_handler.setLevel(logging.INFO)
+    console_handler.setFormatter(formatter)
+
+    log_path = Path(__file__).with_name("application.log")
+    file_handler = RotatingFileHandler(
+        log_path, maxBytes=1_048_576, backupCount=3, encoding="utf-8"
+    )
+    file_handler.setLevel(logging.DEBUG)
+    file_handler.setFormatter(formatter)
+
+    LOGGER.addHandler(console_handler)
+    LOGGER.addHandler(file_handler)
 
 
 def read_annotation(file_path: str) -> pd.DataFrame:
@@ -100,6 +138,8 @@ def display_statistics(df: pd.DataFrame) -> None:
 
 def main() -> None:
     """Основная функция для выполнения лабораторной работы."""
+    configure_logging()
+    LOGGER.info("Image orientation analysis started: annotation=%s", "annotation.csv")
     print("Лабораторная работа №4, вариант 10")
     print("Анализ ориентации изображений")
     print("=" * 50)
