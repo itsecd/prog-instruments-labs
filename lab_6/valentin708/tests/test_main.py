@@ -69,3 +69,95 @@ def test_save_forms_preserves_original_text_format(tmp_path: Path) -> None:
         "Имя: Анна\nПол: Женский\n\nИмя: Алина\nПол: ж\n\n"
     )
 
+
+
+@pytest.fixture
+def sample_forms() -> list[list[str]]:
+    """Independent, minimal questionnaires for selection tests."""
+    return [
+        ["Имя: Анна", "Пол: Женский", "Город: Самара"],
+        ["Имя: Борис", "Пол: Мужской", "Город: Казань"],
+        ["Пол: ж", "Имя: Алина", "Город: Уфа"],
+        ["Имя: анна", "Пол: Женский"],
+    ]
+
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("Анна", True),
+        ("А", True),
+        ("Алёна", True),
+        ("Алина", True),
+        ("анна", False),
+        ("Мария", False),
+        ("АNНА", False),
+        ("Анна1", False),
+        ("", False),
+    ],
+)
+def test_name_validation(name: str, expected: bool) -> None:
+    assert app.is_name_correct(name) is expected
+
+
+
+@pytest.mark.parametrize(
+    ("gender", "expected"),
+    [
+        ("Ж", True),
+        ("ж", True),
+        ("Женский", True),
+        ("женский", True),
+        ("Мужской", False),
+        ("ЖЕНСКИЙ", False),
+        (" женский", False),
+        ("", False),
+    ],
+)
+def test_gender_validation(gender: str, expected: bool) -> None:
+    assert app.is_female(gender) is expected
+
+
+
+@pytest.mark.parametrize(
+    "form",
+    [
+        ["Имя: Анна", "Город: Самара"],
+        ["Пол: Женский", "Город: Самара"],
+        ["Имя: Анна", "Пол: Мужской"],
+        [],
+    ],
+)
+def test_form_rejects_missing_or_unsuitable_fields(form: list[str]) -> None:
+    assert app.form_is_correct(form) is False
+
+
+
+def test_parse_forms_skips_empty_record_and_keeps_last_incomplete_record() -> None:
+    assert app.parse_forms(["1)", "2)", "Имя: Анна", "3)", "Пол: ж"]) == [
+        ["Имя: Анна"], ["Пол: ж"]
+    ]
+
+
+
+def test_select_forms_keeps_only_matching_records(sample_forms: list[list[str]]) -> None:
+    assert app.select_forms(sample_forms) == [sample_forms[0], sample_forms[2]]
+
+
+
+def test_process_file_returns_count_and_writes_filtered_records(tmp_path: Path) -> None:
+    source = tmp_path / "input.txt"
+    output = tmp_path / "output.txt"
+    source.write_text(
+        "1)\nИмя: Анна\nПол: Женский\n\n"
+        "2)\nИмя: Борис\nПол: Мужской\n\n"
+        "3)\nПол: ж\nИмя: Алина\n",
+        encoding="utf-8",
+    )
+    count = app.process_file(str(source), str(output))
+    assert (count, output.read_text(encoding="utf-8")) == (
+        2,
+        "Имя: Анна\nПол: Женский\n\nПол: ж\nИмя: Алина\n\n",
+    )
+
