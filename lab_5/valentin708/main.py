@@ -134,11 +134,17 @@ def create_histogram(df: pd.DataFrame, save_path: str = 'orientation_histogram.p
     
     plt.tight_layout()
     plt.savefig(save_path, dpi=300)
+    plt.close()
+    LOGGER.info(
+        "Histogram saved: file=%s categories=%d",
+        Path(save_path).name, len(orientation_counts),
+    )
     
 
 def save_results(df: pd.DataFrame, file_path: str) -> None:
     """Сохраняет DataFrame с результатами в CSV файл."""
     df.to_csv(file_path, sep=';', index=False, encoding='utf-8')
+    LOGGER.info("Results saved: file=%s rows=%d", Path(file_path).name, len(df))
 
 
 def display_statistics(df: pd.DataFrame) -> None:
@@ -146,6 +152,7 @@ def display_statistics(df: pd.DataFrame) -> None:
     print(f"Всего изображений: {len(df)}")
     
     orientation_counts = df['orientation'].value_counts()
+    LOGGER.debug("Orientation statistics calculated: %s", orientation_counts.to_dict())
     print("\nРаспределение ориентаций:")
     for orientation, count in orientation_counts.items():
         percentage = (count / len(df)) * 100
@@ -183,10 +190,11 @@ def main() -> None:
         print("\nПервые 5 строк обработанных данных:")
         print(sorted_df.head())
         
-        print(f"\nЛабораторная работа успешно завершена!")
+        print("\nЛабораторная работа успешно завершена!")
+        LOGGER.info("Image orientation analysis completed successfully")
         
-    except Exception as e:
-        print(f"Произошла ошибка: {e}", file=sys.stderr)
+    except Exception:
+        LOGGER.exception("Image orientation analysis failed")
         sys.exit(1)
 
 
