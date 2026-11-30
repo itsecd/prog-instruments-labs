@@ -2,6 +2,8 @@
 
 import argparse
 import re
+from collections.abc import Iterable, Iterator
+from pathlib import Path
 
 CONTACT_FIELD_RE = re.compile(r"Номер телефона или email:\s*(.*)")
 PHONE_RE = re.compile(
@@ -17,27 +19,29 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def read_file(path: str) -> str:
-    """Read file and return its content."""
-    try:
-        with open(path, encoding="utf-8") as file:
-            return file.read()
-    except IOError as err:
-        raise IOError(f"Wasn't able to read file at {path}: {err}")
-
-
-def write_file(path: str, data: list[str]) -> None:
-    """Write data to file."""
-    try:
-        with open(path, "w", encoding="utf-8") as file:
-            file.write("\n\n".join(data))
-    except IOError as err:
-        raise IOError(f"Wasn't able to write file at {path}: {err}")
+def iter_candidates(lines: Iterable[str]) -> Iterator[str]:
+    """Yield non-empty candidate blocks separated by one or more blank lines."""
+    buffer: list[str] = []
+    for raw_line in lines:
+        line = raw_line.strip()
+        if line:
+            buffer.append(line)
+        elif buffer:
+            yield "\n".join(buffer)
+            buffer.clear()
+    if buffer:
+        yield "\n".join(buffer)
 
 
 def split_candidates(data: str) -> list[str]:
-    """Split data to list of candidates."""
-    return re.split(r"\n{2}", data)
+    """Split raw text into a list of candidate blocks."""
+    return list(iter_candidates(data.splitlines()))
+
+
+def write_file(path: Path, data: list[str]) -> None:
+    """Write candidate blocks to a file separated by blank lines."""
+    content = "\n\n".join(data) + "\n" if data else ""
+    path.write_text(content, encoding="utf-8")
 
 
 def extract_phone_code(candidate: str) -> str | None:
@@ -54,7 +58,10 @@ def extract_phone_code(candidate: str) -> str | None:
     return phone_match.group(1).strip("()")
 
 
-def find_candidates_by_phone_number(candidates: list[str], code: str) -> list[str]:
+def find_candidates_by_phone_number(
+    candidates: Iterable[str],
+    code: str,
+) -> list[str]:
     """Find candidates with matching phone code."""
     return [
         candidate
@@ -67,15 +74,19 @@ def main() -> None:
     """Main function."""
     try:
         args = parse_arguments()
-        data = read_file(args.filename)
-        candidates = split_candidates(data)
-        fulfilling_candidates = find_candidates_by_phone_number(candidates, "927")
+        input_path = Path(args.filename)
+        with input_path.open(encoding="utf-8") as file:
+            fulfilling_candidates = find_candidates_by_phone_number(
+                iter_candidates(file),
+                "927",
+            )
+
         if fulfilling_candidates:
             for item in fulfilling_candidates:
                 print(item)
             print(f"Number of fulfilling candidates: {len(fulfilling_candidates)}")
             if args.output:
-                write_file(args.output, fulfilling_candidates)
+                write_file(Path(args.output), fulfilling_candidates)
                 print(f"Successfully write output to: {args.output}")
         else:
             print("No fulfilling candidates!")

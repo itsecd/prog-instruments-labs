@@ -2,14 +2,19 @@ from pathlib import Path
 
 from lab_4.main import (
     find_candidates_by_phone_number,
-    read_file,
+    iter_candidates,
     split_candidates,
     write_file,
 )
 
 
-def test_split_candidates_basic() -> None:
-    raw = "Имя: Иван\nНомер телефона или email: +7 927 111 22 33\n\nИмя: Анна\nНомер телефона или email: 89031112233"
+def test_split_candidates_handles_edge_cases() -> None:
+    raw = (
+        "\n\r\n"
+        "Имя: Иван\r\nНомер телефона или email: +7 927 111 22 33\r\n"
+        "\r\n\r\n\r\n"
+        "Имя: Анна\nНомер телефона или email: 89031112233\n\n"
+    )
     result = split_candidates(raw)
     assert len(result) == 2
     assert "Иван" in result[0]
@@ -32,11 +37,13 @@ def test_find_candidates_matches_valid_formats() -> None:
     assert "Анна" in found[2]
 
 
-def test_read_and_write_file(tmp_path: Path) -> None:
+def test_write_and_iter_candidates(tmp_path: Path) -> None:
     sample_file = tmp_path / "out.txt"
     data = ["Анкета 1", "Анкета 2"]
-    write_file(str(sample_file), data)
+    write_file(sample_file, data)
 
-    content = read_file(str(sample_file))
-    assert "Анкета 1" in content
-    assert "Анкета 2" in content
+    raw_text = sample_file.read_text(encoding="utf-8")
+    assert raw_text.endswith("\n")
+
+    with sample_file.open(encoding="utf-8") as file:
+        assert list(iter_candidates(file)) == data
