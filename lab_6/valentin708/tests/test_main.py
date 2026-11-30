@@ -161,3 +161,48 @@ def test_process_file_returns_count_and_writes_filtered_records(tmp_path: Path) 
         "Имя: Анна\nПол: Женский\n\nПол: ж\nИмя: Алина\n\n",
     )
 
+
+
+def test_read_forms_missing_file_raises_file_not_found(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        app.read_forms(str(tmp_path / "missing.txt"))
+
+
+
+def test_main_passes_output_argument_to_processor(monkeypatch: pytest.MonkeyPatch) -> None:
+    processor = Mock(return_value=3)
+    monkeypatch.setattr(app, "process_file", processor)
+    app.main(["input.txt", "--output", "result.txt"])
+    processor.assert_called_once_with("input.txt", "result.txt")
+
+
+
+def test_main_prints_result_with_default_output(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(app, "process_file", lambda *_: 5)
+    app.main(["input.txt"])
+    assert capsys.readouterr().out == "5\n"
+
+
+
+def test_main_requires_input_filename() -> None:
+    with pytest.raises(SystemExit) as exc:
+        app.main([])
+    assert exc.value.code == 2
+
+
+
+def test_python_entry_point_processes_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Exercise the __main__ guard with actual file I/O, not subprocess state."""
+    source = tmp_path / "forms.txt"
+    output = tmp_path / "result.txt"
+    source.write_text("1)\nИмя: Анна\nПол: ж\n", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", [str(MODULE_PATH), str(source), "-o", str(output)])
+    runpy.run_path(str(MODULE_PATH), run_name="__main__")
+    assert (capsys.readouterr().out, output.read_text(encoding="utf-8")) == (
+        "1\n", "Имя: Анна\nПол: ж\n\n"
+    )
+
