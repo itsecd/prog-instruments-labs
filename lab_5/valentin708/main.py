@@ -48,8 +48,10 @@ def read_annotation(file_path: str) -> pd.DataFrame:
     try:
         df = pd.read_csv(file_path, sep=';', header=None, 
                         names=['absolute_path', 'relative_path'])
+        LOGGER.info("Annotation loaded: file=%s rows=%d", Path(file_path).name, len(df))
         return df
     except FileNotFoundError:
+        LOGGER.error("Annotation file not found: file=%s", Path(file_path).name)
         print(f"Ошибка: файл {file_path} не найден", file=sys.stderr)
         sys.exit(1)
 
@@ -65,7 +67,11 @@ def determine_orientation(image_path: str) -> Optional[str]:
                 return 'горизонтальное'
             else:
                 return 'вертикальное'
-    except Exception:
+    except OSError as error:
+        LOGGER.warning(
+            "Image skipped: file=%s error_type=%s",
+            Path(image_path).name, type(error).__name__
+        )
         return None
 
 
@@ -74,6 +80,10 @@ def add_orientation_column(df: pd.DataFrame) -> pd.DataFrame:
     df_copy = df.copy()
     df_copy['orientation'] = df_copy['absolute_path'].apply(determine_orientation)
     df_copy = df_copy.dropna(subset=['orientation'])
+    LOGGER.info(
+        "Images classified: input=%d processed=%d skipped=%d",
+        len(df), len(df_copy), len(df) - len(df_copy),
+    )
     return df_copy
 
 
@@ -84,12 +94,18 @@ def sort_by_orientation(df: pd.DataFrame, ascending: bool = True) -> pd.DataFram
     df_copy['orientation_order'] = df_copy['orientation'].map(order)
     df_copy = df_copy.sort_values('orientation_order', ascending=ascending)
     df_copy = df_copy.drop(columns=['orientation_order'])
+    LOGGER.debug("Images sorted: rows=%d ascending=%s", len(df_copy), ascending)
     return df_copy
 
 
 def filter_by_orientation(df: pd.DataFrame, orientation: str) -> pd.DataFrame:
     """Фильтрует DataFrame по заданной ориентации."""
-    return df[df['orientation'] == orientation].copy()
+    filtered = df[df['orientation'] == orientation].copy()
+    LOGGER.debug(
+        "Orientation filter applied: orientation=%s matched=%d",
+        orientation, len(filtered),
+    )
+    return filtered
 
 
 def create_histogram(df: pd.DataFrame, save_path: str = 'orientation_histogram.png') -> None:
