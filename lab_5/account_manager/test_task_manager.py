@@ -1,5 +1,3 @@
-"""Functional and privacy checks for the account manager."""
-
 import json
 import os
 import subprocess

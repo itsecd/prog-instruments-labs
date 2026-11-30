@@ -1,5 +1,3 @@
-"""Educational account manager with privacy-conscious application logging."""
-
 import json
 import logging
 import logging.config
@@ -10,7 +8,6 @@ logger = logging.getLogger(__name__)
 
 
 def configure_logging():
-    """Configure logging once at the application entry point."""
     config_path = Path(__file__).with_name("logging.json")
     with config_path.open("r", encoding="utf-8") as config_file:
         config = json.load(config_file)
