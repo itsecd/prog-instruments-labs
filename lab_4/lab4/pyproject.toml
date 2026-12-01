@@ -16,7 +16,6 @@ dependencies = [
 packages = []
 
 [tool.ruff]
-src = ["src"]
 line-length = 79
 target-version = "py314"
 indent-width = 4
@@ -53,20 +52,5 @@ skip-magic-trailing-comma = false
 line-ending = "auto"
 
 [tool.pyright]
-venvPath = "."
-venv = ".venv"
 pythonVersion = "3.14"
-extraPaths = ["src"]
-include = ["src", "tests"]
-exclude = [
-    "**/__pycache__",
-    "**/node_modules",
-    ".venv",
-    "venv",
-    "build",
-    "dist",
-]
 typeCheckingMode = "basic"
-
-[tool.pytest.ini_options]
-pythonpath = ["src"]
