@@ -1,4 +1,5 @@
 class TennisGame2:
+    
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
@@ -6,7 +7,7 @@ class TennisGame2:
         self.p2points = 0
 
     def won_point(self, player_name):
-        if player_name == "player1":
+        if player_name == self.player1_name:
             self.p1_score()
         else:
             self.p2_score()
@@ -89,11 +90,11 @@ class TennisGame2:
         return result
 
     def set_p1_score(self, number):
-        for i in range(number):
+        for _i in range(number):
             self.p1_score()
 
     def set_p2_score(self, number):
-        for i in range(number):
+        for _i in range(number):
             self.p2_score()
 
     def p1_score(self):
