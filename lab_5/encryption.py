@@ -49,11 +49,11 @@ def encrypt(settings: dict[str, str | int | bytes]) -> None:
     logger.debug("Getting symmetric key")
     symmetric_key = get_symmetric_key(settings["symmetric_key"], settings["secret_key"])
 
-    logger.debug(f"Encrypting {os.path.abspath(settings['initial_file'])}")
+    logger.debug("Encrypting {file}", file=os.path.abspath(settings['initial_file']))
     file_data = deserialize(settings["initial_file"])
 
     padded_data = apply_padding(file_data, TripleDES.block_size)
     encrypted_data = apply_3des_encryption(padded_data, symmetric_key, modes.CBC(settings["3des_init_vector"]))
 
     serialize(settings["encrypted_file"], encrypted_data)
-    logger.info(f"Encryption result saved at {os.path.abspath(settings['encrypted_file'])}")
+    logger.info("Encryption result saved at {path}", path=os.path.abspath(settings['encrypted_file']))

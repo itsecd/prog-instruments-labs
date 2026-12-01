@@ -50,6 +50,6 @@ if __name__ == "__main__":
 
         main(settings, args.mode)
     except FileNotFoundError as e:
-        logger.error(f"File {e.filename} not found!")
+        logger.error("File {file} not found!", file=e.filename)
     except PermissionError as e:
-        logger.error(f"Permission denied: {e.filename}")
+        logger.error("Permission denied: {file}", file=e.filename)

@@ -31,7 +31,7 @@ def generate_keys(settings: dict[str, str | int | bytes]) -> None:
     Args:
         settings (dict): Параметры приложения
     """
-    logger.debug(f"Generating {settings['3des_key_size']} bytes symmetric key")
+    logger.debug("Generating {size} bytes symmetric key", size=settings['3des_key_size'])
     symmetric_key = generate_symmetric_key(settings["3des_key_size"])
 
     logger.debug("Generating asymmetric keys")
@@ -45,16 +45,16 @@ def generate_keys(settings: dict[str, str | int | bytes]) -> None:
                   format=PrivateFormat.TraditionalOpenSSL,
                   encryption_algorithm=NoEncryption())
               )
-    logger.info(f"Private key saved at {os.path.abspath(settings['secret_key'])}")
+    logger.info("Private key saved at {path}", path=os.path.abspath(settings['secret_key']))
 
     serialize(settings["public_key"],
               public_key.public_bytes(encoding=Encoding.PEM, format=PublicFormat.SubjectPublicKeyInfo)
               )
-    logger.info(f"Public key saved at {os.path.abspath(settings['public_key'])}")
+    logger.info("Public key saved at {path}", path=os.path.abspath(settings['public_key']))
     logger.debug("Encrypting symmetric key")
     encrypted_key = public_key.encrypt(symmetric_key,
         padding=OAEP(mgf=MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
     )
 
     serialize(settings["symmetric_key"], encrypted_key)
-    logger.info(f"Encrypted symmetric key saved at {os.path.abspath(settings['symmetric_key'])}")
+    logger.info("Encrypted symmetric key saved at {path}", path=os.path.abspath(settings['symmetric_key']))

@@ -51,10 +51,10 @@ def decrypt(settings: dict[str, str | int | bytes]) -> None:
     symmetric_key = get_symmetric_key(settings["symmetric_key"], settings["secret_key"])
 
     enc_file_data = deserialize(settings["encrypted_file"])
-    logger.debug(f"Decrypting {os.path.abspath(settings['encrypted_file'])}")
+    logger.debug("Decrypting {file}", file=os.path.abspath(settings['encrypted_file']))
 
     dec_file_data = apply_3des_decryption(enc_file_data, symmetric_key, modes.CBC(settings["3des_init_vector"]))
     unpadded_data = remove_padding(dec_file_data, TripleDES.block_size)
 
     serialize(settings["decrypted_file"], unpadded_data)
-    logger.info(f"Decryption result saved at {os.path.abspath(settings['decrypted_file'])}")
+    logger.info("Decryption result saved at {path}", path=os.path.abspath(settings['decrypted_file']))
