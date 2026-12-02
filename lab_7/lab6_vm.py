@@ -42,7 +42,7 @@ def rectangle_right(f, a, b, n):
 
 def rectangle_mid(f, a, b, n):
     h = (b - a) / n
-    x = np.linspace(a + h/2, b - h/2, n)
+    x = np.linspace(a + h / 2, b - h / 2, n)
     return h * np.sum(f(x))
 
 
@@ -73,7 +73,8 @@ def main():
     h_values = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8]
     print("\n--- Задание 1 и 2: Численное дифференцирование ---")
     print(f"x0 = {x0}, точное значение f'(x0) = {df_analytical(x0):.8f}")
-    print(f"{'h':<10} {'Левая':<15} {'Правая':<15} {'Центральная':<15} {'Ошибка центр.':<15}")
+    print(f"{'h':<10} {'Левая':<15} {'Правая':<15} "
+          f"{'Центральная':<15} {'Ошибка центр.':<15}")
     print("-" * 75)
     errors_central = []
     for h in h_values:
@@ -82,7 +83,8 @@ def main():
         dc = central_diff(f, x0, h)
         err_c = abs(dc - df_analytical(x0))
         errors_central.append(err_c)
-        print(f"{h:<10.0e} {dl:<15.8f} {dr:<15.8f} {dc:<15.8f} {err_c:<15.2e}")
+        print(f"{h:<10.0e} {dl:<15.8f} {dr:<15.8f} "
+              f"{dc:<15.8f} {err_c:<15.2e}")
 
     # График ошибки центральной разности
     plt.figure(figsize=(8, 5))
@@ -98,10 +100,12 @@ def main():
     a, b = 0.0, 2.0
     # Точный интеграл от 1/(1+x^2) на [0,2] равен arctg(2)
     exact_integral = np.arctan(2.0)
-    print(f"Интеграл f(x) от {a} до {b}. Точное значение: {exact_integral:.8f}")
+    print(f"Интеграл f(x) от {a} до {b}. "
+          f"Точное значение: {exact_integral:.8f}")
 
     n_values = [2, 4, 8, 16, 32, 64]
-    print(f"\n{'n':<6} {'Лев.пр.':<12} {'Прав.пр.':<12} {'Сред.пр.':<12} {'Трапеции':<12} {'Симпсон':<12}")
+    print(f"\n{'n':<6} {'Лев.пр.':<12} {'Прав.пр.':<12} "
+          f"{'Сред.пр.':<12} {'Трапеции':<12} {'Симпсон':<12}")
     print("-" * 75)
     results = {}
     for n in n_values:
@@ -111,13 +115,16 @@ def main():
         it = trapezoidal(f, a, b, n)
         isim = simpson(f, a, b, n)
         results[n] = (il, ir, im, it, isim)
-        print(f"{n:<6} {il:<12.8f} {ir:<12.8f} {im:<12.8f} {it:<12.8f} {isim:<12.8f}")
+        print(f"{n:<6} {il:<12.8f} {ir:<12.8f} {im:<12.8f} "
+              f"{it:<12.8f} {isim:<12.8f}")
 
     # Ошибки и график
     print("\n--- Ошибки методов интегрирования ---")
-    print(f"{'n':<6} {'Лев.пр.':<15} {'Прав.пр.':<15} {'Сред.пр.':<15} {'Трапеции':<15} {'Симпсон':<15}")
+    print(f"{'n':<6} {'Лев.пр.':<15} {'Прав.пр.':<15} "
+          f"{'Сред.пр.':<15} {'Трапеции':<15} {'Симпсон':<15}")
     print("-" * 85)
-    errors_left, errors_right, errors_mid, errors_trap, errors_simp = [], [], [], [], []
+    errors_left, errors_right, errors_mid = [], [], []
+    errors_trap, errors_simp = [], []
     for n in n_values:
         il, ir, im, it, isim = results[n]
         el = abs(il - exact_integral)
@@ -130,7 +137,8 @@ def main():
         errors_mid.append(em)
         errors_trap.append(et)
         errors_simp.append(es)
-        print(f"{n:<6} {el:<15.2e} {er:<15.2e} {em:<15.2e} {et:<15.2e} {es:<15.2e}")
+        print(f"{n:<6} {el:<15.2e} {er:<15.2e} {em:<15.2e} "
+              f"{et:<15.2e} {es:<15.2e}")
 
     plt.figure(figsize=(9, 6))
     plt.loglog(n_values, errors_left, 'o-', label='Левые прямоугольники')
