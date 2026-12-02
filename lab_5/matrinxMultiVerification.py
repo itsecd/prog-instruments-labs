@@ -4,7 +4,10 @@ import logging
 import numpy as np
 from numpy.typing import NDArray
 
-from logging_config import add_logging_options, configure_logging
+if __package__:
+    from .logging_config import add_logging_options, configure_logging
+else:
+    from logging_config import add_logging_options, configure_logging
 
 logger = logging.getLogger("matrix_tools.verify")
 

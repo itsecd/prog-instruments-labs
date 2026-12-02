@@ -3,7 +3,10 @@ import logging
 
 import matplotlib.pyplot as plt
 
-from logging_config import add_logging_options, configure_logging
+if __package__:
+    from .logging_config import add_logging_options, configure_logging
+else:
+    from logging_config import add_logging_options, configure_logging
 
 logger = logging.getLogger("matrix_tools.plot")
 
