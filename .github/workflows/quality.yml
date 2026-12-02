@@ -1,20 +1,40 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> b2d16f9 (Fix lab 1 workflow)
 name: Code quality
 
 on:
   pull_request:
   push:
+<<<<<<< HEAD
     branches: [main, master]
+=======
+>>>>>>> b2d16f9 (Fix lab 1 workflow)
 
 jobs:
   checks:
     runs-on: ubuntu-latest
+<<<<<<< HEAD
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+=======
+
+    defaults:
+      run:
+        working-directory: lab_1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+>>>>>>> b2d16f9 (Fix lab 1 workflow)
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+<<<<<<< HEAD
       - name: Install project and tools
         run: python -m pip install -e ".[dev]"
       - name: Run Ruff lint
@@ -23,5 +43,20 @@ jobs:
         run: ruff format --check src tests
       - name: Check types
         run: pyright
+=======
+
+      - name: Install project and tools
+        run: python -m pip install -e "./lab_1[dev]"
+
+      - name: Run Ruff lint
+        run: ruff check src tests
+
+      - name: Check formatting
+        run: ruff format --check src tests
+
+      - name: Check types
+        run: pyright
+
+>>>>>>> b2d16f9 (Fix lab 1 workflow)
       - name: Run tests
         run: python -m pytest -q
