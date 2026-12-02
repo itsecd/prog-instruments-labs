@@ -164,9 +164,12 @@ def download_mp3(url: str, selector: str, out_dir: Path) -> list[Path]:
     for audio_url in urls:
         filename = Path(audio_url).name
         audio_file = out_dir / filename
-        resp = requests.get(audio_url)
-        with audio_file.open("wb") as f:
-            f.write(resp.content)
+        with requests.get(audio_url, stream=True) as resp:
+            resp.raise_for_status()
+
+            with audio_file.open("wb") as f:
+                for chunk in resp.iter_content(chunk_size=64 * 1024):
+                    f.write(chunk)
         files.append(audio_file)
         logger.debug(f"Скачан файл: {audio_file}")
     return files
