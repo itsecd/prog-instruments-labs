@@ -15,7 +15,7 @@ typecheck:
 fullcheck: lint format typecheck
 
 precommit:
-	pre-commit install
+	pre-commit install --hook-type pre-commit --hook-type pre-push
 
 test:
 	@echo "No tests configured yet"

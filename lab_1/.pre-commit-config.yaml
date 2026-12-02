@@ -4,12 +4,12 @@ repos:
     hooks:
       - id: ruff
         args: [--fix]
-        stages: [commit]
+        stages: [pre-commit]
       - id: ruff-format
-        stages: [commit]
+        stages: [pre-commit]
       - id: ruff
         args: [--check]
-        stages: [push]
+        stages: [pre-push]
       - id: ruff-format
         args: [--check]
-        stages: [push]
+        stages: [pre-push]
