@@ -69,14 +69,18 @@ def analyze_csv(file_path: str) -> Dict[str, int]:
 
 
 def validate_csv_file(file_path: str) -> List[int]:
-    """Валидация файла. Возвращает номера невалидных строк данных (нумерация с 1)."""
+    """Валидация файла. Возвращает номера невалидных строк данных.
+
+    Нумерация с 0: по требованию checksum.py первая строка с данными
+    csv-файла имеет номер 0 (строка заголовков не нумеруется).
+    """
     invalid_rows: Set[int] = set()
 
     with open(file_path, 'r', encoding=ENCODING) as f:
         reader = csv.reader(f, delimiter=';')
-        next(reader)  # пропускаем заголовок
+        next(reader)  # пропускаем заголовок (строка 1 файла)
 
-        for row_number, row in enumerate(reader, start=1):
+        for row_number, row in enumerate(reader, start=0):
             if len(row) != len(FIELD_ORDER):
                 invalid_rows.add(row_number)
                 continue
