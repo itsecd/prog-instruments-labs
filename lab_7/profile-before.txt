@@ -1,0 +1,26 @@
+Size: 1200; repetitions: 5; seed: 17
+Samples, seconds: 0.3489, 0.3469, 0.3224, 0.5762, 0.3266
+Median, seconds: 0.3469
+SHA-256 first.txt: 8dd48a85a03e82ad5543cc4c75211770f174881b8006b00a59ed0d2f31f7ca85
+SHA-256 second.txt: 3b588cf954a76cf108cef28517535d7b066a99eb4164999f4d203eacd1e1be26
+         4888 function calls in 0.326 seconds
+
+   Ordered by: cumulative time
+   List reduced from 37 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.002    0.002    0.326    0.326 profile_generator.py:24(generate_pair)
+        2    0.001    0.001    0.313    0.156 matrixGenerate.py:4(writeMatrix)
+     2404    0.293    0.000    0.293    0.000 {method 'join' of 'str' objects}
+        4    0.016    0.004    0.016    0.004 {method 'write' of '_io.TextIOWrapper' objects}
+        2    0.011    0.005    0.011    0.006 matrixGenerate.py:21(matrixGenerate)
+        2    0.001    0.001    0.001    0.001 {built-in method _io.open}
+        2    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+     2402    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+        2    0.000    0.000    0.000    0.000 __init__.py:251(__str__)
+        2    0.000    0.000    0.000    0.000 fromnumeric.py:3325(prod)
+        2    0.000    0.000    0.000    0.000 __init__.py:341(drive)
+        2    0.000    0.000    0.000    0.000 __init__.py:172(__truediv__)
+
+
+Peak write allocations: 25,486,267 bytes
