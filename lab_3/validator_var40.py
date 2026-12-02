@@ -7,7 +7,7 @@ from checksum import calculate_checksum, serialize_result
 
 VALIDATION_PATTERNS: Dict[str, Pattern] = {
     'telephone': re.compile(r'^\+7-\(\d{3}\)-\d{3}-\d{2}-\d{2}$'),
-    'height': re.compile(r'^(?:1\.\d{2}|2\.00)$'),
+    'height': re.compile(r'^(?:1\.[5-9]\d|2\.00)$'),
     'inn': re.compile(r'^\d{12}$'),
     'identifier': re.compile(r'^\d{2}-\d{2}/\d{2}$'),
     'occupation': re.compile(r'^[а-яА-ЯёЁa-zA-Z\s\-]+$'),
@@ -23,25 +23,9 @@ FIELD_ORDER: List[str] = [
     'latitude', 'blood_type', 'issn', 'uuid', 'date',
 ]
 
-CSV_FILE = '40.csv'
+CSV_FILE = str(Path(__file__).resolve().parent / '40.csv')
 VARIANT = 40
 ENCODING = 'utf-16'
-
-
-def validate_height_range(value: str) -> bool:
-    """Дополнительная проверка диапазона роста (1.50-2.00)."""
-    try:
-        return 1.50 <= float(value) <= 2.00
-    except ValueError:
-        return False
-
-
-def validate_latitude_range(value: str) -> bool:
-    """Дополнительная проверка диапазона широты (-90..90)."""
-    try:
-        return -90.0 <= float(value) <= 90.0
-    except ValueError:
-        return False
 
 
 def validate_date_real(value: str) -> bool:
@@ -69,12 +53,6 @@ def validate_cell(value: str, field_name: str, row_number: int) -> Tuple[bool, s
     if not pattern.match(value):
         return False, f"Row {row_number}, {field_name}: '{value}' не соответствует паттерну"
 
-    if field_name == 'height' and not validate_height_range(value):
-        return False, f"Row {row_number}, height: '{value}' вне диапазона 1.50-2.00"
-
-    if field_name == 'latitude' and not validate_latitude_range(value):
-        return False, f"Row {row_number}, latitude: '{value}' вне диапазона -90..90"
-
     if field_name == 'date' and not validate_date_real(value):
         return False, f"Row {row_number}, date: '{value}' - невалидная дата"
 
@@ -96,7 +74,7 @@ def validate_csv_file(file_path: str) -> List[int]:
 
     with open(file_path, 'r', encoding=ENCODING) as f:
         reader = csv.reader(f, delimiter=';')
-        next(reader) 
+        next(reader)  # пропускаем заголовок
 
         for row_number, row in enumerate(reader, start=1):
             if len(row) != len(FIELD_ORDER):
