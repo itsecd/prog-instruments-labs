@@ -1,0 +1,14 @@
+data:
+  file: CHISLO_DOCTORS.xlsx
+  sheet: ROSSTAT
+
+output:
+  directory: output/dev
+  save_plots: true
+
+plot:
+  columns: 3
+  figure_size: [15, 8]
+  histogram_bins: 6
+  dpi: 150
+  show: false
