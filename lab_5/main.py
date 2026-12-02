@@ -1,4 +1,5 @@
 import argparse
+import logging
 
 from asymmetric_crypto import (
     decrypt_symmetric_key,
@@ -8,14 +9,19 @@ from asymmetric_crypto import (
     save_private_key,
     save_public_key,
 )
-from file_utils import read_binary_file, read_json_file, write_binary_file, write_json_file
+from file_utils import (
+    read_binary_file,
+    read_json_file,
+    write_binary_file,
+    write_json_file,
+)
 from symmetric_crypto import (
     decrypt_file_camellia,
     encrypt_file_camellia,
     generate_symmetric_key,
 )
 
-
+logger = logging.getLogger(__name__)
 CLI_OVERRIDES = ("private_key", "public_key", "symmetric_key", "key_size")
 KEY_PROMPTS = (
     ("private_key", "Путь к приватному ключу"),
@@ -46,25 +52,23 @@ def generation_mode(settings: dict) -> None:
     :param settings: словарь с настройками
     :return: None
     """
-    print("Генерация ключа Camellia")
+    logger.debug("Генерация ключа Camellia (%d бит)", settings["key_size"])
     symmetric_key = generate_symmetric_key(settings["key_size"])
 
-    print("Генерация ключей RSA")
+    logger.debug("Генерация пары ключей RSA")
     private_key, public_key = generate_rsa_key()
 
-    print("Сохранение закрытого ключа RSA")
+    logger.debug("Сохранение закрытого ключа RSA")
     save_private_key(private_key, settings["private_key"])
 
-    print("Сохранение открытого ключа RSA")
+    logger.debug("Сохранение открытого ключа RSA")
     save_public_key(public_key, settings["public_key"])
 
-    print("Шифрование ключа Camellia открытым ключом RSA")
+    logger.debug("Шифрование ключа Camellia открытым ключом RSA")
     encrypted_key = encrypt_symmetric_key(symmetric_key, public_key)
 
-    print("Сохранение зашифрованного ключа Camellia")
     write_binary_file(settings["symmetric_key"], encrypted_key)
-
-    print("Генерация завершена")
+    logger.info("Пара ключей RSA и зашифрованный ключ Camellia сохранены")
 
 
 def load_symmetric_key(settings: dict) -> bytes:
@@ -74,13 +78,13 @@ def load_symmetric_key(settings: dict) -> bytes:
     :param settings: словарь с настройками
     :return: ключ Camellia
     """
-    print("Загрузка закрытого ключа RSA")
+    logger.debug("Загрузка закрытого ключа RSA")
     private_key = load_private_key(settings["private_key"])
 
-    print("Загрузка зашифрованного ключа Camellia")
+    logger.debug("Загрузка зашифрованного ключа Camellia")
     encrypted_key = read_binary_file(settings["symmetric_key"])
 
-    print("Расшифрование ключа Camellia")
+    logger.debug("Расшифрование ключа Camellia")
     symmetric_key = decrypt_symmetric_key(encrypted_key, private_key)
 
     return symmetric_key
@@ -95,14 +99,14 @@ def encryption_mode(settings: dict) -> None:
     """
     symmetric_key = load_symmetric_key(settings)
 
-    print("Шифрование файла алгоритмом Camellia")
+    logger.debug("Шифрование файла %s", settings["input_file"])
     encrypt_file_camellia(
         settings["input_file"],
         settings["encrypted_file"],
         symmetric_key,
     )
 
-    print("Шифрование завершено")
+    logger.info("Зашифрованный файл сохранён: %s", settings["encrypted_file"])
 
 
 def decryption_mode(settings: dict) -> None:
@@ -114,14 +118,14 @@ def decryption_mode(settings: dict) -> None:
     """
     symmetric_key = load_symmetric_key(settings)
 
-    print("Дешифрование файла алгоритмом Camellia")
+    logger.debug("Расшифрование файла %s", settings["encrypted_file"])
     decrypt_file_camellia(
         settings["encrypted_file"],
         settings["decrypted_file"],
         symmetric_key,
     )
 
-    print("Дешифрование завершено")
+    logger.info("Расшифрованный файл сохранён: %s", settings["decrypted_file"])
 
 
 MODES = {
@@ -162,6 +166,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--public-key", dest="public_key")
     parser.add_argument("--symmetric-key", dest="symmetric_key")
     parser.add_argument("--key-size", dest="key_size", type=int, choices=(128, 192, 256))
+    parser.add_argument(
+        "--log-level",
+        choices=("DEBUG", "INFO", "WARNING", "ERROR"),
+        default="INFO",
+        help="Уровень логирования (по умолчанию INFO)",
+    )
 
     return parser.parse_args()
 
@@ -171,10 +181,16 @@ def main() -> None:
     Запускает выбранный режим программы.
     """
     args = parse_args()
+    logging.basicConfig(
+        level=args.log_level,
+        format="%(asctime)s %(levelname)s %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
 
     try:
         mode = next(name for name in MODES if getattr(args, name) is not None)
         settings_path = getattr(args, mode)
+        logger.debug("Чтение настроек из %s", settings_path)
         settings = read_json_file(settings_path)
 
         settings = request_settings(settings)
@@ -183,10 +199,10 @@ def main() -> None:
         apply_cli_overrides(settings, args)
 
         title, run_mode = MODES[mode]
-        print(title)
+        logger.info(title)
         run_mode(settings)
     except (FileNotFoundError, OSError, ValueError) as error:
-        print(f"Ошибка: {error}")
+        logger.error("Ошибка: %s", error)
 
 
 if __name__ == "__main__":
