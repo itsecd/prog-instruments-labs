@@ -130,12 +130,17 @@ def write_csv_annotation(
     with csv_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["filename", "absolute_path", "relative_path"])
+
+        base = base_dir.resolve()
+
         for p in files:
             abs_p = p.resolve()
+
             try:
-                rel_p = abs_p.relative_to(base_dir.resolve())
+                rel_p = abs_p.relative_to(base)
             except ValueError:
                 rel_p = Path(p.name)
+
             writer.writerow([p.name, str(abs_p), str(rel_p)])
 
         logger.info(f"Создан CSV файл: {csv_path}")
