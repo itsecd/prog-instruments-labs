@@ -1,21 +1,16 @@
 import argparse
 import numpy as num
 
-def writeMatrix (filePath: str, matrix: num.ndarray, size:int) -> None:
-    """
-    write matrix in a file
-    """
-    result = []
-
-    for row in matrix:
-        rowString = map(str, row)
-        result.append(" ".join(rowString))
-    
-    resultMatrix = "\n".join(result)
-
+def writeMatrix(filePath: str, matrix: num.ndarray, size: int) -> None:
+    integer_matrix = matrix.dtype.kind in "iu"
     with open(filePath, "w", encoding="utf-8") as file:
-        file.write(str(size) + "\n")
-        file.write(resultMatrix)
+        file.write(f"{size}\n")
+        for index, row in enumerate(matrix):
+            values = row.tolist() if integer_matrix else row
+            line = " ".join(map(str, values))
+            if index:
+                file.write("\n")
+            file.write(line)
 
 
 def matrixGenerate (size: int) -> num.ndarray:
