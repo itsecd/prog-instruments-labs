@@ -2,22 +2,25 @@ import json
 import os
 import sys
 
+from omegaconf import OmegaConf
 from config import SIZE
 
+# --- ЗАГРУЗКА ПОСЛОЙНЫХ КОНФИГОВ (OmegaConf) ---
+env = sys.argv[1] if len(sys.argv) > 1 else "dev"
+
+# Умное определение пути к папке configs (работает и из корня lab_9, и изнутри task_1)
+config_dir = "configs"
+if not os.path.exists(config_dir):
+    config_dir = os.path.join("..", "configs")
+if not os.path.exists(config_dir):
+    config_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "configs")
+
+base_cfg = OmegaConf.load(os.path.join(config_dir, "base.yaml"))
+env_cfg = OmegaConf.load(os.path.join(config_dir, f"{env}.yaml"))
+cfg = OmegaConf.merge(base_cfg, env_cfg)
+# ------------------------------------------------
 
 def read_key_txt(filename):
-    """
-    Читает квадрат Полибия из текстового файла и создает маппинг для JSON.
-    
-    Args:
-        filename (str): Путь к файлу с ключом
-        
-    Returns:
-        tuple: (encrypt_map, alphabet)
-        
-    Raises:
-        FileNotFoundError: Если файл не найден
-    """
     if not os.path.exists(filename):
         raise FileNotFoundError(f"Ошибка: файл {filename} не найден!")
     
@@ -55,20 +58,7 @@ def read_key_txt(filename):
     
     return encrypt_map, alphabet
 
-
 def read_original_text(filename):
-    """
-    Читает исходный текст из файла.
-    
-    Args:
-        filename (str): Путь к файлу с исходным текстом
-        
-    Returns:
-        str: Прочитанный текст в верхнем регистре
-        
-    Raises:
-        FileNotFoundError: Если файл не найден
-    """
     if not os.path.exists(filename):
         raise FileNotFoundError(f"Ошибка: файл {filename} не найден!")
     
@@ -77,15 +67,11 @@ def read_original_text(filename):
     
     return text.upper()
 
-
 def save_key_json(filename, encrypt_map):
-    """Сохраняет маппинг в JSON формате."""
     with open(filename, 'w', encoding='utf-8') as f:
         json.dump(encrypt_map, f, ensure_ascii=False, indent=2)
 
-
 def encrypt_polybius(text, encrypt_map):
-    """Шифрует текст, заменяя символы на координаты."""
     encrypted_pairs = []
     unknown_chars = set()
     
@@ -101,9 +87,7 @@ def encrypt_polybius(text, encrypt_map):
     
     return ' '.join(encrypted_pairs)
 
-
 def decrypt_polybius(encrypted_text, encrypt_map):
-    """Дешифрует текст из координат обратно в буквы."""
     decrypt_map = {v: k for k, v in encrypt_map.items()}
     
     pairs = encrypted_text.split(' ')
@@ -122,64 +106,62 @@ def decrypt_polybius(encrypted_text, encrypt_map):
     
     return ''.join(decrypted_text)
 
-
 def save_to_file(filename, content):
-    """Сохраняет содержимое в файл."""
     with open(filename, 'w', encoding='utf-8') as f:
         f.write(content)
 
-
 def print_key_preview(filename):
-    """Выводит содержимое key.txt для наглядности."""
     print("\nИспользуемый ключ шифрования (key.txt):")
     with open(filename, 'r', encoding='utf-8') as f:
         print(f.read())
 
-
 def main():
-    """Основная функция программы."""
     try:
-        print("\nЧтение ключа из key.txt.")
-        encrypt_map, alphabet = read_key_txt('key.txt')
+        print(f"\n[{cfg.log_level}] Запуск в режиме: {env}")
+        print(f"[{cfg.log_level}] Чтение ключа из {cfg.task1.key_txt}.")
+        encrypt_map, alphabet = read_key_txt(cfg.task1.key_txt)
         
         if encrypt_map is None:
             print("Ошибка при чтении key.txt. Проверьте формат файла.")
             sys.exit(1)
         
-        print(f"Ключ успешно загружен!")
-        print(f"Найдено символов в ключе: {len(encrypt_map)}")
-        print(f"Алфавит из ключа: {alphabet}")
+        print(f"[{cfg.log_level}] Ключ успешно загружен!")
+        if cfg.debug:
+            print(f"[{cfg.log_level}] Найдено символов в ключе: {len(encrypt_map)}")
+            print(f"[{cfg.log_level}] Алфавит из ключа: {alphabet}")
         
-        print("Создание key.json на основе key.txt.")
-        save_key_json('key.json', encrypt_map)
+        print(f"[{cfg.log_level}] Создание {cfg.task1.key_json} на основе {cfg.task1.key_txt}.")
+        save_key_json(cfg.task1.key_json, encrypt_map)
         
-        print_key_preview('key.txt')
+        if cfg.debug:
+            print_key_preview(cfg.task1.key_txt)
         
-        print("\nЧтение исходного текста из original.txt")
-        original_text = read_original_text('original.txt')
+        print(f"\n[{cfg.log_level}] Чтение исходного текста из {cfg.task1.input_file}")
+        original_text = read_original_text(cfg.task1.input_file)
         
-        print("Исходный текст (original.txt):")
-        print(original_text)
-        print(f"Длина исходного текста: {len(original_text)} символов\n")
+        if cfg.debug:
+            print("Исходный текст:")
+            print(original_text)
+            print(f"Длина исходного текста: {len(original_text)} символов\n")
         
         encrypted_text = encrypt_polybius(original_text, encrypt_map)
-        
         decrypted_text = decrypt_polybius(encrypted_text, encrypt_map)
         
-        save_to_file('encrypted.txt', encrypted_text)
+        save_to_file(cfg.task1.output_file, encrypted_text)
         
-        print("Зашифрованный текст (encrypted.txt):")
-        print(encrypted_text)
-        print(f"\nВсего пар координат: {len(encrypted_text.split())}\n")
-        
-        print("Расшифрованный текст (проверка):")
-        print(decrypted_text)
-        print(f"Всего символов: {len(decrypted_text)}\n")
+        print(f"[{cfg.log_level}] Зашифрованный текст сохранен в {cfg.task1.output_file}")
+        if cfg.debug:
+            print(encrypted_text)
+            print(f"\nВсего пар координат: {len(encrypted_text.split())}\n")
+            
+            print("Расшифрованный текст (проверка):")
+            print(decrypted_text)
+            print(f"Всего символов: {len(decrypted_text)}\n")
         
         if original_text == decrypted_text:
-            print("Шифрование работает корректно.")
+            print(f"[{cfg.log_level}] Шифрование работает корректно.")
         else:
-            print("Расшифрованный текст не совпадает с оригиналом.")
+            print(f"[{cfg.log_level}] Расшифрованный текст не совпадает с оригиналом.")
             
     except FileNotFoundError as e:
         print(f"\nОшибка: {e}")
@@ -187,7 +169,6 @@ def main():
     except Exception as e:
         print(f"\nНепредвиденная ошибка: {e}")
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()
