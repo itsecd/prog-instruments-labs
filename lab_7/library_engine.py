@@ -1,7 +1,32 @@
 import re
+from collections import defaultdict
+from itertools import combinations
+
+FEAT_RE = re.compile(r"\s*[\(\[](?:feat\.?|ft\.?)\s+[^\)\]]+[\)\]]", re.IGNORECASE)
+NON_ALNUM_RE = re.compile(r"[^a-zA-Zа-яА-Я0-9\s]")
+MULTI_SPACE_RE = re.compile(r"\s+")
+
+
+def normalize_text(raw: str) -> str:
+    cleaned = FEAT_RE.sub("", raw)
+    cleaned = NON_ALNUM_RE.sub(" ", cleaned)
+    return MULTI_SPACE_RE.sub(" ", cleaned).strip().lower()
 
 
 class TrackRecord:
+    __slots__ = (
+        "_norm_artist",
+        "_norm_title",
+        "_search_blob",
+        "_tags_lower",
+        "album",
+        "artist",
+        "duration_sec",
+        "tags",
+        "title",
+        "track_id",
+    )
+
     def __init__(
         self,
         track_id: int,
@@ -16,23 +41,14 @@ class TrackRecord:
         self.artist = artist
         self.album = album
         self.duration_sec = duration_sec
-        self.tags = list(tags)
-        self.extra_meta = {
-            "normalized": False,
-            "source": "songxter",
-            "version": 1,
-        }
+        self.tags = tuple(tags)
+        self._norm_title = normalize_text(title)
+        self._norm_artist = artist.lower().strip()
+        self._search_blob = f"{self._norm_title}\n{artist.lower()}\n{album.lower()}"
+        self._tags_lower = frozenset(tag.lower() for tag in self.tags)
 
     def normalized_title(self) -> str:
-        cleaned = re.sub(
-            r"\s*[\(\[](?:feat\.?|ft\.?)\s+[^\)\]]+[\)\]]",
-            "",
-            self.title,
-            flags=re.IGNORECASE,
-        )
-        cleaned = re.sub(r"[^a-zA-Zа-яА-Я0-9\s]", " ", cleaned)
-        cleaned = re.sub(r"\s+", " ", cleaned).strip().lower()
-        return cleaned
+        return self._norm_title
 
 
 class MediaLibraryEngine:
@@ -40,44 +56,34 @@ class MediaLibraryEngine:
         self.tracks = tracks
 
     def find_duplicates(self) -> list[tuple[int, int]]:
+        groups: dict[tuple[str, str], list[int]] = defaultdict(list)
+        for track in self.tracks:
+            groups[(track._norm_title, track._norm_artist)].append(track.track_id)
+
         duplicates: list[tuple[int, int]] = []
-        n = len(self.tracks)
-        for i in range(n):
-            for j in range(i + 1, n):
-                if (
-                    self.tracks[i].normalized_title()
-                    == self.tracks[j].normalized_title()
-                    and self.tracks[i].artist.lower().strip()
-                    == self.tracks[j].artist.lower().strip()
-                ):
-                    duplicates.append(
-                        (self.tracks[i].track_id, self.tracks[j].track_id)
-                    )
+        for ids in groups.values():
+            if len(ids) > 1:
+                duplicates.extend(combinations(ids, 2))
         return duplicates
 
     def search_many(self, queries: list[str]) -> dict[str, list[int]]:
         results: dict[str, list[int]] = {}
+        cache: dict[str, list[int]] = {}
         for query in queries:
             q = query.strip().lower()
-            matched: list[int] = []
-            for track in self.tracks:
-                if (
-                    q in track.normalized_title()
-                    or q in track.artist.lower()
-                    or q in track.album.lower()
-                    or any(q == tag.lower() for tag in track.tags)
-                ):
-                    matched.append(track.track_id)
+            matched = cache.get(q)
+            if matched is None:
+                matched = [
+                    track.track_id
+                    for track in self.tracks
+                    if q in track._search_blob or q in track._tags_lower
+                ]
+                cache[q] = matched
             results[query] = matched
         return results
 
     def build_artist_stats(self) -> dict[str, int]:
-        stats: dict[str, int] = {}
-        artists = [t.artist for t in self.tracks]
-        for artist in artists:
-            total = 0
-            for t in self.tracks:
-                if t.artist == artist:
-                    total += t.duration_sec
-            stats[artist] = total
-        return stats
+        stats: dict[str, int] = defaultdict(int)
+        for track in self.tracks:
+            stats[track.artist] += track.duration_sec
+        return dict(stats)

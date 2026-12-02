@@ -81,4 +81,4 @@ def profile_run(output_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    profile_run(Path(__file__).parent / "profile_before.txt")
+    profile_run(Path(__file__).parent / "profile_after.txt")
