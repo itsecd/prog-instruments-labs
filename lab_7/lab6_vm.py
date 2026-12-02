@@ -3,7 +3,13 @@ import matplotlib.pyplot as plt
 
 
 def f(x):
-    return 1.0 / (1.0 + x**2)
+    """f(x) = 1 / (1 + x^2); для массивов - без лишних временных буферов."""
+    if isinstance(x, np.ndarray) and x.ndim:
+        buf = np.square(x, dtype=np.float64)
+        buf += 1.0
+        np.reciprocal(buf, out=buf)
+        return buf
+    return 1.0 / (1.0 + x * x)
 
 
 def df_analytical(x):
@@ -51,13 +57,10 @@ def simpson(f, a, b, n):
         n += 1
     h = (b - a) / n
     x = np.linspace(a, b, n + 1)
-    result = f(a) + f(b)
-    for i in range(1, n):
-        if i % 2 == 1:
-            result += 4 * f(x[i])
-        else:
-            result += 2 * f(x[i])
-    return h / 3 * result
+    fx = f(x)
+    # нечётные узлы -> вес 4, чётные -> вес 2: срезы вместо цикла
+    return h / 3 * (fx[0] + fx[-1] + 4.0 * np.sum(fx[1:-1:2])
+                    + 2.0 * np.sum(fx[2:-1:2]))
 
 
 def main():
