@@ -1,3 +1,5 @@
+import argparse
+import math
 import os
 import warnings
 import numpy as np
@@ -6,33 +8,48 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import scipy.stats as stats
 import openpyxl
+from omegaconf import OmegaConf
 
 warnings.filterwarnings("ignore")
 
-# =====================================================================
-# ВАРИАНТ 2
-# Исследуемый ФО: ЦФО | Округ-сосед: СЗФО | Пара лет (п.5): 2010 и 2021
-# Уровень значимости: 0.01
-# =====================================================================
-FO_NAME = "ЦФО"
-NB_NAME = "СЗФО"
-YEARS = [2005, 2010, 2015, 2019, 2020, 2021]
-YEAR_PAIR = (2010, 2021)
-ALPHA = 0.01
-LABEL_X = "Число врачей на 10 000 чел. населения"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-XLSX_PATH = os.path.join(BASE_DIR, "CHISLO_DOCTORS.xlsx")
-YEAR_COL = {y: 7 + i for i, y in enumerate(YEARS)}
 
-wb = openpyxl.load_workbook(XLSX_PATH, data_only=True)
-rows = list(wb["ROSSTAT"].iter_rows(min_row=1, max_row=104, values_only=True))
 
-RF_ROW = 5
+def load_config(profile):
+    config_dir = os.path.join(BASE_DIR, "configs")
+    config = OmegaConf.merge(
+        OmegaConf.load(os.path.join(config_dir, "base.yaml")),
+        OmegaConf.load(os.path.join(config_dir, "analysis.yaml")),
+        OmegaConf.load(os.path.join(config_dir, f"{profile}.yaml")),
+    )
+    config.data.path = os.path.join(BASE_DIR, config.data.file)
+    config.output.directory = os.path.join(BASE_DIR, config.output.directory)
+    return config
 
+
+args_parser = argparse.ArgumentParser(description="Анализ показателя по регионам России")
+args_parser.add_argument("--env", choices=["dev", "prod"], default="dev")
+CFG = load_config(args_parser.parse_args().env)
+
+FO_NAME = CFG.analysis.region
+NB_NAME = CFG.analysis.neighbor
+YEARS = list(CFG.analysis.years)
+YEAR_PAIR = tuple(CFG.analysis.year_pair)
+ALPHA = CFG.analysis.alpha
+LABEL_X = CFG.analysis.label
+YEAR_COL = {
+    year: CFG.data.first_year_column + index
+    for index, year in enumerate(CFG.analysis.all_years)
+}
+RF_ROW = CFG.data.russia_row
 FO_ROWS = {
-    "ЦФО": list(range(7, 25)),
-    "СЗФО": [26, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38],
-    }
+    name: list(region_rows)
+    for name, region_rows in CFG.data.region_rows.items()
+}
+
+workbook = openpyxl.load_workbook(CFG.data.path, data_only=True)
+rows = list(workbook[CFG.data.sheet].iter_rows(values_only=True))
+os.makedirs(CFG.output.directory, exist_ok=True)
 
 
 def get_sample(fo, year):
@@ -76,15 +93,17 @@ for year in YEARS:
 print(pd.DataFrame(desc).round(4).to_string(index=False))
 
 # Построение гистограмм с наложенной нормальной кривой
+plot_rows = math.ceil(len(YEARS) / CFG.plot.columns)
+plot_columns = min(len(YEARS), CFG.plot.columns)
 fig, axes = plt.subplots(
-    2, 3, figsize=(15, 8)
+    plot_rows, plot_columns, figsize=CFG.plot.figure_size, squeeze=False
 )
 for ax, year in zip(axes.ravel(), YEARS):
     s = get_sample(FO_NAME, year)
     # Гистограмма плотности эмпирического распределения
     sns.histplot(
         s,
-        bins=6,
+        bins=CFG.plot.histogram_bins,
         stat="density",
         color="skyblue",
         edgecolor="black",
@@ -102,12 +121,16 @@ for ax, year in zip(axes.ravel(), YEARS):
 
 fig.suptitle(f"Гистограммы показателя X, {FO_NAME}")
 plt.tight_layout()
-plt.savefig(os.path.join(BASE_DIR, "hist_cfo.png"), dpi=150)
-plt.show()
+if CFG.output.save_plots:
+    plt.savefig(os.path.join(CFG.output.directory, "hist_cfo.png"), dpi=CFG.plot.dpi)
+if CFG.plot.show:
+    plt.show()
+else:
+    plt.close(fig)
 
 # Построение боксплотов
 fig, axes = plt.subplots(
-    2, 3, figsize=(15, 8)
+    plot_rows, plot_columns, figsize=CFG.plot.figure_size, squeeze=False
 )
 for ax, year in zip(axes.ravel(), YEARS):
     s = get_sample(FO_NAME, year)
@@ -122,10 +145,12 @@ for ax, year in zip(axes.ravel(), YEARS):
 
 fig.suptitle(f"Диаграммы размаха показателя X, {FO_NAME}")
 plt.tight_layout()
-plt.savefig(
-    os.path.join(BASE_DIR, "box_cfo.png"), dpi=150
-)
-plt.show()
+if CFG.output.save_plots:
+    plt.savefig(os.path.join(CFG.output.directory, "box_cfo.png"), dpi=CFG.plot.dpi)
+if CFG.plot.show:
+    plt.show()
+else:
+    plt.close(fig)
 
 # ===========================================================================
 # П.3. Проверка нормальности ЦФО (Шапиро-Уилк), H0: распределение нормальное
