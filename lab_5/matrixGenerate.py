@@ -1,50 +1,67 @@
 import argparse
-import numpy as num
+import logging
 
-def writeMatrix (filePath: str, matrix: num.ndarray, size:int) -> None:
-    """
-    write matrix in a file
-    """
-    result = []
+import numpy as np
+from numpy.typing import NDArray
 
-    for row in matrix:
-        rowString = map(str, row)
-        result.append(" ".join(rowString))
-    
-    resultMatrix = "\n".join(result)
+from logging_config import add_logging_options, configure_logging
 
+logger = logging.getLogger("matrix_tools.generate")
+
+
+def writeMatrix(filePath: str, matrix: NDArray[np.int_], size: int) -> None:
     with open(filePath, "w", encoding="utf-8") as file:
-        file.write(str(size) + "\n")
-        file.write(resultMatrix)
+        file.write(f"{size}\n")
+        file.write("\n".join(" ".join(map(str, row)) for row in matrix))
+
+    logger.info("Wrote %s matrix to %s", matrix.shape, filePath)
 
 
-def matrixGenerate (size: int) -> num.ndarray:
-    """
-    generate matrix
-    """
-    matrix = num.random.randint(-1000, 1000, (size,size))
+def matrixGenerate(size: int) -> NDArray[np.int_]:
+    matrix = np.random.randint(-1000, 1000, (size, size))
+    logger.debug(
+        "Generated random matrix shape=%s dtype=%s", matrix.shape, matrix.dtype
+    )
     return matrix
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("-s", '--size', type=int, default=2000, help='size of matrix to generate')
-    parser.add_argument("-m1", '--matrix1-file', type=str, default='matrix1.txt', help='path to matrix1 file')
-    parser.add_argument("-m2", '--matrix2-file', type=str, default='matrix2.txt', help='path to matrix2 file')
+    parser.add_argument(
+        "-s", "--size", type=int, default=2000, help="Size of each matrix"
+    )
+    parser.add_argument(
+        "-m1", "--matrix1-file", default="matrix1.txt", help="First output file"
+    )
+    parser.add_argument(
+        "-m2", "--matrix2-file", default="matrix2.txt", help="Second output file"
+    )
+    add_logging_options(parser)
     args = parser.parse_args()
-
-    print(f"[RUN] => The path to file with first matrix is: {args.matrix1_file}")
-    print(f"[RUN] => The path to file with second matrix is: {args.matrix2_file}")
-
     try:
-        matrix1 = matrixGenerate(args.size)
-        matrix2 = matrixGenerate(args.size)
+        configure_logging(args.log_level, args.log_file)
+    except OSError as error:
+        parser.error(str(error))
 
-        writeMatrix(args.matrix1_file, matrix1, args.size)
-        writeMatrix(args.matrix2_file, matrix2, args.size)
+    logger.info(
+        "Generating two matrices size=%s outputs=%s, %s",
+        args.size,
+        args.matrix1_file,
+        args.matrix2_file,
+    )
+    try:
+        first = matrixGenerate(args.size)
+        second = matrixGenerate(args.size)
+        writeMatrix(args.matrix1_file, first, args.size)
+        writeMatrix(args.matrix2_file, second, args.size)
+    except (OSError, ValueError):
+        logger.exception(
+            "Matrix generation failed size=%s outputs=%s, %s",
+            args.size,
+            args.matrix1_file,
+            args.matrix2_file,
+        )
 
-    except Exception as e:
-        print(f"[ERROR] => Error ro generate or write into a file matrix: {e}")
 
-if __name__ == "__main__" :
+if __name__ == "__main__":
     main()
