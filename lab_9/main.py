@@ -12,13 +12,15 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 import logging
-import logging.config
+from omegaconf import OmegaConf
 
 logger = logging.getLogger(__name__)
 
-def setup_logging() -> None:
-    logging.config.fileConfig("logging.conf", disable_existing_loggers=False)
-
+def load_config(env):
+    directory = Path(__file__).resolve().parent / 'configs'
+    base = OmegaConf.load(directory / 'base.yaml')
+    profile = OmegaConf.load(directory / f'{env}.yaml')
+    return OmegaConf.merge(base, profile)
 
 class FileIterator:
     """Итерируемый класс: CSV или директория с .mp3."""
