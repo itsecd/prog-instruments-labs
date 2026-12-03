@@ -83,9 +83,8 @@ def parse_args():
     return args
 
 
-def build_url(search_sound: str) -> str:
-    """Формирует URL для поиска звуков на сайте Mixkit."""
-    return f"https://mixkit.co/free-sound-effects/{search_sound}/"
+def build_url(search_sound: str, base_url: str) -> str:
+    return f"{base_url.rstrip('/')}/{search_sound}/"
 
 
 def fetch_html(url: str) -> BeautifulSoup:
@@ -132,12 +131,15 @@ def write_csv_annotation(
         logger.info(f"Создан CSV файл: {csv_path}")
 
 
-def download_mp3(url: str, selector: str, out_dir: Path) -> list[Path]:
+def download_mp3(url: str, selector: str, out_dir: Path, max_files=None) -> list[Path]:
     """
     Cкачивает mp3 и возвращает список файлов.
     """
     soup = fetch_html(url)
     urls = extract_audio_urls(soup, selector)
+
+    if max_files is not None:
+        urls = urls[:max_files]
 
     logger.info(f"Найдено {len(urls)} ссылок")
 
@@ -160,23 +162,31 @@ def download_mp3(url: str, selector: str, out_dir: Path) -> list[Path]:
     return files
 
 def main() -> None:
-    setup_logging()
     args = parse_args()
-    logger.info(f"Ищу музыку: {args.search_sound}")
-    out_dir = Path(args.out_dir)
-    csv_path = Path(args.csv_file)
-    url = build_url(args.search_sound)
+    cfg = load_config(args.env)
+
+    if args.out_dir is not None:
+        cfg.output.directory = args.out_dir
+    if args.csv_file is not None:
+        cfg.output.csv_file = args.csv_file
+
+    if args.show_config:
+        print(OmegaConf.to_yaml(cfg, resolve=True))
+        return
+
+    logging.basicConfig(level=cfg.logging.level, format='%(levelname)s: %(message)s')
+    out_dir = Path(cfg.output.directory)
+    csv_path = Path(cfg.output.csv_file)
+    url = build_url(args.search_sound, cfg.source.base_url)
+    logger.info('Режим: %s. Ищу звуки: %s', args.env, args.search_sound)
 
     try:
-        files = download_mp3(url, "data-audio-player-preview-url-value", out_dir)
-
-        if not files:
-            return 
-
-        iterator = FileIterator(out_dir)
-        write_csv_annotation(list(iterator), csv_path, out_dir)
-    except Exception:
-        logger.exception("Не удалось скачать звук или создать CSV")
+        files = download_mp3(url, cfg.source.selector, out_dir, cfg.download.max_files)
+        if files:
+            csv_path.parent.mkdir(parents=True, exist_ok=True)
+            write_csv_annotation(files, csv_path, out_dir)
+    except requests.RequestException:
+        logger.exception('Ошибка запроса к Mixkit')
         
 
 
