@@ -1,0 +1,10 @@
+source:
+  base_url: https://mixkit.co/free-sound-effects
+  selector: data-audio-player-preview-url-value
+output:
+  directory: task
+  csv_file: '${output.directory}/annotation.csv'
+download:
+  max_files: null
+logging:
+  level: INFO
