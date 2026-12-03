@@ -1,0 +1,53 @@
+{
+    "version": 1,
+    "disable_existing_loggers": false,
+
+    "formatters":
+	{
+        "standard":
+		{
+            "()": "logging_config.UTCFormatter",
+            "format": "%(asctime)s.%(msecs)03dZ | %(levelname)-8s | %(module)s.%(funcName)s:%(lineno)d | %(message)s",
+            "datefmt": "%Y-%m-%dT%H:%M:%S"
+        }
+    },
+
+    "handlers":
+	{
+        "application_file":
+		{
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "DEBUG",
+            "formatter": "standard",
+            "filename": "logs/application.log",
+            "maxBytes": 1048576,
+            "backupCount": 3,
+            "encoding": "utf-8"
+        },
+
+        "error_file":
+		{
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "ERROR",
+            "formatter": "standard",
+            "filename": "logs/errors.log",
+            "maxBytes": 1048576,
+            "backupCount": 3,
+            "encoding": "utf-8"
+        }
+    },
+
+    "loggers":
+	{
+        "hybrid_crypto":
+		{
+            "level": "DEBUG",
+            "handlers":
+			[
+                "application_file",
+                "error_file"
+            ],
+            "propagate": false
+        }
+    }
+}
