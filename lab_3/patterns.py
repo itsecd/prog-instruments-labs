@@ -1,10 +1,10 @@
 import re
 
 REGEXES = {
-  "email": re.compile(r"^[A-Za-z0-9.]+@[A-Za-z0-9.]+\.[A-Za-z]+$"),
+  "email": re.compile(r"^[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*@[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*\.[A-Za-z]+$"),
   "height": re.compile(r"^[12]\.\d\d$"),
   "snils": re.compile(r"^\d{11}$"),
-  "passport": re.compile(r"^\d\d\s\d\d\s\d{6}$"),
+  "passport": re.compile(r"^\d{2} \d{2} \d{6}$"),
   "occupation": re.compile(r"^[A-Za-zА-Яа-яЁё\s-]+$"),
   "longitude": re.compile(r"^-?(?:1[0-7][0-9]|180|[0-9]{1,2})(?:\.\d+)?$"),
   "hex_color": re.compile(r"^#[A-Fa-f0-9]{6}$"),
