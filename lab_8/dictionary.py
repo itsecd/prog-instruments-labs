@@ -62,19 +62,30 @@ async def translate(session, text, pair):
     except (KeyError, TypeError, ValueError):
         return 'Не удалось прочитать перевод.'
 
+async def translation_mode(pair):
+    line = input('Введите фразы через точку с запятой: ')
+    phrases = [part.strip() for part in line.split(';') if part.strip()]
+    if not phrases:
+        print('Нет фраз для перевода.')
+        return
+    async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=3),
+                                     timeout=aiohttp.ClientTimeout(total=15)) as session:
+        results = await asyncio.gather(*(translate(session, phrase, pair) for phrase in phrases))
+    for phrase, result in zip(phrases, results):
+        print(f'{phrase} → {result}')
+
 
 async def main():
-    words = input('Введите английские слова через пробел: ').lower().split()
-    if not words:
-        print('Вы не ввели ни одного слова.')
-        return
-
-    timeout = aiohttp.ClientTimeout(total=10)
-    async with aiohttp.ClientSession(timeout=timeout) as session:
-        results = await asyncio.gather(*(lookup(session, word) for word in words))
-
-    for word, result in zip(words, results):
-        print(f'{word} — {result}')
+    while True:
+        choice = input('\n1 - Словарь | 2 - EN - RU | 3 - RU - EN | 0 - Выход\nВыберите режим: ').strip()
+        if choice == '0':
+            return
+        if choice == '1':
+            await dictionary_mode()
+        elif choice in ('2', '3'):
+            await translation_mode('en|ru' if choice == '2' else 'ru|en')
+        else:
+            print('Введите число от 0 до 3.')
 
 
 if __name__ == '__main__':
