@@ -70,29 +70,17 @@ class FileIterator:
 
 
 
-def parse_args() -> argparse.Namespace:
-    """Парсит аргументы командной строки."""
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "-o", "--out",
-        dest="out_dir",
-        type=str,
-        default="task",
-        help="путь к выходной папке"
-    )
-    parser.add_argument(
-        "search_sound",
-        type=str,
-        help="запрос для поиска звуков"
-    )
-    parser.add_argument(
-        "-c", "--csv",
-        dest="csv_file",
-        type=str,
-        default="annotation.csv",
-        help="имя файла для CSV-аннотации"
-    )
-    return parser.parse_args()
+def parse_args():
+    parser = argparse.ArgumentParser(description='Загрузка MP3 с Mixkit')
+    parser.add_argument('search_sound', nargs='?', help='категория звука, например rain')
+    parser.add_argument('--env', choices=['dev', 'prod'], default='dev')
+    parser.add_argument('-o', '--out', dest='out_dir', help='папка для MP3')
+    parser.add_argument('-c', '--csv', dest='csv_file', help='путь к CSV')
+    parser.add_argument('--show-config', action='store_true', help='показать настройки и выйти')
+    args = parser.parse_args()
+    if not args.show_config and not args.search_sound:
+        parser.error('для загрузки укажите поисковое слово')
+    return args
 
 
 def build_url(search_sound: str) -> str:
