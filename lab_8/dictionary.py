@@ -22,3 +22,21 @@ async def lookup(session, word):
         return 'Словарь не успел ответить.'
     except aiohttp.ClientError:
         return 'Не удалось получить ответ словаря.'
+
+async def main():
+    words = input('Введите английские слова через пробел: ').lower().split()
+    if not words:
+        print('Вы не ввели ни одного слова.')
+        return
+
+    timeout = aiohttp.ClientTimeout(total=10)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        results = await asyncio.gather(*(lookup(session, word) for word in words))
+
+    for word, result in zip(words, results):
+        print(f'{word} — {result}')
+
+
+if __name__ == '__main__':
+    asyncio.run(main())
+
