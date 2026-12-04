@@ -24,6 +24,31 @@ class CipherTests(unittest.TestCase):
         self.assertEqual(set(key), set(cipher.ALPHABET))
         self.assertEqual(set(key.values()), set(cipher.ALPHABET))
 
+    def test_process_file_uses_custom_paths_without_changing_global_rng(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            input_path = root / "input.txt"
+            output_dir = root / "results"
+            input_path.write_text("Тест!", encoding="utf-8")
+            random.seed(123)
+            state = random.getstate()
+            with patch("builtins.print"):
+                cipher.process_file(input_path, output_dir, seed=7)
+            self.assertEqual(random.getstate(), state)
+            key = json.loads((output_dir / "key_task1.json").read_text(encoding="utf-8"))
+            encrypted = (output_dir / "encrypted_task1.txt").read_text(encoding="utf-8")
+            self.assertEqual(cipher.decrypt_text(encrypted, key), "ТЕСТ!")
+
+    def test_failed_verification_raises_even_without_assert(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            input_path = root / "input.txt"
+            input_path.write_text("Тест", encoding="utf-8")
+            with patch.object(cipher, "decrypt_text", return_value="wrong"):
+                with patch("builtins.print"), self.assertRaises(RuntimeError):
+                    cipher.process_file(input_path, root / "out")
+            self.assertFalse((root / "out").exists())
+
     def test_main_writes_expected_files(self):
         text = "Привет, мир!\n"
         old_cwd = Path.cwd()

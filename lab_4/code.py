@@ -1,58 +1,68 @@
+"""Шифр простой подстановки и обработка текстового файла."""
+
+import argparse
 import json
 import random
+from pathlib import Path
+from typing import Mapping, Optional
 
 ALPHABET = "АБВГДЕЖЗИЙКЛМОПРСТУФХЦЧШЩЪЫЬЭЮЯ "
 
-def create_substitution_key():
-    """Создает случайный ключ для шифра простой подстановки"""
-    alphabet_list = list(ALPHABET)
-    shuffled = alphabet_list.copy()
-    random.shuffle(shuffled)
-    return dict(zip(alphabet_list, shuffled))
 
-def encrypt_text(text, key):
-    """Шифрует текст используя ключ подстановки"""
-    encrypted = []
-    for char in text.upper():
-        if char in key:
-            encrypted.append(key[char])
-        else:
-            encrypted.append(char)
-    return ''.join(encrypted)
+def create_substitution_key(rng: Optional[random.Random] = None) -> dict[str, str]:
+    """Создаёт перестановку алфавита, используя переданный генератор."""
+    shuffled = list(ALPHABET)
+    (rng if rng is not None else random).shuffle(shuffled)
+    return dict(zip(ALPHABET, shuffled))
 
-def decrypt_text(text, key):
-    """Дешифрует текст используя обратный ключ"""
-    reverse_key = {v: k for k, v in key.items()}
-    decrypted = []
-    for char in text:
-        if char in reverse_key:
-            decrypted.append(reverse_key[char])
-        else:
-            decrypted.append(char)
-    return ''.join(decrypted)
 
-def main():
-    with open('Природа.txt', 'r', encoding='utf-8') as f:
-        original_text = f.read()
-    
-    print(f"Исходный текст: {len(original_text)} символов")
-    
-    random.seed(42)
-    key = create_substitution_key()
-    encrypted_text = encrypt_text(original_text, key)
-    
-    with open('original_task1.txt', 'w', encoding='utf-8') as f:
-        f.write(original_text)
-    
-    with open('encrypted_task1.txt', 'w', encoding='utf-8') as f:
-        f.write(encrypted_text)
-    
-    with open('key_task1.json', 'w', encoding='utf-8') as f:
-        json.dump(key, f, ensure_ascii=False, indent=2, sort_keys=True)
-    
-    decrypted = decrypt_text(encrypted_text, key)
-    assert decrypted == original_text.upper(), "Ошибка при проверке!"
+def _substitute(text: str, key: Mapping[str, str]) -> str:
+    """Заменяет известные символы, остальные оставляет без изменений."""
+    return "".join(key.get(char, char) for char in text)
+
+
+def encrypt_text(text: str, key: Mapping[str, str]) -> str:
+    """Шифрует текст, предварительно приводя его к верхнему регистру."""
+    return _substitute(text.upper(), key)
+
+
+def decrypt_text(text: str, key: Mapping[str, str]) -> str:
+    """Дешифрует текст без изменения регистра неизвестных символов."""
+    reverse_key = {value: char for char, value in key.items()}
+    return _substitute(text, reverse_key)
+
+
+def process_file(input_path: Path, output_dir: Path, seed: int = 42) -> None:
+    """Шифрует файл, проверяет результат и сохраняет текст и ключ."""
+    original = input_path.read_text(encoding="utf-8")
+    print(f"Исходный текст: {len(original)} символов")
+    key = create_substitution_key(random.Random(seed))
+    encrypted = encrypt_text(original, key)
+    if decrypt_text(encrypted, key) != original.upper():
+        raise RuntimeError("Ошибка при проверке дешифрования")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "original_task1.txt").write_text(original, encoding="utf-8")
+    (output_dir / "encrypted_task1.txt").write_text(encrypted, encoding="utf-8")
+    (output_dir / "key_task1.json").write_text(
+        json.dumps(key, ensure_ascii=False, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
     print("Проверка дешифровки успешна")
 
+
+def main(
+    input_path: Path = Path("Природа.txt"),
+    output_dir: Path = Path("."),
+    seed: int = 42,
+) -> None:
+    process_file(input_path, output_dir, seed)
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Шифр простой подстановки")
+    parser.add_argument("input", nargs="?", type=Path, default=Path("Природа.txt"))
+    parser.add_argument("--output-dir", type=Path, default=Path("."))
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    main(args.input, args.output_dir, args.seed)
