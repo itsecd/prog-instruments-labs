@@ -1,0 +1,3 @@
+ 2026-12-04 at 12:35:23 | WARNING  | check_utils:check_login - ab | Login failed verification: the length is not between 3 and 20
+ 2026-12-04 at 12:44:12 | WARNING  | check_utils:check_login - Login failed verification: the length is not between 3 and 20
+ 2026-12-04 at 12:50:08 | WARNING  | check_utils:check_login - Login failed verification: contains an invalid character *

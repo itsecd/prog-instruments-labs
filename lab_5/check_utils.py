@@ -1,5 +1,6 @@
 import string
 from typing import Any
+from loguru import logger
 
 
 LIBRARY = string.ascii_uppercase + string.digits + string.ascii_lowercase + '_'
@@ -17,12 +18,12 @@ def check_login(login: str) -> bool:
     """
 
     if not (3 <= len(login) <= 20):
-        print(f"The length of the login does not match the standart: from 3 to 20 characters.")
+        logger.warning('Login failed verification: the length is not between 3 and 20', user_login = login)
         return False
 
     for char in login:
         if char not in LIBRARY:
-            print(f"An invalid character {char} was used in the login.")
+            logger.warning('Login failed verification: contains an invalid character {inv}', user_login = login, inv = char)
             return False
     
     return True

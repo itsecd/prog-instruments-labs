@@ -1,8 +1,29 @@
 import argparse
+import sys
 from hash_utils import generate_salt, calculate_hash
 from file_utils import write_json_file, safe_load_database, DB_NOSALT, DB_SALT
 from check_utils import check_login, check_secure_user_data, check_unsecure_user_data
+from loguru import logger
 
+logger.remove()
+
+logger.add(
+    sys.stdout,
+    level = 'INFO',
+    colorize = True,
+    format = (
+        '<lm>{time: YYYY-MM-DD at HH:mm:ss}</lm> | '
+        '<lvl>{level: <8}</lvl> | '
+        '<lg>{extra[user_login]}</lg> | '
+        '<c>{message}</c>'
+    ),
+)
+
+logger.add(
+    'out.log',
+    level = 'DEBUG',
+    format = '{time: YYYY-MM-DD at HH:mm:ss} | {level: <8} | {name}:{function} - {message}',
+)
 
 def main():
     parser = argparse.ArgumentParser(description = "Hashing passwords and protecting credentials")
