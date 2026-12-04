@@ -1,0 +1,32 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        files: ^lab_1/
+      - id: end-of-file-fixer
+        files: ^lab_1/
+      - id: check-yaml
+      - id: check-toml
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0
+    hooks:
+      - id: ruff
+        args: [--fix, --config, lab_1/pyproject.toml]
+        files: ^lab_1/
+        stages: [pre-commit]
+      - id: ruff-format
+        args: [--config, lab_1/pyproject.toml]
+        files: ^lab_1/
+        stages: [pre-commit]
+
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright
+        entry: pyright -p lab_1/pyproject.toml
+        language: system
+        files: ^lab_1/.*\.py$
+        pass_filenames: false
+        stages: [pre-push]

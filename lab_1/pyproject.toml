@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = [".git", ".venv", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "N"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pyright]
+include = ["task1.py"]
+exclude = [".venv", "**/__pycache__"]
+typeCheckingMode = "strict"
+pythonVersion = "3.11"
