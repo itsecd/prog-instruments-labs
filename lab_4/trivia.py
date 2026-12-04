@@ -42,37 +42,30 @@ class Game:
     def how_many_players(self):
         return len(self.players)
 
-    def roll(self, roll):
-        print("%s is the current player" % self.players[self.current_player])
-        print("They have rolled a %s" % roll)
+def roll(self, roll):
+    player_name = self.players[self.current_player]
+    print(f"{player_name} is the current player")
+    print(f"They have rolled a {roll}")
 
-        if self.in_penalty_box[self.current_player]:
-            if roll % 2 != 0:
-                self.is_getting_out_of_penalty_box = True
+    if self.in_penalty_box[self.current_player]:
+        self.is_getting_out_of_penalty_box = roll % 2 != 0
+        if not self.is_getting_out_of_penalty_box:
+            print(f"{player_name} is not getting out of the penalty box")
+            return
 
-                print("%s is getting out of the penalty box" % self.players[self.current_player])
-                self.places[self.current_player] = self.places[self.current_player] + roll
-                if self.places[self.current_player] > 11:
-                    self.places[self.current_player] = self.places[self.current_player] - 12
+        print(f"{player_name} is getting out of the penalty box")
 
-                print(self.players[self.current_player] + \
-                            '\'s new location is ' + \
-                            str(self.places[self.current_player]))
-                print("The category is %s" % self._current_category)
-                self._ask_question()
-            else:
-                print("%s is not getting out of the penalty box" % self.players[self.current_player])
-                self.is_getting_out_of_penalty_box = False
-        else:
-            self.places[self.current_player] = self.places[self.current_player] + roll
-            if self.places[self.current_player] > 11:
-                self.places[self.current_player] = self.places[self.current_player] - 12
+    self._move_and_ask_question(roll)
 
-            print(self.players[self.current_player] + \
-                        '\'s new location is ' + \
-                        str(self.places[self.current_player]))
-            print("The category is %s" % self._current_category)
-            self._ask_question()
+def _move_and_ask_question(self, roll):
+    player = self.current_player
+    self.places[player] += roll
+    if self.places[player] > 11:
+        self.places[player] -= 12
+
+    print(f"{self.players[player]}'s new location is {self.places[player]}")
+    print(f"The category is {self._current_category}")
+    self._ask_question()
 
     def _ask_question(self):
         if self._current_category == 'Pop': print(self.pop_questions.pop(0))
