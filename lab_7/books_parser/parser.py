@@ -8,6 +8,7 @@ from logging_config import APP_NAME
 
 logger = logging.getLogger(f"{APP_NAME}.parser")
 BASE_URL = "https://books.toscrape.com/"
+CATALOGUE_PATH = re.compile(r"catalogue/[a-z0-9_-]+/index\.html")
 RATINGS = {
     "One": 1,
     "Two": 2,
@@ -44,7 +45,8 @@ def _parse_title_and_url(card_html: str) -> tuple[str, str]:
     title = _normalize_text(match.group(2))
     if not relative_url or not title:
         raise ValueError("пустые название или ссылка")
-
+    if CATALOGUE_PATH.fullmatch(relative_url):
+        return title, BASE_URL + relative_url
     return title, urljoin(BASE_URL, relative_url)
 
 
