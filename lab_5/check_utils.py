@@ -18,12 +18,12 @@ def check_login(login: str) -> bool:
     """
 
     if not (3 <= len(login) <= 20):
-        logger.warning('Login failed verification: the length is not between 3 and 20', user_login = login)
+        logger.warning("Login '{}' failed verification: the length is not between 3 and 20", login)
         return False
 
     for char in login:
         if char not in LIBRARY:
-            logger.warning('Login failed verification: contains an invalid character {inv}', user_login = login, inv = char)
+            logger.warning("Login '{}' failed verification: contains an invalid character {}", login, char)
             return False
     
     return True
@@ -42,16 +42,11 @@ def check_secure_user_data(user_info: Any, login: str) -> bool:
     """
 
     if not isinstance(user_info, dict) or "salt" not in user_info or "hash" not in user_info:
-        print(f"The structure of the .json file has been changed.\n"
-              f"Please inform minialbina about the problem!")
+        logger.error("Database structure error for user '{}': missing 'salt' or 'hash' fields. Please inform minialbina", login)
         return False
 
-    if len(user_info["salt"]) != 32:
-        print(f"The {login}'s salt has been changed!")
-        return False
-
-    if len(user_info["hash"]) != 64:
-        print(f"The {login}'s hash has been changed!")
+    if len(user_info["salt"]) != 32 or len(user_info["hash"]) != 64:
+        logger.error("Database integrity violation for user '{}': invalid salt or hash length. Please inform minialbina", login)
         return False
     
     return True
@@ -70,12 +65,11 @@ def check_unsecure_user_data(user_info: Any, login: str) -> bool:
     """
 
     if not isinstance(user_info, str):
-        print(f"The structure of the .json file has been changed.\n"
-              f"Please inform minialbina about the problem!")
+        logger.error("Database structure error for user '{}'. Please inform minialbina", login)
         return False
 
     if len(user_info) != 64:
-        print(f"The {login}'s hash has been changed!")
+        logger.error("Database integrity violation for user '{}': invalid hash length. Please inform minialbina", login)
         return False
     
     return True

@@ -1,3 +1,23 @@
  2026-12-04 at 12:35:23 | WARNING  | check_utils:check_login - ab | Login failed verification: the length is not between 3 and 20
  2026-12-04 at 12:44:12 | WARNING  | check_utils:check_login - Login failed verification: the length is not between 3 and 20
  2026-12-04 at 12:50:08 | WARNING  | check_utils:check_login - Login failed verification: contains an invalid character *
+ 2026-12-04 at 16:23:04 | INFO     | __main__:main - Mode: Secure Authorization
+ 2026-12-04 at 16:23:04 | WARNING  | __main__:main - Authorization failed: invalid password for minialbina. Try to enter the password again
+ 2026-12-04 at 16:25:09 | INFO     | __main__:main - Mode: Unsecure Registration
+ 2026-12-04 at 16:25:09 | INFO     | __main__:main - Unsecure registration: successful
+ 2026-12-04 at 16:25:24 | INFO     | __main__:main - Mode: Unsecure Authorization
+ 2026-12-04 at 16:25:24 | INFO     | __main__:main - Unsecure authorization: successful
+ 2026-12-04 at 16:25:38 | INFO     | __main__:main - Mode: Unsecure Authorization
+ 2026-12-04 at 16:25:38 | WARNING  | __main__:main - Authorization failed: invalid password for molodeq. Try to enter the password again
+ 2026-12-04 at 16:25:57 | INFO     | __main__:main - Mode: Unsecure Authorization
+ 2026-12-04 at 16:25:57 | WARNING  | __main__:main - Authorization failed: user molotok not found. Try to enter your username again or register
+ 2026-12-04 at 16:26:38 | INFO     | __main__:main - Mode: Unsecure Authorization
+ 2026-12-04 at 16:26:38 | ERROR    | check_utils:check_unsecure_user_data - Database integrity violation for user 'molodeq': invalid hash length. Please inform minialbina
+ 2026-12-04 at 16:27:10 | INFO     | __main__:main - Mode: Unsecure Registration
+ 2026-12-04 at 16:27:10 | WARNING  | __main__:main - Registration failed: login 'molodeq' already exists
+ 2026-12-04 at 16:29:25 | INFO     | __main__:main - Mode: Unsecure Registration
+ 2026-12-04 at 16:29:25 | DEBUG    | file_utils:safe_load_database - Database 'users_nosalt.json' is not found
+ 2026-12-04 at 16:29:25 | INFO     | __main__:main - Unsecure registration: successful
+ 2026-12-04 at 16:37:42 | INFO     | __main__:main - Mode: Unsecure Registration
+ 2026-12-04 at 16:37:42 | DEBUG    | file_utils:safe_load_database - Database 'users_nosalt.json' is not found
+ 2026-12-04 at 16:37:42 | WARNING  | __main__:main - Registration failed: something went wrong. Please try later

@@ -1,5 +1,6 @@
 import json
 from typing import Dict, Any, Optional
+from loguru import logger
 
 
 DB_SALT = "database/users_salted.json"
@@ -50,9 +51,9 @@ def safe_load_database(filename: str) -> Optional[ Dict[str, Any] ]:
         return database
 
     except FileNotFoundError:
-        return {}
+        logger.debug("Database '{}' is not found", filename)
+        return None
 
     except json.JSONDecodeError:
-        print(f"Error: Something went wrong with the file!\n"
-              f"Inform minialbina about the code issue.")
+        logger.exception("Database error: something went wrong with the .json file. Please inform minialbina")
         return None

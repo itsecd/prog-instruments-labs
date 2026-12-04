@@ -6,6 +6,7 @@ from check_utils import check_login, check_secure_user_data, check_unsecure_user
 from loguru import logger
 
 logger.remove()
+logger.configure(extra = {'login': 'HOST'})
 
 logger.add(
     sys.stdout,
@@ -14,7 +15,7 @@ logger.add(
     format = (
         '<lm>{time: YYYY-MM-DD at HH:mm:ss}</lm> | '
         '<lvl>{level: <8}</lvl> | '
-        '<lg>{extra[user_login]}</lg> | '
+        '<lg>{extra[login]: <12}</lg> | '
         '<c>{message}</c>'
     ),
 )
@@ -61,14 +62,15 @@ def main():
 
     match (args.mode, args.action):
         case ('sec', 'reg'):
-            print(f"Mode: Secure Registration\n")
+            logger.info("Mode: Secure Registration")
 
             database = safe_load_database(DB_SALT)
             if database is None:
+                logger.warning("Registration failed: something went wrong. Please try later")
                 return
 
             if args.login in database:
-                print(f"A user with that name already exists.")
+                logger.warning("Registration failed: login '{}' already exists", args.login)
                 return
 
             salt = generate_salt()
@@ -80,18 +82,19 @@ def main():
             }
 
             write_json_file(DB_SALT, database)
-            print(f"Welcome to the secure club, {args.login}!")
+            logger.info("Secure registration: successful", login = args.login)
 
 
         case ('unsec', 'reg'):
-            print(f"Mode: Unsecure Registration\n")
+            logger.info("Mode: Unsecure Registration")
 
             database = safe_load_database(DB_NOSALT)
             if database is None:
+                logger.warning("Registration failed: something went wrong. Please try later")
                 return
 
             if args.login in database:
-                print(f"A user with that name already exists.")
+                logger.warning("Registration failed: login '{}' already exists", args.login)
                 return
 
             password_hash = calculate_hash(args.password)  
@@ -99,24 +102,20 @@ def main():
             database[args.login] = password_hash
 
             write_json_file(DB_NOSALT, database)
-            print(f"Welcome to the unsecure club, {args.login}!")
+            logger.info("Unsecure registration: successful", login = args.login)
 
 
         case ('sec', 'auth'):
-            print(f"Mode: Secure Authorization\n")
+            logger.info("Mode: Secure Authorization")
 
             database = safe_load_database(DB_SALT)
-            if database is None:
-                return
 
-            if len(database) == 0:
-                print(f"There are no registered users in the system.\n"
-                      f"Please register first.")
+            if database is None:
+                logger.warning("Authorization failed: no registered users in the system. Please register first")
                 return
 
             if args.login not in database:
-                print(f"There is no such user in the database.\n"
-                      f"Try to enter your username again or register.")
+                logger.warning("Authorization failed: user '{}' not found. Try to enter your username again or register", args.login)
                 return
 
             user_info = database[args.login]
@@ -128,28 +127,22 @@ def main():
             new_password_hash = calculate_hash(args.password, user_salt)
 
             if old_password_hash == new_password_hash:
-                print(f"Welcome back to the secure club, {args.login}!")
+                logger.info("Secure authorization: successful", login = args.login)
             
             else:
-                print(f"The password {args.password} is not suitable for the login {args.login}.\n"
-                      f"Try to enter the password again.")
+                logger.warning("Authorization failed: invalid password for '{}'. Try to enter the password again", args.login)
 
 
         case ('unsec', 'auth'):
-            print(f"Mode: Unsecure Authorization\n")
+            logger.info("Mode: Unsecure Authorization")
 
             database = safe_load_database(DB_NOSALT)
             if database is None:
-                return
-
-            if len(database) == 0:
-                print(f"There are no registered users in the system.\n"
-                      f"Please register first.")
+                logger.warning("Authorization failed: no registered users in the system. Please register first")
                 return
 
             if args.login not in database:
-                print(f"There is no such user in the database.\n"
-                      f"Try to enter your username again or register.")
+                logger.warning("Authorization failed: user '{}' not found. Try to enter your username again or register", args.login)
                 return
 
             old_password_hash = database[args.login]
@@ -159,11 +152,10 @@ def main():
             new_password_hash = calculate_hash(args.password)
 
             if old_password_hash == new_password_hash:
-                print(f"Welcome back to the unsecure club, {args.login}!")
+                logger.info("Unsecure authorization: successful", login = args.login)
             
             else:
-                print(f"The password {args.password} is not suitable for the login {args.login}.\n"
-                      f"Try to enter the password again.")
+                logger.warning("Authorization failed: invalid password for '{}'. Try to enter the password again", args.login)
 
 
 if __name__ == "__main__":
