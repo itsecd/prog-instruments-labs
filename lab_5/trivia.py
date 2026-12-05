@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 
+import logging
+from random import randrange
+
+logger = logging.getLogger(__name__)
+
+
 class Game:
     def __init__(self):
         self.players = []
@@ -35,6 +41,7 @@ class Game:
 
         print(player_name + " was added")
         print("They are player number %s" % len(self.players))
+        logger.info("Player %r joined the game. Total participants %d", player_name, self.how_many_players)
 
         return True
 
@@ -142,8 +149,6 @@ class Game:
     def _did_player_win(self):
         return not (self.purses[self.current_player] == 6)
 
-
-from random import randrange
 
 if __name__ == '__main__':
     not_a_winner = False
