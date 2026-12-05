@@ -3,6 +3,41 @@ from yahtzee import Yahtzee
 # These unit tests can be run using the py.test framework
 # available from http://pytest.org/
 
+def test_ones():
+        assert Yahtzee(1, 2, 3, 4, 5).ones() == 1
+        assert Yahtzee(1, 2, 1, 4, 5).ones() == 2
+        assert Yahtzee(6, 2, 2, 4, 5).ones() == 0
+        assert Yahtzee(1, 2, 1, 1, 1).ones() == 4
+  
+
+def test_twos():
+        assert Yahtzee(1, 2, 3, 2, 6).twos() == 4
+        assert Yahtzee(2, 2, 2, 2, 2).twos() == 10
+  
+
+def test_threes():
+        assert Yahtzee(1, 2, 3, 2, 3).threes() == 6
+        assert Yahtzee(2, 3, 3, 3, 3).threes() == 12
+  
+
+def test_fours():
+        assert Yahtzee(4, 4, 4, 5, 5).fours() == 12
+        assert Yahtzee(4, 4, 5, 5, 5).fours() == 8
+        assert Yahtzee(4, 5, 5, 5, 5).fours() == 4
+  
+
+def test_fives():
+        assert Yahtzee(4, 4, 4, 5, 5).fives() == 10
+        assert Yahtzee(4, 4, 5, 5, 5).fives() == 15
+        assert Yahtzee(4, 5, 5, 5, 5).fives() == 20
+  
+
+def test_sixes():
+        assert Yahtzee(4, 4, 4, 5, 5).sixes() == 0
+        assert Yahtzee(4, 4, 6, 5, 5).sixes() == 6
+        assert Yahtzee(6, 5, 6, 6, 5).sixes() == 18
+
+
 def test_chance_scores_sum_of_all_dice():
         expected = 15
         actual = Yahtzee.chance(2,3,4,5,1)
@@ -16,41 +51,6 @@ def test_yahtzee_scores_50():
         assert expected == actual
         assert 50 == Yahtzee.yahtzee([6,6,6,6,6])
         assert 0 == Yahtzee.yahtzee([6,6,6,6,3])
-  
-
-def test_1s():
-        assert Yahtzee.ones(1,2,3,4,5) == 1
-        assert 2 == Yahtzee.ones(1,2,1,4,5)
-        assert 0 == Yahtzee.ones(6,2,2,4,5)
-        assert 4 == Yahtzee.ones(1,2,1,1,1)
-  
-
-def test_2s():
-        assert 4 == Yahtzee.twos(1,2,3,2,6)
-        assert 10 == Yahtzee.twos(2,2,2,2,2)
-  
-
-def test_threes():
-        assert 6 == Yahtzee.threes(1,2,3,2,3)
-        assert 12 == Yahtzee.threes(2,3,3,3,3)
-  
-
-def test_fours_test():
-        assert 12 == Yahtzee(4,4,4,5,5).fours()
-        assert 8 == Yahtzee(4,4,5,5,5).fours()
-        assert 4 == Yahtzee(4,5,5,5,5).fours()
-  
-
-def test_fives():
-        assert 10 == Yahtzee(4,4,4,5,5).fives()
-        assert 15 == Yahtzee(4,4,5,5,5).fives()
-        assert 20 == Yahtzee(4,5,5,5,5).fives()
-  
-
-def test_sixes_test():
-        assert 0 == Yahtzee(4,4,4,5,5).sixes()
-        assert 6 == Yahtzee(4,4,6,5,5).sixes()
-        assert 18 == Yahtzee(6,5,6,6,5).sixes()
   
 
 def test_one_pair():
