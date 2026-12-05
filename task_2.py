@@ -1,10 +1,10 @@
 import argparse
-from collections import Counter
+import utils
 
-def take_key(filenamekey: str) -> dict:
+def parse_key(filename_key: str) -> dict:
     """Читает файл с ключом и возвращает словарь маппинга символов."""
     key = {}
-    with open(filenamekey, "r", encoding="utf-8") as file:
+    with open(filename_key, "r", encoding="utf-8") as file:
         for line in file:
             line = line.strip()
             if not line:
@@ -17,16 +17,6 @@ def take_key(filenamekey: str) -> dict:
             key[key_part] = value_part
     return key
 
-def read_file_text(filename: str) -> str:
-    """Читает файл с текстом."""
-    with open(filename, "r", encoding="utf-8") as file:
-        return file.read()
-
-def write_file_text(filename: str, content: str) -> None:
-    """Записывает текстовый контент в файл."""
-    with open(filename, "w", encoding="utf-8") as file:
-        file.write(content)
-
 def serialize_frequency(frequency: dict) -> str:
     """Преобразует словарь частот в форматированную строку для записи."""
     return "".join(f"{char}:{value}\n" for char, value in frequency.items())
@@ -34,10 +24,10 @@ def serialize_frequency(frequency: dict) -> str:
 def parse_arguments():
     """Получение аргументов командной строки."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("filenametext", type=str, help="Файл с исходным текстом")
-    parser.add_argument("filenamekey", type=str, help="Файл с ключом")
-    parser.add_argument("filenametextoutput", type=str, help="Файл результата")
-    parser.add_argument("filenametextfrequency", type=str, help="Файл для записи частоты")
+    parser.add_argument("filename_text", type=str, help="Файл с исходным текстом")
+    parser.add_argument("filename_key", type=str, help="Файл с ключом")
+    parser.add_argument("filename_text_output", type=str, help="Файл результата")
+    parser.add_argument("filename_text_frequency", type=str, help="Файл для записи частоты")
     return parser.parse_args()
 
 def calculate_frequencies(text: str, key: dict) -> dict:
@@ -73,14 +63,14 @@ def decrypt_text(text: str, key: dict) -> str:
 def main():
     args = parse_arguments()
     
-    text = read_file_text(args.filenametext)
-    key = take_key(args.filenamekey)
+    text = utils.read_file(args.filename_text)
+    key = parse_key(args.filename_key)
     
     frequency = calculate_frequencies(text, key)
     decrypted_text = decrypt_text(text, key)
     
-    write_file_text(args.filenametextoutput, decrypted_text)
-    write_file_text(args.filenametextfrequency, serialize_frequency(frequency))
+    utils.write_file(args.filename_text_output, decrypted_text)
+    utils.write_file(args.filename_text_frequency, serialize_frequency(frequency))
 
 if __name__ == "__main__":
     main()
