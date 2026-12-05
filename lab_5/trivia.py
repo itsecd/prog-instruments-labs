@@ -50,14 +50,17 @@ class Game:
         return len(self.players)
 
     def roll(self, roll):
-        print("%s is the current player" % self.players[self.current_player])
+        player_name = self.players[self.current_player]
+        print("%s is the current player" % player_name)
         print("They have rolled a %s" % roll)
+        logger.info("Player %r rolled %d", player_name, roll)
 
         if self.in_penalty_box[self.current_player]:
             if roll % 2 != 0:
                 self.is_getting_out_of_penalty_box = True
 
-                print("%s is getting out of the penalty box" % self.players[self.current_player])
+                print("%s is getting out of the penalty box" % player_name)
+                logger.info("Player %r may take a turn after rolling %d in the penalty box", player_name, roll)
                 self.places[self.current_player] = self.places[self.current_player] + roll
                 if self.places[self.current_player] > 11:
                     self.places[self.current_player] = self.places[self.current_player] - 12
@@ -68,8 +71,9 @@ class Game:
                 print("The category is %s" % self._current_category)
                 self._ask_question()
             else:
-                print("%s is not getting out of the penalty box" % self.players[self.current_player])
+                print("%s is not getting out of the penalty box" % player_name)
                 self.is_getting_out_of_penalty_box = False
+                logger.info("Player %r remains in the penalty box after rolling %d and skips the turn", player_name, roll)
         else:
             self.places[self.current_player] = self.places[self.current_player] + roll
             if self.places[self.current_player] > 11:
