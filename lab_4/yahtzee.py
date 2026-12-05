@@ -56,15 +56,11 @@ class Yahtzee:
         return sum(self.dice)
 
 
-    @staticmethod
-    def yahtzee(dice):
-        counts = [0]*(len(dice)+1)
-        for die in dice:
-            counts[die-1] += 1
-        for i in range(len(counts)):
-            if counts[i] == 5:
-                return 50
-        return 0
+    def yahtzee(self) -> int:
+        """
+        counts the yahtzee - return 50, if all cubes are the same, otherwise 0
+        """
+        return 50 if len(set(self.dice)) == 1 else 0
     
     
     @staticmethod
