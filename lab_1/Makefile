@@ -1,22 +1,24 @@
+PYTHON = .venv/Scripts/python.exe
+
 .PHONY: install lint format format-check typecheck test fulltest precommit
 
 install:
-	pip install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
 lint:
-	ruff check .
+	$(PYTHON) -m ruff check .
 
 format:
-	ruff format .
+	$(PYTHON) -m ruff format .
 
 format-check:
-	ruff format --check .
+	$(PYTHON) -m ruff format --check .
 
 typecheck:
-	pyright .
+	$(PYTHON) -m pyright .
 
 test:
-	pytest .
+	$(PYTHON) -m pytest .
 
 fulltest: lint format-check typecheck test
 	@echo "All checks passed!"
