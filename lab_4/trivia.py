@@ -67,24 +67,26 @@ def _move_and_ask_question(self, roll):
     print(f"The category is {self._current_category}")
     self._ask_question()
 
-    def _ask_question(self):
-        if self._current_category == 'Pop': print(self.pop_questions.pop(0))
-        if self._current_category == 'Science': print(self.science_questions.pop(0))
-        if self._current_category == 'Sports': print(self.sports_questions.pop(0))
-        if self._current_category == 'Rock': print(self.rock_questions.pop(0))
+def _ask_question(self):
+    questions_by_category = {
+        'Pop': self.pop_questions,
+        'Science': self.science_questions,
+        'Sports': self.sports_questions,
+        'Rock': self.rock_questions,
+    }
+    questions = questions_by_category[self._current_category]
+    print(questions.pop(0))
 
-    @property
-    def _current_category(self):
-        if self.places[self.current_player] == 0: return 'Pop'
-        if self.places[self.current_player] == 4: return 'Pop'
-        if self.places[self.current_player] == 8: return 'Pop'
-        if self.places[self.current_player] == 1: return 'Science'
-        if self.places[self.current_player] == 5: return 'Science'
-        if self.places[self.current_player] == 9: return 'Science'
-        if self.places[self.current_player] == 2: return 'Sports'
-        if self.places[self.current_player] == 6: return 'Sports'
-        if self.places[self.current_player] == 10: return 'Sports'
-        return 'Rock'
+@property
+def _current_category(self):
+    place = self.places[self.current_player]
+    if place in (0, 4, 8):
+        return 'Pop'
+    if place in (1, 5, 9):
+        return 'Science'
+    if place in (2, 6, 10):
+        return 'Sports'
+    return 'Rock'
 
     def was_correctly_answered(self):
         if self.in_penalty_box[self.current_player]:
