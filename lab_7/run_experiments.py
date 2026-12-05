@@ -94,12 +94,15 @@ def run_program(block_size: int, kernel_type: int) -> str:
 
 
 def run_experiment(size: int, block_size: int, kernel_type: int) -> float | None:
-    """Run one experiment and return its execution time in seconds."""
+    """Run one experiment on the current input matrices, return its time in seconds.
+
+    The matrices of the given size must already be generated: the CUDA program
+    only reads them, so one pair can be used by all runs of the same size.
+    """
     kernel_name = KERNEL_LOG_NAMES[kernel_type]
     context = {"size": size, "block_size": block_size, "kernel": kernel_name}
     log_event(logger, logging.DEBUG, "EXPERIMENT_STARTED", **context)
 
-    generate_matrices(size)
     exec_time = parse_execution_time(run_program(block_size, kernel_type))
 
     if exec_time is None:
@@ -128,11 +131,15 @@ def main() -> None:
     )
 
     saved = failed = current = 0
+    generated_size = None
     with open(RESULTS_FILE, "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(CSV_HEADER)
 
         for size, block_size, kernel_type in combinations:
+            if size != generated_size:
+                generate_matrices(size)
+                generated_size = size
             for run_num in range(1, NUM_RUNS + 1):
                 current += 1
                 log_event(
