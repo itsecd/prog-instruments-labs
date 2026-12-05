@@ -86,10 +86,13 @@ class Game:
             self._ask_question()
 
     def _ask_question(self):
-        if self._current_category == 'Pop': print(self.pop_questions.pop(0))
-        if self._current_category == 'Science': print(self.science_questions.pop(0))
-        if self._current_category == 'Sports': print(self.sports_questions.pop(0))
-        if self._current_category == 'Rock': print(self.rock_questions.pop(0))
+        category = self._current_category
+        if category == 'Pop': print(self.pop_questions.pop(0))
+        if category == 'Science': print(self.science_questions.pop(0))
+        if category == 'Sports': print(self.sports_questions.pop(0))
+        if category == 'Rock': print(self.rock_questions.pop(0))
+        logger.debug("Player %r received a %s question at board position %d",
+                     self.players[self.current_player], category, self.places[self.current_player])
 
     @property
     def _current_category(self):
