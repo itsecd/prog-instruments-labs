@@ -165,6 +165,12 @@ class Game:
 
 
 if __name__ == '__main__':
+    logging.basicConfig(
+        handlers=[logging.FileHandler("game.log", encoding="utf-8")],
+        level=logging.DEBUG,
+        format="%(asctime)s %(levelname)-8s %(filename)s:%(lineno)d %(message)s",
+    )
+
     not_a_winner = False
 
     game = Game()
@@ -172,6 +178,7 @@ if __name__ == '__main__':
     game.add('Chet')
     game.add('Pat')
     game.add('Sue')
+    logger.info("Game started with %d players: %s", game.how_many_players, ", ".join(game.players))
 
     while True:
         game.roll(randrange(5) + 1)
