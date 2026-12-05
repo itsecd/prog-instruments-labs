@@ -42,3 +42,9 @@ DEFAULT_SPEEDUP_MARKER = "D"
 
 WIDE_LINE = 80
 MEDIUM_LINE = 60
+
+APP_NAME = "experiments"
+LOG_FILE = Path("logs") / "experiments.log"
+LOG_MAX_BYTES = 1_000_000
+LOG_BACKUP_COUNT = 3
+LOG_TEXT_PREVIEW = 200
