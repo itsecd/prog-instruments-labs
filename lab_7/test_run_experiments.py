@@ -19,6 +19,8 @@ from config import (
     RESULT_FILE,
 )
 
+REAL_GENERATE_MATRICES = run_experiments.generate_matrices
+
 
 def completed(stdout: str = "", returncode: int = 0, stderr: str = "") -> mock.Mock:
     return mock.Mock(stdout=stdout, returncode=returncode, stderr=stderr)
@@ -116,7 +118,7 @@ def test_run_experiment_uses_stubbed_program(
         mock.patch.object(run_experiments, "run_program", return_value=stdout) as run,
     ):
         assert run_experiments.run_experiment(800, 16, 1) == expected
-    generate.assert_called_once_with(800)
+    generate.assert_not_called()
     run.assert_called_once_with(16, 1)
 
 
@@ -124,7 +126,6 @@ def test_run_experiment_logs_missing_time_as_error(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     with (
-        mock.patch.object(run_experiments, "generate_matrices"),
         mock.patch.object(run_experiments, "run_program", return_value=""),
         caplog.at_level(logging.ERROR),
     ):
@@ -139,6 +140,7 @@ def small_series(monkeypatch: pytest.MonkeyPatch, workdir: Path) -> Path:
     monkeypatch.setattr(run_experiments, "BLOCK_SIZES", [16])
     monkeypatch.setattr(run_experiments, "NUM_RUNS", 2)
     monkeypatch.setattr(run_experiments.time, "sleep", mock.Mock())
+    monkeypatch.setattr(run_experiments, "generate_matrices", mock.Mock())
     return workdir
 
 
@@ -176,6 +178,33 @@ def test_main_skips_failed_experiments(
     assert '"failed": 3' in saved[0].getMessage()
 
 
+def test_main_generates_matrices_once_per_size(small_series: Path) -> None:
+    with mock.patch.object(run_experiments, "run_experiment", return_value=1.0):
+        run_experiments.main()
+    assert run_experiments.generate_matrices.call_args_list == [
+        mock.call(10),
+        mock.call(20),
+    ]
+
+
+def test_main_generates_matrices_before_the_first_run_of_a_size(
+    small_series: Path,
+) -> None:
+    events: list[str] = []
+    run_experiments.generate_matrices.side_effect = lambda size: events.append(
+        f"generate {size}"
+    )
+
+    def fake_experiment(size: int, block_size: int, kernel_type: int) -> float:
+        events.append(f"run {size}")
+        return 1.0
+
+    with mock.patch.object(run_experiments, "run_experiment", fake_experiment):
+        run_experiments.main()
+
+    assert events == ["generate 10"] + ["run 10"] * 4 + ["generate 20"] + ["run 20"] * 4
+
+
 def test_main_pauses_after_every_run(small_series: Path) -> None:
     with mock.patch.object(run_experiments, "run_experiment", return_value=1.0):
         run_experiments.main()
@@ -184,19 +213,21 @@ def test_main_pauses_after_every_run(small_series: Path) -> None:
 
 def test_main_with_missing_program_stops_with_error(small_series: Path) -> None:
     with (
-        mock.patch.object(run_experiments, "generate_matrices"),
         mock.patch("subprocess.run", side_effect=FileNotFoundError),
         pytest.raises(FileNotFoundError),
     ):
         run_experiments.main()
 
 
-def test_generator_and_program_called_in_real_flow(small_series: Path) -> None:
-    responses = [
-        completed(),
-        completed("Execution time: 0.1 s"),
-    ] * 8
+def test_generator_runs_once_per_size_and_program_once_per_run(
+    small_series: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(run_experiments, "generate_matrices", REAL_GENERATE_MATRICES)
+    responses = []
+    for _ in range(2):
+        responses.append(completed())
+        responses.extend([completed("Execution time: 0.1 s")] * 4)
     with mock.patch.object(subprocess, "run", side_effect=responses) as run:
         run_experiments.main()
-    assert run.call_count == 16
+    assert run.call_count == 2 * (1 + 4)
     assert len(read_rows(small_series)) == 1 + 8
