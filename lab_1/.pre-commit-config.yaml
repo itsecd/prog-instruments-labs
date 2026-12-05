@@ -1,0 +1,32 @@
+# Конфиг лежит в lab_1/, а хуки запускаются из корня git-репозитория.
+# Установка: make precommit (из директории lab_1).
+# Хуки обрабатывают только файлы lab_1/, остальной репозиторий не затрагивается.
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --config lab_1/pyproject.toml --fix
+        language: system
+        types: [python]
+        files: ^lab_1/
+        stages: [pre-commit]
+
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --config lab_1/pyproject.toml
+        language: system
+        types: [python]
+        files: ^lab_1/
+        stages: [pre-commit]
+
+      - id: pyright
+        name: pyright
+        entry: pyright --project lab_1
+        language: system
+        pass_filenames: false
+        types: [python]
+        files: ^lab_1/
+        stages: [pre-push]
