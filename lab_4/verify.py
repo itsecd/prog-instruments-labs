@@ -1,19 +1,31 @@
-import numpy as np
+"""Check that the result of the CUDA program equals A * B."""
+
 import sys
 
-if len(sys.argv) != 4:
-    print("Usage: python verify.py matrixA.txt matrixB.txt result.txt")
-    sys.exit(1)
+import numpy as np
 
-A = np.loadtxt(sys.argv[1], skiprows=1)
-B = np.loadtxt(sys.argv[2], skiprows=1)
-C = np.loadtxt(sys.argv[3], skiprows=1)
+from config import VERIFY_ATOL
+from matrix_io import read_matrix
 
-expected = np.dot(A, B)
 
-if np.allclose(C, expected, atol=1e-5):
-    print("✓ Verification passed!")
-else:
-    print("✗ Verification failed!")
-    diff = np.abs(C - expected)
-    print(f"Max difference: {np.max(diff)}")
+def is_correct(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> bool:
+    """Compare the computed matrix with numpy's product."""
+    return bool(np.allclose(c, np.dot(a, b), atol=VERIFY_ATOL))
+
+
+def main(argv: list[str]) -> int:
+    """Run the verification, return the exit code."""
+    if len(argv) != 4:
+        print("Usage: python verify.py matrixA.txt matrixB.txt result.txt")
+        return 1
+    a, b, c = (read_matrix(path) for path in argv[1:4])
+    if is_correct(a, b, c):
+        print("✓ Verification passed!")
+    else:
+        print("✗ Verification failed!")
+        print(f"Max difference: {np.max(np.abs(c - np.dot(a, b)))}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
