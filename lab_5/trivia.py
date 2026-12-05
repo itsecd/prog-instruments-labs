@@ -157,7 +157,11 @@ class Game:
         return True
 
     def _did_player_win(self):
-        return not (self.purses[self.current_player] == 6)
+        coins = self.purses[self.current_player]
+        if coins == 6:
+            logger.info("Player %r won the game with %d gold coins", self.players[self.current_player], coins)
+            return False
+        return True
 
 
 if __name__ == '__main__':
