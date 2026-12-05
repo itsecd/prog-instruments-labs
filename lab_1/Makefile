@@ -1,4 +1,8 @@
-PYTHON = .venv/Scripts/python.exe
+ifeq ($(OS),Windows_NT)
+    PYTHON = .venv/Scripts/python.exe
+else
+    PYTHON = python
+endif
 
 .PHONY: install lint format format-check typecheck test fulltest precommit
 
