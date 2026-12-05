@@ -1,0 +1,61 @@
+[project]
+name = "lab-1-quality-tools"
+version = "0.1.0"
+description = "Лабораторная работа №1: инструменты контроля качества кода и CI"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Проверки и форматирование затрагивают только эту директорию (lab_1)
+src = ["task1", "task2"]
+extend-exclude = ["**/__pycache__"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle: ошибки
+    "W",    # pycodestyle: предупреждения
+    "F",    # pyflakes
+    "I",    # isort: порядок импортов
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "C4",   # flake8-comprehensions
+    "PL",   # pylint
+    "ANN",  # flake8-annotations: обязательные аннотации типов
+    "D",    # pydocstyle: докстринги
+]
+ignore = [
+    "D203",  # конфликтует с D211
+    "D213",  # конфликтует с D212
+    "D415",  # докстринги на русском, без требования финальной точки/знака
+    "D205",
+    "T201",  # print используется намеренно: консольные утилиты
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = [
+    "D",        # докстринги в тестах не нужны: назначение понятно из имени теста
+    "PLR2004",  # магические числа в проверках допустимы
+    "S101",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pyright]
+include = ["task1", "task2"]
+exclude = ["**/__pycache__"]
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+# В task1 и task2 лежат одноимённые модули constants.py:
+# каждая задача запускается из своей директории, поэтому проверяем их по отдельности.
+executionEnvironments = [
+    { root = "task1", extraPaths = ["task1"] },
+    { root = "task2", extraPaths = ["task2"] },
+]
