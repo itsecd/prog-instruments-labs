@@ -42,51 +42,51 @@ class Game:
     def how_many_players(self):
         return len(self.players)
 
-def roll(self, roll):
-    player_name = self.players[self.current_player]
-    print(f"{player_name} is the current player")
-    print(f"They have rolled a {roll}")
+    def roll(self, roll):
+        player_name = self.players[self.current_player]
+        print(f"{player_name} is the current player")
+        print(f"They have rolled a {roll}")
 
-    if self.in_penalty_box[self.current_player]:
-        self.is_getting_out_of_penalty_box = roll % 2 != 0
-        if not self.is_getting_out_of_penalty_box:
-            print(f"{player_name} is not getting out of the penalty box")
-            return
+        if self.in_penalty_box[self.current_player]:
+            self.is_getting_out_of_penalty_box = roll % 2 != 0
+            if not self.is_getting_out_of_penalty_box:
+                print(f"{player_name} is not getting out of the penalty box")
+                return
 
-        print(f"{player_name} is getting out of the penalty box")
+            print(f"{player_name} is getting out of the penalty box")
 
-    self._move_and_ask_question(roll)
+        self._move_and_ask_question(roll)
 
-def _move_and_ask_question(self, roll):
-    player = self.current_player
-    self.places[player] += roll
-    if self.places[player] > 11:
-        self.places[player] -= 12
+    def _move_and_ask_question(self, roll):
+        player = self.current_player
+        self.places[player] += roll
+        if self.places[player] > 11:
+            self.places[player] -= 12
 
-    print(f"{self.players[player]}'s new location is {self.places[player]}")
-    print(f"The category is {self._current_category}")
-    self._ask_question()
+        print(f"{self.players[player]}'s new location is {self.places[player]}")
+        print(f"The category is {self._current_category}")
+        self._ask_question()
 
-def _ask_question(self):
-    questions_by_category = {
-        'Pop': self.pop_questions,
-        'Science': self.science_questions,
-        'Sports': self.sports_questions,
-        'Rock': self.rock_questions,
-    }
-    questions = questions_by_category[self._current_category]
-    print(questions.pop(0))
+    def _ask_question(self):
+        questions_by_category = {
+            'Pop': self.pop_questions,
+            'Science': self.science_questions,
+            'Sports': self.sports_questions,
+            'Rock': self.rock_questions,
+        }
+        questions = questions_by_category[self._current_category]
+        print(questions.pop(0))
 
-@property
-def _current_category(self):
-    place = self.places[self.current_player]
-    if place in (0, 4, 8):
-        return 'Pop'
-    if place in (1, 5, 9):
-        return 'Science'
-    if place in (2, 6, 10):
-        return 'Sports'
-    return 'Rock'
+    @property
+    def _current_category(self):
+        place = self.places[self.current_player]
+        if place in (0, 4, 8):
+            return 'Pop'
+        if place in (1, 5, 9):
+            return 'Science'
+        if place in (2, 6, 10):
+            return 'Sports'
+        return 'Rock'
 
     def was_correctly_answered(self):
         if self.in_penalty_box[self.current_player]:
@@ -99,13 +99,11 @@ def _current_category(self):
                     ' Gold Coins.')
 
                 winner = self._did_player_win()
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._advance_turn()
 
                 return winner
             else:
-                self.current_player += 1
-                if self.current_player == len(self.players): self.current_player = 0
+                self._advance_turn()
                 return True
 
 
@@ -120,9 +118,7 @@ def _current_category(self):
                 ' Gold Coins.')
 
             winner = self._did_player_win()
-            self.current_player += 1
-            if self.current_player == len(self.players): self.current_player = 0
-
+            self._advance_turn()
             return winner
 
     def wrong_answer(self):
@@ -130,9 +126,13 @@ def _current_category(self):
         print(self.players[self.current_player] + " was sent to the penalty box")
         self.in_penalty_box[self.current_player] = True
 
-        self.current_player += 1
-        if self.current_player == len(self.players): self.current_player = 0
+        self._advance_turn()
         return True
+
+    def _advance_turn(self):
+        self.current_player += 1
+        if self.current_player == len(self.players):
+            self.current_player = 0
 
     def _did_player_win(self):
         return not (self.purses[self.current_player] == 6)
