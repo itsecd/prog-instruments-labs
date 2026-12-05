@@ -116,6 +116,7 @@ class Game:
                     ' now has ' + \
                     str(self.purses[self.current_player]) + \
                     ' Gold Coins.')
+                logger.info("Player %r answered correctly and now has %d gold coins", self.players[self.current_player], self.purses[self.current_player])
 
                 winner = self._did_player_win()
                 self.current_player += 1
@@ -137,6 +138,7 @@ class Game:
                 ' now has ' + \
                 str(self.purses[self.current_player]) + \
                 ' Gold Coins.')
+            logger.info("Player %r answered correctly and now has %d gold coins", self.players[self.current_player], self.purses[self.current_player])
 
             winner = self._did_player_win()
             self.current_player += 1
@@ -148,6 +150,7 @@ class Game:
         print('Question was incorrectly answered')
         print(self.players[self.current_player] + " was sent to the penalty box")
         self.in_penalty_box[self.current_player] = True
+        logger.info("Player %r answered incorrectly and was sent to the penalty box", self.players[self.current_player])
 
         self.current_player += 1
         if self.current_player == len(self.players): self.current_player = 0
