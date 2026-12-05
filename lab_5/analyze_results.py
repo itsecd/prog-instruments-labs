@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Aggregate the CUDA experiment results and draw comparison plots."""
 
+import logging
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -27,6 +29,9 @@ from config import (
     TIME_PLOT_FILE,
     WIDE_LINE,
 )
+from logging_config import get_logger, log_event, setup_logging
+
+logger = get_logger("analyze_results")
 
 
 def setup_style() -> None:
@@ -38,6 +43,8 @@ def setup_style() -> None:
 
 def ensure_plots_dir() -> None:
     """Create the directory for plots if it does not exist."""
+    if not PLOTS_DIR.exists():
+        log_event(logger, logging.DEBUG, "PLOTS_DIR_CREATED", path=str(PLOTS_DIR))
     PLOTS_DIR.mkdir(exist_ok=True)
 
 
@@ -49,7 +56,27 @@ def aggregate_results(df: pd.DataFrame) -> pd.DataFrame:
 
 def load_and_aggregate(path: str = RESULTS_FILE) -> pd.DataFrame:
     """Read the experiment results and average them over runs."""
-    return aggregate_results(pd.read_csv(path))
+    try:
+        raw = pd.read_csv(path)
+    except (OSError, pd.errors.ParserError, pd.errors.EmptyDataError) as error:
+        log_event(
+            logger,
+            logging.ERROR,
+            "RESULTS_READ_FAILED",
+            path=str(path),
+            error=f"{type(error).__name__}: {error}",
+        )
+        raise
+    result = aggregate_results(raw)
+    log_event(
+        logger,
+        logging.INFO,
+        "RESULTS_LOADED",
+        path=str(path),
+        rows=len(raw),
+        configurations=len(result),
+    )
+    return result
 
 
 def select_times(df: pd.DataFrame, block_size: int, kernel_type: int) -> pd.DataFrame:
@@ -64,7 +91,16 @@ def compute_speedups(
     """Speedup of a kernel relative to the basic kernel with the first block size."""
     base = select_times(df, BLOCK_SIZES[0], KERNEL_BASIC).set_index("N")["time_seconds"]
     data = select_times(df, block_size, kernel_type).set_index("N")["time_seconds"]
-    sizes = [n for n in sorted(df["N"].unique()) if n in data.index]
+    all_sizes = sorted(df["N"].unique())
+    sizes = [n for n in all_sizes if n in data.index]
+    if len(sizes) < len(all_sizes):
+        log_event(
+            logger,
+            logging.WARNING,
+            "SPEEDUP_SIZES_MISSING",
+            block_size=block_size,
+            missing=[int(n) for n in all_sizes if n not in data.index],
+        )
     return sizes, [base[n] / data[n] for n in sizes]
 
 
@@ -78,12 +114,12 @@ def finish_plot(filename: str, xlabel: str, ylabel: str, title: str) -> None:
     plt.tight_layout()
     plt.savefig(PLOTS_DIR / filename, dpi=PLOT_DPI)
     plt.close()
-    print(f"  Saved: {PLOTS_DIR / filename}")
+    log_event(logger, logging.INFO, "PLOT_SAVED", path=str(PLOTS_DIR / filename))
 
 
 def plot_comparison(df: pd.DataFrame) -> None:
     """Plot execution time against matrix size for every kernel and block size."""
-    print("Plotting time comparison...")
+    log_event(logger, logging.DEBUG, "PLOT_STARTED", plot="time_comparison")
     plt.figure()
 
     palette = plt.cm.viridis(np.linspace(0, 1, PALETTE_POINTS))
@@ -114,7 +150,7 @@ def plot_comparison(df: pd.DataFrame) -> None:
 
 def plot_speedup_vs_basic(df: pd.DataFrame) -> None:
     """Plot the speedup of the shared memory kernel over the basic kernel."""
-    print("Plotting speedup vs basic kernel...")
+    log_event(logger, logging.DEBUG, "PLOT_STARTED", plot="speedup")
     plt.figure()
 
     for block_size in BLOCK_SIZES:
@@ -156,21 +192,19 @@ def print_summary_table(df: pd.DataFrame) -> None:
 
 def main() -> None:
     """Load the results, print the summary and save the plots."""
-    print("=" * MEDIUM_LINE)
-    print("CUDA Results Analysis - Lab4")
-    print("=" * MEDIUM_LINE)
+    log_event(logger, logging.INFO, "APP_STARTED", script="analyze_results")
 
     setup_style()
     ensure_plots_dir()
     df = load_and_aggregate()
     print_summary_table(df)
 
-    print("\nGenerating plots...")
     plot_comparison(df)
     plot_speedup_vs_basic(df)
 
-    print(f"\nDone! Plots saved to: {PLOTS_DIR}")
+    log_event(logger, logging.INFO, "ANALYSIS_FINISHED", plots_dir=str(PLOTS_DIR))
 
 
 if __name__ == "__main__":
+    setup_logging()
     main()
