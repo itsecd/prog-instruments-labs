@@ -89,37 +89,24 @@ class Game:
         return 'Rock'
 
     def was_correctly_answered(self):
-        if self.in_penalty_box[self.current_player]:
-            if self.is_getting_out_of_penalty_box:
-                print('Answer was correct!!!!')
-                self.purses[self.current_player] += 1
-                print(self.players[self.current_player] + \
-                    ' now has ' + \
-                    str(self.purses[self.current_player]) + \
-                    ' Gold Coins.')
-
-                winner = self._did_player_win()
-                self._advance_turn()
-
-                return winner
-            else:
+        player = self.current_player
+        if self.in_penalty_box[player]:
+            if not self.is_getting_out_of_penalty_box:
                 self._advance_turn()
                 return True
-
-
-
+            print('Answer was correct!!!!')
         else:
-
             print("Answer was corrent!!!!")
-            self.purses[self.current_player] += 1
-            print(self.players[self.current_player] + \
-                ' now has ' + \
-                str(self.purses[self.current_player]) + \
-                ' Gold Coins.')
 
-            winner = self._did_player_win()
-            self._advance_turn()
-            return winner
+        self.purses[player] += 1
+        print(f"{self.players[player]} now has {self.purses[player]} Gold Coins.")
+
+        game_continues = self._should_continue_game()
+        self._advance_turn()
+        return game_continues
+
+    def _should_continue_game(self):
+        return self.purses[self.current_player] != 6
 
     def wrong_answer(self):
         print('Question was incorrectly answered')
@@ -133,9 +120,6 @@ class Game:
         self.current_player += 1
         if self.current_player == len(self.players):
             self.current_player = 0
-
-    def _did_player_win(self):
-        return not (self.purses[self.current_player] == 6)
 
 
 from random import randrange
