@@ -1,0 +1,25 @@
+Series of experiments: 72 runs, wall time 4.08 s
+
+cProfile, sorted by cumulative time
+         17861 function calls in 4.084 seconds
+
+   Ordered by: cumulative time
+   List reduced from 127 to 14 due to restriction <14>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    4.084    4.084 run_experiments.py:117(main)
+       78    0.001    0.000    4.070    0.052 subprocess.py:513(run)
+       78    0.000    0.000    4.033    0.052 subprocess.py:1179(communicate)
+       78    0.004    0.000    4.033    0.052 subprocess.py:2095(_communicate)
+      158    0.001    0.000    4.019    0.025 selectors.py:385(select)
+      158    4.018    0.025    4.018    0.025 {method 'poll' of 'select.poll' objects}
+        6    0.000    0.000    3.967    0.661 run_experiments.py:50(generate_matrices)
+       72    0.001    0.000    0.107    0.001 run_experiments.py:96(run_experiment)
+       72    0.001    0.000    0.103    0.001 run_experiments.py:68(run_program)
+       78    0.002    0.000    0.035    0.000 subprocess.py:818(__init__)
+       78    0.002    0.000    0.029    0.000 subprocess.py:1828(_execute_child)
+       78    0.021    0.000    0.021    0.000 {built-in method _posixsubprocess.fork_exec}
+       72    0.006    0.000    0.006    0.000 {built-in method time.sleep}
+      219    0.000    0.000    0.004    0.000 logging_config.py:50(log_event)
+
+
