@@ -57,52 +57,56 @@ def main():
     config = get_settings(args)
     logger.info("Запуск криптосистемы в режиме '%s'", config["mode"])
 
-    match config["mode"]:
-        case "gen":
-            private_key, public_key = generate_key.generating_asymmetric_key()
-            load_and_save_data.save_asym_keys(
-                private_key, public_key, config["private_key"], config["public_key"]
-            )
-            logger.info("Режим генерации ключей успешно завершён")
+    try:
+        match config["mode"]:
+            case "gen":
+                private_key, public_key = generate_key.generating_asymmetric_key()
+                load_and_save_data.save_asym_keys(
+                    private_key, public_key, config["private_key"], config["public_key"]
+                )
+                logger.info("Режим генерации ключей успешно завершён")
 
-        case "enc":
-            public_key = load_and_save_data.load_public_key(config["public_key"])
-            if public_key is None:
-                logger.error("Шифрование прервано: не удалось загрузить открытый ключ")
+            case "enc":
+                public_key = load_and_save_data.load_public_key(config["public_key"])
+                if public_key is None:
+                    logger.error("Шифрование прервано: не удалось загрузить открытый ключ")
+                    sys.exit(1)
+
+                text = load_and_save_data.read_text_file(config["initial_file"])
+                if not text:
+                    logger.error("Шифрование прервано: исходный текст пуст или не прочитан")
+                    sys.exit(1)
+
+                sym_key = generate_key.generating_symmetric_key(config["key_len"] // 8)
+                encrypt_text_bytes = symmetric.encrypt_text(text, sym_key)
+                encrypt_sym_key = asymmetric.encrypt_symmetric_key(sym_key, public_key)
+                load_and_save_data.save_symmetric_key(encrypt_sym_key, config["symmetric_key"])
+                load_and_save_data.write_binary_file(encrypt_text_bytes, config["encrypted_file"])
+                logger.info("Режим шифрования данных успешно завершён")
+
+            case "dec":
+                private_key = load_and_save_data.load_private_key(config["private_key"])
+                if private_key is None:
+                    logger.error("Дешифрование прервано: не удалось загрузить закрытый ключ")
+                    sys.exit(1)
+
+                sym_key_encrypted = load_and_save_data.load_encrypt_symmetric_key(config["symmetric_key"])
+                encrypted_text = load_and_save_data.read_binary_file(config["encrypted_file"])
+                if not sym_key_encrypted or not encrypted_text:
+                    logger.error("Дешифрование прервано: отсутствуют зашифрованный ключ или данные")
+                    sys.exit(1)
+
+                sym_key = asymmetric.decrypt_key(sym_key_encrypted, private_key)
+                decrypted_text = symmetric.decrypt_text(encrypted_text, sym_key)
+                load_and_save_data.write_text_file(decrypted_text, config["decrypted_file"])
+                logger.info("Режим дешифрования данных успешно завершён")
+
+            case _:
+                logger.error("Неизвестный режим работы: %s", config["mode"])
                 sys.exit(1)
-
-            text = load_and_save_data.read_text_file(config["initial_file"])
-            if not text:
-                logger.error("Шифрование прервано: исходный текст пуст или не прочитан")
-                sys.exit(1)
-
-            sym_key = generate_key.generating_symmetric_key(config["key_len"] // 8)
-            encrypt_text_bytes = symmetric.encrypt_text(text, sym_key)
-            encrypt_sym_key = asymmetric.encrypt_symmetric_key(sym_key, public_key)
-            load_and_save_data.save_symmetric_key(encrypt_sym_key, config["symmetric_key"])
-            load_and_save_data.write_binary_file(encrypt_text_bytes, config["encrypted_file"])
-            logger.info("Режим шифрования данных успешно завершён")
-
-        case "dec":
-            private_key = load_and_save_data.load_private_key(config["private_key"])
-            if private_key is None:
-                logger.error("Дешифрование прервано: не удалось загрузить закрытый ключ")
-                sys.exit(1)
-
-            sym_key_encrypted = load_and_save_data.load_encrypt_symmetric_key(config["symmetric_key"])
-            encrypted_text = load_and_save_data.read_binary_file(config["encrypted_file"])
-            if not sym_key_encrypted or not encrypted_text:
-                logger.error("Дешифрование прервано: отсутствуют зашифрованный ключ или данные")
-                sys.exit(1)
-
-            sym_key = asymmetric.decrypt_key(sym_key_encrypted, private_key)
-            decrypted_text = symmetric.decrypt_text(encrypted_text, sym_key)
-            load_and_save_data.write_text_file(decrypted_text, config["decrypted_file"])
-            logger.info("Режим дешифрования данных успешно завершён")
-
-        case _:
-            logger.error("Неизвестный режим работы: %s", config["mode"])
-            sys.exit(1)
+    except Exception as e:
+        logger.critical("Критическая ошибка криптографической операции: %s", e)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
