@@ -1,0 +1,33 @@
+2026-12-06 19:23:32,628 [INFO] __main__: The scoring in the Yahtzee game started
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee object initialized with dice: [2, 3, 4, 4, 6]
+2026-12-06 19:23:32,628 [DEBUG] __main__: ones() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_n(n = 1) called, returning 0
+2026-12-06 19:23:32,628 [DEBUG] __main__: twos() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_n(n = 2) called, returning 2
+2026-12-06 19:23:32,628 [DEBUG] __main__: threes() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_n(n = 3) called, returning 3
+2026-12-06 19:23:32,628 [DEBUG] __main__: fours() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_n(n = 4) called, returning 8
+2026-12-06 19:23:32,628 [DEBUG] __main__: fives() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_n(n = 5) called, returning 0
+2026-12-06 19:23:32,628 [DEBUG] __main__: sixes() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_n(n = 6) called, returning 6
+2026-12-06 19:23:32,628 [DEBUG] __main__: chance() called, returning sum: 19
+2026-12-06 19:23:32,628 [DEBUG] __main__: score_pair() called, returning points: 8
+2026-12-06 19:23:32,628 [DEBUG] __main__: two_pair() called, returning points: 0
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee object initialized with dice: [6, 6, 6, 6, 6]
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee() called, returning points: 50
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee object initialized with dice: [4, 4, 2, 1, 4]
+2026-12-06 19:23:32,628 [DEBUG] __main__: three_of_a_kind() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: n_of_a_kind() called for n = 3, returning points: 12
+2026-12-06 19:23:32,628 [DEBUG] __main__: four_of_a_kind() called
+2026-12-06 19:23:32,628 [DEBUG] __main__: n_of_a_kind() called for n = 4, returning points: 0
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee object initialized with dice: [2, 3, 4, 5, 6]
+2026-12-06 19:23:32,628 [DEBUG] __main__: large_straight() called, returning points: 20
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee object initialized with dice: [1, 2, 3, 4, 5]
+2026-12-06 19:23:32,628 [DEBUG] __main__: small_straight() called, returning points: 15
+2026-12-06 19:23:32,628 [DEBUG] __main__: yahtzee object initialized with dice: [3, 3, 5, 5, 5]
+2026-12-06 19:23:32,628 [DEBUG] __main__: full_house() called, returning points: 21
+2026-12-06 19:23:32,628 [ERROR] __main__: Invalid die value: 9
+2026-12-06 19:23:32,628 [WARNING] __main__: Caught expected validation error: Dice values must be from 1 to 6
+2026-12-06 19:23:32,628 [INFO] __main__: The scoring in the Yahtzee game finished
