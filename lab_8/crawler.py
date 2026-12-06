@@ -1,5 +1,8 @@
+import csv
+import gzip
 import ssl
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import aiohttp
@@ -95,3 +98,21 @@ async def check_domain(
         "https_content_language": https_res.content_language or [],
         "https_cookies": https_res.cookies or [],
     }
+
+
+def load_domains(csv_path: Path, limit: int | None = None) -> list[str]:
+    domains: list[str] = []
+    opener = gzip.open if csv_path.suffix == ".gz" else open
+
+    with opener(csv_path, mode="rt", encoding="utf-8", newline="") as file:
+        reader = csv.reader(file)
+        for row in reader:
+            if not row:
+                continue
+            domain = row[-1].strip()
+            if domain and "." in domain and " " not in domain:
+                domains.append(domain)
+                if limit is not None and len(domains) >= limit:
+                    break
+
+    return domains
