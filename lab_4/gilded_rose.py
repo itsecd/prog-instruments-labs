@@ -1,11 +1,12 @@
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import Enum
-from typing import List
+from typing import Dict, List
 
 MIN_QUALITY = 0
 MAX_QUALITY = 50
-BACKSTAGE_FIRST_THRESHOLD = 11
-BACKSTAGE_SECOND_THRESHOLD = 6
+BACKSTAGE_FIRST_THRESHOLD = 10
+BACKSTAGE_SECOND_THRESHOLD = 5
 
 
 class SpecialItem(str, Enum):
@@ -28,37 +29,68 @@ class Item:
         return f"{self.name}, {self.sell_in}, {self.quality}"
 
 
-def _increase_quality(item: Item, amount: int = 1) -> None:
-    item.quality = min(MAX_QUALITY, item.quality + amount)
+class ItemUpdater(ABC):
+    """Базовая стратегия ежедневного обновления товара."""
+
+    @staticmethod
+    def _increase_quality(item: Item, amount: int = 1) -> None:
+        item.quality = min(MAX_QUALITY, item.quality + amount)
+
+    @staticmethod
+    def _decrease_quality(item: Item, amount: int = 1) -> None:
+        item.quality = max(MIN_QUALITY, item.quality - amount)
+
+    @abstractmethod
+    def update(self, item: Item) -> None:
+        """Обновляет срок хранения и качество переданного товара."""
 
 
-def _decrease_quality(item: Item, amount: int = 1) -> None:
-    item.quality = max(MIN_QUALITY, item.quality - amount)
+class RegularItemUpdater(ItemUpdater):
+    def update(self, item: Item) -> None:
+        item.sell_in -= 1
+        degradation = 2 if item.sell_in < 0 else 1
+        self._decrease_quality(item, degradation)
+
+
+class AgedBrieUpdater(ItemUpdater):
+    def update(self, item: Item) -> None:
+        item.sell_in -= 1
+        appreciation = 2 if item.sell_in < 0 else 1
+        self._increase_quality(item, appreciation)
+
+
+class BackstagePassUpdater(ItemUpdater):
+    def update(self, item: Item) -> None:
+        if item.sell_in <= 0:
+            item.sell_in -= 1
+            item.quality = MIN_QUALITY
+            return
+
+        bonus = 1
+        if item.sell_in <= BACKSTAGE_SECOND_THRESHOLD:
+            bonus = 3
+        elif item.sell_in <= BACKSTAGE_FIRST_THRESHOLD:
+            bonus = 2
+
+        item.sell_in -= 1
+        self._increase_quality(item, bonus)
+
+
+class SulfurasUpdater(ItemUpdater):
+    def update(self, item: Item) -> None:
+        pass
+
+
+UPDATERS: Dict[str, ItemUpdater] = {
+    SpecialItem.AGED_BRIE: AgedBrieUpdater(),
+    SpecialItem.BACKSTAGE_PASS: BackstagePassUpdater(),
+    SpecialItem.SULFURAS: SulfurasUpdater(),
+}
+DEFAULT_UPDATER = RegularItemUpdater()
 
 
 def update_quality(items: List[Item]) -> None:
-    special_items = {SpecialItem.AGED_BRIE, SpecialItem.BACKSTAGE_PASS}
-
+    """Обновляет состояние списка товаров с помощью соответствующей стратегии."""
     for item in items:
-        if item.name == SpecialItem.SULFURAS:
-            continue
-
-        if item.name not in special_items:
-            _decrease_quality(item)
-        else:
-            _increase_quality(item)
-            if item.name == SpecialItem.BACKSTAGE_PASS:
-                if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
-                    _increase_quality(item)
-                if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
-                    _increase_quality(item)
-
-        item.sell_in -= 1
-
-        if item.sell_in < 0:
-            if item.name == SpecialItem.AGED_BRIE:
-                _increase_quality(item)
-            elif item.name == SpecialItem.BACKSTAGE_PASS:
-                item.quality = MIN_QUALITY
-            else:
-                _decrease_quality(item)
+        updater = UPDATERS.get(item.name, DEFAULT_UPDATER)
+        updater.update(item)
