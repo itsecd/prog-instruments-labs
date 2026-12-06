@@ -101,32 +101,32 @@ class Yahtzee:
         return sum(pairs) * 2 if len(pairs) == 2 else 0 
 
 
-    def three_of_a_kind(self) -> int:
+    def n_of_a_kind(self, n: int) -> int:
         """
-        looking for a three of a kind (3 dice with the same value), returns the sum of the points
+        looking for a three- (if n = 3)/four (if n = 4) of a kind, returns the sum of the points
         """
         counts = self.counter_quantity()
 
         for number, count in counts.items():
-            if count == 3:
-                return number * 3
+            if count == n:
+                return number * n
 
         return 0
+
+
+    def three_of_a_kind(self) -> int:
+        """
+        looking for a three of a kind (3 dice with the same value), returns the sum of the points
+        """
+        return self.n_of_a_kind(3)
 
     
     def four_of_a_kind(self) -> int:
         """
         looking for a four of a kind (4 dice with the same value), returns the sum of the points
         """
-        counts = self.counter_quantity()
-
-        for number, count in counts.items():
-            if count == 4:
-                return number * 4
-
-        return 0
+        return self.n_of_a_kind(4)
         
-    
 
     @staticmethod
     def smallStraight( d1,  d2,  d3,  d4,  d5):
