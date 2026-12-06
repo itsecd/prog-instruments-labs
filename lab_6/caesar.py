@@ -11,7 +11,13 @@ def parse_arguments() -> argparse.Namespace:
     :return: Parsed command-line arguments namespace containing decrypt flag
     """
     parser = argparse.ArgumentParser(description="Decryption option.")
-    parser.add_argument('--decrypt', '-d', action='store_true', default=False, help='Decrypt text for verifying.')
+    parser.add_argument(
+        "--decrypt",
+        "-d",
+        action="store_true",
+        default=False,
+        help="Decrypt text for verifying.",
+    )
     return parser.parse_args()
 
 
@@ -25,9 +31,9 @@ def caesar_cipher(text: str, shift: int, mode: str) -> str:
     :return: Processed text
     """
     text = text.upper()
-    text = text.replace('Ё', 'Е')
+    text = text.replace("Ё", "Е")
 
-    if mode == 'decrypt':
+    if mode == "decrypt":
         shift = -shift
 
     result = ""
@@ -48,13 +54,13 @@ def main() -> None:
     """
     args = parse_arguments()
 
-    data_dir = 'data'
-    key_txt = os.path.join(data_dir, 'key.txt')
-    input_txt = os.path.join(data_dir, 'input.txt')
-    encrypted_txt = os.path.join(data_dir, 'encrypt.txt')
+    data_dir = "data"
+    key_txt = os.path.join(data_dir, "key.txt")
+    input_txt = os.path.join(data_dir, "input.txt")
+    encrypted_txt = os.path.join(data_dir, "encrypt.txt")
 
     try:
-        with open(key_txt, 'r', encoding='utf-8') as file:
+        with open(key_txt, "r", encoding="utf-8") as file:
             shift = int(file.read().strip())
     except FileNotFoundError:
         print(f"File with key not found at: {key_txt}")
@@ -66,13 +72,13 @@ def main() -> None:
     # flag -d to decrypt
     if args.decrypt:
         try:
-            with open(encrypted_txt, 'r', encoding='utf-8') as file:
+            with open(encrypted_txt, "r", encoding="utf-8") as file:
                 text = file.read()
         except FileNotFoundError:
             print(f"Input file not found at: {encrypted_txt}")
             return
 
-        decrypted_text = caesar_cipher(text, shift, mode='decrypt')
+        decrypted_text = caesar_cipher(text, shift, mode="decrypt")
 
         print(f"Decrypted text from {encrypted_txt} using key from {key_txt}: \n")
         print(decrypted_text)
@@ -80,15 +86,15 @@ def main() -> None:
     # encrypt
     else:
         try:
-            with open(input_txt, 'r', encoding='utf-8') as file:
+            with open(input_txt, "r", encoding="utf-8") as file:
                 text = file.read()
         except FileNotFoundError:
             print(f"Input file not found at: {input_txt}")
             return
 
-        encrypted_text = caesar_cipher(text, shift, mode='encrypt')
+        encrypted_text = caesar_cipher(text, shift, mode="encrypt")
 
-        with open(encrypted_txt, 'w', encoding='utf-8') as file:
+        with open(encrypted_txt, "w", encoding="utf-8") as file:
             file.write(encrypted_text)
 
         print(f"Encrypted text from {input_txt} using key from {key_txt}: \n")

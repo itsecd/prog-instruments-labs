@@ -50,7 +50,7 @@ def test_parse_arguments(
     monkeypatch: pytest.MonkeyPatch,
     argv: list[str],
     expected_decrypt: bool,
-    ) -> None:
+) -> None:
     monkeypatch.setattr("sys.argv", argv)
     args = parse_arguments()
     assert args.decrypt is expected_decrypt
@@ -60,7 +60,7 @@ def test_main_missing_key_file(
     caesar_workspace: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     monkeypatch.setattr("sys.argv", ["caesar.py"])
     main()
     captured = capsys.readouterr()
@@ -71,7 +71,7 @@ def test_main_invalid_shift_value(
     caesar_workspace: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     (caesar_workspace / "key.txt").write_text("not_an_int", encoding="utf-8")
     monkeypatch.setattr("sys.argv", ["caesar.py"])
 
@@ -83,7 +83,7 @@ def test_main_invalid_shift_value(
 def test_main_encrypt_and_decrypt_workflow(
     caesar_workspace: Path,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     (caesar_workspace / "key.txt").write_text("3", encoding="utf-8")
     (caesar_workspace / "input.txt").write_text("ТЕСТ", encoding="utf-8")
 
@@ -110,7 +110,7 @@ def test_main_encrypt_and_decrypt_workflow(
 def test_main_missing_input_and_encrypted_files(
     caesar_workspace: Path,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     (caesar_workspace / "key.txt").write_text("2", encoding="utf-8")
 
     with patch(

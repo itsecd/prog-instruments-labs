@@ -72,7 +72,7 @@ def test_decrypt_text(text: str, key_map: dict[str, str], expected: str) -> None
 def test_main_missing_input_or_frequencies(
     decrypt_workspace: Path,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     main()
     assert "Input file not found" in capsys.readouterr().out
 
@@ -84,7 +84,7 @@ def test_main_missing_input_or_frequencies(
 def test_main_creates_key_when_absent(
     decrypt_workspace: Path,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     (decrypt_workspace / "data" / "cod8.txt").write_text("фффх", encoding="utf-8")
     (decrypt_workspace / "frequencies.json").write_text(
         json.dumps({"о": 0.11, "е": 0.08}, ensure_ascii=False),
@@ -104,7 +104,7 @@ def test_main_creates_key_when_absent(
 def test_main_uses_existing_key_without_regenerating(
     decrypt_workspace: Path,
     capsys: pytest.CaptureFixture[str],
-    ) -> None:
+) -> None:
     (decrypt_workspace / "data" / "cod8.txt").write_text("аб", encoding="utf-8")
     (decrypt_workspace / "frequencies.json").write_text("{}", encoding="utf-8")
     (decrypt_workspace / "data" / "key.json").write_text(

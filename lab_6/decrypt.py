@@ -10,7 +10,7 @@ def load_json(path: str) -> dict:
     :param path: Stored key path
     :return: Key
     """
-    with open(path, 'r', encoding='utf-8') as file:
+    with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
@@ -21,7 +21,7 @@ def save_json(path: str, data: dict) -> None:
     :param path: Path to save key to
     :param data: Key
     """
-    with open(path, 'w', encoding='utf-8') as file:
+    with open(path, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=4)
 
 
@@ -53,7 +53,9 @@ def calculate_frequencies(text: str) -> dict:
 
     text_count = Counter(text)
     frequencies = {char: count / number_of_chars for char, count in text_count.items()}
-    sorted_frequencies = dict(sorted(frequencies.items(), key=lambda item: item[1], reverse=True))
+    sorted_frequencies = dict(
+        sorted(frequencies.items(), key=lambda item: item[1], reverse=True)
+    )
     return sorted_frequencies
 
 
@@ -75,14 +77,14 @@ def main() -> None:
     """
     Main function
     """
-    data_dir = 'data'
-    reference_frequencies_path = 'frequencies.json'
-    input_path = os.path.join(data_dir, 'cod8.txt')
-    key_path = os.path.join(data_dir, 'key.json')
-    output_path = os.path.join(data_dir, 'decrypt.txt')
+    data_dir = "data"
+    reference_frequencies_path = "frequencies.json"
+    input_path = os.path.join(data_dir, "cod8.txt")
+    key_path = os.path.join(data_dir, "key.json")
+    output_path = os.path.join(data_dir, "decrypt.txt")
 
     try:
-        with open(input_path, 'r', encoding='utf-8') as file:
+        with open(input_path, "r", encoding="utf-8") as file:
             input_text = file.read()
     except FileNotFoundError:
         print(f"Input file not found at: {input_path}")
@@ -106,7 +108,7 @@ def main() -> None:
 
     decrypted_text = decrypt_text(input_text, key_map)
 
-    with open(output_path, 'w', encoding='utf-8') as file:
+    with open(output_path, "w", encoding="utf-8") as file:
         file.write(decrypted_text)
 
     print(f"Decrypted text saved at: {output_path} \n Decrypted text:\n")
