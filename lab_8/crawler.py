@@ -1,12 +1,16 @@
+import asyncio
 import csv
 import gzip
 import ssl
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import aiohttp
 
+DEFAULT_CONCURRENCY = 1000
+DEFAULT_TIMEOUT_SEC = 10.0
 REQUEST_HEADERS = {"Accept-Language": "ru-RU"}
 
 
@@ -116,3 +120,72 @@ def load_domains(csv_path: Path, limit: int | None = None) -> list[str]:
                     break
 
     return domains
+
+
+async def _worker(
+    queue: asyncio.Queue[str],
+    session: aiohttp.ClientSession,
+    results: list[dict[str, Any]],
+    total: int,
+) -> None:
+    while True:
+        domain = await queue.get()
+        try:
+            result = await check_domain(session, domain)
+            results.append(result)
+            done = len(results)
+            if done % 250 == 0 or done == total:
+                print(f"Processed {done}/{total} domains...", flush=True)
+        except Exception as exc:
+            print(f"Unexpected error for {domain}: {exc}", flush=True)
+        finally:
+            queue.task_done()
+
+
+async def crawl_domains(
+    domains: list[str],
+    concurrency: int,
+    timeout_sec: float,
+) -> list[dict[str, Any]]:
+    if not domains:
+        return []
+
+    if sys.platform.startswith("win") and concurrency > 150:
+        print(
+            "Windows SelectorEventLoop (512 FD limit): "
+            "capping concurrency to 150...",
+            flush=True,
+        )
+        concurrency = 150
+
+    queue: asyncio.Queue[str] = asyncio.Queue()
+    for domain in domains:
+        queue.put_nowait(domain)
+
+    resolver = aiohttp.AsyncResolver()
+    connector = aiohttp.TCPConnector(
+        limit=concurrency,
+        ttl_dns_cache=300,
+        resolver=resolver,
+        happy_eyeballs_delay=None,
+        force_close=True,
+    )
+    timeout = aiohttp.ClientTimeout(total=timeout_sec, connect=timeout_sec / 2)
+
+    results: list[dict[str, Any]] = []
+    num_workers = min(concurrency, len(domains))
+
+    async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
+        workers = [
+            asyncio.create_task(_worker(queue, session, results, len(domains)))
+            for _ in range(num_workers)
+        ]
+        try:
+            await queue.join()
+        finally:
+            for task in workers:
+                task.cancel()
+            await asyncio.gather(*workers, return_exceptions=True)
+
+    await asyncio.sleep(0.5)
+    return results
