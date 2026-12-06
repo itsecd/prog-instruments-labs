@@ -72,19 +72,19 @@ def test_four_of_a_kind():
         assert Yahtzee(3, 3, 3, 3, 3).four_of_a_kind() == 0
   
 
-def test_smallStraight():
-        assert 15 == Yahtzee.smallStraight(1,2,3,4,5)
-        assert 15 == Yahtzee.smallStraight(2,3,4,5,1)
-        assert 0 == Yahtzee.smallStraight(1,2,2,4,5)
+def test_small_straight():
+        assert Yahtzee(1, 2, 3, 4, 5).small_straight() == 15
+        assert Yahtzee(2, 3, 4, 5, 1).small_straight() == 15
+        assert Yahtzee(1, 2, 2, 4, 5).small_straight() == 0
   
 
-def test_largeStraight():
-        assert 20 == Yahtzee.largeStraight(6,2,3,4,5)
-        assert 20 == Yahtzee.largeStraight(2,3,4,5,6)
-        assert 0 == Yahtzee.largeStraight(1,2,2,4,5)
+def test_large_straight():
+        assert Yahtzee(6, 2, 3, 4, 5).large_straight() == 20
+        assert Yahtzee(2, 3, 4, 5, 6).large_straight() == 20
+        assert Yahtzee(1, 2, 2, 4, 5).large_straight() == 0
   
 
-def test_fullHouse():
-        assert 18 == Yahtzee.fullHouse(6,2,2,2,6)
-        assert 0 == Yahtzee.fullHouse(2,3,4,5,6)
+def test_full_house():
+        assert Yahtzee(6, 2, 2, 2, 6).full_house() == 18
+        assert Yahtzee(2, 3, 4, 5, 6).full_house() == 0
    
