@@ -96,8 +96,7 @@ async def fetch_endpoint(
                 response.headers.getall("Content-Language", [])
             )
             cookies = [
-                f"{name}={morsel.value}"
-                for name, morsel in response.cookies.items()
+                f"{name}={morsel.value}" for name, morsel in response.cookies.items()
             ]
             return ProtocolResult(
                 status=response.status,
@@ -182,7 +181,13 @@ async def _worker(
             done = len(results)
             if done % 250 == 0 or done == total:
                 print(f"Processed {done}/{total} domains...", flush=True)
-        except Exception as exc:
+        except (
+            aiohttp.ClientError,
+            OSError,
+            TimeoutError,
+            UnicodeError,
+            ValueError,
+        ) as exc:
             print(f"Unexpected error for {domain}: {exc}", flush=True)
         finally:
             queue.task_done()
@@ -198,8 +203,7 @@ async def crawl_domains(
 
     if sys.platform.startswith("win") and concurrency > 150:
         print(
-            "Windows SelectorEventLoop (512 FD limit): "
-            "capping concurrency to 150...",
+            "Windows SelectorEventLoop (512 FD limit): capping concurrency to 150...",
             flush=True,
         )
         concurrency = 150
