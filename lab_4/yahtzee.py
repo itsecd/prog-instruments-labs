@@ -8,47 +8,20 @@ class Yahtzee:
         """
         self.dice = [d1, d2, d3, d4, d5]
 
-
-    def ones(self) -> int:
-        """
-        counts the number of "1" and returns the number of points for them
-        """
-        return self.dice.count(1) * 1
-
-
-    def twos(self) -> int:
-        """
-        counts the number of "2" and returns the number of points for them
-        """
-        return self.dice.count(2) * 2
-
-
-    def threes(self) -> int:
-        """
-        counts the number of "3" and returns the number of points for them
-        """
-        return self.dice.count(3) * 3
     
+    def score_n(self, n: int) -> int:
+        """
+        counts the number of "n" (n = 1, ..., 6) and returns the number of points for them
+        """
+        return self.dice.count(n) * n
 
-    def fours(self) -> int:
-        """
-        counts the number of "4" and returns the number of points for them
-        """
-        return self.dice.count(4) * 4
-    
 
-    def fives(self) -> int:
-        """
-        counts the number of "5" and returns the number of points for them
-        """
-        return self.dice.count(5) * 5
-    
-
-    def sixes(self) -> int:
-        """
-        counts the number of "6" and returns the number of points for them
-        """
-        return self.dice.count(6) * 6
+    def ones(self) -> int: return self.score_n(1)
+    def twos(self) -> int: return self.score_n(2)
+    def threes(self) -> int: return self.score_n(3)
+    def fours(self) -> int: return self.score_n(4)
+    def fives(self) -> int: return self.score_n(5)
+    def sixes(self) -> int: return self.score_n(6)
 
 
     def chance(self) -> int:
