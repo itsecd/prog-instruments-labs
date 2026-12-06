@@ -1,0 +1,7 @@
+paths:
+  output: images/prod
+download:
+  concurrency: 10
+  timeout: 60
+logging:
+  level: INFO
