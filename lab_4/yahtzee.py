@@ -72,9 +72,9 @@ class Yahtzee:
         return Counter(self.dice)
 
 
-    def score_pair(self) -> int:
+    def find_pairs(self) -> list[int]:
         """
-        looking for the biggest pair (which will give the most points), returns the sum of its points
+        makes a list of pairs of dice
         """
         counts = self.counter_quantity()
 
@@ -82,6 +82,14 @@ class Yahtzee:
         for number, count in counts.items():
             if count == 2: pairs.append(number)
 
+        return pairs
+
+
+    def score_pair(self) -> int:
+        """
+        looking for the biggest pair (which will give the most points), returns the sum of its points
+        """
+        pairs = self.find_pairs()
         return max(pairs) * 2 if pairs else 0
 
     
@@ -89,12 +97,7 @@ class Yahtzee:
         """
         looking for two pairs and returns the sum of their points
         """
-        counts = self.counter_quantity()
-
-        pairs = []
-        for number, count in counts.items():
-            if count == 2: pairs.append(number)
-
+        pairs = self.find_pairs()
         return sum(pairs) * 2 if len(pairs) == 2 else 0 
 
     
