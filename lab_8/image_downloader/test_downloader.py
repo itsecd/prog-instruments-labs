@@ -29,7 +29,8 @@ class DownloaderTests(unittest.IsolatedAsyncioTestCase):
         await self.runner.setup()
         site = web.TCPSite(self.runner, "127.0.0.1", 0)
         await site.start()
-        self.base = f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}"
+        port = self.runner.addresses[0][1]
+        self.base = f"http://127.0.0.1:{port}"
         self.temp = tempfile.TemporaryDirectory()
         self.directory = Path(self.temp.name)
 
@@ -38,20 +39,27 @@ class DownloaderTests(unittest.IsolatedAsyncioTestCase):
         self.temp.cleanup()
 
     async def test_success_failures_and_limit(self):
-        urls = [self.base + "/image"] * 5 + [self.base + "/missing", self.base + "/bad", "file:///tmp/x"]
-        self.assertEqual(await download_all(urls, self.directory, concurrency=2), (5, 3))
+        urls = [self.base + "/image"] * 5 + [
+            self.base + "/missing", self.base + "/bad", "file:///tmp/x"]
+        result = await download_all(urls, self.directory, concurrency=2)
+        self.assertEqual(result, (5, 3))
         self.assertEqual(self.maximum, 2)
         self.assertEqual(len(list(self.directory.glob("*.png"))), 5)
-        self.assertEqual((self.directory / "image_00001.png").read_bytes(), b"image data")
+        self.assertEqual(
+            (self.directory / "image_00001.png").read_bytes(), b"image data")
         self.assertFalse(list(self.directory.glob("*.part")))
 
     async def test_timeout(self):
-        self.assertEqual(await download_all([self.base + "/image"], self.directory, timeout=0.001), (0, 1))
+        result = await download_all(
+            [self.base + "/image"], self.directory, timeout=0.001)
+        self.assertEqual(result, (0, 1))
         self.assertFalse(list(self.directory.iterdir()))
 
     def test_csv(self):
         path = self.directory / "urls.csv"
-        path.write_text("url,description\nhttps://example.com/a.png,test\n\n", encoding="utf-8")
+        path.write_text(
+            "url,description\nhttps://example.com/a.png,test\n\n",
+            encoding="utf-8")
         self.assertEqual(read_urls(path), ["https://example.com/a.png"])
 
 
