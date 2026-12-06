@@ -1,3 +1,5 @@
+from collections import Counter
+
 class Yahtzee:
 
     def __init__(self, d1, d2, d3, d4, d5):
@@ -63,39 +65,38 @@ class Yahtzee:
         return 50 if len(set(self.dice)) == 1 else 0
     
     
-    @staticmethod
-    def score_pair( d1,  d2,  d3,  d4,  d5):
-        counts = [0]*6
-        counts[d1-1] += 1
-        counts[d2-1] += 1
-        counts[d3-1] += 1
-        counts[d4-1] += 1
-        counts[d5-1] += 1
-        at = 0
-        for at in range(6):
-            if (counts[6-at-1] == 2):
-                return (6-at)*2
-        return 0
+    def counter_quantity(self) -> Counter:
+        """
+        counts how many times each number has appeared on the dice
+        """
+        return Counter(self.dice)
+
+
+    def score_pair(self) -> int:
+        """
+        looking for the biggest pair (which will give the most points), returns the sum of its points
+        """
+        counts = self.counter_quantity()
+
+        pairs = []
+        for number, count in counts.items():
+            if count == 2: pairs.append(number)
+
+        return max(pairs) * 2 if pairs else 0
+
     
-    @staticmethod
-    def two_pair( d1,  d2,  d3,  d4,  d5):
-        counts = [0]*6
-        counts[d1-1] += 1
-        counts[d2-1] += 1
-        counts[d3-1] += 1
-        counts[d4-1] += 1
-        counts[d5-1] += 1
-        n = 0
-        score = 0
-        for i in range(6):
-            if (counts[6-i-1] == 2):
-                n = n+1
-                score += (6-i)
-                    
-        if (n == 2):
-            return score * 2
-        else:
-            return 0
+    def two_pair(self) -> int:
+        """
+        looking for two pairs and returns the sum of their points
+        """
+        counts = self.counter_quantity()
+
+        pairs = []
+        for number, count in counts.items():
+            if count == 2: pairs.append(number)
+
+        return sum(pairs) * 2 if len(pairs) == 2 else 0 
+
     
     @staticmethod
     def four_of_a_kind( _1,  _2,  d3,  d4,  d5):

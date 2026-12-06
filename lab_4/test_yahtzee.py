@@ -50,14 +50,14 @@ def test_yahtzee_scores_50():
   
 
 def test_one_pair():
-        assert 6 == Yahtzee.score_pair(3,4,3,5,6)
-        assert 10 == Yahtzee.score_pair(5,3,3,3,5)
-        assert 12 == Yahtzee.score_pair(5,3,6,6,5)
+        assert Yahtzee(3, 4, 3, 5, 6).score_pair() == 6
+        assert Yahtzee(5, 3, 3, 3, 5).score_pair() == 10
+        assert Yahtzee(5, 3, 6, 6, 5).score_pair() == 12
   
 
-def test_two_Pair():
-        assert 16 == Yahtzee.two_pair(3,3,5,4,5)
-        assert 0 == Yahtzee.two_pair(3,3,5,5,5)
+def test_two_pair():
+        assert Yahtzee(3, 3, 5, 4, 5).two_pair() == 16
+        assert Yahtzee(3, 3, 5, 5, 5).two_pair() == 0
   
 
 def test_three_of_a_kind():
