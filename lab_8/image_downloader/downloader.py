@@ -1,0 +1,97 @@
+"""Асинхронное скачивание изображений из CSV-файла."""
+
+import argparse
+import asyncio
+import csv
+import logging
+from pathlib import Path
+from urllib.parse import urlparse
+
+import aiofiles
+import aiohttp
+
+LOGGER = logging.getLogger(__name__)
+
+
+def read_urls(path: Path) -> list[str]:
+    """Первый столбец CSV содержит URL; необязательный заголовок — url."""
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        rows = csv.reader(file)
+        urls = [row[0].strip() for row in rows if row and row[0].strip()]
+    if urls and urls[0].lower() == "url":
+        urls.pop(0)
+    return urls
+
+
+async def download(session: aiohttp.ClientSession, semaphore: asyncio.Semaphore,
+                   url: str, index: int, directory: Path) -> bool:
+    """Скачать один файл, удалив частичный результат при ошибке."""
+    target = directory / f"image_{index:05d}"
+    temporary = directory / f".image_{index:05d}.part"
+    try:
+        if urlparse(url).scheme.lower() not in {"http", "https"}:
+            raise ValueError("поддерживаются только HTTP и HTTPS")
+        async with semaphore:
+            async with session.get(url) as response:
+                response.raise_for_status()
+                content_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+                extensions = {"image/jpeg": ".jpg", "image/png": ".png", "image/gif": ".gif",
+                              "image/webp": ".webp", "image/svg+xml": ".svg",
+                              "image/bmp": ".bmp", "image/avif": ".avif"}
+                if content_type not in extensions:
+                    raise ValueError(f"неподдерживаемый Content-Type: {content_type or 'отсутствует'}")
+                target = target.with_suffix(extensions[content_type])
+                async with aiofiles.open(temporary, "wb") as file:
+                    async for chunk in response.content.iter_chunked(64 * 1024):
+                        await file.write(chunk)
+                temporary.replace(target)
+        LOGGER.info("[%d] Скачано: %s → %s", index, url, target)
+        return True
+    except (aiohttp.ClientError, asyncio.TimeoutError, OSError, ValueError) as error:
+        LOGGER.error("[%d] Ошибка: %s — %s", index, url, error)
+        return False
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+async def download_all(urls: list[str], directory: Path, concurrency: int = 20,
+                       timeout: float = 30) -> tuple[int, int]:
+    directory.mkdir(parents=True, exist_ok=True)
+    semaphore = asyncio.Semaphore(concurrency)
+    client_timeout = aiohttp.ClientTimeout(total=timeout)
+    async with aiohttp.ClientSession(timeout=client_timeout) as session:
+        results = await asyncio.gather(*(download(session, semaphore, url, index, directory)
+                                         for index, url in enumerate(urls, 1)))
+    succeeded = sum(results)
+    return succeeded, len(results) - succeeded
+
+
+def positive_int(value: str) -> int:
+    number = int(value)
+    if number <= 0:
+        raise argparse.ArgumentTypeError("значение должно быть положительным")
+    return number
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("csv_file", type=Path, help="CSV-файл со ссылками в первом столбце")
+    parser.add_argument("--output", type=Path, default=Path("images"), help="каталог для изображений")
+    parser.add_argument("--concurrency", type=positive_int, default=20, help="максимум одновременных загрузок")
+    parser.add_argument("--timeout", type=positive_int, default=30, help="таймаут одного запроса в секундах")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    try:
+        urls = read_urls(args.csv_file)
+        if not urls:
+            parser.error("CSV-файл не содержит ссылок")
+        success, failed = asyncio.run(download_all(urls, args.output, args.concurrency, args.timeout))
+    except (OSError, UnicodeError, csv.Error) as error:
+        LOGGER.error("Не удалось обработать файл или каталог: %s", error)
+        return 1
+    LOGGER.info("Итого: успешно %d, ошибок %d", success, failed)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
