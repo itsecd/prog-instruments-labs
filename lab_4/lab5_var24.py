@@ -7,13 +7,15 @@ import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://mixkit.co/free-stock-music"
-MP3_URL_PATTERN = re.compile(r'https://assets\.mixkit\.co/[^\s"]+\.mp3')
+MP3_URL_PATTERN = re.compile(r'^https://assets\.mixkit\.co/[^\s"]+\.mp3$')
 DEFAULT_HEADERS = {"User-Agent": "Mozilla/5.0"}
+HTML_TIMEOUT = 15
 DOWNLOAD_TIMEOUT = (5, 30)
 CHUNK_SIZE = 8192
 CSV_HEADERS = ("genre", "abs_path", "rel_path", "url")
@@ -85,97 +87,101 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def csv_init(csv_path: str) -> None:
-    """
-    Создаёт CSV-файл с заголовком
-    """
-    with open(csv_path, 'w', encoding="utf-8", newline="") as file:
+def init_csv(csv_path: str | Path) -> None:
+    """Создаёт CSV-файл с заголовком."""
+    path = Path(csv_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(CSV_HEADERS)
 
 
-def append_to_csv(csv_path: str, csv_data: Iterable[TrackRecord]) -> None:
-    """
-    Добавляет строки в CSV-файл
-    """
-    for record in csv_data:
-        with open(csv_path, 'a', encoding="utf-8", newline="") as file:
-            writer = csv.writer(file)
-            writer.writerow(record.to_csv_row())
+def append_to_csv(csv_path: str | Path, records: Iterable[TrackRecord]) -> None:
+    """Добавляет набор записей в CSV-файл за одно открытие файла."""
+    rows = [record.to_csv_row() for record in records]
+    if not rows:
+        return
+    with Path(csv_path).open("a", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerows(rows)
 
 
-def generate_url(genre: str) -> str:
-    """
-    Создаёт ссылку на страницу жанра в Mixkit
-    """
+def build_genre_url(genre: str) -> str:
+    """Создаёт ссылку на страницу жанра в Mixkit."""
     return f"{BASE_URL}/{genre}/"
 
 
-def get_html(url: str) -> str:
-    """
-    Получает HTML страницы
-    """
-    resp = requests.get(url, headers=DEFAULT_HEADERS)
-    resp.raise_for_status()
-    return resp.text
+def fetch_html(session: requests.Session, url: str) -> str:
+    """Получает HTML-код страницы."""
+    response = session.get(url, timeout=HTML_TIMEOUT)
+    response.raise_for_status()
+    return response.text
 
 
-def mp3_parse(html: str) -> list[str]:
-    """
-    Парсит JSON-LD скрипты и извлекает ссылки
-    """
-    soup = BeautifulSoup(html, 'html.parser')
+def _collect_mp3_urls(node: Any, collected: list[str]) -> None:
+    """Рекурсивно обходит JSON-структуру и собирает ссылки на MP3."""
+    if isinstance(node, dict):
+        for value in node.values():
+            _collect_mp3_urls(value, collected)
+    elif isinstance(node, list):
+        for item in node:
+            _collect_mp3_urls(item, collected)
+    elif isinstance(node, str) and MP3_URL_PATTERN.match(node):
+        collected.append(node)
+
+
+def parse_mp3_urls(html: str) -> list[str]:
+    """Парсит JSON-LD скрипты и извлекает уникальные ссылки на MP3."""
+    soup = BeautifulSoup(html, "html.parser")
     urls: list[str] = []
-    for script in soup.find_all('script', type='application/ld+json'):
+    for script in soup.find_all("script", type="application/ld+json"):
+        if not script.string:
+            continue
         try:
-            data = json.loads(script.string or '')
+            data = json.loads(script.string)
         except json.JSONDecodeError:
             continue
-        js = json.dumps(data)
-        found = MP3_URL_PATTERN.findall(js)
-        urls.extend(found)
+        _collect_mp3_urls(data, urls)
     return list(dict.fromkeys(urls))
 
 
-def random_urls(urls: list[str]) -> list[str]:
-    """
-    Выбирает случайное непустое подмножество ссылок
-    """
+def select_random_urls(urls: list[str]) -> list[str]:
+    """Выбирает случайное непустое подмножество ссылок."""
     if not urls:
         return []
-    n = random.randint(1, len(urls))
-    return random.sample(urls, n)
+    count = random.randint(1, len(urls))
+    return random.sample(urls, count)
 
 
-def download_mp3(url: str, path: str) -> None:
-    """
-    Скачивает MP3-файл по URL
-    """
-    try:
-        resp = requests.get(url, timeout=DOWNLOAD_TIMEOUT, stream=True)
-        resp.raise_for_status()
-        with open(path, 'wb') as f:
-            for chunk in resp.iter_content(CHUNK_SIZE):
+def download_mp3(session: requests.Session, url: str, target_path: str | Path) -> None:
+    """Скачивает MP3-файл по URL."""
+    with session.get(url, timeout=DOWNLOAD_TIMEOUT, stream=True) as response:
+        response.raise_for_status()
+        with Path(target_path).open("wb") as file:
+            for chunk in response.iter_content(chunk_size=CHUNK_SIZE):
                 if chunk:
-                    f.write(chunk)
-    except Exception:
-        raise
+                    file.write(chunk)
 
 
-def process_genre(genre: str, output_dir: str, csv_path: str) -> None:
+def process_genre(
+    session: requests.Session,
+    genre: str,
+    output_dir: str,
+    csv_path: str,
+) -> None:
     """
     Обрабатывает один жанр
     """
     print(f"Обрабатываем жанр: {genre}")
-    html = get_html(generate_url(genre))
+    html = fetch_html(session, build_genre_url(genre))
 
-    urls: list[str] = mp3_parse(html)
+    urls: list[str] = parse_mp3_urls(html)
     print(f"Найдено ссылок: {len(urls)}")
     if not urls:
         print("Ссылки не найдены!")
         return
 
-    selected_urls: list[str] = random_urls(urls)
+    selected_urls: list[str] = select_random_urls(urls)
     print(f"Выбрано для скачивания: {len(selected_urls)} ссылок")
 
     csv_data: list[TrackRecord] = []
@@ -183,7 +189,7 @@ def process_genre(genre: str, output_dir: str, csv_path: str) -> None:
     for url in selected_urls:
         filename = f"{genre}_{os.path.basename(url)}"
         print(f"Скачиваем: {url}")
-        download_mp3(url, os.path.join(output_dir, filename))
+        download_mp3(session, url, os.path.join(output_dir, filename))
 
     abs_path_iterator = FileIterator.from_directory(output_dir)
 
@@ -207,11 +213,13 @@ def main() -> None:
     """
     try:
         args = parse_args()
-        csv_init(args.csv_path)
+        init_csv(args.csv_path)
         os.makedirs(args.output_dir, exist_ok=True)
 
-        for genre in DEFAULT_GENRES:
-            process_genre(genre, args.output_dir, args.csv_path)
+        with requests.Session() as session:
+            session.headers.update(DEFAULT_HEADERS)
+            for genre in DEFAULT_GENRES:
+                process_genre(session, genre, args.output_dir, args.csv_path)
 
     except Exception as e:
         print(f"Ошибка при выполнении программы: {e}")
