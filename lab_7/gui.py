@@ -1,6 +1,4 @@
 import sys
-import random
-import string
 import os
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, 
@@ -10,6 +8,7 @@ from PyQt6.QtCore import Qt, QThread, pyqtSignal
 import data_processing
 import auth
 import auth_no_salt
+import collision
 
 class BruteForceWorker(QThread):
     progress_changed = pyqtSignal(int)
@@ -29,29 +28,28 @@ class BruteForceWorker(QThread):
 
             is_no_salt = len(stored_hash) == 64
             max_attempts = 100000 if is_no_salt else 50
-            
-            chars = string.ascii_lowercase + string.digits
             found_password = None
 
-            for i in range(max_attempts):
-                update_step = 1 if not is_no_salt else 100
-                
-                if i % update_step == 0:
-                    progress_percent = int((i / max_attempts) * 100)
-                    self.progress_changed.emit(progress_percent)
-
-                length = random.randint(4, 6)
-                candidate = "".join(random.choice(chars) for _ in range(length))
-                
-                if is_no_salt:
-                    if auth_no_salt.check_password_no_salt(candidate, stored_hash):
-                        found_password = candidate
+            if is_no_salt:
+                target_digest = auth_no_salt.parse_stored_hash_no_salt(stored_hash)
+                batch_size = max(1, max_attempts // 100)
+                for start in range(0, max_attempts, batch_size):
+                    self.progress_changed.emit((start * 100) // max_attempts)
+                    step = min(batch_size, max_attempts - start)
+                    found_password, _, _ = collision.search_batch_no_salt(step, target_digest)
+                    if found_password is not None:
                         break
-                else:
+            else:
+                lengths, pool = collision.generate_candidate_batch(max_attempts)
+                pos = 0
+                for i, length in enumerate(lengths):
+                    self.progress_changed.emit((i * 100) // max_attempts)
+                    candidate = pool[pos:pos + length].decode("ascii")
+                    pos += length
                     if auth.check_password(candidate, stored_hash):
                         found_password = candidate
                         break
-                        
+
             self.progress_changed.emit(100)
             if found_password:
                 self.finished.emit(f"Успех: найдена коллизия '{found_password}'")
