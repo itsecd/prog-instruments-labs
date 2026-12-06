@@ -12,24 +12,14 @@ def create_substitution_key():
 
 def encrypt_text(text, key):
     """Шифрует текст используя ключ подстановки"""
-    encrypted = []
-    for char in text.upper():
-        if char in key:
-            encrypted.append(key[char])
-        else:
-            encrypted.append(char)
-    return ''.join(encrypted)
+    return text.upper().translate(str.maketrans(key))
+
 
 def decrypt_text(text, key):
     """Дешифрует текст используя обратный ключ"""
     reverse_key = {v: k for k, v in key.items()}
-    decrypted = []
-    for char in text:
-        if char in reverse_key:
-            decrypted.append(reverse_key[char])
-        else:
-            decrypted.append(char)
-    return ''.join(decrypted)
+    return text.translate(str.maketrans(reverse_key))
+
 
 def main():
     with open('Природа.txt', 'r', encoding='utf-8') as f:
