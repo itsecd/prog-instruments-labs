@@ -1,8 +1,11 @@
+import argparse
 import asyncio
 import csv
 import gzip
+import json
 import ssl
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -12,6 +15,49 @@ import aiohttp
 DEFAULT_CONCURRENCY = 1000
 DEFAULT_TIMEOUT_SEC = 10.0
 REQUEST_HEADERS = {"Accept-Language": "ru-RU"}
+
+
+def parse_args() -> argparse.Namespace:
+    base_dir = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(
+        description="Async HTTP/HTTPS domain metadata crawler"
+    )
+    parser.add_argument(
+        "--input",
+        "-i",
+        type=Path,
+        default=base_dir / "sample_domains.csv",
+        help="Path to CSV or CSV.GZ file with domains",
+    )
+    parser.add_argument(
+        "--output",
+        "-o",
+        type=Path,
+        default=base_dir / "domain_status.json",
+        help="Path to output JSON file",
+    )
+    parser.add_argument(
+        "--concurrency",
+        "-c",
+        type=int,
+        default=DEFAULT_CONCURRENCY,
+        help=f"Max concurrent connections (default: {DEFAULT_CONCURRENCY})",
+    )
+    parser.add_argument(
+        "--timeout",
+        "-t",
+        type=float,
+        default=DEFAULT_TIMEOUT_SEC,
+        help=f"Request timeout in seconds (default: {DEFAULT_TIMEOUT_SEC})",
+    )
+    parser.add_argument(
+        "--limit",
+        "-l",
+        type=int,
+        default=None,
+        help="Limit number of domains to crawl",
+    )
+    return parser.parse_args()
 
 
 @dataclass
@@ -189,3 +235,37 @@ async def crawl_domains(
 
     await asyncio.sleep(0.5)
     return results
+
+
+def main() -> None:
+    if sys.platform.startswith("win"):
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+    args = parse_args()
+    domains = load_domains(args.input, limit=args.limit)
+    print(
+        f"Starting crawl of {len(domains)} domains "
+        f"(concurrency={args.concurrency}, timeout={args.timeout}s)...",
+        flush=True,
+    )
+
+    started = time.perf_counter()
+    results = asyncio.run(
+        crawl_domains(domains, concurrency=args.concurrency, timeout_sec=args.timeout)
+    )
+    elapsed = time.perf_counter() - started
+
+    with args.output.open("w", encoding="utf-8") as file:
+        json.dump(results, file, ensure_ascii=False, indent=2)
+
+    http_ok = sum(1 for item in results if item["http_status"] is not None)
+    https_ok = sum(1 for item in results if item["https_tls_status"] == "Ok")
+    print(
+        f"Done in {elapsed:.2f}s! HTTP responded: {http_ok}/{len(results)}, "
+        f"HTTPS TLS Ok: {https_ok}/{len(results)}"
+    )
+    print(f"Results saved to {args.output}")
+
+
+if __name__ == "__main__":
+    main()
