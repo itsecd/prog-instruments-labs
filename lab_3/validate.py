@@ -1,26 +1,27 @@
-"""Validate variant 32 and write the checksum for the lab checker."""
+"""Validate the CSV data for variant 65."""
 
 import argparse
 import csv
-import hashlib
 import json
 import re
 from collections import Counter
 from pathlib import Path
 
+from checksum import calculate_checksum
 
+
+OCTET = r"(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])"
 PATTERNS = {
-    "telephone": r"\+7-\([0-9]{3}\)-[0-9]{3}-[0-9]{2}-[0-9]{2}",
-    "height": r"[0-9]\.[0-9]{2}",
-    "inn": r"[0-9]{12}",
-    "identifier": r"[0-9]{2}-[0-9]{2}/[0-9]{2}",
-    "occupation": r"[A-Za-zА-Яа-яЁё]+(?:[ -][A-Za-zА-Яа-яЁё]+)*",
-    "latitude": r"-?(?:(?:[0-8]?[0-9])(?:\.[0-9]+)?|90(?:\.0+)?)",
-    "blood_type": r"(?:O|A|B|AB)[+−]",
-    "issn": r"[0-9]{4}-[0-9]{4}",
-    "uuid": (r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
-             r"[0-9a-f]{4}-[0-9a-f]{12}"),
-    "date": r"[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])",
+    "email": r"[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*@[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)+",
+    "http_status_message": r"[0-9]{3} [A-Za-z]+(?: [A-Za-z]+)*",
+    "snils": r"[0-9]{11}",
+    "passport": r"[0-9]{2} [0-9]{2} [0-9]{6}",
+    "ip_v4": OCTET + r"(?:\." + OCTET + r"){3}",
+    "longitude": r"-?(?:(?:1[0-7][0-9]|[1-9]?[0-9])(?:\.[0-9]+)?|180(?:\.0+)?)",
+    "hex_color": r"#[0-9a-fA-F]{6}",
+    "isbn": r"(?:[0-9]{3}-)?[0-9]-[0-9]{5}-[0-9]{3}-[0-9]",
+    "locale_code": r"[a-z]{2}(?:-[a-z]{2})?",
+    "time": r"(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\.[0-9]{6}",
 }
 COMPILED = {name: re.compile(pattern) for name, pattern in PATTERNS.items()}
 
@@ -46,12 +47,12 @@ def validate_file(path: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv_file", type=Path, help="Path to variant 32 CSV")
+    parser.add_argument("csv_file", type=Path, help="Path to variant 65 CSV")
     parser.add_argument("--output", type=Path, default=Path("result.json"))
     args = parser.parse_args()
     rows, counts = validate_file(args.csv_file)
-    checksum = hashlib.md5(json.dumps(sorted(rows)).encode("utf-8")).hexdigest()
-    result = {"variant": "32", "checksum": checksum}
+    checksum = calculate_checksum(rows)
+    result = {"variant": "65", "checksum": checksum}
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Invalid rows: {len(rows)}")
     for name in PATTERNS:
