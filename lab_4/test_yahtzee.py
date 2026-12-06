@@ -61,15 +61,15 @@ def test_two_pair():
   
 
 def test_three_of_a_kind():
-        assert 9 == Yahtzee.three_of_a_kind(3,3,3,4,5)
-        assert 15 == Yahtzee.three_of_a_kind(5,3,5,4,5)
-        assert 0 == Yahtzee.three_of_a_kind(3,3,3,3,5)
+        assert Yahtzee(3, 3, 3, 4, 5).three_of_a_kind() == 9
+        assert Yahtzee(5, 3, 5, 4, 5).three_of_a_kind() == 15
+        assert Yahtzee(3, 3, 3, 3, 5).three_of_a_kind() == 0
   
 
-def test_four_of_a_knd():
-        assert 12 == Yahtzee.four_of_a_kind(3,3,3,3,5)
-        assert 20 == Yahtzee.four_of_a_kind(5,5,5,4,5)
-        assert 0 == Yahtzee.three_of_a_kind(3,3,3,3,3)
+def test_four_of_a_kind():
+        assert Yahtzee(3, 3, 3, 3, 5).four_of_a_kind() == 12
+        assert Yahtzee(5, 5, 5, 4, 5).four_of_a_kind() == 20
+        assert Yahtzee(3, 3, 3, 3, 3).four_of_a_kind() == 0
   
 
 def test_smallStraight():
