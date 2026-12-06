@@ -1,7 +1,12 @@
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
+
+from logging_config import setup_logging
+
+logger = logging.getLogger("order_service")
 
 
 @dataclass
@@ -42,8 +47,10 @@ class OrderProcessor:
     def __init__(self, stock: Dict[str, int]) -> None:
         self.stock = stock.copy()
         self.processed_orders: List[Dict[str, object]] = []
+        logger.info("Инициализирован OrderProcessor. Позиций на складе: %d", len(self.stock))
 
     def validate_order(self, order: Order) -> None:
+        logger.debug("Запуск валидации заказа %s для %s", order.order_id, order.customer_email)
         if not order.items:
             raise ValueError(f"Заказ {order.order_id} не содержит товаров")
         if "@" not in order.customer_email:
@@ -61,12 +68,20 @@ class OrderProcessor:
                 )
         for item in order.items:
             self.stock[item.sku] -= item.quantity
+            logger.debug("Зарезервировано %d ед. товара %s (остаток: %d)", item.quantity, item.sku, self.stock[item.sku])
+            if self.stock[item.sku] == 0:
+                logger.warning("Товар %s полностью закончился на складе после заказа %s", item.sku, order.order_id)
 
     def calculate_total(self, order: Order) -> float:
         subtotal = sum(item.total_price for item in order.items)
         discount_rate = 0.0
         if order.promo_code:
-            discount_rate = self.PROMO_DISCOUNTS.get(order.promo_code.upper(), 0.0)
+            code = order.promo_code.upper()
+            if code in self.PROMO_DISCOUNTS:
+                discount_rate = self.PROMO_DISCOUNTS[code]
+                logger.debug("Применён промокод %s (-%.0f%%) к заказу %s", code, discount_rate * 100, order.order_id)
+            else:
+                logger.warning("Неизвестный промокод '%s' в заказе %s — скидка не применена", order.promo_code, order.order_id)
         return round(subtotal * (1 - discount_rate), 2)
 
     def charge_customer(self, order: Order, amount: float) -> None:
@@ -90,17 +105,25 @@ class OrderProcessor:
                     "status": order.status,
                 }
             )
+            logger.info("Заказ %s успешно обработан. Итоговая сумма: %.2f руб.", order.order_id, total_amount)
             return True
-        except (ValueError, InventoryError, PaymentError):
+        except (ValueError, InventoryError) as exc:
             order.status = "FAILED"
+            logger.error("Ошибка обработки заказа %s: %s", order.order_id, exc)
+            return False
+        except PaymentError:
+            order.status = "FAILED"
+            logger.exception("Критическая ошибка оплаты заказа %s", order.order_id)
             return False
 
     def export_report(self, output_path: Path) -> None:
         with output_path.open("w", encoding="utf-8") as file:
             json.dump(self.processed_orders, file, indent=2, ensure_ascii=False)
+        logger.info("Отчёт по %d выполненным заказам сохранён в %s", len(self.processed_orders), output_path)
 
 
 def run_demo() -> None:
+    setup_logging()
     initial_stock = {"LAPTOP-01": 5, "MOUSE-02": 12, "KEYBOARD-03": 2}
     processor = OrderProcessor(initial_stock)
 

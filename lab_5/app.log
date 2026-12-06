@@ -1,0 +1,23 @@
+2026-12-06 16:37:22 | INFO     | order_service:__init__:50 - Инициализирован OrderProcessor. Позиций на складе: 3
+2026-12-06 16:37:22 | DEBUG    | order_service:validate_order:53 - Запуск валидации заказа ORD-1001 для alice@example.com
+2026-12-06 16:37:22 | DEBUG    | order_service:check_and_reserve_stock:71 - Зарезервировано 1 ед. товара LAPTOP-01 (остаток: 4)
+2026-12-06 16:37:22 | DEBUG    | order_service:calculate_total:82 - Применён промокод WELCOME10 (-10%) к заказу ORD-1001
+2026-12-06 16:37:22 | INFO     | order_service:process_order:108 - Заказ ORD-1001 успешно обработан. Итоговая сумма: 37800.00 руб.
+2026-12-06 16:37:22 | DEBUG    | order_service:validate_order:53 - Запуск валидации заказа ORD-1002 для bob@example.com
+2026-12-06 16:37:22 | DEBUG    | order_service:check_and_reserve_stock:71 - Зарезервировано 2 ед. товара MOUSE-02 (остаток: 10)
+2026-12-06 16:37:22 | WARNING  | order_service:calculate_total:84 - Неизвестный промокод 'UNKNOWN_CODE' в заказе ORD-1002 — скидка не применена
+2026-12-06 16:37:22 | INFO     | order_service:process_order:108 - Заказ ORD-1002 успешно обработан. Итоговая сумма: 3000.00 руб.
+2026-12-06 16:37:22 | DEBUG    | order_service:validate_order:53 - Запуск валидации заказа ORD-1003 для charlie@example.com
+2026-12-06 16:37:22 | ERROR    | order_service:process_order:112 - Ошибка обработки заказа ORD-1003: Недостаточно товара KEYBOARD-03: запрошено 5, доступно 2
+2026-12-06 16:37:22 | DEBUG    | order_service:validate_order:53 - Запуск валидации заказа ORD-1004 для invalid-email
+2026-12-06 16:37:22 | ERROR    | order_service:process_order:112 - Ошибка обработки заказа ORD-1004: Некорректный email клиента: invalid-email
+2026-12-06 16:37:22 | DEBUG    | order_service:validate_order:53 - Запуск валидации заказа ORD-1005 для vip@example.com
+2026-12-06 16:37:22 | DEBUG    | order_service:check_and_reserve_stock:71 - Зарезервировано 2 ед. товара LAPTOP-01 (остаток: 2)
+2026-12-06 16:37:22 | ERROR    | order_service:process_order:116 - Критическая ошибка оплаты заказа ORD-1005
+Traceback (most recent call last):
+  File "C:\Users\Yaroslav\prog-instruments-labs\lab_5\order_processor.py", line 98, in process_order
+    self.charge_customer(order, total_amount)
+  File "C:\Users\Yaroslav\prog-instruments-labs\lab_5\order_processor.py", line 89, in charge_customer
+    raise PaymentError(
+PaymentError: Превышен лимит разовой транзакции для заказа ORD-1005: 84000.0
+2026-12-06 16:37:22 | INFO     | order_service:export_report:122 - Отчёт по 2 выполненным заказам сохранён в orders_report.json
