@@ -1,0 +1,6 @@
+output:
+  directory: data/dev
+download:
+  max_files: 2
+logging:
+  level: DEBUG
