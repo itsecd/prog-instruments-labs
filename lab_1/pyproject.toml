@@ -36,8 +36,6 @@ include = ["."]
 exclude = [".venv", "**/__pycache__"]
 pythonVersion = "3.10"
 typeCheckingMode = "strict"
-venvPath = "."
-venv = ".venv"
 
 # -------------------------------------------------------------- pytest ---
 [tool.pytest.ini_options]
