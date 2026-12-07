@@ -74,6 +74,6 @@ def load_config(
     merged = OmegaConf.merge(*layers)
     raw_config = OmegaConf.to_container(merged, resolve=True)
     if not isinstance(raw_config, dict):
-        raise ValueError("Merged configuration must be a mapping")
+        raise TypeError("Merged configuration must be a mapping")
 
     return AppConfig(**raw_config)
