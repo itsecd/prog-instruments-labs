@@ -38,7 +38,6 @@ def test_add_players():
 
 def test_category_for_each_place(game, place, category):
     game.places[0] = place
-
     assert game._current_category == category
 
 @pytest.mark.parametrize('roll, questions_name, category', [
@@ -80,4 +79,10 @@ def test_wrong_answer_sends_player_to_penalty_box(game):
 def test_correct_answer_gives_coin_and_changes_player(game):
     assert game.was_correctly_answered() is True
     assert game.purses[0] == 1
+    assert game.current_player == 1
+
+def test_six_coins_ends_game(game):
+    game.purses[0] = 5
+    assert game.was_correctly_answered() is False
+    assert game.purses[0] == 6
     assert game.current_player == 1
