@@ -3,10 +3,17 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import math
 
-# Импортируем все функции из нашего файла с логикой
 from math_methods import (
-    f, df_analytical, left_diff, right_diff, central_diff,
-    rectangle_left, rectangle_right, rectangle_mid, trapezoidal, simpson
+    f,
+    df_analytical,
+    left_diff,
+    right_diff,
+    central_diff,
+    rectangle_left,
+    rectangle_right,
+    rectangle_mid,
+    trapezoidal,
+    simpson,
 )
 
 if __name__ == "__main__":
@@ -20,7 +27,10 @@ if __name__ == "__main__":
 
     print("\n--- ЗАДАНИЕ 1: Численное дифференцирование ---")
     print(f"x0 = {x0}, точное значение f'(x0) = {df_analytical(x0):.8f}")
-    print(f"{'h':<10} {'Левая':<15} {'Правая':<15} {'Центральная':<15} {'Ошибка центр.':<15}")
+    print(
+        f"{'h':<10} {'Левая':<15} {'Правая':<15} "
+        f"{'Центральная':<15} {'Ошибка центр.':<15}"
+    )
     print("-" * 75)
 
     errors_central = []
@@ -30,7 +40,10 @@ if __name__ == "__main__":
         dc = central_diff(f, x0, h)
         err_c = abs(dc - df_analytical(x0))
         errors_central.append(err_c)
-        print(f"{h:<10.0e} {dl:<15.8f} {dr:<15.8f} {dc:<15.8f} {err_c:<15.2e}")
+        print(
+            f"{h:<10.0e} {dl:<15.8f} {dr:<15.8f} "
+            f"{dc:<15.8f} {err_c:<15.2e}"
+        )
 
     # --- ЗАДАНИЕ 2: Исследование погрешности ---
     plt.figure(figsize=(8, 5))
@@ -44,12 +57,15 @@ if __name__ == "__main__":
 
     # --- ЗАДАНИЕ 3: Численное интегрирование ---
     a, b = 0.0, 1.0
-    exact = (math.sqrt(math.pi) / 2.0) * math.erf(1.0) 
+    exact = (math.sqrt(math.pi) / 2.0) * math.erf(1.0)
     n_values = [2, 4, 8, 16, 32, 64]
 
     print("\n--- ЗАДАНИЕ 3: Численное интегрирование ---")
     print(f"Точное значение интеграла: {exact:.8f}")
-    print(f"{'n':<6} {'Левая':<12} {'Правая':<12} {'Средняя':<12} {'Трапеция':<12} {'Симпсон':<12}")
+    print(
+        f"{'n':<6} {'Левая':<12} {'Правая':<12} {'Средняя':<12} "
+        f"{'Трапеция':<12} {'Симпсон':<12}"
+    )
     print("-" * 70)
 
     for n in n_values:
@@ -58,10 +74,14 @@ if __name__ == "__main__":
         im = rectangle_mid(f, a, b, n)
         it = trapezoidal(f, a, b, n)
         isim = simpson(f, a, b, n)
-        print(f"{n:<6} {il:<12.6f} {ir:<12.6f} {im:<12.6f} {it:<12.6f} {isim:<12.6f}")
+        print(
+            f"{n:<6} {il:<12.6f} {ir:<12.6f} {im:<12.6f} "
+            f"{it:<12.6f} {isim:<12.6f}"
+        )
 
     # --- ЗАДАНИЕ 4: Сравнение погрешностей ---
-    errors_left, errors_right, errors_mid, errors_trap, errors_simp = [], [], [], [], []
+    errors_left, errors_right, errors_mid = [], [], []
+    errors_trap, errors_simp = [], []
 
     for n in n_values:
         errors_left.append(abs(rectangle_left(f, a, b, n) - exact))
