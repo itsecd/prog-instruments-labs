@@ -1,3 +1,4 @@
+# Лабораторная работа 1
 import math
 
 import matplotlib.pyplot as plt
