@@ -2,30 +2,30 @@ import datetime
 import json
 import os
 
-TOTAL_PROCESSED_ORDERS = 0
-
 
 class OrderProcessor:
+    DISCOUNT_RATES = {
+        "book": 0.05,
+        "electronics": 0.15,
+    }
+
     def __init__(self, db_path="orders.json"):
         self.db_path = db_path
         self.admin_password = os.getenv("ADMIN_PASSWORD", "")
+        self.total_processed_orders = 0
+
+    def _calculate_total_price(self, items):
+        total = 0.0
+        for item in items:
+            discount = self.DISCOUNT_RATES.get(item.get("type"), 0.0)
+            total += item.get("price", 0.0) * (1.0 - discount)
+        return round(total, 2)
 
     def process_order(self, order_data):
-        global TOTAL_PROCESSED_ORDERS
-
         if not order_data or "id" not in order_data or not order_data.get("items"):
             return False
 
-        total_price = 0
-        for item in order_data["items"]:
-            if item["type"] == "book":
-                total_price += item["price"] * 0.95
-            elif item["type"] == "food":
-                total_price += item["price"]
-            elif item["type"] == "electronics":
-                total_price += item["price"] * 0.85
-            else:
-                total_price += item["price"]
+        total_price = self._calculate_total_price(order_data["items"])
 
         order_record = {
             "order_id": order_data["id"],
@@ -38,7 +38,7 @@ class OrderProcessor:
 
         print(f"Отправка email покупателю {order_data.get('email')} на сумму {total_price}")
 
-        TOTAL_PROCESSED_ORDERS += 1
+        self.total_processed_orders += 1
         return True
 
     def delete_all_orders(self, password):
