@@ -1,10 +1,11 @@
 import datetime
 import json
 import os
+from typing import ClassVar
 
 
 class OrderProcessor:
-    DISCOUNT_RATES = {
+    DISCOUNT_RATES: ClassVar[dict[str, float]] = {
         "book": 0.05,
         "electronics": 0.15,
     }
@@ -42,8 +43,11 @@ class OrderProcessor:
         return True
 
     def delete_all_orders(self, password):
-        if self.admin_password and password == self.admin_password:
-            if os.path.exists(self.db_path):
-                os.remove(self.db_path)
-                return True
+        if (
+            self.admin_password
+            and password == self.admin_password
+            and os.path.exists(self.db_path)
+        ):
+            os.remove(self.db_path)
+            return True
         return False
