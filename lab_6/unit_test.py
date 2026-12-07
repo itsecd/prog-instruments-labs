@@ -56,3 +56,17 @@ def test_roll_asks_question(game, roll, questions_name, category, capsys):
     assert len(questions) == 49
     assert questions[0] == f'{category} Question 1'
     assert f'{category} Question 0' in output
+
+def test_roll_wraps_around_board(game):
+    game.places[0] = 11
+    game.roll(2)
+    assert game.places[0] == 1
+    assert len(game.science_questions) == 49
+
+@pytest.mark.parametrize('roll, can_leave', [(2, False), (3, True)])
+def test_roll_in_penalty_box(game, roll, can_leave):
+    game.in_penalty_box[0] = True
+    game.roll(roll)
+    assert game.is_getting_out_of_penalty_box == can_leave
+    assert game.places[0] == (roll if can_leave else 0)
+    assert len(game.rock_questions) == (49 if can_leave else 50)
