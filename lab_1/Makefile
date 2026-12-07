@@ -1,6 +1,6 @@
 .PHONY: help install lint format format-check typecheck test fullcheck fulltest precommit clean
 
-PYTHON := python
+PYTHON ?= python3
 RUFF := ruff
 PYRIGHT := pyright
 PYTEST := pytest
