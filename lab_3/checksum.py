@@ -1,5 +1,6 @@
 import json
 import hashlib
+import os
 from typing import List
 
 """
@@ -38,7 +39,11 @@ def serialize_result(variant: int, checksum: str) -> None:
     :param variant: номер вашего варианта
     :param checksum: контрольная сумма, вычисленная через calculate_checksum()
     """
-    pass
+    lab_dir = os.path.dirname(os.path.abspath(__file__))
+    result = {"variant": str(variant), "checksum": checksum}
+    with open(os.path.join(lab_dir, "result.json"), "w", encoding="utf-8") as file:
+        json.dump(result, file, indent=2)
+        file.write("\n")
 
 
 if __name__ == "__main__":
