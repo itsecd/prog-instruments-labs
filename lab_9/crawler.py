@@ -11,51 +11,46 @@ from pathlib import Path
 from typing import Any
 
 import aiohttp
-
-DEFAULT_CONCURRENCY = 1000
-DEFAULT_TIMEOUT_SEC = 10.0
-REQUEST_HEADERS = {"Accept-Language": "ru-RU"}
+from config_loader import AppConfig, load_config
+from pydantic import ValidationError
 
 
 def parse_args() -> argparse.Namespace:
-    base_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(
         description="Async HTTP/HTTPS domain metadata crawler"
+    )
+    parser.add_argument(
+        "--env",
+        "-e",
+        choices=("dev", "prod"),
+        default="dev",
+        help="Configuration environment layer (default: dev)",
+    )
+    parser.add_argument(
+        "--validate-config",
+        action="store_true",
+        help="Validate layered YAML config and exit without crawling",
     )
     parser.add_argument(
         "--input",
         "-i",
         type=Path,
-        default=base_dir / "sample_domains.csv",
-        help="Path to CSV or CSV.GZ file with domains",
+        default=None,
+        help="Override input CSV/CSV.GZ path from config",
     )
     parser.add_argument(
         "--output",
         "-o",
         type=Path,
-        default=base_dir / "domain_status.json",
-        help="Path to output JSON file",
-    )
-    parser.add_argument(
-        "--concurrency",
-        "-c",
-        type=int,
-        default=DEFAULT_CONCURRENCY,
-        help=f"Max concurrent connections (default: {DEFAULT_CONCURRENCY})",
-    )
-    parser.add_argument(
-        "--timeout",
-        "-t",
-        type=float,
-        default=DEFAULT_TIMEOUT_SEC,
-        help=f"Request timeout in seconds (default: {DEFAULT_TIMEOUT_SEC})",
+        default=None,
+        help="Override output JSON path from config",
     )
     parser.add_argument(
         "--limit",
         "-l",
         type=int,
         default=None,
-        help="Limit number of domains to crawl",
+        help="Override domain limit from config",
     )
     return parser.parse_args()
 
@@ -83,13 +78,14 @@ def parse_content_language(header_values: list[str]) -> list[str]:
 async def fetch_endpoint(
     session: aiohttp.ClientSession,
     url: str,
+    config: AppConfig,
     is_https: bool = False,
 ) -> ProtocolResult:
     try:
         async with session.get(
             url,
-            headers=REQUEST_HEADERS,
-            allow_redirects=False,
+            headers=config.http.headers,
+            allow_redirects=config.crawler.allow_redirects,
         ) as response:
             body = await response.read()
             languages = parse_content_language(
@@ -129,9 +125,14 @@ async def fetch_endpoint(
 async def check_domain(
     session: aiohttp.ClientSession,
     domain: str,
+    config: AppConfig,
 ) -> dict[str, Any]:
-    http_res = await fetch_endpoint(session, f"http://{domain}/", is_https=False)
-    https_res = await fetch_endpoint(session, f"https://{domain}/", is_https=True)
+    http_res = await fetch_endpoint(
+        session, f"http://{domain}/", config, is_https=False
+    )
+    https_res = await fetch_endpoint(
+        session, f"https://{domain}/", config, is_https=True
+    )
 
     return {
         "domain": domain,
@@ -172,22 +173,17 @@ async def _worker(
     session: aiohttp.ClientSession,
     results: list[dict[str, Any]],
     total: int,
+    config: AppConfig,
 ) -> None:
     while True:
         domain = await queue.get()
         try:
-            result = await check_domain(session, domain)
+            result = await check_domain(session, domain, config)
             results.append(result)
             done = len(results)
-            if done % 250 == 0 or done == total:
+            if done % config.logging.progress_step == 0 or done == total:
                 print(f"Processed {done}/{total} domains...", flush=True)
-        except (
-            aiohttp.ClientError,
-            OSError,
-            TimeoutError,
-            UnicodeError,
-            ValueError,
-        ) as exc:
+        except (aiohttp.ClientError, OSError, ValueError, RuntimeError) as exc:
             print(f"Unexpected error for {domain}: {exc}", flush=True)
         finally:
             queue.task_done()
@@ -195,12 +191,12 @@ async def _worker(
 
 async def crawl_domains(
     domains: list[str],
-    concurrency: int,
-    timeout_sec: float,
+    config: AppConfig,
 ) -> list[dict[str, Any]]:
     if not domains:
         return []
 
+    concurrency = config.crawler.concurrency
     if sys.platform.startswith("win") and concurrency > 150:
         print(
             "Windows SelectorEventLoop (512 FD limit): capping concurrency to 150...",
@@ -215,19 +211,22 @@ async def crawl_domains(
     resolver = aiohttp.AsyncResolver()
     connector = aiohttp.TCPConnector(
         limit=concurrency,
-        ttl_dns_cache=300,
+        ttl_dns_cache=config.crawler.ttl_dns_cache,
         resolver=resolver,
         happy_eyeballs_delay=None,
-        force_close=True,
+        force_close=config.crawler.force_close,
     )
-    timeout = aiohttp.ClientTimeout(total=timeout_sec, connect=timeout_sec / 2)
+    timeout = aiohttp.ClientTimeout(
+        total=config.crawler.timeout_sec,
+        connect=config.crawler.connect_timeout_sec,
+    )
 
     results: list[dict[str, Any]] = []
     num_workers = min(concurrency, len(domains))
 
     async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
         workers = [
-            asyncio.create_task(_worker(queue, session, results, len(domains)))
+            asyncio.create_task(_worker(queue, session, results, len(domains), config))
             for _ in range(num_workers)
         ]
         try:
@@ -241,25 +240,53 @@ async def crawl_domains(
     return results
 
 
+def _resolve_path(path_str: str) -> Path:
+    candidate = Path(path_str)
+    if candidate.is_absolute():
+        return candidate
+    return Path(__file__).resolve().parent / candidate
+
+
 def main() -> None:
     if sys.platform.startswith("win"):
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
     args = parse_args()
-    domains = load_domains(args.input, limit=args.limit)
+
+    try:
+        config = load_config(env=args.env)
+    except ValidationError as exc:
+        print("Config validation failed:", file=sys.stderr)
+        for error in exc.errors():
+            loc = " -> ".join(str(part) for part in error["loc"])
+            print(f"  Field: {loc}\n  Error: {error['msg']}\n", file=sys.stderr)
+        sys.exit(1)
+    except (FileNotFoundError, TypeError, ValueError) as exc:
+        print(f"Config loading error: {exc}", file=sys.stderr)
+        sys.exit(1)
+
+    if args.validate_config:
+        print(f"Config for env='{config.app.environment}' is valid!")
+        print(config.model_dump_json(indent=2))
+        return
+
+    input_path = args.input or _resolve_path(config.paths.input_csv)
+    output_path = args.output or _resolve_path(config.paths.output_json)
+    limit = args.limit if args.limit is not None else config.crawler.limit
+
+    domains = load_domains(input_path, limit=limit)
     print(
-        f"Starting crawl of {len(domains)} domains "
-        f"(concurrency={args.concurrency}, timeout={args.timeout}s)...",
+        f"[{config.app.environment}] Starting crawl of {len(domains)} domains "
+        f"(concurrency={config.crawler.concurrency}, "
+        f"timeout={config.crawler.timeout_sec}s, log_level={config.logging.level})...",
         flush=True,
     )
 
     started = time.perf_counter()
-    results = asyncio.run(
-        crawl_domains(domains, concurrency=args.concurrency, timeout_sec=args.timeout)
-    )
+    results = asyncio.run(crawl_domains(domains, config))
     elapsed = time.perf_counter() - started
 
-    with args.output.open("w", encoding="utf-8") as file:
+    with output_path.open("w", encoding="utf-8") as file:
         json.dump(results, file, ensure_ascii=False, indent=2)
 
     http_ok = sum(1 for item in results if item["http_status"] is not None)
@@ -268,7 +295,7 @@ def main() -> None:
         f"Done in {elapsed:.2f}s! HTTP responded: {http_ok}/{len(results)}, "
         f"HTTPS TLS Ok: {https_ok}/{len(results)}"
     )
-    print(f"Results saved to {args.output}")
+    print(f"Results saved to {output_path}")
 
 
 if __name__ == "__main__":
