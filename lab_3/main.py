@@ -4,7 +4,7 @@ import re
 from checksum import calculate_checksum, serialize_result
 
 PATTERNS = {
-    "email": re.compile(r"^[\w.]+@(?:[\w-]+\.)+[\w-]+$"),
+    "email": re.compile(r"^\w+(?:\.\w+)*@(?:[\w-]+\.)+[\w-]+$"),
     "height": re.compile(r"^[0-2]\.\d{2}$"),
     "inn": re.compile(r"^\d{12}$"),
     "passport": re.compile(r"^\d{2} \d{2} \d{6}$"),
@@ -14,9 +14,7 @@ PATTERNS = {
     ),
     "hex_color": re.compile(r"^#[0-9a-fA-F]{6}$"),
     "issn": re.compile(r"^\d{4}-\d{4}$"),
-    "uuid": re.compile(
-        r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-    ),
+    "uuid": re.compile(r"^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"),
     "time": re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?$"),
 }
 
@@ -25,7 +23,7 @@ def find_invalid_rows(csv_path: str) -> list[int]:
     invalid_rows: list[int] = []
     error_counts: dict[str, int] = {k: 0 for k in PATTERNS}
 
-    with open(csv_path, "r", encoding="utf-16") as f:
+    with open(csv_path, encoding="utf-16") as f:
         reader = csv.reader(f, delimiter=";")
         try:
             headers = next(reader)
@@ -41,8 +39,8 @@ def find_invalid_rows(csv_path: str) -> list[int]:
                 col_name = clean_headers[col_idx]
 
                 if col_name in PATTERNS and not PATTERNS[col_name].match(val_clean):
-                        error_counts[col_name] += 1
-                        row_has_error = True
+                    error_counts[col_name] += 1
+                    row_has_error = True
 
             if row_has_error:
                 invalid_rows.append(row_idx)
