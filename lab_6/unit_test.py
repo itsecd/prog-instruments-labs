@@ -70,3 +70,14 @@ def test_roll_in_penalty_box(game, roll, can_leave):
     assert game.is_getting_out_of_penalty_box == can_leave
     assert game.places[0] == (roll if can_leave else 0)
     assert len(game.rock_questions) == (49 if can_leave else 50)
+
+def test_wrong_answer_sends_player_to_penalty_box(game):
+    assert game.wrong_answer() is True
+    assert game.in_penalty_box[0] is True
+    assert game.purses[0] == 0
+    assert game.current_player == 1
+
+def test_correct_answer_gives_coin_and_changes_player(game):
+    assert game.was_correctly_answered() is True
+    assert game.purses[0] == 1
+    assert game.current_player == 1
