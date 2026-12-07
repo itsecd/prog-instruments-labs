@@ -3,7 +3,6 @@ import re
 from collections import Counter
 from checksum import calculate_checksum, serialize_result
 
-
 PATTERNS = {
     "telephone": re.compile(r"^\+7-\(\d{3}\)-\d{3}-\d{2}-\d{2}$"),
     "height": re.compile(r"^\d\.\d{2}$"),
