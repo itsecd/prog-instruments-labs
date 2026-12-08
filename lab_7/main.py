@@ -1,7 +1,7 @@
 import csv
 import re
-from typing import Dict
-from checksum import serialize_result, calculate_checksum
+
+from checksum import calculate_checksum, serialize_result
 from memory_profiler import profile
 
 PATTERNS = {
@@ -18,8 +18,8 @@ PATTERNS = {
 }
 
 
-def is_valid_row(row: Dict[str, str]) -> bool:
-    for k in row.keys():
+def is_valid_row(row: dict[str, str]) -> bool:
+    for k in row:  # noqa: PLC0206
         if not PATTERNS[k].match(row[k]):
             return False
     return True
