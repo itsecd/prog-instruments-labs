@@ -2,7 +2,6 @@ import csv
 import re
 
 from checksum import calculate_checksum, serialize_result
-from memory_profiler import profile
 
 PATTERNS = {
     "telephone": re.compile(r"^[+]7?-[(][0-9]{3}[)]-[0-9]{3}-[0-9]{2}-[0-9]{2}$"),
@@ -18,20 +17,20 @@ PATTERNS = {
 }
 
 
-def is_valid_row(row: dict[str, str]) -> bool:
-    for k in row:  # noqa: PLC0206
-        if not PATTERNS[k].match(row[k]):
-            return False
-    return True
-
-@profile
 def main(filename: str) -> None:
     invalid_rows = []
+
     with open(filename, encoding="utf-16") as f:
-        reader = csv.DictReader(f, delimiter=";", quotechar='"')
+        reader = csv.reader(f, delimiter=";", quotechar='"')
+        header = next(reader)
+        validators = [PATTERNS[name].match for name in header]
+        # Обращение к функциям выражений напрямую по индексам
+
         for i, row in enumerate(reader):
-            if not is_valid_row(row):
-                invalid_rows.append(i)
+            for value, match in zip(row, validators):
+                if not match(value):
+                    invalid_rows.append(i)
+                    break
     print("Найдено неверных записей:", len(invalid_rows))
     print("Контрольная сумма:", checksum := calculate_checksum(invalid_rows))
     serialize_result(4, checksum)
