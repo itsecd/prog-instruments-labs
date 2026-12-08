@@ -1,0 +1,43 @@
+CPython 3.11.4 Windows-10-10.0.26300-SP0
+Input: 26.csv, 2830346 bytes, 10000 rows
+Invalid rows: 1000, checksum: bd74879b1889a27178f3e49b3a52c4dc
+Errors by field: {'telephone': 100, 'http_status_message': 100, 'snils': 100, 'identifier': 100, 'ip_v4': 100, 'longitude': 100, 'blood_type': 100, 'isbn': 100, 'locale_code': 100, 'date': 100}
+Elapsed time (ms), 15 runs: 117.049, 118.668, 114.931, 118.000, 116.880, 118.256, 116.097, 117.185, 119.831, 116.292, 115.010, 115.727, 114.744, 115.375, 113.651
+Median: 116.292 ms
+Peak traced Python allocations: 92247 bytes
+         549663 function calls in 0.299 seconds
+
+   Ordered by: cumulative time
+   List reduced from 49 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.056    0.056    0.299    0.299 main.py:37(validate_csv)
+    10000    0.006    0.000    0.139    0.000 main.py:26(_is_valid_date)
+     9900    0.004    0.000    0.129    0.000 {built-in method strptime}
+     9900    0.011    0.000    0.125    0.000 _strptime.py:565(_strptime_datetime)
+     9900    0.064    0.000    0.114    0.000 _strptime.py:309(_strptime)
+    10001    0.020    0.000    0.046    0.000 csv.py:107(__next__)
+   100000    0.036    0.000    0.036    0.000 {method 'fullmatch' of 're.Pattern' objects}
+     9900    0.004    0.000    0.031    0.000 _strptime.py:26(_getlang)
+     9900    0.005    0.000    0.028    0.000 locale.py:593(getlocale)
+    10000    0.011    0.000    0.023    0.000 {built-in method builtins.any}
+    10002    0.019    0.000    0.020    0.000 {built-in method builtins.next}
+     9900    0.004    0.000    0.015    0.000 locale.py:479(_parse_localename)
+
+
+         549663 function calls in 0.299 seconds
+
+   Ordered by: internal time
+   List reduced from 49 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     9900    0.064    0.000    0.114    0.000 _strptime.py:309(_strptime)
+        1    0.056    0.056    0.299    0.299 main.py:37(validate_csv)
+   100000    0.036    0.000    0.036    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    10001    0.020    0.000    0.046    0.000 csv.py:107(__next__)
+    10002    0.019    0.000    0.020    0.000 {built-in method builtins.next}
+   110000    0.012    0.000    0.012    0.000 main.py:52(<genexpr>)
+     9900    0.011    0.000    0.125    0.000 _strptime.py:565(_strptime_datetime)
+    10000    0.011    0.000    0.023    0.000 {built-in method builtins.any}
+     9900    0.008    0.000    0.010    0.000 locale.py:396(normalize)
+     9900    0.007    0.000    0.007    0.000 {built-in method _locale.setlocale}
