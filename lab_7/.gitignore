@@ -21,3 +21,7 @@ symmetric_key_encrypted.txt
 initial_file.txt
 encrypted_file.txt
 decrypted_file.txt
+
+
+# Generated profiling data
+profiling/data/
