@@ -1,26 +1,11 @@
 import os
-import json
+
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from exceptions import KeyGenerationError, EncryptionError, DecryptionError, FileProcessingError
+from exceptions import KeyGenerationError, EncryptionError, DecryptionError
+from file_utils import load_constants, read_bytes, write_bytes
 
-_SETTINGS_PATH = "settings.json"
-
-def _load_cast5_constants():
-    """
-    Загружает константы для CAST5 из файла settings.json.
-
-    :return: Словарь с параметрами алгоритма.
-    :raises FileProcessingError: Если файл не найден или содержит некорректный JSON.
-    """
-    try:
-        with open(_SETTINGS_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data
-    except Exception as e:
-        raise FileProcessingError(f"Не удалось загрузить {_SETTINGS_PATH}: {e}") from e
-
-_constants = _load_cast5_constants()
+_constants = load_constants()
 
 CAST5_BLOCK_SIZE = _constants["cast5_block_size"]
 CAST5_IV_SIZE = _constants["cast5_iv_size"]
@@ -39,8 +24,10 @@ def generate_cast5_key(key_size_bits: int) -> bytes:
     :raises KeyGenerationError: Если передан некорректный размер ключа или сбой генерации.
     """
     try:
-        if not (CAST5_MIN_KEY_SIZE <= key_size_bits <= CAST5_MAX_KEY_SIZE
-                and key_size_bits % CAST5_KEY_STEP == 0):
+        if not (
+            CAST5_MIN_KEY_SIZE <= key_size_bits <= CAST5_MAX_KEY_SIZE
+            and key_size_bits % CAST5_KEY_STEP == 0
+        ):
             raise ValueError("Некорректный размер ключа CAST5")
         return os.urandom(key_size_bits // 8)
     except Exception as error:
@@ -58,8 +45,7 @@ def encrypt_file_cast5(input_path: str, output_path: str, key: bytes) -> None:
     :raises EncryptionError: Если ошибка чтения/записи файла, паддинга или шифрования.
     """
     try:
-        with open(input_path, "rb") as f:
-            data = f.read()
+        data = read_bytes(input_path)
 
         padder = padding.PKCS7(CAST5_BLOCK_SIZE).padder()
         padded_data = padder.update(data) + padder.finalize()
@@ -69,9 +55,7 @@ def encrypt_file_cast5(input_path: str, output_path: str, key: bytes) -> None:
         encryptor = cipher.encryptor()
         encrypted_data = encryptor.update(padded_data) + encryptor.finalize()
 
-        with open(output_path, "wb") as f:
-            f.write(iv)
-            f.write(encrypted_data)
+        write_bytes(output_path, iv + encrypted_data)
     except Exception as error:
         raise EncryptionError(f"Ошибка шифрования файла: {error}") from error
 
@@ -86,8 +70,7 @@ def decrypt_file_cast5(input_path: str, output_path: str, key: bytes) -> None:
     :raises DecryptionError: Если ошибка чтения/записи файла, расшифрования или удаления паддинга.
     """
     try:
-        with open(input_path, "rb") as f:
-            content = f.read()
+        content = read_bytes(input_path)
 
         iv = content[:CAST5_IV_SIZE]
         encrypted_data = content[CAST5_IV_SIZE:]
@@ -99,7 +82,6 @@ def decrypt_file_cast5(input_path: str, output_path: str, key: bytes) -> None:
         unpadder = padding.PKCS7(CAST5_BLOCK_SIZE).unpadder()
         decrypted_data = unpadder.update(decrypted_padded) + unpadder.finalize()
 
-        with open(output_path, "wb") as f:
-            f.write(decrypted_data)
+        write_bytes(output_path, decrypted_data)
     except Exception as error:
         raise DecryptionError(f"Ошибка дешифрования: {error}") from error

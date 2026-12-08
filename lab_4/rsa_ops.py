@@ -1,31 +1,21 @@
-import json
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, padding as asym_padding
-from exceptions import KeyGenerationError, KeyLoadError, EncryptionError, DecryptionError, FileProcessingError
+from exceptions import (
+    KeyGenerationError,
+    KeyLoadError,
+    EncryptionError,
+    DecryptionError,
+    FileProcessingError,
+)
+from file_utils import load_constants, read_bytes, write_bytes
 
-_SETTINGS_PATH = "settings.json"
-
-def _load_rsa_constants():
-    """
-    Загружает константы для RSA из файла settings.json.
-
-    :return: Словарь с параметрами RSA (public exponent, key size).
-    :raises FileProcessingError: Если файл не найден или содержит некорректный JSON.
-    """
-    try:
-        with open(_SETTINGS_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data
-    except Exception as e:
-        raise FileProcessingError(f"Не удалось загрузить {_SETTINGS_PATH}: {e}") from e
-
-_constants = _load_rsa_constants()
+_constants = load_constants()
 
 RSA_PUBLIC_EXPONENT = _constants["rsa_public_exponent"]
 RSA_KEY_SIZE = _constants["rsa_key_size"]
 
 
-def generate_rsa_keys():
+def generate_rsa_keys() -> tuple[rsa.RSAPrivateKey, rsa.RSAPublicKey]:
     """
     Генерирует пару ключей RSA (приватный и публичный).
 
@@ -34,15 +24,14 @@ def generate_rsa_keys():
     """
     try:
         private_key = rsa.generate_private_key(
-            public_exponent=RSA_PUBLIC_EXPONENT,
-            key_size=RSA_KEY_SIZE
+            public_exponent=RSA_PUBLIC_EXPONENT, key_size=RSA_KEY_SIZE
         )
         return private_key, private_key.public_key()
     except Exception as error:
         raise KeyGenerationError(f"Ошибка генерации RSA: {error}") from error
 
 
-def save_private_key(private_key, path: str) -> None:
+def save_private_key(private_key: rsa.RSAPrivateKey, path: str) -> None:
     """
     Сохраняет приватный ключ RSA в файл в формате PEM (без шифрования паролем).
 
@@ -51,17 +40,19 @@ def save_private_key(private_key, path: str) -> None:
     :raises FileProcessingError: При ошибке записи в файл.
     """
     try:
-        with open(path, "wb") as f:
-            f.write(private_key.private_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PrivateFormat.TraditionalOpenSSL,
-                encryption_algorithm=serialization.NoEncryption()
-            ))
+        pem = private_key.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.TraditionalOpenSSL,
+            encryption_algorithm=serialization.NoEncryption(),
+        )
+        write_bytes(path, pem)
+    except FileProcessingError:
+        raise
     except Exception as error:
         raise FileProcessingError(f"Ошибка сохранения private key: {error}") from error
 
 
-def save_public_key(public_key, path: str) -> None:
+def save_public_key(public_key: rsa.RSAPublicKey, path: str) -> None:
     """
     Сохраняет публичный ключ RSA в файл в формате PEM.
 
@@ -70,16 +61,18 @@ def save_public_key(public_key, path: str) -> None:
     :raises FileProcessingError: При ошибке записи в файл.
     """
     try:
-        with open(path, "wb") as f:
-            f.write(public_key.public_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PublicFormat.SubjectPublicKeyInfo
-            ))
+        pem = public_key.public_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+        write_bytes(path, pem)
+    except FileProcessingError:
+        raise
     except Exception as error:
         raise FileProcessingError(f"Ошибка сохранения public key: {error}") from error
 
 
-def load_private_key(path: str):
+def load_private_key(path: str) -> rsa.RSAPrivateKey:
     """
     Загружает приватный ключ RSA из PEM-файла (без пароля).
 
@@ -88,13 +81,14 @@ def load_private_key(path: str):
     :raises KeyLoadError: При ошибке чтения файла или загрузки ключа.
     """
     try:
-        with open(path, "rb") as f:
-            return serialization.load_pem_private_key(f.read(), password=None)
+        return serialization.load_pem_private_key(read_bytes(path), password=None)
+    except FileProcessingError:
+        raise
     except Exception as error:
         raise KeyLoadError(f"Ошибка загрузки private key: {error}") from error
 
 
-def load_public_key(path: str):
+def load_public_key(path: str) -> rsa.RSAPublicKey:
     """
     Загружает публичный ключ RSA из PEM-файла.
 
@@ -103,13 +97,14 @@ def load_public_key(path: str):
     :raises KeyLoadError: При ошибке чтения файла или загрузки ключа.
     """
     try:
-        with open(path, "rb") as f:
-            return serialization.load_pem_public_key(f.read())
+        return serialization.load_pem_public_key(read_bytes(path))
+    except FileProcessingError:
+        raise
     except Exception as error:
         raise KeyLoadError(f"Ошибка загрузки public key: {error}") from error
 
 
-def encrypt_symmetric_key(key: bytes, public_key) -> bytes:
+def encrypt_symmetric_key(key: bytes, public_key: rsa.RSAPublicKey) -> bytes:
     """
     Шифрует симметричный ключ с помощью RSA (схема OAEP, хеш SHA-256).
 
@@ -124,14 +119,16 @@ def encrypt_symmetric_key(key: bytes, public_key) -> bytes:
             asym_padding.OAEP(
                 mgf=asym_padding.MGF1(algorithm=hashes.SHA256()),
                 algorithm=hashes.SHA256(),
-                label=None
-            )
+                label=None,
+            ),
         )
     except Exception as error:
         raise EncryptionError(f"Ошибка шифрования ключа: {error}") from error
 
 
-def decrypt_symmetric_key(encrypted_key: bytes, private_key) -> bytes:
+def decrypt_symmetric_key(
+    encrypted_key: bytes, private_key: rsa.RSAPrivateKey
+) -> bytes:
     """
     Расшифровывает симметричный ключ, зашифрованный функцией encrypt_symmetric_key.
 
@@ -146,8 +143,8 @@ def decrypt_symmetric_key(encrypted_key: bytes, private_key) -> bytes:
             asym_padding.OAEP(
                 mgf=asym_padding.MGF1(algorithm=hashes.SHA256()),
                 algorithm=hashes.SHA256(),
-                label=None
-            )
+                label=None,
+            ),
         )
     except Exception as error:
         raise DecryptionError(f"Ошибка дешифрования ключа: {error}") from error

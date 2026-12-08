@@ -1,6 +1,9 @@
 import json
 from exceptions import FileProcessingError
 
+DEFAULT_SETTINGS_PATH = "settings.json"
+
+
 def load_json(path: str) -> dict:
     """
     Загружает и парсит JSON-файл.
@@ -44,3 +47,28 @@ def write_bytes(path: str, data: bytes) -> None:
             f.write(data)
     except Exception as e:
         raise FileProcessingError(f"Ошибка записи бинарного файла {path}: {e}") from e
+
+
+def load_constants(path: str = DEFAULT_SETTINGS_PATH) -> dict:
+    """
+    Загружает словарь констант из JSON-файла.
+
+    :param path: Путь к файлу с константами. По умолчанию "settings.json".
+    :return: Словарь с константами.
+    :raises FileProcessingError: Если файл не найден или содержит некорректный JSON.
+    """
+    return load_json(path)
+
+
+def load_settings(path: str = DEFAULT_SETTINGS_PATH) -> dict:
+    """
+    Загружает настройки из JSON-файла.
+
+    :param path: Путь к файлу настроек. По умолчанию "settings.json".
+    :return: Словарь с настройками.
+    :raises FileProcessingError: Если файл не найден или содержит некорректный JSON.
+    """
+    try:
+        return load_json(path)
+    except FileProcessingError as error:
+        raise FileProcessingError(f"Ошибка загрузки настроек: {error}") from error

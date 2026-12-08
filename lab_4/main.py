@@ -1,27 +1,21 @@
 import argparse
+
 from cast5_ops import generate_cast5_key, encrypt_file_cast5, decrypt_file_cast5
 from rsa_ops import (
-    generate_rsa_keys, save_private_key, save_public_key,
-    load_private_key, encrypt_symmetric_key, decrypt_symmetric_key
+    generate_rsa_keys,
+    save_private_key,
+    save_public_key,
+    load_private_key,
+    encrypt_symmetric_key,
+    decrypt_symmetric_key,
 )
-from exceptions import FileProcessingError, CryptoSystemError
-from file_utils import load_json, read_bytes, write_bytes
-
-DEFAULT_SETTINGS_PATH = "settings.json"
-
-
-def load_settings(path: str = DEFAULT_SETTINGS_PATH) -> dict:
-    """
-    Загружает настройки из JSON-файла.
-
-    :param path: Путь к файлу настроек. По умолчанию "settings.json".
-    :return: Словарь с настройками.
-    :raises FileProcessingError: Если файл не найден или содержит некорректный JSON.
-    """
-    try:
-        return load_json(path)
-    except Exception as error:
-        raise FileProcessingError(f"Ошибка загрузки настроек: {error}") from error
+from exceptions import CryptoSystemError
+from file_utils import (
+    DEFAULT_SETTINGS_PATH,
+    load_settings,
+    read_bytes,
+    write_bytes,
+)
 
 
 def generate_keys(settings: dict) -> None:
@@ -120,10 +114,19 @@ def main() -> None:
     try:
         parser = argparse.ArgumentParser()
         group = parser.add_mutually_exclusive_group(required=True)
-        group.add_argument("-gen", "--generation", action="store_true", help="Генерация ключей")
-        group.add_argument("-enc", "--encryption", action="store_true", help="Шифрование")
-        group.add_argument("-dec", "--decryption", action="store_true", help="Дешифрование")
-        parser.add_argument("-s", "--settings", default=DEFAULT_SETTINGS_PATH, help="Путь к settings.json")
+        group.add_argument(
+            "-g", "--generation", action="store_true", help="Генерация ключей"
+        )
+        group.add_argument("-e", "--encryption", action="store_true", help="Шифрование")
+        group.add_argument(
+            "-d", "--decryption", action="store_true", help="Дешифрование"
+        )
+        parser.add_argument(
+            "-s",
+            "--settings",
+            default=DEFAULT_SETTINGS_PATH,
+            help="Путь к settings.json",
+        )
 
         args = parser.parse_args()
         settings = load_settings(args.settings)
