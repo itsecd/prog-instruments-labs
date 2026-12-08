@@ -2,6 +2,7 @@ import csv
 import re
 from typing import Dict
 from checksum import serialize_result, calculate_checksum
+from memory_profiler import profile
 
 PATTERNS = {
     "telephone": re.compile(r"^[+]7?-[(][0-9]{3}[)]-[0-9]{3}-[0-9]{2}-[0-9]{2}$"),
@@ -23,7 +24,7 @@ def is_valid_row(row: Dict[str, str]) -> bool:
             return False
     return True
 
-
+@profile
 def main(filename: str) -> None:
     invalid_rows = []
     with open(filename, encoding="utf-16") as f:

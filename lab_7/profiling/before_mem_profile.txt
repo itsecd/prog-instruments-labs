@@ -1,0 +1,16 @@
+Найдено неверных записей: 1000
+Контрольная сумма: b4cb2c78519046d7824d70c2efb169a0
+Filename: .\main.py
+
+=============================================================
+    27     23.4 MiB     23.4 MiB           1   @profile
+    28                                         def main(filename: str) -> None:
+    29     23.4 MiB      0.0 MiB           1       invalid_rows = []
+    30     23.4 MiB      0.0 MiB           2       with open(filename, encoding="utf-16") as f:
+    31     23.4 MiB      0.0 MiB           1           reader = csv.DictReader(f, delimiter=";", quotechar='"')
+    32     23.4 MiB      0.0 MiB       10001           for i, row in enumerate(reader):
+    33     23.4 MiB      0.0 MiB       10000               if not is_valid_row(row):
+    34     23.4 MiB      0.0 MiB        1000                   invalid_rows.append(i)
+    35     23.5 MiB      0.0 MiB           1       print("Найдено неверных записей:", len(invalid_rows))
+    36     23.5 MiB      0.1 MiB           1       print("Контрольная сумма:", checksum := calculate_checksum(invalid_rows))
+    37     23.5 MiB      0.0 MiB           1       serialize_result(4, checksum)
