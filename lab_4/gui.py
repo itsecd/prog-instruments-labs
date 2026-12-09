@@ -1,4 +1,5 @@
 import sys
+import hashlib
 from typing import Optional
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout,
@@ -8,9 +9,10 @@ from PyQt5.QtWidgets import (
     QHeaderView, QCheckBox, QStatusBar, QGridLayout
 )
 from PyQt5.QtCore import QThread, pyqtSignal, Qt
-from PyQt5.QtGui import QFont, QPalette, QColor
+from PyQt5.QtGui import QFont
 
 from collision_finder import ShortHashCollisionFinder
+from styles import get_stylesheet, COLORS
 
 import matplotlib
 matplotlib.use('Qt5Agg')
@@ -97,8 +99,8 @@ class CollisionGUI(QMainWindow):
         self.setWindowTitle("Поиск коллизий укороченных хешей (SHA-256)")
         self.setGeometry(100, 100, 950, 700)
         
-        # Установка стилей
-        self.setup_styles()
+        # Применение стилей из вынесенного модуля
+        self.setStyleSheet(get_stylesheet())
         
         self.worker: Optional[CollisionWorker] = None
         self.exp_worker: Optional[ExperimentsWorker] = None
@@ -106,205 +108,19 @@ class CollisionGUI(QMainWindow):
         self.setup_ui()
         self.update_theory_label()
     
-    def setup_styles(self):
-        """Настройка нежных фиолетово-зелёных тонов"""
-        
-        # Основная цветовая палитра
-        self.colors = {
-            'bg_main': '#2D2B3A',           # тёмно-филалетовый фон
-            'bg_secondary': '#3A3750',       # средний филалетовый
-            'bg_tertiary': '#48456A',        # светлый филалетовый
-            'accent_lavender': '#9B8BB5',    # нежная лаванда
-            'accent_mint': '#8BB59B',        # нежная мята
-            'accent_soft_lavender': '#B8A9C9', # мягкая лаванда
-            'accent_soft_mint': '#A9C9B8',   # мягкая мята
-            'text_light': '#E8E6F0',         # светлый текст
-            'text_muted': '#B8B5C4',         # приглушённый текст
-            'success': '#8BB59B',            # мятный для успеха
-            'error': '#C9A9B8',              # розовато-филалетовый для ошибок
-            'warning': '#D4C9A9',            # мягкий жёлтый
-            'border': '#5B5080'              # филалетовая граница
-        }
-        
-        # Общий стиль приложения
-        self.setStyleSheet(f"""
-            QMainWindow {{
-                background-color: {self.colors['bg_main']};
-            }}
-            
-            QTabWidget::pane {{
-                border: 1px solid {self.colors['border']};
-                background-color: {self.colors['bg_secondary']};
-                border-radius: 5px;
-            }}
-            
-            QTabBar::tab {{
-                background-color: {self.colors['bg_tertiary']};
-                color: {self.colors['text_light']};
-                padding: 8px 16px;
-                margin: 2px;
-                border-radius: 4px;
-                font-weight: bold;
-            }}
-            
-            QTabBar::tab:selected {{
-                background-color: {self.colors['accent_lavender']};
-                color: {self.colors['bg_main']};
-            }}
-            
-            QTabBar::tab:hover {{
-                background-color: {self.colors['accent_soft_lavender']};
-            }}
-            
-            QGroupBox {{
-                color: {self.colors['accent_soft_mint']};
-                font-weight: bold;
-                border: 1px solid {self.colors['border']};
-                border-radius: 5px;
-                margin-top: 10px;
-                padding-top: 10px;
-            }}
-            
-            QGroupBox::title {{
-                subcontrol-origin: margin;
-                left: 10px;
-                padding: 0 5px 0 5px;
-                color: {self.colors['accent_mint']};
-            }}
-            
-            QLabel {{
-                color: {self.colors['text_light']};
-            }}
-            
-            QPushButton {{
-                background-color: {self.colors['accent_lavender']};
-                color: {self.colors['bg_main']};
-                border: none;
-                padding: 8px 16px;
-                border-radius: 5px;
-                font-weight: bold;
-                font-size: 12px;
-            }}
-            
-            QPushButton:hover {{
-                background-color: {self.colors['accent_soft_lavender']};
-            }}
-            
-            QPushButton:pressed {{
-                background-color: {self.colors['accent_mint']};
-            }}
-            
-            QPushButton:disabled {{
-                background-color: {self.colors['text_muted']};
-                color: {self.colors['bg_secondary']};
-            }}
-            
-            QTextEdit, QLineEdit {{
-                background-color: {self.colors['bg_tertiary']};
-                color: {self.colors['text_light']};
-                border: 1px solid {self.colors['border']};
-                border-radius: 4px;
-                padding: 5px;
-                font-family: 'Courier New', monospace;
-            }}
-            
-            QSpinBox, QComboBox {{
-                background-color: {self.colors['bg_tertiary']};
-                color: {self.colors['text_light']};
-                border: 1px solid {self.colors['border']};
-                border-radius: 4px;
-                padding: 3px;
-            }}
-            
-            QSpinBox::up-button, QSpinBox::down-button,
-            QComboBox::drop-down {{
-                background-color: {self.colors['accent_lavender']};
-                border: none;
-                width: 20px;
-            }}
-            
-            QProgressBar {{
-                border: 1px solid {self.colors['border']};
-                border-radius: 5px;
-                text-align: center;
-                color: {self.colors['text_light']};
-                background-color: {self.colors['bg_tertiary']};
-            }}
-            
-            QProgressBar::chunk {{
-                background-color: {self.colors['accent_mint']};
-                border-radius: 4px;
-            }}
-            
-            QTableWidget {{
-                background-color: {self.colors['bg_tertiary']};
-                color: {self.colors['text_light']};
-                border: 1px solid {self.colors['border']};
-                gridline-color: {self.colors['border']};
-            }}
-            
-            QHeaderView::section {{
-                background-color: {self.colors['bg_secondary']};
-                color: {self.colors['accent_mint']};
-                padding: 5px;
-                border: 1px solid {self.colors['border']};
-                font-weight: bold;
-            }}
-            
-            QCheckBox {{
-                color: {self.colors['text_light']};
-                spacing: 5px;
-            }}
-            
-            QCheckBox::indicator {{
-                width: 16px;
-                height: 16px;
-                border-radius: 3px;
-                border: 1px solid {self.colors['border']};
-                background-color: {self.colors['bg_tertiary']};
-            }}
-            
-            QCheckBox::indicator:checked {{
-                background-color: {self.colors['accent_mint']};
-                border-color: {self.colors['accent_mint']};
-            }}
-            
-            QStatusBar {{
-                background-color: {self.colors['bg_secondary']};
-                color: {self.colors['text_muted']};
-                border-top: 1px solid {self.colors['border']};
-            }}
-            
-            QScrollBar:vertical {{
-                background-color: {self.colors['bg_secondary']};
-                width: 12px;
-                border-radius: 6px;
-            }}
-            
-            QScrollBar::handle:vertical {{
-                background-color: {self.colors['accent_lavender']};
-                border-radius: 6px;
-                min-height: 20px;
-            }}
-            
-            QScrollBar::handle:vertical:hover {{
-                background-color: {self.colors['accent_mint']};
-            }}
-        """)
-    
     def setup_ui(self):
         central = QWidget()
         self.setCentralWidget(central)
         layout = QVBoxLayout(central)
         
-        # Заголовок с градиентным эффектом
+        # Заголовок
         title_label = QLabel("🔐 Поиск коллизий укороченных хешей")
         title_label.setStyleSheet(f"""
             font-size: 20px;
             font-weight: bold;
-            color: {self.colors['accent_soft_mint']};
+            color: {COLORS['accent_soft_mint']};
             padding: 10px;
-            background-color: {self.colors['bg_secondary']};
+            background-color: {COLORS['bg_secondary']};
             border-radius: 8px;
             margin-bottom: 10px;
         """)
@@ -327,7 +143,7 @@ class CollisionGUI(QMainWindow):
         
         bits_layout = QHBoxLayout()
         bits_label = QLabel("Длина хеша (бит):")
-        bits_label.setStyleSheet(f"color: {self.colors['accent_soft_lavender']}; font-weight: bold;")
+        bits_label.setStyleSheet(f"color: {COLORS['accent_soft_lavender']}; font-weight: bold;")
         bits_layout.addWidget(bits_label)
         
         self.bits_combo = QComboBox()
@@ -335,13 +151,13 @@ class CollisionGUI(QMainWindow):
         bits_layout.addWidget(self.bits_combo)
         
         self.bits_info = QLabel("(8 бит = 1 байт = 256 значений, 12 бит = 4096, 16 бит = 65536)")
-        self.bits_info.setStyleSheet(f"color: {self.colors['text_muted']}; font-size: 10px;")
+        self.bits_info.setStyleSheet(f"color: {COLORS['text_muted']}; font-size: 10px;")
         bits_layout.addWidget(self.bits_info)
         settings_layout.addLayout(bits_layout)
         
         attempts_layout = QHBoxLayout()
         attempts_label = QLabel("Макс. попыток:")
-        attempts_label.setStyleSheet(f"color: {self.colors['accent_soft_lavender']}; font-weight: bold;")
+        attempts_label.setStyleSheet(f"color: {COLORS['accent_soft_lavender']}; font-weight: bold;")
         attempts_layout.addWidget(attempts_label)
         
         self.attempts_spin = QSpinBox()
@@ -350,7 +166,7 @@ class CollisionGUI(QMainWindow):
         attempts_layout.addWidget(self.attempts_spin)
         
         self.theory_label = QLabel("")
-        self.theory_label.setStyleSheet(f"color: {self.colors['accent_mint']}; font-weight: bold;")
+        self.theory_label.setStyleSheet(f"color: {COLORS['accent_mint']}; font-weight: bold;")
         attempts_layout.addWidget(self.theory_label)
         
         settings_layout.addLayout(attempts_layout)
@@ -385,7 +201,6 @@ class CollisionGUI(QMainWindow):
         layout.addWidget(result_group)
         
         self.tabs.addTab(tab, "🔍 Поиск коллизии")
-        
         self.bits_combo.currentTextChanged.connect(self.update_theory_label)
     
     def update_theory_label(self):
@@ -422,27 +237,27 @@ class CollisionGUI(QMainWindow):
         self.btn_cancel.setEnabled(False)
         
         if error:
-            self.result_text.append(f" Ошибка: {error}")
+            self.result_text.append(f"❌ Ошибка: {error}")
             return
         
         bits = int(self.bits_combo.currentText())
         
         if msg1 is None:
-            self.result_text.append(f" Коллизия не найдена за {attempts} попыток")
-            self.result_text.append(f" Совет: увеличьте количество попыток или уменьшите длину хеша")
+            self.result_text.append(f"⚠️ Коллизия не найдена за {attempts} попыток")
+            self.result_text.append(f"💡 Совет: увеличьте количество попыток или уменьшите длину хеша")
             return
         
         finder = ShortHashCollisionFinder(trunc_bits=bits)
         
-               # Вычисляем хеши для обоих сообщений
+        # Вычисляем хеши для обоих сообщений
         hash1_int = finder._compute_hash(msg1)
         hash2_int = finder._compute_hash(msg2)
 
         # HEX представление (логика инкапсулирована в finder)
         hash1_hex = finder.short_hash_hex(msg1)
         hash2_hex = finder.short_hash_hex(msg2)
+        
         # Полные хеши для справки
-        import hashlib
         full_hash1 = hashlib.sha256(msg1).hexdigest()
         full_hash2 = hashlib.sha256(msg2).hexdigest()
         
@@ -484,14 +299,14 @@ class CollisionGUI(QMainWindow):
         self.result_text.append("🔬 ПОЛНЫЕ ХЕШИ SHA-256 (для справки):")
         self.result_text.append(f"  • Полный хеш 1: {full_hash1}")
         self.result_text.append(f"  • Полный хеш 2: {full_hash2}")
-        self.result_text.append(f"  • Полные хеши разные? {' ДА' if full_hash1 != full_hash2 else ' НЕТ'}")
+        self.result_text.append(f"  • Полные хеши разные? {'✅ ДА' if full_hash1 != full_hash2 else '❌ НЕТ'}")
         
         if is_valid:
             self.result_text.append("")
-            self.result_text.append(" ПРОВЕРКА ПРОЙДЕНА: коллизия подтверждена!")
+            self.result_text.append("🎯 ПРОВЕРКА ПРОЙДЕНА: коллизия подтверждена!")
         else:
             self.result_text.append("")
-            self.result_text.append(" ОШИБКА: коллизия не подтверждена!")
+            self.result_text.append("⚠️ ОШИБКА: коллизия не подтверждена!")
     
     def setup_experiments_tab(self):
         tab = QWidget()
@@ -501,7 +316,7 @@ class CollisionGUI(QMainWindow):
         settings_layout = QGridLayout()
         
         bits_label = QLabel("Длины хешей:")
-        bits_label.setStyleSheet(f"color: {self.colors['accent_soft_lavender']}; font-weight: bold;")
+        bits_label.setStyleSheet(f"color: {COLORS['accent_soft_lavender']}; font-weight: bold;")
         settings_layout.addWidget(bits_label, 0, 0)
         
         bits_selection = QHBoxLayout()
@@ -517,7 +332,7 @@ class CollisionGUI(QMainWindow):
         settings_layout.addLayout(bits_selection, 0, 1)
         
         exp_label = QLabel("Кол-во экспериментов:")
-        exp_label.setStyleSheet(f"color: {self.colors['accent_soft_lavender']}; font-weight: bold;")
+        exp_label.setStyleSheet(f"color: {COLORS['accent_soft_lavender']}; font-weight: bold;")
         settings_layout.addWidget(exp_label, 1, 0)
         self.exp_count = QSpinBox()
         self.exp_count.setRange(1, 50)
@@ -525,7 +340,7 @@ class CollisionGUI(QMainWindow):
         settings_layout.addWidget(self.exp_count, 1, 1)
         
         attempts_label = QLabel("Макс. попыток:")
-        attempts_label.setStyleSheet(f"color: {self.colors['accent_soft_lavender']}; font-weight: bold;")
+        attempts_label.setStyleSheet(f"color: {COLORS['accent_soft_lavender']}; font-weight: bold;")
         settings_layout.addWidget(attempts_label, 2, 0)
         self.exp_attempts = QSpinBox()
         self.exp_attempts.setRange(1000, 200000)
@@ -551,7 +366,7 @@ class CollisionGUI(QMainWindow):
         layout.addWidget(self.exp_progress)
         
         self.exp_status = QLabel("")
-        self.exp_status.setStyleSheet(f"color: {self.colors['accent_soft_lavender']};")
+        self.exp_status.setStyleSheet(f"color: {COLORS['accent_soft_lavender']};")
         layout.addWidget(self.exp_status)
         
         self.results_table = QTableWidget()
@@ -563,12 +378,12 @@ class CollisionGUI(QMainWindow):
         # Настройка цветов для таблицы
         self.results_table.setStyleSheet(f"""
             QTableWidget::item:selected {{
-                background-color: {self.colors['accent_lavender']};
-                color: {self.colors['bg_main']};
+                background-color: {COLORS['accent_lavender']};
+                color: {COLORS['bg_main']};
             }}
         """)
         
-        self.figure = Figure(figsize=(5, 4), facecolor=self.colors['bg_secondary'])
+        self.figure = Figure(figsize=(5, 4), facecolor=COLORS['bg_secondary'])
         self.canvas = FigureCanvas(self.figure)
         layout.addWidget(self.canvas)
         
@@ -643,23 +458,23 @@ class CollisionGUI(QMainWindow):
         # График в нежных тонах
         self.figure.clear()
         ax = self.figure.add_subplot(111)
-        ax.set_facecolor(self.colors['bg_tertiary'])
-        self.figure.patch.set_facecolor(self.colors['bg_secondary'])
+        ax.set_facecolor(COLORS['bg_tertiary'])
+        self.figure.patch.set_facecolor(COLORS['bg_secondary'])
         
         x_pos = range(len(bits_data))
         bars1 = ax.bar([i - 0.2 for i in x_pos], practical, 0.4, 
-                       label='Практика', color=self.colors['accent_mint'], alpha=0.8)
+                       label='Практика', color=COLORS['accent_mint'], alpha=0.8)
         bars2 = ax.bar([i + 0.2 for i in x_pos], theoretical, 0.4,
-                       label='Теория', color=self.colors['accent_lavender'], alpha=0.8)
+                       label='Теория', color=COLORS['accent_lavender'], alpha=0.8)
         
         ax.set_xticks(x_pos)
         ax.set_xticklabels([f"{b} бит" for b in bits_data])
-        ax.set_ylabel('Количество попыток', color=self.colors['text_light'])
+        ax.set_ylabel('Количество попыток', color=COLORS['text_light'])
         ax.set_title('Сравнение практических и теоретических результатов\n(атака "дней рождения")', 
-                    color=self.colors['accent_soft_mint'])
-        ax.legend(facecolor=self.colors['bg_secondary'], labelcolor=self.colors['text_light'])
-        ax.grid(True, alpha=0.2, color=self.colors['border'])
-        ax.tick_params(colors=self.colors['text_muted'])
+                    color=COLORS['accent_soft_mint'])
+        ax.legend(facecolor=COLORS['bg_secondary'], labelcolor=COLORS['text_light'])
+        ax.grid(True, alpha=0.2, color=COLORS['border'])
+        ax.tick_params(colors=COLORS['text_muted'])
         
         # Добавление значений на столбцы
         for bar in bars1:
@@ -669,7 +484,7 @@ class CollisionGUI(QMainWindow):
                            xy=(bar.get_x() + bar.get_width() / 2, height),
                            xytext=(0, 3), textcoords="offset points",
                            ha='center', va='bottom', fontsize=9,
-                           color=self.colors['text_light'])
+                           color=COLORS['text_light'])
         
         for bar in bars2:
             height = bar.get_height()
@@ -678,7 +493,7 @@ class CollisionGUI(QMainWindow):
                            xy=(bar.get_x() + bar.get_width() / 2, height),
                            xytext=(0, 3), textcoords="offset points",
                            ha='center', va='bottom', fontsize=9,
-                           color=self.colors['text_light'])
+                           color=COLORS['text_light'])
         
         self.canvas.draw()
         self.exp_status.setText("Эксперименты завершены")
