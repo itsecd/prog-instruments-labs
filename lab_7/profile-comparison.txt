@@ -1,0 +1,2 @@
+lab7-before-warm.prof: _parse_title_and_url = 1.993 мс; вызовов urljoin из неё = 20
+lab7-after-warm.prof: _parse_title_and_url = 0.759 мс; вызовов urljoin из неё = 0
