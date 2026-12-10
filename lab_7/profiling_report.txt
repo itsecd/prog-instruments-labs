@@ -1,0 +1,61 @@
+======================================================================
+BEFORE  2026-12-02 17:45  Python 3.13.7, numpy 2.2.6
+интеграл 1/(1+x^2) на [0.0, 2.0], n = 1000000, повторов на метод: 3
+----------------------------------------------------------------------
+метод              время, мс     |ошибка| к arctg(2)
+simpson               424.17                1.15e-14
+trapezoidal            12.38                5.33e-14
+rectangle_mid          12.18                2.64e-14
+всего (3 повтора x 3 метода): 12.737 c
+пик RAM (tracemalloc): 22.89 MB
+# timings-json: {"time": {"simpson": 0.4241681999992579, "trapezoidal": 0.012381899985484779, "rectangle_mid": 0.012182666648489734}, "total": 12.736859500058927, "peak_mb": 22.88885498046875}
+
+cProfile, top-8 по tottime:
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        3    1.290    0.430    2.128    0.709 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\lab6_vm.py:49(simpson)
+  3000015    0.878    0.000    0.878    0.000 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\lab6_vm.py:5(f)
+        9    0.018    0.002    0.018    0.002 {built-in method numpy.arange}
+        9    0.012    0.001    0.029    0.003 C:\Users\1\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\function_base.py:25(linspace)
+        6    0.007    0.001    0.007    0.001 {method 'reduce' of 'numpy.ufunc' objects}
+        3    0.002    0.001    0.043    0.014 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\profile_lab.py:30(<lambda>)
+        3    0.002    0.001    2.131    0.710 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\profile_lab.py:28(<lambda>)
+        3    0.002    0.001    0.040    0.013 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\lab6_vm.py:37(rectangle_mid)
+
+
+
+======================================================================
+AFTER  2026-12-02 18:00  Python 3.13.7, numpy 2.2.6
+интеграл 1/(1+x^2) на [0.0, 2.0], n = 1000000, повторов на метод: 3
+----------------------------------------------------------------------
+метод              время, мс     |ошибка| к arctg(2)
+simpson                 8.97                0.00e+00
+trapezoidal            10.16                5.33e-14
+rectangle_mid           9.72                2.64e-14
+всего (3 повтора x 3 метода): 0.082 c
+пик RAM (tracemalloc): 15.26 MB
+# timings-json: {"time": {"simpson": 0.008969733336319527, "trapezoidal": 0.010164066683501005, "rectangle_mid": 0.009721666652088365}, "total": 0.08197220007423311, "peak_mb": 15.260116577148438}
+
+cProfile, top-8 по tottime:
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       15    0.034    0.002    0.034    0.002 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\lab6_vm.py:5(f)
+        9    0.015    0.002    0.015    0.002 {built-in method numpy.arange}
+        9    0.014    0.002    0.030    0.003 C:\Users\1\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\function_base.py:25(linspace)
+       12    0.008    0.001    0.008    0.001 {method 'reduce' of 'numpy.ufunc' objects}
+        3    0.003    0.001    0.027    0.009 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\profile_lab.py:28(<lambda>)
+        3    0.002    0.001    0.025    0.008 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\lab6_vm.py:49(trapezoidal)
+        3    0.002    0.001    0.027    0.009 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\lab6_vm.py:43(rectangle_mid)
+        3    0.002    0.001    0.029    0.010 C:\Users\1\Documents\GitHub\prog-instruments-labs\lab_7\profile_lab.py:30(<lambda>)
+
+
+
+----------------------------------------------------------------------
+ИТОГ: до -> после
+метод               до, мс   после, мс   ускорение
+simpson             424.17        8.97       x47.3
+trapezoidal          12.38       10.16        x1.2
+rectangle_mid        12.18        9.72        x1.3
+суммарно: 12.737 c -> 0.082 c (x155.4)
+пик RAM: 22.89 MB -> 15.26 MB (-33%)
+
