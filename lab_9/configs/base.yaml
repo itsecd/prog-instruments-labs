@@ -1,0 +1,13 @@
+task1:
+  key_txt: "key.txt"
+  key_json: "key.json"
+  input_file: "original.txt"
+  output_file: "encrypted.txt"
+
+task2:
+  key_file: "key.json"
+  input_file: "original.txt"
+  output_file: "decrypted.txt"
+
+log_level: "INFO"
+debug: false
