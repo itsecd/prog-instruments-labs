@@ -1,0 +1,24 @@
+Elapsed time: 61.4176 s
+Peak RAM (tracemalloc): 1170.29 KB (current: 152.39 KB)
+Workload summary: duplicates=1500, search_hits=2650, artists=10
+
+         51501316 function calls (51501285 primitive calls) in 61.416 seconds
+
+   Ordered by: internal time
+   List reduced from 79 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  8185500   20.459    0.000   20.459    0.000 {method 'sub' of 're.Pattern' objects}
+  8185500   10.179    0.000   42.569    0.000 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py:178(sub)
+  2728500    9.182    0.000   54.193    0.000 C:\work\prog-instruments-labs\lab_7\library_engine.py:26(normalized_title)
+  8185500    6.103    0.000   11.931    0.000 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py:272(_compile)
+  8185618    3.328    0.000    3.328    0.000 {built-in method builtins.isinstance}
+  5260120    3.141    0.000    3.141    0.000 {method 'lower' of 'str' objects}
+        1    2.270    2.270   46.716   46.716 C:\work\prog-instruments-labs\lab_7\library_engine.py:37(find_duplicates)
+  2728500    2.111    0.000    2.498    0.000 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py:193(__get__)
+        1    1.846    1.846   14.451   14.451 C:\work\prog-instruments-labs\lab_7\library_engine.py:49(search_many)
+  2024240    1.306    0.000    1.905    0.000 C:\work\prog-instruments-labs\lab_7\library_engine.py:59(<genexpr>)
+   442560    0.519    0.000    2.396    0.000 {built-in method builtins.any}
+  2728500    0.387    0.000    0.387    0.000 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py:1257(value)
+
+
