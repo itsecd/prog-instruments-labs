@@ -5,6 +5,8 @@ from encryption import encrypt
 from generation import generate
 from decryption import decrypt
 
+DEFAULT_CONFIG_PATH = "settings.json"
+
 
 def parse_arguments() -> argparse.Namespace:
     """
@@ -25,6 +27,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--sym_key", help="Путь к симметричному ключу")
     parser.add_argument("--public_key", help="Путь к открытому RSA ключу")
     parser.add_argument("--private_key", help="Путь к закрытому RSA ключу")
+    parser.add_argument("--config", default=DEFAULT_CONFIG_PATH, help="Путь к файлу конфигурации")
 
     return parser.parse_args()
 
@@ -32,7 +35,7 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> None:
     args = parse_arguments()
     
-    settings = load_config("settings.json")
+    settings = load_config(args.config)
     
     path_file = args.input or settings.get("initial_file")
     path_sym_key = args.sym_key or settings.get("symmetric_key")
