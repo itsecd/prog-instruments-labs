@@ -150,15 +150,7 @@ def decrypt_file_seed(input_filepath : str, output_filepath : str, seed_key : by
 
             unpadder = padding.ANSIX923(algorithms.SEED.block_size).unpadder()
 
-            ciphertext = b""
-
-            while True:
-                chunk = infile.read(4096)
-
-                if not chunk:
-                    break
-
-                ciphertext += chunk
+            ciphertext = infile.read()
 
             decrypted_data = (
                     decryptor.update(ciphertext) + decryptor.finalize()
