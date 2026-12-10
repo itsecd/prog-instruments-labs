@@ -34,28 +34,27 @@ def main() -> None:
     
     settings = load_config("settings.json")
     
-    path_file = args.input or settings["initial_file"]
-    path_sym_key =  args.sym_key or settings["symmetric_key"]
-    path_public_key = args.public_key or settings["public_key"] 
-    path_private_key = args.private_key or settings["private_key"] 
+    path_file = args.input or settings.get("initial_file")
+    path_sym_key = args.sym_key or settings.get("symmetric_key")
+    path_public_key = args.public_key or settings.get("public_key")
+    path_private_key = args.private_key or settings.get("private_key")
     
-    match args:
-        case _ if args.generation:
-            generate(path_sym_key, path_public_key, path_private_key)
-        case _ if args.encryption:
-            encrypt(
-                path_file, 
-                path_public_key, 
-                path_sym_key, 
-                args.output or settings["encrypted_file"]
-            )
-        case _:
-            decrypt(
-                args.input or settings["encrypted_file"],
-                path_private_key,
-                path_sym_key,
-                args.output or settings["decrypted_file"]
-            )
+    if args.generation:
+        generate(path_sym_key, path_public_key, path_private_key)
+    elif args.encryption:
+        encrypt(
+            path_file, 
+            path_public_key, 
+            path_sym_key, 
+            args.output or settings.get("encrypted_file")
+        )
+    elif args.decryption:
+        decrypt(
+            args.input or settings.get("encrypted_file"),
+            path_private_key,
+            path_sym_key,
+            args.output or settings.get("decrypted_file")
+        )
 
 
 if __name__ == "__main__":
