@@ -1,0 +1,4 @@
+aiohttp>=3.9,<4
+aiofiles>=23.2,<26
+
+omegaconf>=2.3,<3
