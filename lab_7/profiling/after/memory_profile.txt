@@ -1,0 +1,82 @@
+Filename: C:\Users\Адель\Documents\Учёба\TIMP\Lab_7\prog-instruments-labs\lab_7\symmetric_encryption.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   119     29.6 MiB     29.6 MiB           1   def decrypt_file_seed(input_filepath : str, output_filepath : str, seed_key : bytes)->bool:
+   120                                             """
+   121                                             Расшифровывает файл, зашифрованный SEED в режиме CBC(Cipher Block Chaining) с паддингом ANSIX923
+   122                                             :param input_filepath: Путь к зашифрованному файлу, который нужно расшифровать
+   123                                             :param output_filepath: Путь к выходному файлу, куда будет записан расшифрованный текст
+   124                                             :param seed_key: Симметричный ключ SEED, используемый для расшифрования
+   125                                             :return: Успешно ли прошло расшифровывание: да или нет
+   126                                             """
+   127     29.6 MiB      0.0 MiB           1       logger.debug("SEED file decryption started")
+   128     29.6 MiB      0.0 MiB           1       start_time = perf_counter()
+   129                                         
+   130     29.6 MiB      0.0 MiB           1       try:
+   131     29.6 MiB      0.0 MiB           1           settings, error = load_settings("settings.json")
+   132                                         
+   133     29.6 MiB      0.0 MiB           1           if error is not None or settings is None:
+   134                                                     raise ValueError("Invalid application settings")
+   135                                         
+   136     29.6 MiB      0.0 MiB           1           block_size = int(settings["seed_block_size"])
+   137                                         
+   138     54.4 MiB      0.0 MiB           2           with open(input_filepath, "rb") as infile:
+   139     29.6 MiB      0.0 MiB           1               iv = infile.read(block_size)
+   140                                         
+   141     29.6 MiB      0.0 MiB           1               if len(iv) != block_size:
+   142                                                         logger.error(
+   143                                                             "SEED file decryption failed: "
+   144                                                             "invalid initialization vector length"
+   145                                                         )
+   146                                                         return False
+   147                                         
+   148     29.6 MiB      0.0 MiB           1               cipher = Cipher(algorithms.SEED(seed_key), modes.CBC(iv))
+   149     30.4 MiB      0.7 MiB           1               decryptor = cipher.decryptor()
+   150                                         
+   151     30.4 MiB      0.0 MiB           1               unpadder = padding.ANSIX923(algorithms.SEED.block_size).unpadder()
+   152                                         
+   153     38.4 MiB      8.0 MiB           1               ciphertext = infile.read()
+   154                                         
+   155     46.4 MiB      0.0 MiB           1               decrypted_data = (
+   156     46.4 MiB      8.0 MiB           1                       decryptor.update(ciphertext) + decryptor.finalize()
+   157                                                     )
+   158                                         
+   159     54.4 MiB      0.0 MiB           1               unpadded_data = (
+   160     54.4 MiB      8.0 MiB           1                       unpadder.update(decrypted_data) + unpadder.finalize()
+   161                                                     )
+   162                                         
+   163     54.4 MiB      0.0 MiB           2           with open(output_filepath, "wb") as outfile:
+   164     54.4 MiB      0.0 MiB           1               outfile.write(unpadded_data)
+   165                                         
+   166     54.4 MiB      0.0 MiB           1           duration_ms = (perf_counter() - start_time) * 1000
+   167                                         
+   168     54.4 MiB      0.0 MiB           2           logger.info(
+   169     54.4 MiB      0.0 MiB           1               "SEED file decrypted: output_bytes=%d duration_ms=%.2f",
+   170     54.4 MiB      0.0 MiB           1               len(unpadded_data),
+   171     54.4 MiB      0.0 MiB           1               duration_ms,
+   172                                                 )
+   173                                         
+   174     54.4 MiB      0.0 MiB           1           return True
+   175                                         
+   176                                             except FileNotFoundError:
+   177                                                 logger.error(
+   178                                                     "SEED file decryption failed: file or directory not found"
+   179                                                 )
+   180                                                 return False
+   181                                         
+   182                                             except ValueError:
+   183                                                 logger.error(
+   184                                                     "SEED file decryption failed: "
+   185                                                     "invalid parameters or encrypted data"
+   186                                                 )
+   187                                                 return False
+   188                                         
+   189                                             except Exception as error:
+   190                                                 logger.error(
+   191                                                     "SEED file decryption failed: error_type=%s",
+   192                                                     type(error).__name__,
+   193                                                 )
+   194                                                 return False
+
+

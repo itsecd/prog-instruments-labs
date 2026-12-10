@@ -1,0 +1,11 @@
+Python: 3.13.6
+cryptography: 50.0.2
+Platform: Windows-10-10.0.19045-SP0
+Input: 8388608 bytes
+Run 1: 0.142597 s
+Run 2: 0.142976 s
+Run 3: 0.144467 s
+Run 4: 0.145737 s
+Run 5: 0.118678 s
+Median: 0.142976 s
+Verification: OK
