@@ -15,6 +15,7 @@ def test_read_file_success(tmp_path):
 def test_read_file_not_found(tmp_path):
     """Отсутствующий файл — FileNotFoundError с понятным сообщением."""
     missing = tmp_path / "nope.bin"
+    
     with pytest.raises(FileNotFoundError, match="Файл не найден"):
         file_io.read_file(str(missing))
 
