@@ -16,9 +16,9 @@ def parse_arguments() -> argparse.Namespace:
 
     group = parser.add_mutually_exclusive_group(required=True)
 
-    group.add_argument("-gen", "--generation", action="store_true", help="Режим генерации ключей")
-    group.add_argument("-enc", "--encryption", action="store_true", help="Режим шифрования данных")
-    group.add_argument("-dec", "--decryption", action="store_true", help="Режим дешифрования данных")
+    group.add_argument("-g", "--generation", action="store_true", help="Режим генерации ключей")
+    group.add_argument("-e", "--encryption", action="store_true", help="Режим шифрования данных")
+    group.add_argument("-d", "--decryption", action="store_true", help="Режим дешифрования данных")
 
     parser.add_argument("--input", help="Путь к исходному файлу")
     parser.add_argument("--output", help="Путь к выходному файлу")
