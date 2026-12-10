@@ -1,0 +1,11 @@
+app:
+  name: "Lab 9 Config Demo"
+  environment: "base"
+  debug: false
+
+logging:
+  level: "INFO"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
