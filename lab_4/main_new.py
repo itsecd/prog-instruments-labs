@@ -45,7 +45,7 @@ def main() -> None:
         case _ if args.encryption:
             encrypt(
                 path_file, 
-                path_private_key, 
+                path_public_key, 
                 path_sym_key, 
                 args.output or settings["encrypted_file"]
             )
