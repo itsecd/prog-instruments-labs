@@ -1,0 +1,38 @@
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:__init__:55 | Инициализирован StorageClient (endpoint=https://example.supabase.co, dry_run=True, token=***REDACTED*** secret-demo-token-12345)
+2026-11-30 00:32:27 | INFO     | songxter.sync:__init__:106 | Рабочая директория сервиса готова: C:\Work\prog-instruments-labs\lab_5\tmp_audio
+2026-11-30 00:32:27 | INFO     | songxter.sync:process_task:160 | Начало обработки заявки от user_id=101 (сообщение='https://youtu.be/dQw4w9WgXcQ FREERIO 2')
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:parse_request:134 | Метаданные распознаны: media_id=dQw4w9WgXcQ, artist='OG Buda', title='Дофамин', album='FREERIO 2'
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:prepare_audio_bundle:147 | Сформирован временный аудиофайл: C:\work\prog-instruments-labs\lab_5\tmp_audio\dQw4w9WgXcQ.mp3
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:push_track_record:65 | Подготовлен JSON-пакет для трека media_id=dQw4w9WgXcQ (206 байт)
+2026-11-30 00:32:27 | INFO     | songxter.sync:push_track_record:72 | Режим dry-run: запись трека 'OG Buda - Дофамин' (id=dQw4w9WgXcQ) подтверждена локально
+2026-11-30 00:32:27 | INFO     | songxter.sync:process_task:179 | Заявка user_id=101 успешно завершена: 'OG Buda - Дофамин'
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:process_task:202 | Временный файл удалён: C:\work\prog-instruments-labs\lab_5\tmp_audio\dQw4w9WgXcQ.mp3
+2026-11-30 00:32:27 | INFO     | songxter.sync:process_task:160 | Начало обработки заявки от user_id=102 (сообщение='invalid-link')
+2026-11-30 00:32:27 | ERROR    | songxter.sync:process_task:187 | Ошибка валидации заявки от user_id=102: Неподдерживаемый формат ссылки: invalid-link
+2026-11-30 00:32:27 | INFO     | songxter.sync:process_task:160 | Начало обработки заявки от user_id=103 (сообщение='https://soundcloud.com/saluki/ognej')
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:parse_request:134 | Метаданные распознаны: media_id=saluki_ognej, artist='SALUKI', title='ОГНЕЙ', album='Без альбома'
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:prepare_audio_bundle:147 | Сформирован временный аудиофайл: C:\work\prog-instruments-labs\lab_5\tmp_audio\saluki_ognej.mp3
+2026-11-30 00:32:27 | WARNING  | songxter.sync:prepare_audio_bundle:150 | Обложка для media_id=saluki_ognej использует незащищённый протокол: http://insecure.example.com/2.jpg
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:push_track_record:65 | Подготовлен JSON-пакет для трека media_id=saluki_ognej (215 байт)
+2026-11-30 00:32:27 | INFO     | songxter.sync:push_track_record:72 | Режим dry-run: запись трека 'SALUKI - ОГНЕЙ' (id=saluki_ognej) подтверждена локально
+2026-11-30 00:32:27 | INFO     | songxter.sync:process_task:179 | Заявка user_id=103 успешно завершена: 'SALUKI - ОГНЕЙ'
+2026-11-30 00:32:27 | DEBUG    | songxter.sync:process_task:202 | Временный файл удалён: C:\work\prog-instruments-labs\lab_5\tmp_audio\saluki_ognej.mp3
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:__init__:55 | Инициализирован StorageClient (endpoint=https://example.supabase.co, dry_run=True, token=Bearer ***REDACTED***)
+2026-11-30 00:33:50 | INFO     | songxter.sync:__init__:106 | Рабочая директория сервиса готова: C:\Work\prog-instruments-labs\lab_5\tmp_audio
+2026-11-30 00:33:50 | INFO     | songxter.sync:process_task:160 | Начало обработки заявки от user_id=101 (сообщение='https://youtu.be/dQw4w9WgXcQ FREERIO 2')
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:parse_request:134 | Метаданные распознаны: media_id=dQw4w9WgXcQ, artist='OG Buda', title='Дофамин', album='FREERIO 2'
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:prepare_audio_bundle:147 | Сформирован временный аудиофайл: C:\work\prog-instruments-labs\lab_5\tmp_audio\dQw4w9WgXcQ.mp3
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:push_track_record:65 | Подготовлен JSON-пакет для трека media_id=dQw4w9WgXcQ (206 байт)
+2026-11-30 00:33:50 | INFO     | songxter.sync:push_track_record:72 | Режим dry-run: запись трека 'OG Buda - Дофамин' (id=dQw4w9WgXcQ) подтверждена локально
+2026-11-30 00:33:50 | INFO     | songxter.sync:process_task:179 | Заявка user_id=101 успешно завершена: 'OG Buda - Дофамин'
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:process_task:202 | Временный файл удалён: C:\work\prog-instruments-labs\lab_5\tmp_audio\dQw4w9WgXcQ.mp3
+2026-11-30 00:33:50 | INFO     | songxter.sync:process_task:160 | Начало обработки заявки от user_id=102 (сообщение='invalid-link')
+2026-11-30 00:33:50 | ERROR    | songxter.sync:process_task:187 | Ошибка валидации заявки от user_id=102: Неподдерживаемый формат ссылки: invalid-link
+2026-11-30 00:33:50 | INFO     | songxter.sync:process_task:160 | Начало обработки заявки от user_id=103 (сообщение='https://soundcloud.com/saluki/ognej')
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:parse_request:134 | Метаданные распознаны: media_id=saluki_ognej, artist='SALUKI', title='ОГНЕЙ', album='Без альбома'
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:prepare_audio_bundle:147 | Сформирован временный аудиофайл: C:\work\prog-instruments-labs\lab_5\tmp_audio\saluki_ognej.mp3
+2026-11-30 00:33:50 | WARNING  | songxter.sync:prepare_audio_bundle:150 | Обложка для media_id=saluki_ognej использует незащищённый протокол: http://insecure.example.com/2.jpg
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:push_track_record:65 | Подготовлен JSON-пакет для трека media_id=saluki_ognej (215 байт)
+2026-11-30 00:33:50 | INFO     | songxter.sync:push_track_record:72 | Режим dry-run: запись трека 'SALUKI - ОГНЕЙ' (id=saluki_ognej) подтверждена локально
+2026-11-30 00:33:50 | INFO     | songxter.sync:process_task:179 | Заявка user_id=103 успешно завершена: 'SALUKI - ОГНЕЙ'
+2026-11-30 00:33:50 | DEBUG    | songxter.sync:process_task:202 | Временный файл удалён: C:\work\prog-instruments-labs\lab_5\tmp_audio\saluki_ognej.mp3
