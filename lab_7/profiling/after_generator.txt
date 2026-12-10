@@ -1,0 +1,25 @@
+Generator for N=2000: wall time 1.63 s, peak resident memory of the process 81 MB
+
+cProfile, sorted by cumulative time
+         20434 function calls (20275 primitive calls) in 1.634 seconds
+
+   Ordered by: cumulative time
+   List reduced from 275 to 14 due to restriction <14>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.634    1.634 generate_matrix.py:28(main)
+        1    0.064    0.064    1.634    1.634 generate_matrix.py:15(generate_matrices)
+        2    0.000    0.000    1.504    0.752 matrix_io.py:17(write_matrix)
+        2    1.395    0.697    1.456    0.728 _npyio_impl.py:1398(savetxt)
+     4000    0.003    0.000    0.061    0.000 _npyio_impl.py:1532(write_normal)
+     4002    0.054    0.000    0.054    0.000 {method 'write' of '_io.TextIOWrapper' objects}
+        2    0.053    0.026    0.053    0.026 {method 'astype' of 'numpy.ndarray' objects}
+       14    0.041    0.003    0.041    0.003 {method '__exit__' of '_io._IOBase' objects}
+        1    0.000    0.000    0.013    0.013 __init__.py:700(__getattr__)
+     18/1    0.000    0.000    0.013    0.013 <frozen importlib._bootstrap>:1358(_find_and_load)
+     18/1    0.000    0.000    0.013    0.013 <frozen importlib._bootstrap>:1306(_find_and_load_unlocked)
+     18/1    0.000    0.000    0.013    0.013 <frozen importlib._bootstrap>:911(_load_unlocked)
+      6/1    0.000    0.000    0.013    0.013 <frozen importlib._bootstrap_external>:1021(exec_module)
+     57/2    0.000    0.000    0.012    0.006 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+
+
