@@ -106,13 +106,17 @@ def download_horse_images(
 
 
 def create_annotation_csv(image_paths: list[str], annotation_file: str, directory: str) -> None:
-    """Optimized CSV generation using writerows and generator expression"""
+    """Optimized CSV generation: pre-calculating absolute path and using writerows"""
+    # Вычисляем абсолютный путь к папке ОДИН РАЗ (вместо 1 000 000 раз)
+    abs_dir = os.path.abspath(directory)
+
     with open(annotation_file, "w", newline="", encoding="utf-8") as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(["Absolute Path", "Relative Path"])
 
+        # Используем готовый abs_dir вместо вызова os.path.abspath внутри генератора
         rows = (
-            (os.path.abspath(os.path.join(directory, path)), os.path.join(directory, path))
+            (os.path.join(abs_dir, path), os.path.join(directory, path))
             for path in image_paths
         )
         writer.writerows(rows)
