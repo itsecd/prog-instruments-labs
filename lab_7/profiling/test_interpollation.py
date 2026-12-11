@@ -5,7 +5,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from interpolation import lagrange, least_squares, approx_poly, f_var2
+from interpollation import lagrange, least_squares, approx_poly, f_var2
 
 
 def lagrange_reference(x, x_nodes, y_nodes):
