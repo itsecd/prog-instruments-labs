@@ -6,16 +6,19 @@ VALID_SALT = 'a' * 32
 VALID_HASH = 'b' * 64
 
 
-@pytest.mark.parametrize('valid_login',
-    ['abc', 'pushka_boom', 'a' * 20, 'SUPERuser', 'nokia2007', ])
-def test_check_valid_login(valid_login):
-    assert check_login(valid_login) is True
-
-
-@pytest.mark.parametrize('invalid_login',
-    ['', 'gretl**', 'a' * 21, 'gg', 'что почему', ])
-def test_check_invalid_login(invalid_login):
-    assert check_login(invalid_login) is False
+@pytest.mark.parametrize('login, expected',
+    [('abc', True),
+     ('pushka_boom', True),
+     ('a' * 20, True),
+     ('SUPERuser', True),
+     ('nokia2007', True),
+     ('', False),
+     ('gretl**', False),
+     ('a' * 21, False),
+     ('gg', False),
+     ('что почему', False), ])
+def test_check_login(login, expected):
+    assert check_login(login) is expected
 
 
 @pytest.mark.parametrize('user_info',

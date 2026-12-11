@@ -2,9 +2,12 @@ import pytest
 import json
 from file_utils import read_json_file, write_json_file, safe_load_database
 
+@pytest.fixture(scope = 'function')
+def file_path(tmpdir):
+    path = tmpdir.mkdir('test_database').join('users_info.json')
+    return path
 
-def test_read(tmpdir):
-    file_path = tmpdir.mkdir('test_database').join('users_info.json')
+def test_read(file_path):
     expected_info = {'info': 'Hi! Hello!'}
     file_path.write( json.dumps(expected_info) )
     
@@ -12,8 +15,7 @@ def test_read(tmpdir):
     assert info == expected_info
 
 
-def test_write(tmpdir):
-    file_path = tmpdir.mkdir('test_database').join('users_info.json')
+def test_write(file_path):
     expected_info = {'info': 'Hi! Hello!'}
     write_json_file( str(file_path), expected_info )
 
@@ -21,8 +23,7 @@ def test_write(tmpdir):
     assert info == expected_info
 
 
-def test_safe_load_database_success(tmpdir):
-    file_path = tmpdir.mkdir('test_database').join('users_info.json')
+def test_safe_load_database_success(file_path):
     expected_info = {'info': 'Hi! Hello!'}
     file_path.write( json.dumps(expected_info) )
     
@@ -37,8 +38,7 @@ def test_safe_load_database_not_found(tmpdir):
     assert info is None
 
 
-def test_safe_load_database_damaged(tmpdir):
-    file_path = tmpdir.mkdir('test_database').join('users_info.json')
+def test_safe_load_database_damaged(file_path):
     file_path.write('Hi! Hello!')
     
     info = safe_load_database( str(file_path) )
