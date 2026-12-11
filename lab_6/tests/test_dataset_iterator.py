@@ -32,7 +32,7 @@ def test_load_from_folder_filters_supported_formats(tmp_path, filenames, expecte
 
 
 def test_load_from_annotation_supports_absolute_and_relative_paths(tmp_path):
-    """Тест загрузки путей из CSV-аннотации (абсолютных и относительных)."""
+    """Тест загрузки путей из CSV-аннотации."""
     images_dir = tmp_path / "imgs"
     images_dir.mkdir()
     img1 = images_dir / "img1.png"
