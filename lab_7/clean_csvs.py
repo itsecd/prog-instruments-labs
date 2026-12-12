@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -58,25 +59,17 @@ def clean_cell(cell: str, patterns: Optional[List[str]] = None) -> str:
         'John Doe'
     """
     if patterns is None:
-        patterns = [r"N'"]
+        cell = cell.replace("N'", "")
+    else:
+        for pattern in patterns:
+            cell = re.sub(pattern, "", cell)
 
-    # Remove specified patterns (e.g., OutSystems-specific N' prefix)
-    for pattern in patterns:
-        cell = re.sub(pattern, "", cell)
+    cell = cell.replace("'", "").rstrip(";")
 
-    # Remove stray single quotes
-    cell = cell.replace("'", "")
+    if len(cell) >= 2 and cell[0] == '"' and cell[-1] == '"':
+        cell = cell[1:-1]
 
-    # Remove trailing semicolons
-    cell = cell.rstrip(";")
-
-    # Remove unnecessary surrounding double quotes
-    cell = re.sub(r'^"(.*)"$', r"\1", cell)
-
-    # Trim leading/trailing whitespace
-    cell = cell.strip()
-
-    return cell
+    return cell.strip()
 
 
 def clean_csv(
@@ -105,63 +98,61 @@ def clean_csv(
         csv.Error: If there's an issue parsing the CSV.
     """
     rows_processed = 0
+    batch: List[List[str]] = []
+    batch_size = 1000
 
-    with open(file_path, "r", encoding=encoding) as infile:
+    with (
+        open(file_path, "r", encoding=encoding) as infile,
+        open(output_path, "w", encoding=encoding, newline="") as outfile,
+    ):
         reader = csv.reader(infile, delimiter=input_delimiter)
+        writer = csv.writer(outfile, delimiter=output_delimiter)
 
-        # Read header and determine column count
-        # Strip trailing empty columns caused by trailing delimiters
         header = next(reader)
         while header and header[-1] == "":
             header.pop()
         column_count = len(header)
-        rows: List[List[str]] = []
+        writer.writerow(header)
+
         current_row: List[str] = []
         multiline_cell: Optional[str] = None
-        temp_row: List[str] = []
 
         for row in reader:
-            temp_row = []
+            while row and row[-1] == "":
+                row.pop()
 
             for cell in row:
-                # Handle multiline cells that start with N' and don't end with '
                 if multiline_cell is not None:
-                    multiline_cell += f" {cell}"
+                    multiline_cell = f"{multiline_cell} {cell}"
                     if cell.endswith("'"):
-                        temp_row.append(multiline_cell)
+                        current_row.append(multiline_cell)
                         multiline_cell = None
                 elif cell.startswith("N'") and not cell.endswith("'"):
                     multiline_cell = cell
                 else:
-                    temp_row.append(cell)
+                    current_row.append(cell)
 
-            # Strip trailing empty cells caused by trailing delimiters
-            while temp_row and temp_row[-1] == "":
-                temp_row.pop()
-
-            # Build row until we have enough columns
-            current_row.extend(temp_row)
-
-            if len(current_row) >= column_count:
-                cleaned_row = [clean_cell(cell) for cell in current_row[:column_count]]
-                rows.append(cleaned_row)
-                current_row = current_row[column_count:]  # Keep overflow for next row
+            while len(current_row) >= column_count:
+                batch.append([clean_cell(cell) for cell in current_row[:column_count]])
+                if len(current_row) == column_count:
+                    current_row.clear()
+                else:
+                    current_row = current_row[column_count:]
                 rows_processed += 1
 
-        # Handle remaining data
+                if len(batch) >= batch_size:
+                    writer.writerows(batch)
+                    batch.clear()
+
         if current_row:
             cleaned_row = [clean_cell(cell) for cell in current_row]
-            # Pad with empty strings if needed
             if len(cleaned_row) < column_count:
                 cleaned_row.extend([""] * (column_count - len(cleaned_row)))
-            rows.append(cleaned_row)
+            batch.append(cleaned_row)
             rows_processed += 1
 
-    # Write cleaned data
-    with open(output_path, "w", encoding=encoding, newline="") as outfile:
-        writer = csv.writer(outfile, delimiter=output_delimiter)
-        writer.writerow(header)
-        writer.writerows(rows)
+        if batch:
+            writer.writerows(batch)
 
     return rows_processed
 
