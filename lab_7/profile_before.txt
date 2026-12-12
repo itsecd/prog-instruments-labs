@@ -1,0 +1,58 @@
+{'name': 'alice smith', 'city': 'new york'}
+         320118 function calls (320114 primitive calls) in 0.106 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    40000    0.021    0.000    0.021    0.000 {method 'sub' of 're.Pattern' objects}
+    40000    0.021    0.000    0.083    0.000 baseline.py:3(normalise_field)
+    20000    0.015    0.000    0.100    0.000 baseline.py:6(transform_record)
+    40000    0.014    0.000    0.051    0.000 __init__.py:183(sub)
+    40000    0.011    0.000    0.016    0.000 __init__.py:330(_compile)
+    40000    0.006    0.000    0.006    0.000 {method 'strip' of 'str' objects}
+    40013    0.005    0.000    0.005    0.000 {built-in method builtins.isinstance}
+    40000    0.005    0.000    0.005    0.000 {method 'lower' of 'str' objects}
+        1    0.003    0.003    0.103    0.103 baseline.py:9(process_records)
+        1    0.003    0.003    0.106    0.106 baseline.py:1(<module>)
+    20001    0.002    0.000    0.002    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 _parser.py:451(_parse_sub)
+        1    0.000    0.000    0.000    0.000 _compiler.py:571(_code)
+      2/1    0.000    0.000    0.000    0.000 _compiler.py:37(_compile)
+        1    0.000    0.000    0.000    0.000 _parser.py:511(_parse)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.print}
+        1    0.000    0.000    0.000    0.000 _compiler.py:509(_compile_info)
+        1    0.000    0.000    0.000    0.000 _parser.py:970(parse)
+        1    0.000    0.000    0.000    0.000 _compiler.py:738(compile)
+        1    0.000    0.000    0.106    0.106 {built-in method builtins.exec}
+      2/1    0.000    0.000    0.000    0.000 _parser.py:177(getwidth)
+        8    0.000    0.000    0.000    0.000 _parser.py:167(__getitem__)
+       19    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 _compiler.py:241(_optimize_charset)
+    21/19    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 _parser.py:230(__init__)
+        3    0.000    0.000    0.000    0.000 _parser.py:239(__next)
+        1    0.000    0.000    0.000    0.000 _compiler.py:214(_compile_charset)
+        2    0.000    0.000    0.000    0.000 _parser.py:292(tell)
+        1    0.000    0.000    0.000    0.000 _compiler.py:434(_get_literal_prefix)
+        4    0.000    0.000    0.000    0.000 _parser.py:163(__len__)
+        1    0.000    0.000    0.000    0.000 _parser.py:954(fix_flags)
+        1    0.000    0.000    0.000    0.000 _parser.py:175(append)
+        2    0.000    0.000    0.000    0.000 _compiler.py:568(isstring)
+        1    0.000    0.000    0.000    0.000 _parser.py:371(_escape)
+        2    0.000    0.000    0.000    0.000 _parser.py:260(get)
+        1    0.000    0.000    0.000    0.000 _compiler.py:465(_get_charset_prefix)
+        1    0.000    0.000    0.000    0.000 _compiler.py:396(_simple)
+        4    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+        3    0.000    0.000    0.000    0.000 _parser.py:255(match)
+        1    0.000    0.000    0.000    0.000 _parser.py:76(__init__)
+        2    0.000    0.000    0.000    0.000 _parser.py:112(__init__)
+        2    0.000    0.000    0.000    0.000 _parser.py:82(groups)
+        1    0.000    0.000    0.000    0.000 {method 'find' of 'bytearray' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method _sre.compile}
+        2    0.000    0.000    0.000    0.000 _compiler.py:426(_get_iscased)
+        1    0.000    0.000    0.000    0.000 {method 'get' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 _parser.py:171(__setitem__)
+        1    0.000    0.000    0.000    0.000 {method 'pop' of 'dict' objects}
+
+
