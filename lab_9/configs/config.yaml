@@ -1,0 +1,21 @@
+paths:
+  initial_file: "texts/initial_file.txt"
+  encrypted_file: "texts/encrypted_file.txt"
+  decrypted_file: "texts/decrypted_file.txt"
+  symmetric_key: "keys/symmetric_key.txt"
+  public_key: "keys/public_key.pem"
+  secret_key: "keys/secret_key.pem"
+
+app:
+  env: "base"
+
+cryptography:
+  symmetric_crypt:
+    key_bits: 128
+    algorithm: "SM4"
+
+  asymmetric_crypt:
+    key_bits: 2048
+    public_exponent: 65537
+    algorithm: "RSA"
+    hash_type: "SHA256"
