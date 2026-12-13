@@ -63,7 +63,8 @@ def create_puzzle(image, rows, cols):
             ]
             pieces.append(piece)
     random.shuffle(pieces)
-    puzzle = np.zeros((height, width, 3), dtype=np.uint8)
+    channels = image.shape[2] if len(image.shape) > 2 else 1
+    puzzle = np.zeros((height, width, channels), dtype=np.uint8)
     piece_index = 0
     for i in range(rows):
         for j in range(cols):
