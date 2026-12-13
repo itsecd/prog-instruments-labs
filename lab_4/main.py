@@ -42,16 +42,28 @@ def load_image(image_path):
 def create_puzzle(image, rows, cols):
     """
     Создает паззл из изображения.
-
+    
     Args:
-        image (numpy.ndarray): Исходное изображение
-        rows (int): Количество строк для разделения
-        cols (int): Количество столбцов для разделения
-
+         image (numpy.ndarray): Исходное изображение
+         rows (int): Количество строк для разделения
+         cols (int): Количество столбцов для разделения
+         
     Returns:
-        numpy.ndarray: Изображение-паззл
+         numpy.ndarray: Изображение-паззл
+         
+    Note:
+         Если изображение не делится нацело на rows/cols, 
+         лишние пиксели будут обрезаны
     """
     height, width = image.shape[:2]
+    
+    if height % rows != 0 or width % cols != 0:
+        lost_height = height % rows
+        lost_width = width % cols
+        print(f"  Предупреждение: изображение не делится нацело на {rows}x{cols}")
+        print(f"   Будут потеряны пиксели: высота {lost_height}, ширина {lost_width}")
+        print(f"   Рекомендуется использовать размеры, кратные {rows}x{cols}")
+    
     part_height = height // rows
     part_width = width // cols
     pieces = []
