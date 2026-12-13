@@ -30,12 +30,15 @@ def parse_arguments():
 def load_image(image_path):
     """
     Загрузка изображения.
-
+    
     Args:
         image_path (str): Путь к изображению
-
+        
     Returns:
         numpy.ndarray: Загруженное изображение
+        
+    Raises:
+        ValueError: Если изображение не удалось загрузить
     """
     image = cv2.imread(image_path)
     if image is None:
@@ -49,16 +52,16 @@ def create_puzzle(image, rows, cols):
     Создает паззл из изображения.
     
     Args:
-         image (numpy.ndarray): Исходное изображение
-         rows (int): Количество строк для разделения
-         cols (int): Количество столбцов для разделения
-         
+        image (numpy.ndarray): Исходное изображение
+        rows (int): Количество строк для разделения
+        cols (int): Количество столбцов для разделения
+        
     Returns:
-         numpy.ndarray: Изображение-паззл
-         
+        numpy.ndarray: Изображение-паззл
+        
     Note:
-         Если изображение не делится нацело на rows/cols, 
-         лишние пиксели будут обрезаны
+        Если изображение не делится нацело на rows/cols, 
+        лишние пиксели будут обрезаны
     """
     height, width = image.shape[:2]
     
@@ -97,12 +100,14 @@ def create_puzzle(image, rows, cols):
 def save_image(image, output_dir, filename):
     """
     Сохраняет изображение в указанную директорию.
-
+    
     Args:
         image (numpy.ndarray): Изображение для сохранения
         output_dir (str): Директория для сохранения
         filename (str): Имя файла
-
+        
+    Raises:
+        OSError: Если не удалось создать директорию или сохранить файл
     """
     if not os.path.exists(output_dir):
         try:
@@ -125,7 +130,7 @@ def save_image(image, output_dir, filename):
 def display_images(original_image, puzzle_image):
     """
     Отображает оригинальное изображение и паззл.
-
+    
     Args:
         original_image (numpy.ndarray): Оригинальное изображение
         puzzle_image (numpy.ndarray): Изображение-паззл
@@ -146,10 +151,10 @@ def display_images(original_image, puzzle_image):
 def print_image_info(image):
     """
     Выводит информацию об изображении.
-
+    
     Args:
         image (numpy.ndarray): Изображение для анализа
-    """
+    """ 
     height, width, channels = image.shape
     print(f"Размер изображения: {width} x {height} пикселей")
     print(f"Количество каналов: {channels}")
@@ -162,9 +167,10 @@ def validate_dimensions(rows, cols):
     Args:
         rows (int): Количество строк
         cols (int): Количество столбцов
-    
+        
     Raises:
         ValueError: Если значения некорректны
+        TypeError: Если типы данных неверны
     """
     if rows <= 0 or cols <= 0:
         raise ValueError("Количество строк и столбцов должно быть больше нуля")
@@ -175,7 +181,11 @@ def validate_dimensions(rows, cols):
 
 
 def main():
-    """Основная функция программы."""
+    """
+    Основная функция программы.
+    
+    Загружает изображение, создает паззл и отображает результат.
+    """
     try:
         args = parse_arguments()
         original_image = load_image(args.input_image)
