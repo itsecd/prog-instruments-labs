@@ -19,6 +19,11 @@ def parse_arguments():
         required=True,
         help='Папка для сохранения результатов'
     )
+    parser.add_argument(
+        '--output_filename',
+        default='puzzle.jpg',
+        help='Имя файла для сохранения паззла (по умолчанию: puzzle.jpg)'
+    )
     return parser.parse_args()
 
 
@@ -180,7 +185,7 @@ def main():
         cols = int(input())
         validate_dimensions(rows, cols)
         puzzle_image = create_puzzle(original_image, rows, cols)
-        save_image(puzzle_image, args.output_dir, 'puzzle.jpg')
+        save_image(puzzle_image, args.output_dir, args.output_filename)
         display_images(original_image, puzzle_image)
     except FileNotFoundError as e:
         print(f"❌ Ошибка: {e}")
