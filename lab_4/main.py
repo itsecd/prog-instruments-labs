@@ -137,6 +137,25 @@ def print_image_info(image):
     print(f"Количество каналов: {channels}")
 
 
+def validate_dimensions(rows, cols):
+    """
+    Проверяет корректность введенных размеров паззла.
+    
+    Args:
+        rows (int): Количество строк
+        cols (int): Количество столбцов
+    
+    Raises:
+        ValueError: Если значения некорректны
+    """
+    if rows <= 0 or cols <= 0:
+        raise ValueError("Количество строк и столбцов должно быть больше нуля")
+    if rows > 100 or cols > 100:
+        raise ValueError("Слишком большое количество частей (максимум 100x100)")
+    if not isinstance(rows, int) or not isinstance(cols, int):
+        raise TypeError("Количество строк и столбцов должно быть целым числом")
+
+
 def main():
     """Основная функция программы."""
     try:
@@ -146,6 +165,7 @@ def main():
         print("На сколько частей разбить изображение")
         rows = int(input())
         cols = int(input())
+        validate_dimensions(rows, cols)
         puzzle_image = create_puzzle(original_image, rows, cols)
         save_image(puzzle_image, args.output_dir, 'puzzle.jpg')
         display_images(original_image, puzzle_image)
