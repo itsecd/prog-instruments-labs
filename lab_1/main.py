@@ -1,8 +1,8 @@
 import argparse
+
 import scenario1
 import scenario2
 import scenario3
-
 
 
 def argparsing() -> argparse.Namespace:
@@ -34,16 +34,20 @@ def argparsing() -> argparse.Namespace:
 
     return parser.parse_args()
 
-   
 
 def main():
     args = argparsing()
     if args.scenario == "gen":
         scenario1.run_scenario1(args.ENC_PATH, args.OPN_KEY_PATH, args.PRV_KEY_PATH, args.SIZE)
     elif args.scenario == "enc":
-        scenario2.run_scenario2(args.TXT_PATH, args.PRV_ASYM_KEY_PATH, args.ENC_KEY_PATH, args.ENC_TXT_PATH)
+        scenario2.run_scenario2(
+            args.TXT_PATH, args.PRV_ASYM_KEY_PATH, args.ENC_KEY_PATH, args.ENC_TXT_PATH
+        )
     elif args.scenario == "dec":
-        scenario3.run_scenario3(args.ENC_TXT_PATH, args.PRV_ASYM_KEY_PATH, args.ENC_KEY_PATH, args.DEC_TXT_PATH)
+        scenario3.run_scenario3(
+            args.ENC_TXT_PATH, args.PRV_ASYM_KEY_PATH, args.ENC_KEY_PATH, args.DEC_TXT_PATH
+        )
+
 
 if __name__ == "__main__":
     main()

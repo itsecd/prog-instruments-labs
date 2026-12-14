@@ -1,12 +1,11 @@
 import os
-from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
-from cryptography.hazmat.primitives.serialization import load_pem_private_key
-from cryptography.hazmat.primitives import hashes   
+
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.asymmetric import padding as asym_padding
+from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-
-
+from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
 
 def load_private_key(path: str) -> RSAPrivateKey:
@@ -16,9 +15,9 @@ def load_private_key(path: str) -> RSAPrivateKey:
     :return: закрытый RSA-ключ
     """
 
-    with open(path, 'rb') as pem_in:
+    with open(path, "rb") as pem_in:
         private_bytes = pem_in.read()
-        private_key = load_pem_private_key(private_bytes,password=None)
+        private_key = load_pem_private_key(private_bytes, password=None)
     return private_key
 
 
@@ -29,7 +28,7 @@ def read_encrypted_key(path: str) -> bytes:
     :return: зашифрованный симметричный ключ в виде байтов
     """
 
-    with open(path, 'rb') as f:
+    with open(path, "rb") as f:
         enc_key = f.read()
     return enc_key
 
@@ -42,7 +41,9 @@ def decrypt_symmetric_key(enc_key: bytes, private_key: RSAPrivateKey) -> bytes:
     :return: расшифрованный симметричный AES-ключ в виде байтов
     """
 
-    padder = asym_padding.OAEP(mgf=asym_padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
+    padder = asym_padding.OAEP(
+        mgf=asym_padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None
+    )
     decrypted_key = private_key.decrypt(enc_key, padder)
     return decrypted_key
 
@@ -74,11 +75,13 @@ def save_encrypted_text(enc_txt: bytes, path: str) -> None:
     :return: не возвращается
     """
 
-    with open(path, 'wb') as out:
+    with open(path, "wb") as out:
         out.write(enc_txt)
 
 
-def run_scenario2(txt_path: str, prv_asym_key_path: str, enc_key_path: str, enc_txt_path: str) -> None:
+def run_scenario2(
+    txt_path: str, prv_asym_key_path: str, enc_key_path: str, enc_txt_path: str
+) -> None:
     """
     Запуск сценария шифрования данных.
     :param txt_path: путь к исходному текстовому файлу
@@ -91,9 +94,8 @@ def run_scenario2(txt_path: str, prv_asym_key_path: str, enc_key_path: str, enc_
     private_key = load_private_key(prv_asym_key_path)
     enc_key = read_encrypted_key(enc_key_path)
     decrypted_key = decrypt_symmetric_key(enc_key, private_key)
-    with open(txt_path, 'rb') as f:
-        text = f.read() 
+    with open(txt_path, "rb") as f:
+        text = f.read()
     enc_txt = text_encrypt(text, decrypted_key)
     save_encrypted_text(enc_txt, enc_txt_path)
-    print(f"Scenario 2 completed successfully. Text from {txt_path} encrypted and saved to {enc_txt_path}.")
-    
+    print(f"Scenario 2 completed. Text from {txt_path} encrypted and saved to {enc_txt_path}.")
