@@ -1,0 +1,31 @@
+Live allocation differences: connected/warmed vs no clients
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/extensions/permessage_deflate.py:72: size=38.0 KiB (+38.0 KiB), count=7 (+7), average=5562 B
+<frozen abc>:123: size=36.1 KiB (+36.1 KiB), count=378 (+378), average=98 B
+<frozen importlib._bootstrap_external>:757: size=22.6 KiB (+22.6 KiB), count=196 (+196), average=118 B
+<frozen importlib._bootstrap>:488: size=21.1 KiB (+21.1 KiB), count=196 (+196), average=110 B
+/workspace/scratch/724039753def/ws-http-server-lab7/profiling/baseline.py:20: size=7889 B (+7889 B), count=156 (+156), average=51 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/extensions/permessage_deflate.py:69: size=7360 B (+7360 B), count=3 (+3), average=2453 B
+<frozen importlib._bootstrap_external>:774: size=3956 B (+3956 B), count=20 (+20), average=198 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/selectors.py:468: size=3808 B (+3808 B), count=68 (+68), average=56 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/queue.py:258: size=3470 B (+3470 B), count=13 (+13), average=267 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/queue.py:28: size=2655 B (+2655 B), count=11 (+11), average=241 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/queue.py:223: size=2617 B (+2617 B), count=11 (+11), average=238 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py:47: size=2476 B (+2476 B), count=11 (+11), average=225 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py:122: size=2460 B (+2460 B), count=10 (+10), average=246 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/queue.py:242: size=2303 B (+2303 B), count=9 (+9), average=256 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/datastructures.py:110: size=1865 B (+1865 B), count=34 (+34), average=55 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py:116: size=1831 B (+1831 B), count=11 (+11), average=166 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/queue.py:23: size=1625 B (+1625 B), count=10 (+10), average=162 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py:293: size=1520 B (+1520 B), count=4 (+4), average=380 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py:70: size=928 B (+928 B), count=2 (+2), average=464 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/datastructures.py:111: size=856 B (+856 B), count=15 (+15), average=57 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:32: size=760 B (+760 B), count=2 (+2), average=380 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:136: size=760 B (+760 B), count=2 (+2), average=380 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:798: size=760 B (+760 B), count=2 (+2), average=380 B
+<frozen importlib._bootstrap_external>:128: size=594 B (+594 B), count=4 (+4), average=148 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:448: size=840 B (+576 B), count=6 (+4), average=140 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:1910: size=528 B (+528 B), count=1 (+1), average=528 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/connection.py:416: size=459 B (+459 B), count=4 (+4), average=115 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py:88: size=608 B (+441 B), count=9 (+6), average=68 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/http11.py:371: size=413 B (+413 B), count=7 (+7), average=59 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/threading.py:460: size=392 B (+392 B), count=4 (+4), average=98 B

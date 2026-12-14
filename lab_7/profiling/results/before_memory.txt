@@ -1,0 +1,31 @@
+Live allocation differences: connected/warmed vs no clients
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/extensions/permessage_deflate.py:72: size=3802 KiB (+3802 KiB), count=700 (+700), average=5562 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/extensions/permessage_deflate.py:69: size=719 KiB (+719 KiB), count=300 (+300), average=2453 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/datastructures.py:110: size=220 KiB (+220 KiB), count=4088 (+4088), average=55 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/datastructures.py:111: size=82.2 KiB (+82.2 KiB), count=1475 (+1475), average=57 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:32: size=74.2 KiB (+74.2 KiB), count=200 (+200), average=380 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:136: size=74.2 KiB (+74.2 KiB), count=200 (+200), average=380 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:798: size=74.2 KiB (+74.2 KiB), count=200 (+200), average=380 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:448: size=53.1 KiB (+52.9 KiB), count=393 (+391), average=138 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/http11.py:371: size=40.3 KiB (+40.3 KiB), count=700 (+700), average=59 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/http11.py:370: size=37.1 KiB (+37.1 KiB), count=700 (+700), average=54 B
+<frozen abc>:123: size=36.2 KiB (+36.2 KiB), count=380 (+380), average=97 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:808: size=29.7 KiB (+29.7 KiB), count=200 (+200), average=152 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:799: size=28.2 KiB (+28.2 KiB), count=200 (+200), average=144 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:406: size=27.2 KiB (+27.2 KiB), count=101 (+101), average=275 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:376: size=26.6 KiB (+26.6 KiB), count=200 (+200), average=136 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/protocol.py:156: size=25.0 KiB (+25.0 KiB), count=100 (+100), average=256 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:457: size=25.0 KiB (+24.9 KiB), count=200 (+199), average=128 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/server.py:567: size=24.2 KiB (+24.2 KiB), count=100 (+100), average=248 B
+<frozen importlib._bootstrap_external>:757: size=22.6 KiB (+22.6 KiB), count=196 (+196), average=118 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:72: size=22.2 KiB (+22.2 KiB), count=200 (+200), average=114 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/tasks.py:922: size=21.0 KiB (+21.0 KiB), count=198 (+198), average=109 B
+/workspace/scratch/724039753def/ws-http-server-lab7/profiling/benchmark.py:60: size=20.3 KiB (+20.3 KiB), count=100 (+100), average=208 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/tasks.py:905: size=20.1 KiB (+20.1 KiB), count=196 (+196), average=105 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py:88: size=19.1 KiB (+19.0 KiB), count=405 (+402), average=48 B
+<frozen importlib._bootstrap>:488: size=18.8 KiB (+18.8 KiB), count=156 (+156), average=124 B
+/workspace/scratch/724039753def/ws-http-server-lab7/profiling/baseline.py:39: size=18.8 KiB (+18.8 KiB), count=100 (+100), average=192 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/protocol.py:575: size=18.0 KiB (+18.0 KiB), count=100 (+100), average=184 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:662: size=15.6 KiB (+15.6 KiB), count=400 (+400), average=40 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/extensions/permessage_deflate.py:666: size=15.1 KiB (+15.1 KiB), count=200 (+200), average=77 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:1008: size=15.1 KiB (+15.1 KiB), count=200 (+200), average=77 B
