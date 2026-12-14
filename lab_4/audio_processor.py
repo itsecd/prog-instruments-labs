@@ -29,12 +29,12 @@ def assign_amp_range(value: float) -> str:
     """
     Присваивает диапазон амплитуды по заданным интервалам
     """
-    bins = [0, 0.1, 0.2, 0.4, 0.6, 1.0]
-    labels = ["0-0.1", "0.1-0.2", "0.2-0.4", "0.4-0.6", "0.6-1.0"]
-    for i in range(len(bins) - 1):
-        if bins[i] <= value < bins[i + 1]:
-            return labels[i]
-    return labels[-1]
+    if value < AMP_BINS[0] or value > AMP_BINS[-1]:
+        raise ValueError(f"Амплитуда {value} вне допустимого диапазона [0, 1]")
+    for i in range(len(AMP_BINS) - 1):
+        if AMP_BINS[i] <= value < AMP_BINS[i + 1]:
+            return AMP_LABELS[i]
+    return AMP_LABELS[-1]
 
 
 def create_max_amp(df: pd.DataFrame) -> pd.DataFrame:
@@ -50,9 +50,11 @@ def sort_by_amp_range(df: pd.DataFrame) -> pd.DataFrame:
     """
     Сортирует датафрейм по диапазону амплитуды
     """
-    order = ["0-0.1", "0.1-0.2", "0.2-0.4", "0.4-0.6", "0.6-1.0"]
-    df["amp_range"] = pd.Categorical(df["amp_range"], categories=order, ordered=True)
-    return df.sort_values("amp_range").reset_index(drop=True)
+    result = df.copy()
+    result["amp_range"] = pd.Categorical(
+        result["amp_range"], categories=list(AMP_LABELS), ordered=True
+    )
+    return result.sort_values("amp_range").reset_index(drop=True)
 
 
 def filter_by_amp_range(df: pd.DataFrame, amp_range: str) -> pd.DataFrame:
