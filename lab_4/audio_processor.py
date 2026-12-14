@@ -1,10 +1,16 @@
-import pandas as pd
+import wave
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
-import wave
+import pandas as pd
+
+AMP_BINS: tuple[float, ...] = (0.0, 0.1, 0.2, 0.4, 0.6, 1.0)
+AMP_LABELS: tuple[str, ...] = ("0-0.1", "0.1-0.2", "0.2-0.4", "0.4-0.6", "0.6-1.0")
+INT16_MAX_AMP: float = 32768.0
 
 
-def dataframe_read(csv_path: str) -> pd.DataFrame:
+def dataframe_read(csv_path: str | Path) -> pd.DataFrame:
     """
     Загружает датафрейм из CSV и берёт две последние колонки (пути)
     """
@@ -17,12 +23,13 @@ def dataframe_read(csv_path: str) -> pd.DataFrame:
         raise RuntimeError(f"Произошла ошибка при чтении {csv_path}: {exc}") from exc
 
 
-def calc_max_amp(filename: str) -> float:
-    """Только для WAV файлов"""
-    with wave.open(filename, "rb") as wf:
+def calc_max_amp(filename: str | Path) -> float:
+    """Только для WAV файлов (16-битный PCM)"""
+    with wave.open(str(filename), "rb") as wf:
         frames = wf.readframes(wf.getnframes())
         samples = np.frombuffer(frames, dtype=np.int16)
-        return np.max(np.abs(samples)) / 32768.0
+        max_abs = np.max(np.abs(samples.astype(np.int32)))
+        return float(max_abs / INT16_MAX_AMP)
 
 
 def assign_amp_range(value: float) -> str:
@@ -39,11 +46,12 @@ def assign_amp_range(value: float) -> str:
 
 def create_max_amp(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Добавляет колонку максимальной амплитуды и диапазонов
+    Добавляет колонку максимальной амплитуды и диапазонов (не мутируя исходный df)
     """
-    df["max_amp"] = df["absolute_path"].apply(calc_max_amp)
-    df["amp_range"] = df["max_amp"].apply(assign_amp_range)
-    return df
+    result = df.copy()
+    result["max_amp"] = result["absolute_path"].apply(calc_max_amp)
+    result["amp_range"] = result["max_amp"].apply(assign_amp_range)
+    return result
 
 
 def sort_by_amp_range(df: pd.DataFrame) -> pd.DataFrame:
@@ -61,22 +69,25 @@ def filter_by_amp_range(df: pd.DataFrame, amp_range: str) -> pd.DataFrame:
     """
     Фильтрует датафрейм по диапазону амплитуды
     """
-    return df[df["amp_range"] == amp_range]
+    if amp_range not in AMP_LABELS:
+        raise ValueError(f"Неизвестный диапазон амплитуды: {amp_range}")
+    return df[df["amp_range"] == amp_range].copy()
 
 
-def save_df(df: pd.DataFrame, output_path: str) -> None:
+def save_df(df: pd.DataFrame, output_path: str | Path) -> None:
     """
     Сохраняет датафрейм в CSV
     """
-    df.to_csv(f"{output_path}.csv", index=False)
-    print(f"Датафрейм сохранен в {output_path}.csv")
+    out_file = Path(f"{output_path}.csv")
+    df.to_csv(out_file, index=False)
+    print(f"Датафрейм сохранен в {out_file}")
 
 
-def create_chart(df: pd.DataFrame, output_path: str) -> None:
+def create_chart(df: pd.DataFrame, output_path: str | Path) -> None:
     """
     Отображает и сохраняет гистограмму распределения амплитудных диапазонов
     """
-    counts = df["amp_range"].value_counts().sort_index()
+    counts = df["amp_range"].value_counts().reindex(AMP_LABELS, fill_value=0)
 
     plt.figure(figsize=(8, 5))
     counts.plot(kind="bar", color="skyblue", edgecolor="black")
@@ -87,6 +98,7 @@ def create_chart(df: pd.DataFrame, output_path: str) -> None:
     plt.grid(axis="y", alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig(f"{output_path}.png", dpi=300)
-    print(f"Гистограмма сохранена в {output_path}.png")
-    plt.show()
+    out_file = Path(f"{output_path}.png")
+    plt.savefig(out_file, dpi=300)
+    plt.close()
+    print(f"Гистограмма сохранена в {out_file}")
