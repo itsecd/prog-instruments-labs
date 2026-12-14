@@ -1,0 +1,4 @@
+cryptography
+ruff
+pyright
+pre-commit

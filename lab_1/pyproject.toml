@@ -9,3 +9,10 @@ select = ["E", "F", "I"]
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.pyright]
+include = ["main.py", "scenario1.py", "scenario2.py", "scenario3.py"]
+exclude = [".venv"]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

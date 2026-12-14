@@ -28,6 +28,10 @@ def load_private_key(path: str) -> RSAPrivateKey:
     with open(path, "rb") as pem_in:
         private_bytes = pem_in.read()
         private_key = load_pem_private_key(private_bytes, password=None)
+
+    if not isinstance(private_key, RSAPrivateKey):
+        raise ValueError("Expected RSA private key")
+
     return private_key
 
 
