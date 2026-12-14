@@ -1,0 +1,431 @@
+         312279 function calls (312040 primitive calls) in 0.261 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     11/1    0.000    0.000    0.261    0.261 {built-in method builtins.exec}
+        1    0.000    0.000    0.261    0.261 opti_code.py:1(<module>)
+        1    0.000    0.000    0.257    0.257 opti_code.py:58(main)
+        1    0.006    0.006    0.243    0.243 opti_code.py:40(get_oldest_and_youngest)
+    10000    0.012    0.000    0.202    0.000 opti_code.py:20(parse_birth_date)
+    10000    0.013    0.000    0.173    0.000 {built-in method strptime}
+    10000    0.012    0.000    0.156    0.000 _strptime.py:650(_strptime_datetime)
+    10000    0.075    0.000    0.143    0.000 _strptime.py:392(_strptime)
+    10001    0.030    0.000    0.035    0.000 opti_code.py:10(iter_cards)
+    10002    0.003    0.000    0.032    0.000 _strptime.py:27(_getlang)
+    10002    0.004    0.000    0.029    0.000 locale.py:582(getlocale)
+    10002    0.004    0.000    0.017    0.000 locale.py:464(_parse_localename)
+     15/4    0.000    0.000    0.016    0.004 <frozen importlib._bootstrap>:1349(_find_and_load)
+     15/4    0.000    0.000    0.016    0.004 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+     14/4    0.000    0.000    0.015    0.004 <frozen importlib._bootstrap>:911(_load_unlocked)
+      9/4    0.000    0.000    0.015    0.004 <frozen importlib._bootstrap_external>:997(exec_module)
+    10000    0.014    0.000    0.014    0.000 {method 'search' of 're.Pattern' objects}
+    10008    0.007    0.000    0.013    0.000 locale.py:381(normalize)
+     33/8    0.000    0.000    0.012    0.002 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+        1    0.000    0.000    0.010    0.010 argparse.py:1772(__init__)
+        2    0.000    0.000    0.010    0.005 argparse.py:1451(add_argument)
+        2    0.000    0.000    0.009    0.005 argparse.py:2607(_get_formatter)
+        2    0.000    0.000    0.009    0.005 argparse.py:164(__init__)
+    30121    0.008    0.000    0.008    0.000 {method 'get' of 'dict' objects}
+    10002    0.008    0.000    0.008    0.000 {built-in method _locale.setlocale}
+        1    0.000    0.000    0.008    0.008 shutil.py:1(<module>)
+    10003    0.006    0.000    0.006    0.000 {method 'match' of 're.Pattern' objects}
+    20001    0.005    0.000    0.005    0.000 {method 'end' of 're.Match' objects}
+    10000    0.005    0.000    0.005    0.000 {method 'groupdict' of 're.Match' objects}
+        9    0.000    0.000    0.005    0.001 <frozen importlib._bootstrap_external>:1070(get_code)
+21210/21164    0.004    0.000    0.004    0.000 {built-in method builtins.len}
+    10001    0.004    0.000    0.004    0.000 {method 'groups' of 're.Match' objects}
+       15    0.000    0.000    0.004    0.000 <frozen importlib._bootstrap>:1240(_find_spec)
+    20001    0.003    0.000    0.003    0.000 {method 'toordinal' of 'datetime.date' objects}
+       14    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:1528(find_spec)
+       14    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:1499(_get_spec)
+        1    0.000    0.000    0.003    0.003 _strptime.py:1(<module>)
+    10000    0.003    0.000    0.003    0.000 {method 'keys' of 'dict' objects}
+       14    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap>:806(module_from_spec)
+       48    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:1601(find_spec)
+       18    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:1191(get_data)
+        4    0.000    0.000    0.003    0.001 <frozen importlib._bootstrap_external>:1295(create_module)
+    10083    0.003    0.000    0.003    0.000 {method 'lower' of 'str' objects}
+     9999    0.003    0.000    0.003    0.000 {method 'start' of 're.Match' objects}
+        4    0.003    0.001    0.003    0.001 {built-in method _imp.create_dynamic}
+        1    0.001    0.001    0.003    0.003 {method 'read' of '_io.TextIOWrapper' objects}
+    21061    0.003    0.000    0.003    0.000 {built-in method builtins.isinstance}
+    10000    0.002    0.000    0.002    0.000 {method '__exit__' of '_thread.lock' objects}
+        1    0.000    0.000    0.002    0.002 bz2.py:1(<module>)
+       30    0.000    0.000    0.002    0.000 __init__.py:280(_compile)
+      224    0.001    0.000    0.002    0.000 <frozen importlib._bootstrap_external>:100(_path_join)
+    54/52    0.001    0.000    0.002    0.000 {built-in method builtins.__build_class__}
+       18    0.002    0.000    0.002    0.000 {built-in method _io.open_code}
+        1    0.000    0.000    0.002    0.002 <frozen codecs>:319(decode)
+        1    0.002    0.002    0.002    0.002 {built-in method _codecs.utf_8_decode}
+       12    0.000    0.000    0.002    0.000 _compiler.py:745(compile)
+        9    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap_external>:759(_compile_bytecode)
+    10000    0.002    0.000    0.002    0.000 {method 'weekday' of 'datetime.date' objects}
+        9    0.001    0.000    0.001    0.000 {built-in method marshal.loads}
+       10    0.000    0.000    0.001    0.000 __init__.py:226(compile)
+        1    0.000    0.000    0.001    0.001 _strptime.py:275(__init__)
+        1    0.000    0.000    0.001    0.001 lzma.py:1(<module>)
+        1    0.000    0.000    0.001    0.001 calendar.py:1(<module>)
+       12    0.000    0.000    0.001    0.000 _parser.py:969(parse)
+    23/12    0.000    0.000    0.001    0.000 _parser.py:452(_parse_sub)
+        1    0.000    0.000    0.001    0.001 datetime.py:1(<module>)
+       70    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:144(_path_stat)
+       70    0.001    0.000    0.001    0.000 {built-in method nt.stat}
+    30/13    0.000    0.000    0.001    0.000 _parser.py:512(_parse)
+       12    0.000    0.000    0.001    0.000 _compiler.py:578(_code)
+        3    0.000    0.000    0.001    0.000 gettext.py:616(gettext)
+        3    0.000    0.000    0.001    0.000 gettext.py:578(dgettext)
+        3    0.000    0.000    0.001    0.000 gettext.py:519(translation)
+        3    0.000    0.000    0.001    0.000 gettext.py:479(find)
+        1    0.000    0.000    0.001    0.001 _strptime.py:62(__init__)
+       18    0.001    0.000    0.001    0.000 {method 'read' of '_io.BufferedReader' objects}
+       19    0.000    0.000    0.001    0.000 __init__.py:179(sub)
+        2    0.000    0.000    0.001    0.000 enum.py:528(__new__)
+    40/21    0.000    0.000    0.001    0.000 {built-in method __new__ of type object at 0x00007ff8b37e0ba0}
+    46/12    0.000    0.000    0.001    0.000 _compiler.py:37(_compile)
+        1    0.000    0.000    0.000    0.000 _strptime.py:360(compile)
+        1    0.000    0.000    0.000    0.000 argparse.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 fnmatch.py:1(<module>)
+        4    0.000    0.000    0.000    0.000 _strptime.py:342(pattern)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:416(__enter__)
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:490(cache_from_source)
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:733(_init_module_attrs)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1171(exec_module)
+        1    0.000    0.000    0.000    0.000 _strptime.py:121(__calc_date_time)
+        1    0.000    0.000    0.000    0.000 <frozen posixpath>:1(<module>)
+       19    0.000    0.000    0.000    0.000 enum.py:254(__set_name__)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.print}
+        1    0.000    0.000    0.000    0.000 argparse.py:1903(parse_args)
+        1    0.000    0.000    0.000    0.000 argparse.py:1913(parse_known_args)
+       22    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:632(cached)
+        1    0.000    0.000    0.000    0.000 argparse.py:1916(_parse_known_args2)
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:619(_get_cached)
+       19    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:304(acquire)
+        1    0.000    0.000    0.000    0.000 argparse.py:1954(_parse_known_args)
+        3    0.000    0.000    0.000    0.000 argparse.py:1369(__init__)
+      738    0.000    0.000    0.000    0.000 {method 'endswith' of 'str' objects}
+       12    0.000    0.000    0.000    0.000 <frozen ntpath>:133(join)
+      992    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 argparse.py:2121(consume_positionals)
+       12    0.000    0.000    0.000    0.000 _compiler.py:516(_compile_info)
+       12    0.000    0.000    0.000    0.000 {built-in method nt._path_exists}
+      259    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 argparse.py:2303(_match_arguments_partial)
+        1    0.000    0.000    0.000    0.000 __init__.py:355(namedtuple)
+      691    0.000    0.000    0.000    0.000 {method 'rstrip' of 'str' objects}
+       49    0.000    0.000    0.000    0.000 <frozen ntpath>:200(splitroot)
+       25    0.000    0.000    0.000    0.000 enum.py:390(__setitem__)
+      493    0.000    0.000    0.000    0.000 {method 'startswith' of 'str' objects}
+        4    0.000    0.000    0.000    0.000 <frozen abc>:105(__new__)
+        1    0.000    0.000    0.000    0.000 __init__.py:164(match)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:426(_get_module_lock)
+       28    0.000    0.000    0.000    0.000 _compiler.py:243(_optimize_charset)
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:163(_path_isfile)
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1303(exec_module)
+        2    0.000    0.000    0.000    0.000 shutil.py:1422(get_terminal_size)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:154(_path_is_mode_type)
+       24    0.000    0.000    0.000    0.000 enum.py:1561(__and__)
+        4    0.000    0.000    0.000    0.000 {built-in method _imp.exec_dynamic}
+       38    0.000    0.000    0.000    0.000 {method 'strftime' of 'datetime.date' objects}
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1596(_get_spec)
+        6    0.000    0.000    0.000    0.000 _strptime.py:323(__seqToRE)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:162(__enter__)
+      225    0.000    0.000    0.000    0.000 _parser.py:168(__getitem__)
+        1    0.000    0.000    0.000    0.000 _strptime.py:101(__calc_month)
+    56/23    0.000    0.000    0.000    0.000 _parser.py:178(getwidth)
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:810(spec_from_file_location)
+        6    0.000    0.000    0.000    0.000 gettext.py:224(_expand_lang)
+        1    0.000    0.000    0.000    0.000 calendar.py:60(Month)
+        2    0.000    0.000    0.000    0.000 {built-in method nt.get_terminal_size}
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.eval}
+        1    0.000    0.000    0.000    0.000 _compression.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 _strptime.py:93(__calc_weekday)
+       26    0.000    0.000    0.000    0.000 calendar.py:104(__getitem__)
+       49    0.000    0.000    0.000    0.000 _strptime.py:338(<genexpr>)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:124(setdefault)
+       18    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:136(_path_split)
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1210(path_stats)
+       19    0.000    0.000    0.000    0.000 {method 'sub' of 're.Pattern' objects}
+        3    0.000    0.000    0.000    0.000 _strptime.py:192(__find_month_format)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:420(__exit__)
+       14    0.000    0.000    0.000    0.000 calendar.py:123(__getitem__)
+       43    0.000    0.000    0.000    0.000 __init__.py:255(escape)
+      140    0.000    0.000    0.000    0.000 _parser.py:261(get)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:372(release)
+       30    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        3    0.000    0.000    0.000    0.000 _strptime.py:226(__find_weekday_format)
+        2    0.000    0.000    0.000    0.000 enum.py:513(__prepare__)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:232(__init__)
+        1    0.000    0.000    0.000    0.000 calendar.py:77(Day)
+       72    0.000    0.000    0.000    0.000 enum.py:1543(_get_value)
+        2    0.000    0.000    0.000    0.000 argparse.py:1502(add_argument_group)
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:189(_path_abspath)
+       10    0.000    0.000    0.000    0.000 _parser.py:98(closegroup)
+        9    0.000    0.000    0.000    0.000 {built-in method _imp.source_hash}
+       43    0.000    0.000    0.000    0.000 {method 'translate' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 argparse.py:1682(__init__)
+       16    0.000    0.000    0.000    0.000 <frozen os>:709(__getitem__)
+       13    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:176(_path_isabs)
+      136    0.000    0.000    0.000    0.000 {built-in method builtins.getattr}
+      199    0.000    0.000    0.000    0.000 _parser.py:240(__next)
+      246    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:491(_verbose_message)
+       66    0.000    0.000    0.000    0.000 _strptime.py:31(_findall)
+       31    0.000    0.000    0.000    0.000 {built-in method builtins.setattr}
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1128(find_spec)
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:674(_classify_pyc)
+      118    0.000    0.000    0.000    0.000 {built-in method builtins.hasattr}
+       62    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1477(_path_importer_cache)
+      155    0.000    0.000    0.000    0.000 {method 'replace' of 'str' objects}
+       31    0.000    0.000    0.000    0.000 {built-in method time.strftime}
+       12    0.000    0.000    0.000    0.000 <frozen _collections_abc>:804(get)
+       29    0.000    0.000    0.000    0.000 {built-in method builtins.delattr}
+        3    0.000    0.000    0.000    0.000 locale.py:347(_replace_encoding)
+      104    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+        2    0.000    0.000    0.000    0.000 argparse.py:1883(_add_action)
+        2    0.000    0.000    0.000    0.000 __init__.py:331(_compile_template)
+       28    0.000    0.000    0.000    0.000 _compiler.py:216(_compile_charset)
+      120    0.000    0.000    0.000    0.000 {method 'get' of 'mappingproxy' objects}
+       25    0.000    0.000    0.000    0.000 enum.py:849(__setattr__)
+       69    0.000    0.000    0.000    0.000 _parser.py:176(append)
+       24    0.000    0.000    0.000    0.000 _parser.py:372(_escape)
+    17/12    0.000    0.000    0.000    0.000 _compiler.py:441(_get_literal_prefix)
+        2    0.000    0.000    0.000    0.000 argparse.py:1704(_add_action)
+       95    0.000    0.000    0.000    0.000 {method 'rpartition' of 'str' objects}
+       54    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:138(<genexpr>)
+      124    0.000    0.000    0.000    0.000 _parser.py:256(match)
+        4    0.000    0.000    0.000    0.000 {built-in method _abc._abc_init}
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:74(__new__)
+        2    0.000    0.000    0.000    0.000 _parser.py:996(parse_template)
+       24    0.000    0.000    0.000    0.000 enum.py:720(__call__)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:445(cb)
+       29    0.000    0.000    0.000    0.000 enum.py:784(__delattr__)
+       85    0.000    0.000    0.000    0.000 {method 'find' of 'str' objects}
+       84    0.000    0.000    0.000    0.000 _parser.py:164(__len__)
+        3    0.000    0.000    0.000    0.000 __init__.py:43(normalize_encoding)
+       16    0.000    0.000    0.000    0.000 <frozen os>:783(encodekey)
+       37    0.000    0.000    0.000    0.000 argparse.py:1422(register)
+        1    0.000    0.000    0.000    0.000 {built-in method now}
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:982(find_spec)
+        2    0.000    0.000    0.000    0.000 argparse.py:1512(_add_action)
+        4    0.000    0.000    0.000    0.000 enum.py:966(_get_mixins_)
+       56    0.000    0.000    0.000    0.000 {method 'find' of 'bytearray' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 calendar.py:96(_localized_month)
+       25    0.000    0.000    0.000    0.000 enum.py:79(_is_private)
+       58    0.000    0.000    0.000    0.000 _parser.py:293(tell)
+       13    0.000    0.000    0.000    0.000 _compiler.py:403(_simple)
+       49    0.000    0.000    0.000    0.000 <frozen ntpath>:66(_get_unc_prefix)
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:645(parent)
+       61    0.000    0.000    0.000    0.000 <frozen ntpath>:48(_get_sep)
+       44    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1226(__exit__)
+       15    0.000    0.000    0.000    0.000 {built-in method _imp.is_builtin}
+        1    0.000    0.000    0.000    0.000 argparse.py:2001(take_action)
+       16    0.000    0.000    0.000    0.000 {built-in method _thread.allocate_lock}
+       48    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:71(_relax_case)
+       11    0.000    0.000    0.000    0.000 _parser.py:449(_uniq)
+       10    0.000    0.000    0.000    0.000 _parser.py:86(opengroup)
+       14    0.000    0.000    0.000    0.000 _parser.py:231(__init__)
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:88(_unpack_uint32)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:82(remove)
+       14    0.000    0.000    0.000    0.000 {built-in method nt.getcwd}
+       61    0.000    0.000    0.000    0.000 <frozen ntpath>:60(_get_colon)
+        1    0.000    0.000    0.000    0.000 argparse.py:157(HelpFormatter)
+        4    0.000    0.000    0.000    0.000 enum.py:1007(_find_data_type_)
+       64    0.000    0.000    0.000    0.000 {method 'setdefault' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 <frozen ntpath>:283(basename)
+       44    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1222(__enter__)
+        1    0.000    0.000    0.000    0.000 functools.py:521(decorating_function)
+        2    0.000    0.000    0.000    0.000 enum.py:1676(global_enum)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:79(__init__)
+       19    0.000    0.000    0.000    0.000 enum.py:38(_is_descriptor)
+        2    0.000    0.000    0.000    0.000 argparse.py:602(_format_args)
+        1    0.000    0.000    0.000    0.000 argparse.py:1180(_SubParsersAction)
+        1    0.000    0.000    0.000    0.000 <frozen ntpath>:251(split)
+       33    0.000    0.000    0.000    0.000 {method 'pop' of 'dict' objects}
+       15    0.000    0.000    0.000    0.000 {built-in method _imp.find_frozen}
+       49    0.000    0.000    0.000    0.000 <frozen ntpath>:54(_get_altsep)
+       46    0.000    0.000    0.000    0.000 {built-in method builtins.issubclass}
+        9    0.000    0.000    0.000    0.000 _compiler.py:472(_get_charset_prefix)
+       74    0.000    0.000    0.000    0.000 {built-in method _imp.release_lock}
+       47    0.000    0.000    0.000    0.000 _parser.py:83(groups)
+       36    0.000    0.000    0.000    0.000 {method 'rfind' of 'str' objects}
+       74    0.000    0.000    0.000    0.000 {built-in method _imp.acquire_lock}
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:173(__exit__)
+        9    0.000    0.000    0.000    0.000 {built-in method _imp._fix_co_filename}
+       93    0.000    0.000    0.000    0.000 {built-in method nt.fspath}
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:651(_check_name_wrapper)
+        2    0.000    0.000    0.000    0.000 _compiler.py:391(_mk_bitmap)
+        5    0.000    0.000    0.000    0.000 {method 'update' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 functools.py:35(update_wrapper)
+       10    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:48(_new_module)
+        2    0.000    0.000    0.000    0.000 enum.py:1034(_find_new_)
+       23    0.000    0.000    0.000    0.000 enum.py:48(_is_dunder)
+       25    0.000    0.000    0.000    0.000 enum.py:59(_is_sunder)
+        1    0.000    0.000    0.000    0.000 _strptime.py:108(__calc_am_pm)
+       24    0.000    0.000    0.000    0.000 _compiler.py:575(isstring)
+        1    0.000    0.000    0.000    0.000 bz2.py:26(BZ2File)
+        1    0.000    0.000    0.000    0.000 argparse.py:1595(_get_optional_kwargs)
+        1    0.000    0.000    0.000    0.000 _strptime.py:254(__calc_timezone)
+       24    0.000    0.000    0.000    0.000 enum.py:1128(__new__)
+        5    0.000    0.000    0.000    0.000 _parser.py:312(_class_escape)
+       12    0.000    0.000    0.000    0.000 {built-in method _sre.compile}
+       30    0.000    0.000    0.000    0.000 {method '__exit__' of '_thread.RLock' objects}
+       25    0.000    0.000    0.000    0.000 enum.py:70(_is_internal_class)
+        1    0.000    0.000    0.000    0.000 argparse.py:2487(_get_values)
+       13    0.000    0.000    0.000    0.000 {built-in method nt._path_splitroot}
+        6    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+       16    0.000    0.000    0.000    0.000 <frozen os>:777(check_str)
+       51    0.000    0.000    0.000    0.000 {built-in method builtins.ord}
+       46    0.000    0.000    0.000    0.000 _parser.py:113(__init__)
+       30    0.000    0.000    0.000    0.000 {built-in method _thread.get_ident}
+       12    0.000    0.000    0.000    0.000 _parser.py:953(fix_flags)
+        2    0.000    0.000    0.000    0.000 argparse.py:1629(_pop_action_class)
+        2    0.000    0.000    0.000    0.000 enum.py:956(_check_for_existing_members_)
+        2    0.000    0.000    0.000    0.000 argparse.py:849(__init__)
+       16    0.000    0.000    0.000    0.000 {method 'upper' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 lzma.py:38(LZMAFile)
+        1    0.000    0.000    0.000    0.000 argparse.py:955(__init__)
+       15    0.000    0.000    0.000    0.000 {built-in method _weakref._remove_dead_weakref}
+       11    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+        2    0.000    0.000    0.000    0.000 {method 'fileno' of '_io.TextIOWrapper' objects}
+        1    0.000    0.000    0.000    0.000 argparse.py:1750(ArgumentParser)
+       15    0.000    0.000    0.000    0.000 {method 'remove' of 'list' objects}
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:735(_validate_hash_pyc)
+       13    0.000    0.000    0.000    0.000 <frozen ntpath>:42(_get_bothseps)
+       15    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 calendar.py:115(_localized_day)
+        2    0.000    0.000    0.000    0.000 enum.py:383(__init__)
+       26    0.000    0.000    0.000    0.000 _compiler.py:433(_get_iscased)
+       14    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 argparse.py:1135(__init__)
+        5    0.000    0.000    0.000    0.000 argparse.py:1426(_registry_get)
+       14    0.000    0.000    0.000    0.000 {method 'extend' of 'list' objects}
+        3    0.000    0.000    0.000    0.000 _compiler.py:412(_generate_overlap_table)
+        1    0.000    0.000    0.000    0.000 calendar.py:330(TextCalendar)
+        3    0.000    0.000    0.000    0.000 _parser.py:1004(addliteral)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:599(__init__)
+        3    0.000    0.000    0.000    0.000 argparse.py:1633(_get_handler)
+        1    0.000    0.000    0.000    0.000 <frozen codecs>:309(__init__)
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1390(_handle_fromlist)
+        1    0.000    0.000    0.000    0.000 {method 'finditer' of 're.Pattern' objects}
+       12    0.000    0.000    0.000    0.000 _parser.py:77(__init__)
+        1    0.000    0.000    0.000    0.000 argparse.py:1367(_ActionsContainer)
+       15    0.000    0.000    0.000    0.000 {method 'isalnum' of 'str' objects}
+        9    0.000    0.000    0.000    0.000 {built-in method from_bytes}
+        3    0.000    0.000    0.000    0.000 enum.py:202(__get__)
+       16    0.000    0.000    0.000    0.000 _strptime.py:355(repl)
+       13    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+       19    0.000    0.000    0.000    0.000 _compiler.py:31(_combine_flags)
+        2    0.000    0.000    0.000    0.000 opti_code.py:33(age_on)
+        1    0.000    0.000    0.000    0.000 _parser.py:1012(addgroup)
+        7    0.000    0.000    0.000    0.000 {method 'split' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 calendar.py:194(Calendar)
+        8    0.000    0.000    0.000    0.000 {built-in method builtins.any}
+        1    0.000    0.000    0.000    0.000 argparse.py:2538(_get_value)
+        2    0.000    0.000    0.000    0.000 argparse.py:595(format)
+        7    0.000    0.000    0.000    0.000 {method 'isidentifier' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 argparse.py:1580(_get_positional_kwargs)
+        3    0.000    0.000    0.000    0.000 _parser.py:274(getuntil)
+        1    0.000    0.000    0.000    0.000 _compression.py:33(DecompressReader)
+        2    0.000    0.000    0.000    0.000 argparse.py:587(_metavar_formatter)
+       13    0.000    0.000    0.000    0.000 _parser.py:172(__setitem__)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:412(__init__)
+        2    0.000    0.000    0.000    0.000 argparse.py:206(__init__)
+        1    0.000    0.000    0.000    0.000 argparse.py:1045(_AppendAction)
+       12    0.000    0.000    0.000    0.000 {method 'isascii' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1103(_resolve_filename)
+       19    0.000    0.000    0.000    0.000 enum.py:1184(__init__)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:1158(create_module)
+       15    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:158(__init__)
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:662(spec_from_loader)
+        3    0.000    0.000    0.000    0.000 _parser.py:304(checkgroupname)
+        2    0.000    0.000    0.000    0.000 enum.py:985(_find_data_repr_)
+        1    0.000    0.000    0.000    0.000 calendar.py:449(HTMLCalendar)
+        1    0.000    0.000    0.000    0.000 _strptime.py:43(LocaleTime)
+        3    0.000    0.000    0.000    0.000 enum.py:1291(value)
+        6    0.000    0.000    0.000    0.000 {method 'reverse' of 'list' objects}
+        3    0.000    0.000    0.000    0.000 {method 'index' of 'str' objects}
+       19    0.000    0.000    0.000    0.000 enum.py:251(__init__)
+        2    0.000    0.000    0.000    0.000 argparse.py:1642(_check_conflict)
+        4    0.000    0.000    0.000    0.000 {built-in method sys.intern}
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:653(has_location)
+        2    0.000    0.000    0.000    0.000 enum.py:827(__members__)
+        1    0.000    0.000    0.000    0.000 argparse.py:676(RawDescriptionHelpFormatter)
+        1    0.000    0.000    0.000    0.000 argparse.py:1680(_ArgumentGroup)
+        1    0.000    0.000    0.000    0.000 calendar.py:200(__init__)
+        4    0.000    0.000    0.000    0.000 {method '__contains__' of 'frozenset' objects}
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1161(__init__)
+        5    0.000    0.000    0.000    0.000 {built-in method builtins.callable}
+        8    0.000    0.000    0.000    0.000 {built-in method _sre.unicode_iscased}
+        1    0.000    0.000    0.000    0.000 functools.py:482(lru_cache)
+        4    0.000    0.000    0.000    0.000 __init__.py:429(<genexpr>)
+        1    0.000    0.000    0.000    0.000 _compression.py:9(BaseStream)
+        4    0.000    0.000    0.000    0.000 {method 'pop' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 argparse.py:798(Action)
+        1    0.000    0.000    0.000    0.000 argparse.py:896(BooleanOptionalAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:1722(_MutuallyExclusiveGroup)
+        1    0.000    0.000    0.000    0.000 calendar.py:611(LocaleTextCalendar)
+        2    0.000    0.000    0.000    0.000 {method 'translate' of 'bytearray' objects}
+        4    0.000    0.000    0.000    0.000 _parser.py:166(__delitem__)
+        1    0.000    0.000    0.000    0.000 _parser.py:100(checkgroup)
+        1    0.000    0.000    0.000    0.000 _strptime.py:272(TimeRE)
+        1    0.000    0.000    0.000    0.000 argparse.py:1292(FileType)
+        1    0.000    0.000    0.000    0.000 argparse.py:1895(_get_positional_actions)
+        2    0.000    0.000    0.000    0.000 calendar.py:120(__init__)
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:994(create_module)
+        1    0.000    0.000    0.000    0.000 argparse.py:109(_AttributeHolder)
+        1    0.000    0.000    0.000    0.000 argparse.py:984(__call__)
+        4    0.000    0.000    0.000    0.000 _strptime.py:310(<genexpr>)
+        9    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1186(get_filename)
+        1    0.000    0.000    0.000    0.000 calendar.py:632(LocaleHTMLCalendar)
+        1    0.000    0.000    0.000    0.000 argparse.py:1347(Namespace)
+        1    0.000    0.000    0.000    0.000 argparse.py:2320(_parse_optional)
+        1    0.000    0.000    0.000    0.000 argparse.py:1152(_VersionAction)
+        1    0.000    0.000    0.000    0.000 calendar.py:33(IllegalMonthError)
+        2    0.000    0.000    0.000    0.000 {method 'strip' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method _imp.get_frozen_object}
+        1    0.000    0.000    0.000    0.000 _parser.py:103(checklookbehindgroup)
+        1    0.000    0.000    0.000    0.000 argparse.py:953(_StoreAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:1182(_ChoicesPseudoAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:1133(_HelpAction)
+        1    0.000    0.000    0.000    0.000 calendar.py:40(IllegalWeekdayError)
+        1    0.000    0.000    0.000    0.000 {method 'insert' of 'list' objects}
+        2    0.000    0.000    0.000    0.000 {built-in method _sre.template}
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1284(__init__)
+        1    0.000    0.000    0.000    0.000 argparse.py:204(_Section)
+        1    0.000    0.000    0.000    0.000 argparse.py:988(_StoreConstAction)
+        1    0.000    0.000    0.000    0.000 shutil.py:70(SameFileError)
+        1    0.000    0.000    0.000    0.000 argparse.py:1281(_ExtendAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:1083(_AppendConstAction)
+        2    0.000    0.000    0.000    0.000 calendar.py:101(__init__)
+        1    0.000    0.000    0.000    0.000 calendar.py:586(different_locale)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.chr}
+        1    0.000    0.000    0.000    0.000 <frozen codecs>:260(__init__)
+        1    0.000    0.000    0.000    0.000 argparse.py:1011(_StoreTrueAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:1028(_StoreFalseAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:1110(_CountAction)
+        1    0.000    0.000    0.000    0.000 argparse.py:769(ArgumentError)
+        1    0.000    0.000    0.000    0.000 argparse.py:727(MetavarTypeHelpFormatter)
+        1    0.000    0.000    0.000    0.000 argparse.py:1354(__init__)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.iter}
+        1    0.000    0.000    0.000    0.000 argparse.py:2410(_get_nargs_pattern)
+        1    0.000    0.000    0.000    0.000 argparse.py:2563(_check_value)
+        1    0.000    0.000    0.000    0.000 shutil.py:67(Error)
+        1    0.000    0.000    0.000    0.000 shutil.py:73(SpecialFileError)
+        1    0.000    0.000    0.000    0.000 shutil.py:83(RegistryError)
+        1    0.000    0.000    0.000    0.000 argparse.py:698(ArgumentDefaultsHelpFormatter)
+        1    0.000    0.000    0.000    0.000 argparse.py:687(RawTextHelpFormatter)
+        1    0.000    0.000    0.000    0.000 <string>:1(<module>)
+        1    0.000    0.000    0.000    0.000 calendar.py:206(setfirstweekday)
+        1    0.000    0.000    0.000    0.000 {method 'lstrip' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method sys._getframemodulename}
+        1    0.000    0.000    0.000    0.000 shutil.py:87(_GiveupOnFastCopy)
+        1    0.000    0.000    0.000    0.000 argparse.py:789(ArgumentTypeError)
+        1    0.000    0.000    0.000    0.000 shutil.py:77(ExecError)
+        1    0.000    0.000    0.000    0.000 shutil.py:80(ReadError)
+        2    0.000    0.000    0.000    0.000 calendar.py:99(<lambda>)
+        1    0.000    0.000    0.000    0.000 argparse.py:1812(identity)
+
+
