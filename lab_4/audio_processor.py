@@ -6,17 +6,15 @@ import wave
 
 def dataframe_read(csv_path: str) -> pd.DataFrame:
     """
-    Загружает датафрейм из CSV, и берёт две последние колонки (пути)
+    Загружает датафрейм из CSV и берёт две последние колонки (пути)
     """
     try:
         df = pd.read_csv(csv_path)
-        df = df.iloc[:, -2:]
-        df["min_amp"] = 0.0
-        return df
-    except FileNotFoundError:
-        raise FileExistsError(f"Файл {csv_path} не найден")
-    except Exception as e:
-        raise e(f"Произошла ошибка: {e}")
+        return df.iloc[:, -2:].copy()
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"Файл {csv_path} не найден") from exc
+    except Exception as exc:
+        raise RuntimeError(f"Произошла ошибка при чтении {csv_path}: {exc}") from exc
 
 
 def calc_max_amp(filename: str) -> float:
