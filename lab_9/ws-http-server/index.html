@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Date Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        #output {
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Current Date from WebSocket</h1>
+    <div id="output">Waiting for server...</div>
+
+    <script>
+        const output = document.getElementById("output");
+        async function connect() {
+            const response = await fetch("/config");
+            if (!response.ok) throw new Error("Cannot load client configuration");
+            const config = await response.json();
+            const url = new URL(window.location.href);
+            url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+            url.port = config.websocket_port;
+            url.pathname = "/";
+            url.search = "";
+            url.hash = "";
+            const socket = new WebSocket(url);
+
+            socket.onopen = () => {
+                console.log("Connected to WebSocket server.");
+            };
+
+            socket.onmessage = (event) => {
+                const message = JSON.parse(event.data);
+                if (message.type === "date") {
+                    output.textContent = message.data;
+                }
+            };
+
+            socket.onclose = () => {
+                output.textContent = "Connection closed.";
+            };
+
+            socket.onerror = (err) => {
+                console.error("WebSocket error:", err);
+            };
+        }
+
+        connect().catch((error) => {
+            output.textContent = "Failed to connect.";
+            console.error(error);
+        });
+    </script>
+</body>
+</html>
