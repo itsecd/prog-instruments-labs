@@ -1,30 +1,24 @@
 ALPHABET = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ '
 
+
+def _shift_text(text, shift):
+    alphabet_size = len(ALPHABET)
+    shift %= alphabet_size
+    shifted_alphabet = ALPHABET[shift:] + ALPHABET[:shift]
+    table = str.maketrans(
+        ALPHABET + ALPHABET.lower(),
+        shifted_alphabet + shifted_alphabet,
+    )
+    return text.translate(table)
+
+
 def caesar_encrypt(text, shift):
     # Шифрование текста шифром Цезаря
-    result = []
-    for char in text:
-        upper_char = char.upper()
-        if upper_char in ALPHABET:
-            idx = ALPHABET.index(upper_char)
-            new_idx = (idx + shift) % len(ALPHABET)
-            result.append(ALPHABET[new_idx])
-        else:
-            result.append(char)
-    return ''.join(result)
+    return _shift_text(text, shift)
 
 def caesar_decrypt(encrypted_text, shift):
     # Дешифрование текста, зашифрованного шифром Цезаря
-    result = []
-    for char in encrypted_text:
-        upper_char = char.upper()
-        if upper_char in ALPHABET:
-            idx = ALPHABET.index(upper_char)
-            new_idx = (idx - shift) % len(ALPHABET)
-            result.append(ALPHABET[new_idx])
-        else:
-            result.append(char)
-    return ''.join(result)
+    return _shift_text(encrypted_text, -shift)
 
 def verify_encryption(original_text, shift):
     # Проверка корректности шифрования путем дешифрования

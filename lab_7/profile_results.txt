@@ -1,0 +1,44 @@
+Lab 7 profiling results: Caesar cipher
+======================================
+
+Workload
+--------
+Input: input_text.txt repeated 200 times (222,400 characters).
+Python: 3.12.
+The original implementation is the version committed before the optimization.
+
+Before optimization: cProfile
+-----------------------------
+872,803 function calls in 0.123 seconds.
+
+Function / operation                         Calls       Cumulative time
+caesar_encrypt                                   1                 0.123 s
+str.index                                  214,000                 0.021 s
+str.upper                                  222,400                 0.015 s
+list.append                                222,400                 0.011 s
+
+The repeated ALPHABET.index() lookup is the profiled hotspot inside the
+per-character loop.
+
+After optimization: cProfile
+----------------------------
+7 function calls in 0.005 seconds.
+
+Function / operation                         Calls       Cumulative time
+caesar_encrypt                                   1                 0.005 s
+_shift_text                                      1                 0.005 s
+str.translate                                    1                 0.005 s
+str.maketrans                                    1                 <0.001 s
+
+Timing comparison
+-----------------
+Median of 7 single-run measurements on the same 222,400-character input:
+
+Original caesar_encrypt:   0.032786 s
+Optimized caesar_encrypt:  0.004766 s
+Measured speedup:          6.88x
+
+Correctness check
+-----------------
+The optimized encrypted output matched the original implementation exactly.
+Decryption of the optimized output also matched the original implementation.
