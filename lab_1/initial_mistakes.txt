@@ -1,0 +1,260 @@
+E501 Line too long (134 > 88)
+ --> snake.py:2:89
+  |
+1 | '''
+2 | Скачайте от 50 до 1000 (но здесь пока что между 10 и 100, ибо так быстрее) изображений по ключевому слову "snake" с помощью icrawler.
+  |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | Пользователь задаёт несколько цветов из списка на выбор. Количество изображений каждого цвета случайное, но не менеее 1.
+  |
+
+W291 Trailing whitespace
+ --> snake.py:2:134
+  |
+1 | '''
+2 | Скачайте от 50 до 1000 (но здесь пока что между 10 и 100, ибо так быстрее) изображений по ключевому слову "snake" с помощью icrawler.
+  |                                                                                                                                      ^
+3 | Пользователь задаёт несколько цветов из списка на выбор. Количество изображений каждого цвета случайное, но не менеее 1.
+  |
+help: Remove trailing whitespace
+  |
+1 | '''
+  - Скачайте от 50 до 1000 (но здесь пока что между 10 и 100, ибо так быстрее) изображений по ключевому слову "snake" с помощью icrawler.
+2 + Скачайте от 50 до 1000 (но здесь пока что между 10 и 100, ибо так быстрее) изображений по ключевому слову "snake" с помощью icrawler.
+3 | Пользователь задаёт несколько цветов из списка на выбор. Количество изображений каждого цвета случайное, но не менеее 1.
+  |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (120 > 88)
+ --> snake.py:3:89
+  |
+1 | '''
+2 | Скачайте от 50 до 1000 (но здесь пока что между 10 и 100, ибо так быстрее) изображений по ключевому слову "snake" с помощью icrawler.
+3 | Пользователь задаёт несколько цветов из списка на выбор. Количество изображений каждого цвета случайное, но не менеее 1.
+  |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 |
+5 | Составьте аннотацию в виде csv-файла, в котором будет абсолютный и относительный путь к каждому файлу.
+  |
+
+E501 Line too long (102 > 88)
+ --> snake.py:5:89
+  |
+3 | Пользователь задаёт несколько цветов из списка на выбор. Количество изображений каждого цвета случайное, но не менеее 1.
+4 |
+5 | Составьте аннотацию в виде csv-файла, в котором будет абсолютный и относительный путь к каждому файлу.
+  |                                                                                         ^^^^^^^^^^^^^^
+6 |
+7 | Напишите итератор по путям к файлам - используйте в качестве параметра конструктора файл-аннотации или путь к папке.
+  |
+
+E501 Line too long (116 > 88)
+ --> snake.py:7:89
+  |
+5 | Составьте аннотацию в виде csv-файла, в котором будет абсолютный и относительный путь к каждому файлу.
+6 |
+7 | Напишите итератор по путям к файлам - используйте в качестве параметра конструктора файл-аннотации или путь к папке.
+  |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+8 |
+9 | Параметры по варианту, путь к папке для сохранения и путь к файлу аннотации необходимо передавать через аргументы командной строки.
+  |
+
+E501 Line too long (131 > 88)
+  --> snake.py:9:89
+   |
+ 7 | Напишите итератор по путям к файлам - используйте в качестве параметра конструктора файл-аннотации или путь к папке.
+ 8 |
+ 9 | Параметры по варианту, путь к папке для сохранения и путь к файлу аннотации необходимо передавать через аргументы командной строки.
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | '''
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> snake.py:12:1
+   |
+10 |   '''
+11 |
+12 | / import os
+13 | | import csv
+14 | | import random
+15 | | import argparse
+16 | |
+17 | | from icrawler.builtin import BingImageCrawler
+   | |_____________________________________________^
+help: Organize imports
+   |
+11 |
+   - import os
+12 + import argparse
+13 | import csv
+14 + import os
+15 | import random
+   - import argparse
+16 |
+17 | from icrawler.builtin import BingImageCrawler
+   -
+18 |
+   |
+
+E501 Line too long (89 > 88)
+  --> snake.py:20:89
+   |
+20 | ALLOWED_COLORS = ["red", "orange", "yellow", "green", "blue", "purple", "black", "white"]
+   |                                                                                         ^
+
+E501 Line too long (90 > 88)
+  --> snake.py:28:89
+   |
+26 |     """
+27 |
+28 |     parser = argparse.ArgumentParser(description='Скачивание изображений змеек по цветам')
+   |                                                                                         ^^
+29 |     parser.add_argument('-c', '--colors', nargs='+', required=True,
+30 |                        help='Цвета, которые не лень было добавить: {", ".join(ALLOWED_COLORS)}')
+   |
+
+E501 Line too long (96 > 88)
+  --> snake.py:30:89
+   |
+28 |     parser = argparse.ArgumentParser(description='Скачивание изображений змеек по цветам')
+29 |     parser.add_argument('-c', '--colors', nargs='+', required=True,
+30 |                        help='Цвета, которые не лень было добавить: {", ".join(ALLOWED_COLORS)}')
+   |                                                                                         ^^^^^^^^
+31 |     parser.add_argument('-t', '--total_count', type=int, required=True,
+32 |                        help='Общее количество изображений (10-100), иначе будет долго')
+   |
+
+E501 Line too long (116 > 88)
+  --> snake.py:56:89
+   |
+55 |     if notnorm_colors:
+56 |         raise ValueError(f"Таких цветов я не знаю: {notnorm_colors}. Нормальные цвета: {', '.join(ALLOWED_COLORS)}")
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57 |
+58 |     return norm_colors
+   |
+
+E501 Line too long (91 > 88)
+  --> snake.py:61:89
+   |
+61 | def download_colorful_snakes(colors: list[str], total_count: int, output_dir: str) -> None:
+   |                                                                                         ^^^
+62 |     """
+63 |     Скачивание изображений змеек заданных пользователем цветов в папку
+   |
+
+B905 `zip()` without an explicit `strict=` parameter
+  --> snake.py:80:25
+   |
+78 |     print(f"Общее количество: {total_count}")
+79 |     print("Распределение по цветам:")
+80 |     for color, count in zip(colors, counts):
+   |                         ^^^^^^^^^^^^^^^^^^^
+81 |         print(f"  {color}: {count}")
+   |
+help: Add explicit value for parameter `strict=`
+   |
+79 |     print("Распределение по цветам:")
+   -     for color, count in zip(colors, counts):
+80 +     for color, count in zip(colors, counts, strict=False):
+81 |         print(f"  {color}: {count}")
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+B905 `zip()` without an explicit `strict=` parameter
+  --> snake.py:84:25
+   |
+84 |     for color, count in zip(colors, counts):
+   |                         ^^^^^^^^^^^^^^^^^^^
+85 |
+86 |         color_dir = os.path.join(output_dir, color)
+   |
+help: Add explicit value for parameter `strict=`
+   |
+83 |
+   -     for color, count in zip(colors, counts):
+84 +     for color, count in zip(colors, counts, strict=False):
+85 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (94 > 88)
+  --> snake.py:89:89
+   |
+87 |         os.makedirs(color_dir, exist_ok=True)
+88 |
+89 |         print(f"Скачиваем {count} изображений змеек цвета '{color}' в папку '{color_dir}'...")
+   |                                                                                         ^^^^^^
+90 |
+91 |         crawler = BingImageCrawler(storage={'root_dir': color_dir})
+   |
+
+B007 Loop control variable `dirs` not used within loop body
+   --> snake.py:101:15
+    |
+100 |     image_paths = []
+101 |     for root, dirs, files in os.walk(output_dir):
+    |               ^^^^
+102 |         for file in files:
+103 |             if file.lower().endswith(('.jpg', '.jpeg', '.png')):
+    |
+help: Rename unused `dirs` to `_dirs`
+    |
+100 |     image_paths = []
+    -     for root, dirs, files in os.walk(output_dir):
+101 +     for root, _dirs, files in os.walk(output_dir):
+102 |         for file in files:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+UP015 [*] Unnecessary mode argument
+   --> snake.py:128:45
+    |
+126 |     def __iter__(self):
+127 |         if os.path.exists(self.annotation_file):
+128 |             with open(self.annotation_file, 'r', encoding='utf-8-sig') as file:
+    |                                             ^^^
+129 |                 reader = csv.reader(file)
+130 |                 next(reader)
+    |
+help: Remove mode argument
+    |
+127 |         if os.path.exists(self.annotation_file):
+    -             with open(self.annotation_file, 'r', encoding='utf-8-sig') as file:
+128 +             with open(self.annotation_file, encoding='utf-8-sig') as file:
+129 |                 reader = csv.reader(file)
+    |
+
+B007 Loop control variable `abs_path` not used within loop body
+   --> snake.py:154:17
+    |
+152 |         iterator = ImageIterator(args.annotation)
+153 |
+154 |         for i, (abs_path, rel_path) in enumerate(iterator):
+    |                 ^^^^^^^^
+155 |             print(f"  {i+1}. {os.path.basename(rel_path)}")
+    |
+help: Rename unused `abs_path` to `_abs_path`
+    |
+153 |
+    -         for i, (abs_path, rel_path) in enumerate(iterator):
+154 +         for i, (_abs_path, rel_path) in enumerate(iterator):
+155 |             print(f"  {i+1}. {os.path.basename(rel_path)}")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+W292 [*] No newline at end of file
+   --> snake.py:163:11
+    |
+162 | if __name__ == "__main__":
+163 |     main()
+    |           ^
+help: Add trailing newline
+    |
+162 | if __name__ == "__main__":
+    -     main()
+163 +     main()
+    |
+
+Found 19 errors.
+[*] 3 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).
+
+0 errors, 0 warnings, 0 informations

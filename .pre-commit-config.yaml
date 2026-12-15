@@ -1,0 +1,38 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        files: ^lab_1/
+        exclude: ^lab_1/snake\.py$
+      - id: end-of-file-fixer
+        files: ^lab_1/
+        exclude: ^lab_1/snake\.py$
+      - id: check-yaml
+        files: ^lab_1/
+      - id: check-toml
+        files: ^lab_1/
+      - id: check-ast
+        files: ^lab_1/
+        exclude: ^lab_1/snake\.py$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.0
+    hooks:
+      - id: ruff-check
+        args: [--fix, --exit-non-zero-on-fix]
+        files: ^lab_1/
+        exclude: ^lab_1/snake\.py$
+      - id: ruff-format
+        files: ^lab_1/
+        exclude: ^lab_1/snake\.py$
+
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright
+        entry: bash -c 'cd lab_1 && ../.venv/Scripts/pyright.exe fixed_snake.py'
+        language: system
+        types: [python]
+        files: ^lab_1/fixed_snake\.py$
+        pass_filenames: false
