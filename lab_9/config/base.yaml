@@ -1,0 +1,8 @@
+grades:
+  minimum: 0
+  maximum: 100
+  passing: 60
+
+report:
+  precision: 2
+  show_grades: false
