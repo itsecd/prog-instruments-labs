@@ -1,6 +1,7 @@
 # Code Review: Gilded Rose Refactoring Kata
 
-**Исходный код:** https://github.com/emilybache/GildedRose-Refactoring-Kata/blob/main/python/gilded_rose.py\
+**Исходный код:** https://github.com/emilybache/GildedRose-Refactoring-Kata/blob/main/python/gilded_rose.py
+
 **Файл под ревью:** `gilded_rose.py`
 
 **ФИО**: Каргина Ирина Сергеевна
