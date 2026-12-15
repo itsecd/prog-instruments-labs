@@ -1,0 +1,37 @@
+3.14.4 (main, Apr 14 2026, 14:30:57) [MSC v.1944 64 bit (AMD64)]
+baseline median seconds 0.28046 peak KiB 373.6
+         1928015 function calls in 0.790 seconds
+
+   Ordered by: cumulative time
+   List reduced from 30 to 9 due to restriction <9>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.101    0.101    0.790    0.790 baseline.py:41(validate_csv)
+   300000    0.150    0.000    0.556    0.000 baseline.py:32(validate_field)
+   270000    0.105    0.000    0.342    0.000 __init__.py:169(fullmatch)
+   270000    0.101    0.000    0.139    0.000 __init__.py:330(_compile)
+    30001    0.056    0.000    0.126    0.000 csv.py:173(__next__)
+   300000    0.109    0.000    0.109    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    30002    0.053    0.000    0.056    0.000 {built-in method builtins.next}
+   270000    0.038    0.000    0.038    0.000 {built-in method builtins.isinstance}
+   270000    0.037    0.000    0.037    0.000 {method 'get' of 'dict' objects}
+
+
+optimized median seconds 0.15948 peak KiB 374.7
+         518025 function calls in 0.292 seconds
+
+   Ordered by: cumulative time
+   List reduced from 25 to 9 due to restriction <9>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.075    0.075    0.292    0.292 optimized.py:41(validate_csv)
+    30001    0.049    0.000    0.109    0.000 csv.py:173(__next__)
+   300000    0.093    0.000    0.093    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    30002    0.045    0.000    0.047    0.000 {built-in method builtins.next}
+    30000    0.014    0.000    0.024    0.000 optimized.py:22(validate_longitude)
+    60010    0.007    0.000    0.007    0.000 csv.py:159(fieldnames)
+    60000    0.006    0.000    0.006    0.000 {built-in method builtins.len}
+      666    0.001    0.000    0.002    0.000 <frozen codecs>:322(decode)
+      666    0.000    0.000    0.001    0.000 utf_16.py:58(_buffer_decode)
+
+
