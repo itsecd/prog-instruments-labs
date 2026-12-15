@@ -1,36 +1,73 @@
-# Технологии и методы программирования
+# Лабораторная работа №4: Рефакторинг (Yahtzee)
 
-## Лабораторная работа №4 «Рефакторинг»
-В рамках данной лабораторной работы требуется продемонстрировать талант к проведению структурных улучшений в коде проекта.
+**Исходный код:** https://github.com/marcoemrich/Refactoring-Katas/tree/master/Yahtzee/python  
+**Файлы:** `lab_4/yahtzee.py`, `lab_4/test_yahtzee.py`
 
-## Способ выполнения лабратоной работы
-Лабораторную работу можно выполнить одним из двух способов:
+## Что было сделано
 
-1. В форке данного репозитория.
-2. В собственном публичном GitHub-репозитории.
+Рефакторинг выполнен серией атомарных коммитов:
 
-Подробные правила для обоих способов описаны в [обсуждении](https://github.com/itsecd/prog-instruments-labs/discussions/2).
+1. `lab4: add original yahtzee code and tests` — добавлен исходный код и исходные тесты (baseline).
+2. `refactor: unify API to static methods accepting Sequence` — унификация API.
+3. `refactor: simplify scoring with Counter and docstrings` — упрощение логики и документация.
+4. `test: add dice validation and parametrized edge-case tests` — валидация входных данных и новые тесты.
+5. `docs: add lab4 README with refactoring summary` — этот файл.
 
-## Задание на лабораторную работу
-1. Подобрать код проекта, в котором вы будете проводить рефакторинг. Это может быть: свой код или своих коллег, написанный ранее; любой opensource-код, найденный на github и т.п.
-2. Произвести структурную перестройку кода с целью его улучшения (улучшение сопровождательности кода, его простоты, расширяемости, универсальности и т.п.)
-3. Оформить изменения в виде одного или нескольких коммитов. 
-4. Открыть [пул-риквест](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
-5. Ждать ревью.
+## Устранённые code smells и улучшения
 
-## Условия сдачи
-1. Если в проекте присутствуют unit-тесты, вы не должны их сломать — должны будете починить сломанные тесты по итогам рефакторинга.
-2. Каждое отдельное изменение (или серия похожих однотипных изменений) лучше оформить в виде отдельного коммита.
-3. Описание pr (или любой другой документ в pr, например, README.md) должно включать все сделанные вами изменения (список от каких code smells вы избавили исходный код или какие улучшения произвели).
+### Архитектура и API
+- **Непоследовательный интерфейс**: часть методов была `@staticmethod` с 5 аргументами (`ones`, `twos`, ...), часть — instance-методами (`fours`, `fives`, `sixes`), а `yahtzee` принимал список.  
+  → Все методы приведены к единому виду: `@staticmethod`, принимают `Sequence[int]`.
+- **Ненужное состояние объекта**: класс `Yahtzee` больше не требует `__init__` с ручным заполнением `self.dice = [0]*5; self.dice[0] = d1; ...`.  
+  → Класс стал stateless-набором функций подсчёта очков.
+- **Нарушение PEP 8 в именовании**: `smallStraight`, `largeStraight`, `fullHouse`, `score_pair`.  
+  → Переименованы в `small_straight`, `large_straight`, `full_house`, `score_pair` и т.д.
 
-## Ремарки:
-Работать с git вы можете так, как вам удобно:
-* через интерфейс [командной строки](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git),
-* через [плагин](https://www.jetbrains.com/help/pycharm/set-up-a-git-repository.html#fetch) в IDE,
-* через десктопный клиент, типа [такого](https://desktop.github.com/).
+### Дублирование (DRY)
+- Подсчёт выпавших граней вручную (`counts[d1-1] += 1` пять раз) дублировался в `yahtzee`, `score_pair`, `two_pair`, `three_of_a_kind`, `four_of_a_kind`, `smallStraight`, `largeStraight`, `fullHouse`.  
+  → Вынесены хелперы `_counts(dice)` (через `collections.Counter`) и `_score_number(dice, number)`.
+- Шесть почти одинаковых методов `ones`…`sixes` с пятью `if` каждый.  
+  → Сведены к трём строкам через `_score_number`.
 
-Если вы столкнулись с непреодолимыми трудностями в ходе выполнения лабораторной работы, вы можете задать вопрос в:
-* в виде [ишью](https://github.com/itsecd/prog-instruments-labs/issues/new/choose) в этом репозитории,
-* в разделе [Q&A](https://github.com/itsecd/prog-instruments-labs/discussions/categories/questions) дискуссий в этом репозитории,
-* телеграм-чате предмета,
-* телеграм-чате вашего курса.
+### Мёртвый код и шум
+- В `fullHouse`: `tallies = []` сразу перезаписывалось `tallies = [0]*6`.
+- В `fives`: `i = 0` перед `for i in range(...)`.
+- В `score_pair`: `at = 0` перед `for at in range(...)`.
+- В `fullHouse`: флаги `_2`, `_3`, `_2_at`, `_3_at` и два отдельных цикла.  
+  → Удалены лишние присваивания, логика переписана через `Counter`.
+
+### Именование и перекрытие встроенных имён
+- `_5` в `__init__` → `d5` (в новой версии неактуально, т.к. `__init__` удалён).
+- `sum = 0` перекрывало встроенную `sum()`.  
+  → Убрано, используется встроенная `sum`.
+- Неинформативные `s`, `t`, `at`, `i`, `_2_at`, `_3_at` заменены на осмысленные имена.
+
+### Упрощение логики
+- `score_pair`, `two_pair`, `three_of_a_kind`, `four_of_a_kind` перебирали индексы с `6-i-1` и вручную считали очки.  
+  → Перебор по граням 1..6, использование `Counter`.
+- `smallStraight` / `largeStraight`: пять условий `tallies[k] == 1`.  
+  → `all(counts[face] == 1 for face in range(...))`.
+- `fullHouse`: два цикла + флаги.  
+  → Один проход по `Counter.items()`, проверка `len(pairs) == 1 and len(threes) == 1`.
+
+### Валидация
+- Отсутствовала проверка, что передано ровно 5 костей и значения в диапазоне 1..6.  
+  → Добавлен `_validate_dice`, вызывается из `_counts`, `_score_number`, `chance`. При неверных данных — `ValueError`.
+
+### Документация
+- Не было docstrings и аннотаций типов.  
+  → Добавлены docstrings к публичным методам и хелперам, аннотации `Sequence[int]`, `Counter[int]`, `int`/`None`.
+
+### Тесты
+- Опечатка в исходном тесте `test_four_of_a_knd`: внутри вызывался `three_of_a_kind`, а не `four_of_a_kind`.  
+  → Тест исправлен (`test_four_of_a_kind`, правильный вызов).
+- Все исходные тесты переписаны под новый API (`Sequence[int]` вместо пяти позиционных аргументов / `__init__`).
+- Добавлены параметризованные тесты (`@pytest.mark.parametrize`) для:
+  - подсчёта очков по числам 1–6;
+  - `small_straight`, `large_straight`, `full_house`, `yahtzee`;
+  - валидации (неверная длина списка, значения вне 1..6) через `pytest.raises`.
+
+## Проверка
+
+```bash
+pytest lab_4 -v
