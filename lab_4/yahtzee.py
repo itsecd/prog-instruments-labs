@@ -6,18 +6,29 @@ class Yahtzee:
     """Подсчёт очков по правилам игры Yahtzee."""
 
     @staticmethod
+    def _validate_dice(dice: Sequence[int]) -> None:
+        """Проверяет, что передано ровно 5 костей со значениями 1..6."""
+        if len(dice) != 5:
+            raise ValueError("Expected exactly 5 dice")
+        if any(die < 1 or die > 6 for die in dice):
+            raise ValueError("Dice values must be between 1 and 6")
+
+    @staticmethod
     def _counts(dice: Sequence[int]) -> Counter[int]:
         """Возвращает счётчик выпавших граней."""
+        Yahtzee._validate_dice(dice)
         return Counter(dice)
 
     @staticmethod
     def _score_number(dice: Sequence[int], number: int) -> int:
         """Сумма очков за все выпавшие кости с указанным значением."""
+        Yahtzee._validate_dice(dice)
         return number * dice.count(number)
 
     @staticmethod
     def chance(dice: Sequence[int]) -> int:
         """Сумма всех костей."""
+        Yahtzee._validate_dice(dice)
         return sum(dice)
 
     @staticmethod
