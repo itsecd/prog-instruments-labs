@@ -1,28 +1,30 @@
+from collections import Counter
 from collections.abc import Sequence
 
 
 class Yahtzee:
+    """Подсчёт очков по правилам игры Yahtzee."""
+
     @staticmethod
-    def _tally(dice: Sequence[int]) -> list[int]:
-        counts = [0] * 6
-        for die in dice:
-            counts[die - 1] += 1
-        return counts
+    def _counts(dice: Sequence[int]) -> Counter[int]:
+        """Возвращает счётчик выпавших граней."""
+        return Counter(dice)
 
     @staticmethod
     def _score_number(dice: Sequence[int], number: int) -> int:
-        return number * sum(1 for die in dice if die == number)
+        """Сумма очков за все выпавшие кости с указанным значением."""
+        return number * dice.count(number)
 
     @staticmethod
     def chance(dice: Sequence[int]) -> int:
+        """Сумма всех костей."""
         return sum(dice)
 
     @staticmethod
     def yahtzee(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
-        if 5 in counts:
-            return 50
-        return 0
+        """50 очков за пять одинаковых костей."""
+        counts = Yahtzee._counts(dice)
+        return 50 if 5 in counts.values() else 0
 
     @staticmethod
     def ones(dice: Sequence[int]) -> int:
@@ -50,60 +52,56 @@ class Yahtzee:
 
     @staticmethod
     def score_pair(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
+        """Очки за пару: старшая пара * 2."""
+        counts = Yahtzee._counts(dice)
         for face in range(6, 0, -1):
-            if counts[face - 1] == 2:
+            if counts[face] == 2:
                 return face * 2
         return 0
 
     @staticmethod
     def two_pair(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
-        pairs = [face for face in range(6, 0, -1) if counts[face - 1] == 2]
-        if len(pairs) == 2:
-            return sum(pairs) * 2
-        return 0
+        """Очки за две пары: сумма граней обеих пар * 2."""
+        counts = Yahtzee._counts(dice)
+        pairs = [face for face in range(6, 0, -1) if counts[face] == 2]
+        return sum(pairs) * 2 if len(pairs) == 2 else 0
 
     @staticmethod
     def three_of_a_kind(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
+        """Очки за три одинаковые кости: грань * 3."""
+        counts = Yahtzee._counts(dice)
         for face in range(1, 7):
-            if counts[face - 1] == 3:
+            if counts[face] == 3:
                 return face * 3
         return 0
 
     @staticmethod
     def four_of_a_kind(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
+        """Очки за четыре одинаковые кости: грань * 4."""
+        counts = Yahtzee._counts(dice)
         for face in range(1, 7):
-            if counts[face - 1] == 4:
+            if counts[face] == 4:
                 return face * 4
         return 0
 
     @staticmethod
     def small_straight(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
-        if all(counts[face - 1] == 1 for face in range(1, 6)):
-            return 15
-        return 0
+        """15 очков за малый стрит 1-2-3-4-5."""
+        counts = Yahtzee._counts(dice)
+        return 15 if all(counts[face] == 1 for face in range(1, 6)) else 0
 
     @staticmethod
     def large_straight(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
-        if all(counts[face - 1] == 1 for face in range(2, 7)):
-            return 20
-        return 0
+        """20 очков за большой стрит 2-3-4-5-6."""
+        counts = Yahtzee._counts(dice)
+        return 20 if all(counts[face] == 1 for face in range(2, 7)) else 0
 
     @staticmethod
     def full_house(dice: Sequence[int]) -> int:
-        counts = Yahtzee._tally(dice)
-        pair_face = None
-        three_face = None
-        for face in range(1, 7):
-            if counts[face - 1] == 2:
-                pair_face = face
-            elif counts[face - 1] == 3:
-                three_face = face
-        if pair_face is not None and three_face is not None:
-            return pair_face * 2 + three_face * 3
+        """Очки за фулл-хаус: пара * 2 + тройка * 3."""
+        counts = Yahtzee._counts(dice)
+        pairs = [face for face, amount in counts.items() if amount == 2]
+        threes = [face for face, amount in counts.items() if amount == 3]
+        if len(pairs) == 1 and len(threes) == 1:
+            return pairs[0] * 2 + threes[0] * 3
         return 0
