@@ -1,0 +1,5 @@
+matrix:
+  size: 128
+output:
+  first: matrix1.txt
+  second: matrix2.txt

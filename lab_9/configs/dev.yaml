@@ -1,0 +1,5 @@
+matrix:
+  size: 4
+output:
+  first: matrix1-dev.txt
+  second: matrix2-dev.txt
