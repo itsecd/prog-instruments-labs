@@ -1,0 +1,63 @@
+TAG=before
+wall_seconds=55.809
+tracemalloc_peak_MB=86.58
+fingerprint=(60, 0.0, 0.022583, 19.7743)
+
+         2586463 function calls (2491030 primitive calls) in 55.795 seconds
+
+   Ordered by: cumulative time
+   List reduced from 7228 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.004    0.004   55.808   55.808 D:\TMP\prog-instruments-labs\lab_7\amplitude_analysis\due.py:70(add_amplitude_columns)
+       60    0.052    0.001   55.659    0.928 D:\TMP\prog-instruments-labs\lab_7\amplitude_analysis\hoi.py:60(get_amplitude_statistics)
+ 1610/303    0.083    0.000   52.748    0.174 <frozen importlib._bootstrap>:1349(_find_and_load)
+   1181/6    0.071    0.000   52.738    8.790 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+   1155/4    0.044    0.000   52.714   13.179 <frozen importlib._bootstrap>:911(_load_unlocked)
+   1028/4    0.019    0.000   52.712   13.178 <frozen importlib._bootstrap_external>:1017(exec_module)
+   2856/9    0.020    0.000   52.629    5.848 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+   1296/4    0.607    0.000   52.610   13.152 {built-in method builtins.exec}
+  301/180    0.002    0.000   52.571    0.292 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\lazy_loader\__init__.py:77(__getattr__)
+  443/300    0.003    0.000   52.567    0.175 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:71(import_module)
+  443/300    0.001    0.000   52.564    0.175 <frozen importlib._bootstrap>:1383(_gcd_import)
+57569/5083    0.130    0.000   48.507    0.010 {built-in method builtins.getattr}
+        1    0.002    0.002   48.465   48.465 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\librosa\core\audio.py:1(<module>)
+6964/5850    0.114    0.000   36.589    0.006 <frozen importlib._bootstrap>:1398(_handle_fromlist)
+  412/114    0.008    0.000   36.104    0.317 {built-in method builtins.__import__}
+        1    0.000    0.000   28.349   28.349 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\scipy\signal\__init__.py:1(<module>)
+        1    0.002    0.002   28.153   28.153 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\scipy\signal\_support_alternative_backends.py:1(<module>)
+        1    0.002    0.002   24.535   24.535 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\scipy\signal\_signal_api.py:1(<module>)
+     1028    0.100    0.000   17.428    0.017 <frozen importlib._bootstrap_external>:1090(get_code)
+     1150    0.032    0.000   15.321    0.013 <frozen importlib._bootstrap_external>:1211(get_data)
+     1150   14.878    0.013   14.878    0.013 {built-in method _io.open_code}
+88257/86653    0.271    0.000   12.052    0.000 {built-in method builtins.hasattr}
+1157/1153    0.012    0.000   11.179    0.010 <frozen importlib._bootstrap>:806(module_from_spec)
+  122/120    0.002    0.000   10.633    0.089 <frozen importlib._bootstrap_external>:1315(create_module)
+  122/120   10.608    0.087   10.624    0.089 {built-in method _imp.create_dynamic}
+
+
+
+--- sort by tottime ---
+         2586463 function calls (2491030 primitive calls) in 55.795 seconds
+
+   Ordered by: internal time
+   List reduced from 7228 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1150   14.878    0.013   14.878    0.013 {built-in method _io.open_code}
+  122/120   10.608    0.087   10.624    0.089 {built-in method _imp.create_dynamic}
+10755/10719    1.847    0.000    2.508    0.000 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\llvmlite\binding\ffi.py:210(__call__)
+      287    1.415    0.005    1.503    0.005 {built-in method _io.open}
+     1028    1.265    0.001    1.265    0.001 {built-in method marshal.loads}
+      600    1.023    0.002    1.023    0.002 {method 'partition' of 'numpy.ndarray' objects}
+     7134    0.917    0.000    1.488    0.000 <frozen importlib._bootstrap_external>:101(_path_join)
+       60    0.794    0.013    0.797    0.013 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:1239(_open)
+     3222    0.769    0.000    0.769    0.000 {built-in method nt._getfinalpathname}
+       57    0.708    0.012    2.558    0.045 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\inspect.py:1004(getmodule)
+     4228    0.699    0.000    0.699    0.000 {built-in method nt.stat}
+   1296/4    0.607    0.000   52.610   13.152 {built-in method builtins.exec}
+      685    0.582    0.001    0.639    0.001 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py:241(_optimize_charset)
+   101612    0.491    0.000    0.525    0.000 {method 'get' of 'dict' objects}
+    70905    0.470    0.000    0.470    0.000 {method 'append' of 'list' objects}
+
+
