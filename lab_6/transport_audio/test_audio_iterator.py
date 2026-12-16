@@ -68,7 +68,8 @@ def test_invalid_source_raises_valueerror(tmp_path):
         AudioIterator(str(tmp_path / "nope.xyz"))
 
 
-def test_get_file_info_existing(tmp_path):
+def test_get_file_info_existing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     f = tmp_path / "a.mp3"
     f.write_bytes(b"abcd")
     it = AudioIterator(str(tmp_path))

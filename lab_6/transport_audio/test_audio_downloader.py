@@ -162,7 +162,8 @@ def test_download_transport_audio_category_exception(dl, monkeypatch):
     assert dl.download_transport_audio(5) == 0
 
 
-def test_get_downloaded_files_info_filters_mp3(dl):
+def test_get_downloaded_files_info_filters_mp3(dl, monkeypatch):
+    monkeypatch.chdir(dl.download_dir)
     with open(os.path.join(dl.download_dir, "a.mp3"), "wb") as f:
         f.write(b"x")
     with open(os.path.join(dl.download_dir, "b.txt"), "w") as f:
