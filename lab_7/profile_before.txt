@@ -1,0 +1,16 @@
+=== C_PROFILE ===
+        162 function calls (161 primitive calls) in 0.117 seconds
+
+Ordered by: internal time
+List reduced from 54 to 10 due to restriction <10>
+
+ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1    0.044    0.044    0.044    0.044 lab_1.py:124(polybius_cipher)
+     1    0.037    0.037    0.068    0.068 lab_1.py:161(decryption)
+     1    0.031    0.031    0.031    0.031 {method 'findall' of 're.Pattern' objects}
+     1    0.003    0.003    0.117    0.117 benchmark.py:17(run_all)
+     3    0.002    0.001    0.002    0.001 {method 'lower' of 'str' objects}
+
+=== TIMEIT ===
+Медианное время шифрования (7 запусков): 0.0448 с
+Медианное время дешифрования (7 запусков): 0.0776 с
