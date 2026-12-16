@@ -1,0 +1,26 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-lint
+        name: Ruff lint
+        entry: make -C lab_1 lint
+        language: system
+        pass_filenames: false
+        files: ^lab_1/
+        stages: [pre-commit]
+
+      - id: ruff-format
+        name: Ruff format check
+        entry: make -C lab_1 format-check
+        language: system
+        pass_filenames: false
+        files: ^lab_1/
+        stages: [pre-commit]
+
+      - id: fulltest
+        name: Full checks and tests
+        entry: make -C lab_1 fulltest
+        language: system
+        pass_filenames: false
+        files: ^lab_1/
+        stages: [pre-push]

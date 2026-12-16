@@ -1,0 +1,45 @@
+name: Lab 1 CI
+
+on:
+  push:
+    branches: [lab1]
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab_1_ci.yml"
+  pull_request:
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab_1_ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: lab_1
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Ruff lint
+        run: make lint
+
+      - name: Ruff format check
+        run: make format-check
+
+      - name: Pyright
+        run: make typecheck
+
+      - name: Run tests
+        run: make test
