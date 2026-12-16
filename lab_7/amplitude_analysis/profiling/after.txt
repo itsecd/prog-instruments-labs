@@ -1,0 +1,63 @@
+TAG=after
+wall_seconds=0.872
+tracemalloc_peak_MB=2.24
+fingerprint=(60, 0.0, 0.022583, 19.7743)
+
+         35236 function calls (34870 primitive calls) in 0.871 seconds
+
+   Ordered by: cumulative time
+   List reduced from 384 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.004    0.004    0.871    0.871 D:\TMP\prog-instruments-labs\lab_7\amplitude_analysis\due.py:70(add_amplitude_columns)
+       60    0.032    0.001    0.702    0.012 D:\TMP\prog-instruments-labs\lab_7\amplitude_analysis\hoi.py:61(get_amplitude_statistics)
+       60    0.005    0.000    0.387    0.006 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:4087(percentile)
+       60    0.001    0.000    0.380    0.006 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:4560(_quantile_unchecked)
+       60    0.002    0.000    0.379    0.006 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:3857(_ureduce)
+       60    0.002    0.000    0.376    0.006 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:4715(_quantile_ureduce_func)
+       60    0.018    0.000    0.370    0.006 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:4788(_quantile)
+       60    0.307    0.005    0.307    0.005 {method 'partition' of 'numpy.ndarray' objects}
+       60    0.001    0.000    0.109    0.002 D:\TMP\prog-instruments-labs\lab_7\amplitude_analysis\hoi.py:19(_load_audio)
+       60    0.002    0.000    0.108    0.002 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:219(read)
+     1080    0.076    0.000    0.076    0.000 {built-in method builtins.round}
+       21    0.002    0.000    0.068    0.003 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\frame.py:4282(__setitem__)
+       61    0.002    0.000    0.064    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\frame.py:1514(iterrows)
+       21    0.000    0.000    0.061    0.003 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\frame.py:4525(_set_item)
+       60    0.016    0.000    0.059    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\series.py:392(__init__)
+       21    0.001    0.000    0.058    0.003 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\frame.py:4492(_set_item_mgr)
+       21    0.003    0.000    0.055    0.003 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\internals\managers.py:1366(insert)
+       60    0.001    0.000    0.052    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:856(read)
+       60    0.009    0.000    0.048    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:1382(_array_io)
+       60    0.001    0.000    0.045    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\fromnumeric.py:3869(std)
+       60    0.004    0.000    0.044    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:577(__init__)
+       60    0.002    0.000    0.044    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\_methods.py:220(_std)
+      600    0.044    0.000    0.044    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       60    0.023    0.000    0.042    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\_methods.py:150(_var)
+      120    0.002    0.000    0.040    0.000 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\fromnumeric.py:3735(mean)
+
+
+
+--- sort by tottime ---
+         35236 function calls (34870 primitive calls) in 0.871 seconds
+
+   Ordered by: internal time
+   List reduced from 384 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       60    0.307    0.005    0.307    0.005 {method 'partition' of 'numpy.ndarray' objects}
+     1080    0.076    0.000    0.076    0.000 {built-in method builtins.round}
+      600    0.044    0.000    0.044    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       60    0.032    0.001    0.702    0.012 D:\TMP\prog-instruments-labs\lab_7\amplitude_analysis\hoi.py:61(get_amplitude_statistics)
+       60    0.031    0.001    0.034    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:1396(_cdata_io)
+       60    0.024    0.000    0.027    0.000 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:1239(_open)
+       60    0.023    0.000    0.042    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\_methods.py:150(_var)
+       60    0.018    0.000    0.370    0.006 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:4788(_quantile)
+       60    0.016    0.000    0.059    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\series.py:392(__init__)
+      102    0.014    0.000    0.034    0.000 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\construction.py:517(sanitize_array)
+     4858    0.013    0.000    0.015    0.000 {built-in method builtins.isinstance}
+      120    0.013    0.000    0.038    0.000 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\_methods.py:117(_mean)
+       82    0.009    0.000    0.012    0.000 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pandas\core\dtypes\cast.py:1166(maybe_infer_to_datetimelike)
+       21    0.009    0.000    0.016    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_function_base_impl.py:5473(insert)
+       60    0.009    0.000    0.048    0.001 C:\Users\ASUS\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\soundfile.py:1382(_array_io)
+
+
