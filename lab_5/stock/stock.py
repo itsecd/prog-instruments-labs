@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import logging
 import sys
 from collections import Counter
 from pathlib import Path
@@ -48,7 +49,11 @@ def field(row: Row, key: str) -> str:
     return result
 
 
+log = logging.getLogger("stock")
+
+
 def analyze(rows: list[Row]) -> list[Row]:
+    log.info("Начало обработки: %d", len(rows))
     balances = Counter()
     seen = set()
     for row in rows:
@@ -56,11 +61,16 @@ def analyze(rows: list[Row]) -> list[Row]:
         sku = field(row, "sku")
         delta = int(field(row, "change"))
         if identifier in seen:
+            log.warning("Повтор операции %s", identifier)
             continue
         if balances[sku] + delta < 0:
+            log.error("Недостаточно товара %s, операция %s", sku, identifier)
             continue
         seen.add(identifier)
         balances[sku] += delta
+        log.info("Проведено %s: %s %+d", identifier, sku, delta)
+        log.debug("Остаток %s: %d", sku, balances[sku])
+    log.info("Принято операций: %d", len(seen))
     return [dict(sku=k, quantity=v) for k, v in sorted(balances.items())]
 
 
@@ -175,4 +185,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
+    )
     raise SystemExit(main())
