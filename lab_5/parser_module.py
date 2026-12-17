@@ -1,11 +1,14 @@
 """Module for collecting audio links from Mixkit website."""
 
+import logging
 import random
 from typing import List
 
 import requests
 from bs4 import BeautifulSoup
 from requests.exceptions import RequestException
+
+logger = logging.getLogger(__name__)
 
 
 BASE_URL: str = "https://mixkit.co/free-sound-effects/discover/"
@@ -43,13 +46,14 @@ def collect_audio_links(min_duration: int, needed_count: int) -> List[str]:
         if len(collected) >= needed_count:
             break
 
+        logger.debug("Запрос категории %s", category)
         url = BASE_URL + category + "/"
 
         try:
             response = requests.get(url, headers=headers, timeout=10)
             response.raise_for_status()
-        except RequestException:
-            print(f"Ошибка запроса для категории {category}")
+        except RequestException as error:
+            logger.warning("Пропуск категории %s (%s)", category, type(error).__name__)
             continue
 
         soup = BeautifulSoup(response.text, "html.parser")
@@ -69,4 +73,5 @@ def collect_audio_links(min_duration: int, needed_count: int) -> List[str]:
         if len(collected) >= needed_count:
             break
 
+    logger.info("Отобрано ссылок: %d", min(len(collected), needed_count))
     return collected[:needed_count]
