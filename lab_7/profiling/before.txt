@@ -1,0 +1,29 @@
+macOS 26.6.2 arm64, Apple Clang 21.0.0, -O3 -std=c++17
+
+$ ./build/matrix-bench 1024 5
+size=1024 repeats=5
+run_1_seconds=1.477975
+run_2_seconds=1.467582
+run_3_seconds=1.469478
+run_4_seconds=1.482226
+run_5_seconds=1.475407
+median_seconds=1.475407
+checksum=518865
+
+$ ./build/matrix-profile 1024 5
+size=1024 repeats=5
+run_1_seconds=1.469366
+run_2_seconds=1.465820
+run_3_seconds=1.455365
+run_4_seconds=1.452270
+run_5_seconds=1.452658
+median_seconds=1.455365
+checksum=518865
+process_cpu_seconds=8.781737
+peak_rss_bytes=26607616
+self_cpu_s  cpu_share  calls  function
+  8.750873     99.65%      6  multiplyRows(double const*, double const*, double*, int, int)
+  0.013436      0.15%      1  main
+  0.000040      0.00%     22  std::__1::ostreambuf_iterator<char, std::__1::char_traits<char>> std::__1::__pad_and_output[abi:nqe210106]<char, std::__1::char_traits<char>>(std::__1::ostreambuf_iterator<char, std::__1::char_traits<char>>, char const*, char const*, char const*, std::__1::ios_base&, char)
+  0.000024      0.00%     22  std::__1::basic_ostream<char, std::__1::char_traits<char>>& std::__1::__put_character_sequence[abi:nqe210106]<char, std::__1::char_traits<char>>(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, char const*, unsigned long)
+  0.000001      0.00%      2  std::__1::from_chars_result std::__1::__from_chars_atoi[abi:nqe210106]<int, 0>(char const*, char const*, int&)
