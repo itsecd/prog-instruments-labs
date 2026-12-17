@@ -1,0 +1,127 @@
+from collections import Counter
+
+class Yahtzee:
+
+  def __init__(self, d1, d2, d3, d4, d5):
+    """
+    takes the values of five dice and saves them as a list
+    """
+    self.dice = [d1, d2, d3, d4, d5]
+
+  
+  def score_n(self, n: int) -> int:
+    """
+    counts the number of "n" (n = 1, ..., 6) and returns the number of points for them
+    """
+    return self.dice.count(n) * n
+
+
+  def ones(self) -> int: return self.score_n(1)
+  def twos(self) -> int: return self.score_n(2)
+  def threes(self) -> int: return self.score_n(3)
+  def fours(self) -> int: return self.score_n(4)
+  def fives(self) -> int: return self.score_n(5)
+  def sixes(self) -> int: return self.score_n(6)
+
+
+  def chance(self) -> int:
+    """
+    counts the chance - the sum of all the dice
+    """
+    return sum(self.dice)
+
+
+  def yahtzee(self) -> int:
+    """
+    counts the yahtzee - return 50, if all cubes are the same, otherwise 0
+    """
+    return 50 if len(set(self.dice)) == 1 else 0
+  
+  
+  def counter_quantity(self) -> Counter:
+    """
+    counts how many times each number has appeared on the dice
+    """
+    return Counter(self.dice)
+
+
+  def find_pairs(self) -> list[int]:
+    """
+    makes a list of pairs of dice
+    """
+    counts = self.counter_quantity()
+
+    pairs = []
+    for number, count in counts.items():
+      if count == 2: pairs.append(number)
+
+    return pairs
+
+
+  def score_pair(self) -> int:
+    """
+    looking for the biggest pair (which will give the most points), returns the sum of its points
+    """
+    pairs = self.find_pairs()
+    return max(pairs) * 2 if pairs else 0
+
+  
+  def two_pair(self) -> int:
+    """
+    looking for two pairs and returns the sum of their points
+    """
+    pairs = self.find_pairs()
+    return sum(pairs) * 2 if len(pairs) == 2 else 0 
+
+
+  def n_of_a_kind(self, n: int) -> int:
+    """
+    looking for a three- (if n = 3)/four (if n = 4) of a kind, returns the sum of the points
+    """
+    counts = self.counter_quantity()
+
+    for number, count in counts.items():
+      if count == n:
+        return number * n
+
+    return 0
+
+
+  def three_of_a_kind(self) -> int:
+    """
+    looking for a three of a kind (3 dice with the same value), returns the sum of the points
+    """
+    return self.n_of_a_kind(3)
+
+  
+  def four_of_a_kind(self) -> int:
+    """
+    looking for a four of a kind (4 dice with the same value), returns the sum of the points
+    """
+    return self.n_of_a_kind(4)
+    
+
+  def small_straight(self) -> int:
+    """
+    looking for a small straight (1, 2, 3, 4, 5), returns 15 points
+    """
+    return 15 if sorted(self.dice) == [1, 2, 3, 4, 5] else 0
+
+
+  def large_straight(self) -> int:
+    """
+    looking for a large straight (2, 3, 4, 5, 6), returns 20 points
+    """
+    return 20 if sorted(self.dice) == [2, 3, 4, 5, 6] else 0
+  
+
+  def full_house(self) -> int:
+    """
+    looking for a full house (three of a kind + pair), returns of the points
+    """
+    counts = self.counter_quantity()
+
+    if sorted(counts.values()) == [2, 3]:
+      return sum(self.dice)
+
+    return 0
