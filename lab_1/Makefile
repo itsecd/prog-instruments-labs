@@ -12,4 +12,4 @@ test:
 fullcheck: lint format-check typecheck
 fulltest: fullcheck test
 precommit:
-	cd .. && pre-commit install -c lab_1/.pre-commit-config.yaml --hook-type pre-commit --hook-type pre-push
+	cd .. && pre-commit install -c lab_1/pre-commit-config.yaml --hook-type pre-commit --hook-type pre-push
