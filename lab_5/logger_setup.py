@@ -15,7 +15,7 @@ class SensitiveDataFilter(logging.Filter):
     """Маскирует токены и ключи авторизации в сообщениях лога."""
 
     TOKEN_PATTERN = re.compile(
-        r"(token[=:]\s*Bearer\s+|Bearer\s+|token[=:]\s*)([A-Za-z0-9._-]+)",
+        r"(token[=:]\s*Bearer\s+|Bearer\s+|token[=:]\s*(?!Bearer\s))([A-Za-z0-9._-]+)",
         re.IGNORECASE,
     )
 

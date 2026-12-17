@@ -53,10 +53,9 @@ class StorageClient:
         self.api_token = api_token
         self.dry_run = dry_run
         logger.debug(
-            "Инициализирован StorageClient (endpoint=%s, dry_run=%s, token=Bearer %s)",
+            "Инициализирован StorageClient (endpoint=%s, dry_run=%s)",
             self.endpoint_url,
             self.dry_run,
-            self.api_token,
         )
 
     def push_track_record(self, track: SyncedTrack) -> dict[str, Any]:
