@@ -1,16 +1,14 @@
 """Module for collecting audio links from Mixkit website."""
 
 import random
-from typing import List
 
 import requests
 from bs4 import BeautifulSoup
 from requests.exceptions import RequestException
 
-
 BASE_URL: str = "https://mixkit.co/free-sound-effects/discover/"
 
-CATEGORIES: List[str] = [
+CATEGORIES: list[str] = [
     "nature",
     "animals",
     "transport",
@@ -30,14 +28,14 @@ def parse_duration(text: str) -> int:
         return 0
 
 
-def collect_audio_links(min_duration: int, needed_count: int) -> List[str]:
+def collect_audio_links(min_duration: int, needed_count: int) -> list[str]:
     """Collect audio links filtered by minimum duration."""
     headers = {"User-Agent": "Mozilla/5.0"}
 
     categories = CATEGORIES[:]
     random.shuffle(categories)
 
-    collected: List[str] = []
+    collected: list[str] = []
 
     for category in categories:
         if len(collected) >= needed_count:
@@ -57,13 +55,13 @@ def collect_audio_links(min_duration: int, needed_count: int) -> List[str]:
         audio_blocks = soup.find_all("div", {"data-test-id": "audio-player"})
         duration_blocks = soup.find_all("div", {"data-test-id": "duration"})
 
-        for block, duration_block in zip(audio_blocks, duration_blocks):
+        for block, duration_block in zip(audio_blocks, duration_blocks, strict=False):
             seconds = parse_duration(duration_block.text)
 
             if seconds > min_duration:
                 link = block.get("data-audio-player-preview-url-value")
 
-                if link and link.endswith(".mp3") and link not in collected:
+                if isinstance(link, str) and link.endswith(".mp3") and link not in collected:
                     collected.append(link)
 
         if len(collected) >= needed_count:

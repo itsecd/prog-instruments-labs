@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PTH"]
+ignore = ["RUF001", "RUF002", "RUF003"] # Russian messages
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["*.py"]
