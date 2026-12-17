@@ -1,0 +1,16 @@
+name: Study
+on:
+  push:
+    paths: ['lab_1/study/**']
+  pull_request:
+    paths: ['lab_1/study/**']
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r lab_1/study/requirements.txt
+      - run: make -C lab_1/study fulltest
