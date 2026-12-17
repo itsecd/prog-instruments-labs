@@ -1,0 +1,7 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+types-requests==2.33.0.20261030
+ruff==0.17.8
+pyright==1.1.414
+pre-commit==4.7.0
+pytest==9.2.0
