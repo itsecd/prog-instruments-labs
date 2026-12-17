@@ -1,0 +1,19 @@
+app:
+  name: "OrderProcessingService"
+  version: "1.0.0"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  debug: false
+
+database:
+  path: "orders.json"
+  timeout: 30
+
+logging:
+  level: "INFO"
+
+discounts:
+  book: 0.05
+  electronics: 0.15
