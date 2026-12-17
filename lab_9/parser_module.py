@@ -7,7 +7,6 @@ import requests
 from bs4 import BeautifulSoup
 from requests.exceptions import RequestException
 
-
 BASE_URL: str = "https://mixkit.co/free-sound-effects/discover/"
 
 CATEGORIES: List[str] = [
@@ -30,7 +29,9 @@ def parse_duration(text: str) -> int:
         return 0
 
 
-def collect_audio_links(min_duration: int, needed_count: int) -> List[str]:
+def collect_audio_links(
+    min_duration: int, needed_count: int, timeout: int
+) -> List[str]:
     """Collect audio links filtered by minimum duration."""
     headers = {"User-Agent": "Mozilla/5.0"}
 
@@ -46,7 +47,7 @@ def collect_audio_links(min_duration: int, needed_count: int) -> List[str]:
         url = BASE_URL + category + "/"
 
         try:
-            response = requests.get(url, headers=headers, timeout=10)
+            response = requests.get(url, headers=headers, timeout=timeout)
             response.raise_for_status()
         except RequestException:
             print(f"Ошибка запроса для категории {category}")

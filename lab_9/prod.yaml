@@ -1,0 +1,4 @@
+count: 150
+timeout: 30
+chunk_size: 65536
+save_path: collection
