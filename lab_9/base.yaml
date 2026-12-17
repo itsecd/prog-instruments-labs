@@ -1,0 +1,6 @@
+count: 50
+min_duration: 10
+timeout: 10
+chunk_size: 4096
+save_path: audio
+csv_path: ${save_path}/index.csv

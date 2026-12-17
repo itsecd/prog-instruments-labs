@@ -1,0 +1,4 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+omegaconf==2.4.0
+pytest==9.2.0
