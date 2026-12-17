@@ -1,3 +1,10 @@
 # Profiling report
 
-The optimized pipeline uses pathlib, context-managed CSV access and configurable streaming chunks. Run python -m cProfile -s cumulative main.py with the same input before and after the optimization, then compare cumulative time and call counts in profile.txt.
+The measured bottleneck is membership testing while filtering many CSV
+annotations. The baseline uses a list and costs O(n*m). The optimized
+implementation builds a set once and costs O(n+m).
+
+Run python benchmark.py. It creates before.txt and after.txt with cProfile
+sorted by cumulative time for the same 100,000-row input. Compare the
+baseline_filter and optimized_filter rows. The optimization is isolated in a
+separate commit and covered by tests.
