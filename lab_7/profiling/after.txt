@@ -1,0 +1,43 @@
+CPython 3.11.4 Windows-10-10.0.26300-SP0
+Input: 26.csv, 2830346 bytes, 10000 rows
+Invalid rows: 1000, checksum: bd74879b1889a27178f3e49b3a52c4dc
+Errors by field: {'telephone': 100, 'http_status_message': 100, 'snils': 100, 'identifier': 100, 'ip_v4': 100, 'longitude': 100, 'blood_type': 100, 'isbn': 100, 'locale_code': 100, 'date': 100}
+Elapsed time (ms), 15 runs: 61.255, 60.285, 60.173, 60.360, 62.893, 63.785, 62.006, 61.190, 60.072, 59.897, 59.769, 62.659, 60.784, 60.574, 60.312
+Median: 60.574 ms
+Peak traced Python allocations: 91089 bytes
+         151859 function calls in 0.086 seconds
+
+   Ordered by: cumulative time
+   List reduced from 26 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.045    0.045    0.086    0.086 main.py:40(validate_csv)
+   100000    0.031    0.000    0.031    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    10000    0.006    0.000    0.011    0.000 main.py:26(_is_valid_date)
+    20002    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+     9900    0.001    0.000    0.001    0.000 {built-in method fromisoformat}
+      347    0.000    0.000    0.001    0.000 <frozen codecs>:319(decode)
+      347    0.000    0.000    0.001    0.000 utf_16.py:58(_buffer_decode)
+     9900    0.001    0.000    0.001    0.000 {method 'isascii' of 'str' objects}
+      346    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_16_le_decode}
+        1    0.000    0.000    0.000    0.000 pathlib.py:1036(open)
+        1    0.000    0.000    0.000    0.000 {built-in method io.open}
+     1000    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+
+
+         151859 function calls in 0.086 seconds
+
+   Ordered by: internal time
+   List reduced from 26 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.045    0.045    0.086    0.086 main.py:40(validate_csv)
+   100000    0.031    0.000    0.031    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    10000    0.006    0.000    0.011    0.000 main.py:26(_is_valid_date)
+    20002    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+     9900    0.001    0.000    0.001    0.000 {built-in method fromisoformat}
+     9900    0.001    0.000    0.001    0.000 {method 'isascii' of 'str' objects}
+      346    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_16_le_decode}
+      347    0.000    0.000    0.001    0.000 <frozen codecs>:319(decode)
+      347    0.000    0.000    0.001    0.000 utf_16.py:58(_buffer_decode)
+     1000    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
