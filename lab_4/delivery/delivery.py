@@ -53,20 +53,26 @@ def integer(row: Row, key: str, minimum: int = 0) -> int:
     return number
 
 
+RATES = {"city": (100, 30), "region": (250, 60)}
+
+
+def price(zone: str, grams: int, express: int) -> int:
+    if zone not in RATES:
+        raise ValueError("Неизвестная зона")
+    if express not in (0, 1):
+        raise ValueError("Неверная срочность")
+    base, per_kg = RATES[zone]
+    kilograms = (grams + 999) // 1000
+    return base + per_kg * kilograms + 150 * express
+
+
 def analyze(rows: list[Row]) -> list[Row]:
     result = []
     for row in rows:
         zone = field(row, "zone")
         grams = integer(row, "grams", 1)
         express = integer(row, "express")
-        if express not in (0, 1):
-            raise ValueError("Неверная срочность")
-        if zone == "city":
-            total = 100 + 30 * ((grams + 999) // 1000) + 150 * express
-        elif zone == "region":
-            total = 250 + 60 * ((grams + 999) // 1000) + 150 * express
-        else:
-            raise ValueError("Неизвестная зона")
+        total = price(zone, grams, express)
         result.append(dict(zone=zone, grams=grams, rubles=total))
     return result
 
