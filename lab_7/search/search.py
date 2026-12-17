@@ -5,6 +5,7 @@ import csv
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -52,12 +53,15 @@ def words(text: str) -> set[str]:
 
 
 def analyze(rows: list[Row]) -> list[Row]:
-    queries = sorted({field(row, "query").casefold() for row in rows})
-    result = []
-    for q in queries:
-        count = sum(q in words(field(row, "text")) for row in rows)
-        result.append(dict(query=q, documents=count))
-    return result
+    counts = Counter()
+    queries = set()
+    for row in rows:
+        counts.update(words(field(row, "text")))
+        queries.add(field(row, "query").casefold())
+    report = []
+    for query in sorted(queries):
+        report.append(dict(query=query, documents=counts[query]))
+    return report
 
 
 def describe(rows: list[Row]) -> list[Row]:
