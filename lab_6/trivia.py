@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+
+class Game:
+    def __init__(self):
+        self.players = []
+        self.places = [0] * 6
+        self.purses = [0] * 6
+        self.in_penalty_box = [0] * 6
+
+        self.pop_questions = []
+        self.science_questions = []
+        self.sports_questions = []
+        self.rock_questions = []
+
+        self.current_player = 0
+        self.is_getting_out_of_penalty_box = False
+
+        for i in range(50):
+            self.pop_questions.append("Pop Question %s" % i)
+            self.science_questions.append("Science Question %s" % i)
+            self.sports_questions.append("Sports Question %s" % i)
+            self.rock_questions.append(self.create_rock_question(i))
+
+    def create_rock_question(self, index):
+        return "Rock Question %s" % index
+
+    def is_playable(self):
+        return self.how_many_players >= 2
+
+    def add(self, player_name):
+        self.players.append(player_name)
+        self.places[self.how_many_players] = 0
+        self.purses[self.how_many_players] = 0
+        self.in_penalty_box[self.how_many_players] = False
+
+        print(player_name + " was added")
+        print("They are player number %s" % len(self.players))
+
+        return True
+
+    @property
+    def how_many_players(self):
+        return len(self.players)
+
+    def roll(self, roll):
+        player_name = self.players[self.current_player]
+        print(f"{player_name} is the current player")
+        print(f"They have rolled a {roll}")
+
+        if self.in_penalty_box[self.current_player]:
+            self.is_getting_out_of_penalty_box = roll % 2 != 0
+            if not self.is_getting_out_of_penalty_box:
+                print(f"{player_name} is not getting out of the penalty box")
+                return
+
+            print(f"{player_name} is getting out of the penalty box")
+
+        self._move_and_ask_question(roll)
+
+    def _move_and_ask_question(self, roll):
+        player = self.current_player
+        self.places[player] += roll
+        if self.places[player] > 11:
+            self.places[player] -= 12
+
+        print(f"{self.players[player]}'s new location is {self.places[player]}")
+        print(f"The category is {self._current_category}")
+        self._ask_question()
+
+    def _ask_question(self):
+        questions_by_category = {
+            'Pop': self.pop_questions,
+            'Science': self.science_questions,
+            'Sports': self.sports_questions,
+            'Rock': self.rock_questions,
+        }
+        questions = questions_by_category[self._current_category]
+        print(questions.pop(0))
+
+    @property
+    def _current_category(self):
+        place = self.places[self.current_player]
+        if place in (0, 4, 8):
+            return 'Pop'
+        if place in (1, 5, 9):
+            return 'Science'
+        if place in (2, 6, 10):
+            return 'Sports'
+        return 'Rock'
+
+    def was_correctly_answered(self):
+        player = self.current_player
+        if self.in_penalty_box[player]:
+            if not self.is_getting_out_of_penalty_box:
+                self._advance_turn()
+                return True
+            print('Answer was correct!!!!')
+        else:
+            print("Answer was corrent!!!!")
+
+        self.purses[player] += 1
+        print(f"{self.players[player]} now has {self.purses[player]} Gold Coins.")
+
+        game_continues = self._should_continue_game()
+        self._advance_turn()
+        return game_continues
+
+    def _should_continue_game(self):
+        return self.purses[self.current_player] != 6
+
+    def wrong_answer(self):
+        print('Question was incorrectly answered')
+        print(self.players[self.current_player] + " was sent to the penalty box")
+        self.in_penalty_box[self.current_player] = True
+
+        self._advance_turn()
+        return True
+
+    def _advance_turn(self):
+        self.current_player += 1
+        if self.current_player == len(self.players):
+            self.current_player = 0
+
+
+from random import randrange
+
+if __name__ == '__main__':
+    not_a_winner = False
+
+    game = Game()
+
+    game.add('Chet')
+    game.add('Pat')
+    game.add('Sue')
+
+    while True:
+        game.roll(randrange(5) + 1)
+
+        if randrange(9) == 7:
+            not_a_winner = game.wrong_answer()
+        else:
+            not_a_winner = game.was_correctly_answered()
+
+        if not not_a_winner: break
