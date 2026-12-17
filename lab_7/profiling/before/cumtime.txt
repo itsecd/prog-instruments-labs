@@ -1,0 +1,40 @@
+Sun Dec 13 23:03:50 2026    profiling/before/profile.prof
+
+         61834 function calls (60507 primitive calls) in 2.950 seconds
+
+   Ordered by: cumulative time
+   List reduced from 866 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     67/1    0.001    0.000    2.950    2.950 {built-in method builtins.exec}
+        1    0.000    0.000    2.950    2.950 profiling_workload.py:1(<module>)
+        1    0.000    0.000    2.849    2.849 profiling_workload.py:83(main)
+        1    0.001    0.001    2.671    2.671 profiling_workload.py:42(decrypt)
+        1    2.566    2.566    2.669    2.669 symmetric_encryption.py:119(decrypt_file_seed)
+     2050    0.209    0.000    0.209    0.000 {method 'update' of 'cryptography.hazmat.bindings._rust.openssl.ciphers.CipherContext' objects}
+        1    0.001    0.001    0.167    0.167 profiling_workload.py:20(encrypt)
+        1    0.003    0.003    0.166    0.166 symmetric_encryption.py:43(encrypt_file_seed)
+     85/8    0.001    0.000    0.110    0.014 <frozen importlib._bootstrap>:1349(_find_and_load)
+     85/8    0.000    0.000    0.109    0.014 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+     80/8    0.000    0.000    0.104    0.013 <frozen importlib._bootstrap>:911(_load_unlocked)
+     64/8    0.000    0.000    0.103    0.013 <frozen importlib._bootstrap_external>:1020(exec_module)
+   188/16    0.000    0.000    0.099    0.006 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+        1    0.000    0.000    0.061    0.061 symmetric_encryption.py:1(<module>)
+       12    0.000    0.000    0.046    0.004 __init__.py:1(<module>)
+     17/6    0.000    0.000    0.040    0.007 {built-in method builtins.__import__}
+    40/10    0.000    0.000    0.040    0.004 <frozen importlib._bootstrap>:1390(_handle_fromlist)
+       85    0.001    0.000    0.037    0.000 <frozen importlib._bootstrap>:1240(_find_spec)
+       75    0.000    0.000    0.036    0.000 <frozen importlib._bootstrap_external>:1551(find_spec)
+       75    0.001    0.000    0.036    0.000 <frozen importlib._bootstrap_external>:1522(_get_spec)
+      197    0.002    0.000    0.033    0.000 <frozen importlib._bootstrap_external>:1624(find_spec)
+      383    0.000    0.000    0.026    0.000 <frozen importlib._bootstrap_external>:145(_path_stat)
+      383    0.026    0.000    0.026    0.000 {built-in method nt.stat}
+       64    0.001    0.000    0.025    0.000 <frozen importlib._bootstrap_external>:1093(get_code)
+        1    0.000    0.000    0.023    0.023 management.py:1(<module>)
+     4164    0.023    0.000    0.023    0.000 {method 'read' of '_io.BufferedReader' objects}
+     2049    0.022    0.000    0.022    0.000 {method 'extend' of 'bytearray' objects}
+       80    0.000    0.000    0.014    0.000 <frozen importlib._bootstrap>:806(module_from_spec)
+        2    0.000    0.000    0.014    0.007 padding.py:1(<module>)
+        1    0.000    0.000    0.013    0.013 statistics.py:1(<module>)
+
+

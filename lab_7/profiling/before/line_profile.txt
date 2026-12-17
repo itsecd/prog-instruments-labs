@@ -1,0 +1,93 @@
+Timer unit: 1e-07 s
+
+Total time: 2.43815 s
+File: C:\Users\Адель\Documents\Учёба\TIMP\Lab_7\prog-instruments-labs\lab_7\symmetric_encryption.py
+Function: decrypt_file_seed at line 119
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   119                                           def decrypt_file_seed(input_filepath : str, output_filepath : str, seed_key : bytes)->bool:
+   120                                               """
+   121                                               Расшифровывает файл, зашифрованный SEED в режиме CBC(Cipher Block Chaining) с паддингом ANSIX923
+   122                                               :param input_filepath: Путь к зашифрованному файлу, который нужно расшифровать
+   123                                               :param output_filepath: Путь к выходному файлу, куда будет записан расшифрованный текст
+   124                                               :param seed_key: Симметричный ключ SEED, используемый для расшифрования
+   125                                               :return: Успешно ли прошло расшифровывание: да или нет
+   126                                               """
+   127         1        505.0    505.0      0.0      logger.debug("SEED file decryption started")
+   128         1         19.0     19.0      0.0      start_time = perf_counter()
+   129                                           
+   130         1          5.0      5.0      0.0      try:
+   131         1       3253.0   3253.0      0.0          settings, error = load_settings("settings.json")
+   132                                           
+   133         1          5.0      5.0      0.0          if error is not None or settings is None:
+   134                                                       raise ValueError("Invalid application settings")
+   135                                           
+   136         1         11.0     11.0      0.0          block_size = int(settings["seed_block_size"])
+   137                                           
+   138         2       1328.0    664.0      0.0          with open(input_filepath, "rb") as infile:
+   139         1        325.0    325.0      0.0              iv = infile.read(block_size)
+   140                                           
+   141         1         12.0     12.0      0.0              if len(iv) != block_size:
+   142                                                           logger.error(
+   143                                                               "SEED file decryption failed: "
+   144                                                               "invalid initialization vector length"
+   145                                                           )
+   146                                                           return False
+   147                                           
+   148         1       1145.0   1145.0      0.0              cipher = Cipher(algorithms.SEED(seed_key), modes.CBC(iv))
+   149         1      20236.0  20236.0      0.1              decryptor = cipher.decryptor()
+   150                                           
+   151         1        273.0    273.0      0.0              unpadder = padding.ANSIX923(algorithms.SEED.block_size).unpadder()
+   152                                           
+   153         1          6.0      6.0      0.0              ciphertext = b""
+   154                                           
+   155      2050      11387.0      5.6      0.0              while True:
+   156      2050     164661.0     80.3      0.7                  chunk = infile.read(4096)
+   157                                           
+   158      2050       9184.0      4.5      0.0                  if not chunk:
+   159         1          4.0      4.0      0.0                      break
+   160                                           
+   161      2049   23259716.0  11351.7     95.4                  ciphertext += chunk
+   162                                           
+   163         1         19.0     19.0      0.0              decrypted_data = (
+   164         1     843429.0 843429.0      3.5                      decryptor.update(ciphertext) + decryptor.finalize()
+   165                                                       )
+   166                                           
+   167         1         11.0     11.0      0.0              unpadded_data = (
+   168         1      31826.0  31826.0      0.1                      unpadder.update(decrypted_data) + unpadder.finalize()
+   169                                                       )
+   170                                           
+   171         2      10739.0   5369.5      0.0          with open(output_filepath, "wb") as outfile:
+   172         1      22891.0  22891.0      0.1              outfile.write(unpadded_data)
+   173                                           
+   174         1         43.0     43.0      0.0          duration_ms = (perf_counter() - start_time) * 1000
+   175                                           
+   176         2        422.0    211.0      0.0          logger.info(
+   177         1          7.0      7.0      0.0              "SEED file decrypted: output_bytes=%d duration_ms=%.2f",
+   178         1         19.0     19.0      0.0              len(unpadded_data),
+   179         1          4.0      4.0      0.0              duration_ms,
+   180                                                   )
+   181                                           
+   182         1          5.0      5.0      0.0          return True
+   183                                           
+   184                                               except FileNotFoundError:
+   185                                                   logger.error(
+   186                                                       "SEED file decryption failed: file or directory not found"
+   187                                                   )
+   188                                                   return False
+   189                                           
+   190                                               except ValueError:
+   191                                                   logger.error(
+   192                                                       "SEED file decryption failed: "
+   193                                                       "invalid parameters or encrypted data"
+   194                                                   )
+   195                                                   return False
+   196                                           
+   197                                               except Exception as error:
+   198                                                   logger.error(
+   199                                                       "SEED file decryption failed: error_type=%s",
+   200                                                       type(error).__name__,
+   201                                                   )
+   202                                                   return False
+
