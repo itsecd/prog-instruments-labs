@@ -1,0 +1,11 @@
+server:
+  host: "0.0.0.0"
+  port: 443
+  debug: false
+
+database:
+  path: "/var/data/orders.json"
+  timeout: 60
+
+logging:
+  level: "WARNING"
