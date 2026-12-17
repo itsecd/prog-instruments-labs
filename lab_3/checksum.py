@@ -38,7 +38,15 @@ def serialize_result(variant: int, checksum: str) -> None:
     :param variant: номер вашего варианта
     :param checksum: контрольная сумма, вычисленная через calculate_checksum()
     """
-    pass
+    # Формируем словарь с результатами
+    result_data = {
+        "variant": str(variant),  # GitHub Action обычно ждет строку, поэтому приводим к str
+        "checksum": checksum
+    }
+    
+    # Записываем в файл result.json
+    with open("result.json", "w", encoding="utf-8") as f:
+        json.dump(result_data, f, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":
