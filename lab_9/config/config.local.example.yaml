@@ -1,0 +1,7 @@
+# copy into config.local.yaml (ignored by git)
+crawler:
+  concurrency: 20
+  limit: 3
+
+logging:
+  level: "debug"

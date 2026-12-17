@@ -1,0 +1,16 @@
+app:
+  environment: "dev"
+
+crawler:
+  concurrency: 10
+  timeout_sec: 5.0
+  connect_timeout_sec: 2.5
+  limit: 5
+
+paths:
+  input_csv: "sample_domains.csv"
+  output_json: "domain_status.dev.json"
+
+logging:
+  level: "debug"
+  progress_step: 2

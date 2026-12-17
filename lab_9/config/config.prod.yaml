@@ -1,0 +1,16 @@
+app:
+  environment: "prod"
+
+crawler:
+  concurrency: 1000
+  timeout_sec: 10.0
+  connect_timeout_sec: 5.0
+  limit: null
+
+paths:
+  input_csv: "top-10k.csv"
+  output_json: "domain_status.json"
+
+logging:
+  level: "info"
+  progress_step: 250
