@@ -10,11 +10,8 @@ def generate_data(num_transactions=20000, num_blacklist=5000):
 
 
 def filter_suspicious_transactions(transactions, blacklist):
-    flagged = []
-    for user in transactions:
-        if user in blacklist:
-            flagged.append(user)
-    return flagged
+    blacklist_set = set(blacklist)
+    return [user for user in transactions if user in blacklist_set]
 
 
 if __name__ == "__main__":
