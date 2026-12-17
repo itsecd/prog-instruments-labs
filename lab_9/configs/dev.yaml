@@ -1,0 +1,9 @@
+app:
+  environment: "dev"
+  debug: true
+
+logging:
+  level: "DEBUG"
+
+server:
+  port: 8001
