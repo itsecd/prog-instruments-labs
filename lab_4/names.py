@@ -1,59 +1,53 @@
+"""Read Russian name records and write a sorted list of initials."""
+
 import argparse
 import re
+from collections.abc import Iterable, Iterator
+from pathlib import Path
 
-
-NAME_PATTERN = r'^[А-ЯЁ][а-яё]+$'
+NAME = re.compile(r"[А-ЯЁ][а-яё]+")
+SURNAME_FIELD = re.compile(r"Фамилия:\s*(.+)")
+FIRST_FIELD = re.compile(r"Имя:\s*(.+)")
+OUTPUT = Path("lab1_var21_output.txt")
 
 
 def is_valid_name(value: str) -> bool:
-    """Check if the name matches required pattern."""
-    return re.fullmatch(NAME_PATTERN, value) is not None
+    return NAME.fullmatch(value) is not None
+
+
+def initials(lines: Iterable[str]) -> Iterator[str]:
+    """Consume one surname/name pair at a time, keeping duplicate records."""
+    surname = first = None
+    for raw in lines:
+        line = raw.strip()
+        if match := SURNAME_FIELD.match(line):
+            surname = match[1]
+            continue
+        if match := FIRST_FIELD.match(line):
+            first = match[1]
+        if surname and first:
+            if is_valid_name(surname) and is_valid_name(first):
+                yield f"{surname} {first[0]}."
+            surname = first = None
+
+
+def read_names(path: Path) -> list[str]:
+    with path.open(encoding="utf-8") as source:
+        return sorted(initials(source))
 
 
 def main() -> None:
-    """Program entry point."""
     parser = argparse.ArgumentParser(description="Lab 1 Variant 21")
-    parser.add_argument("filename", type=str, help="Input file name")
-    args = parser.parse_args()
-
-    result = []
-
+    parser.add_argument("filename", type=Path, help="Input file name")
     try:
-        with open(args.filename, "r", encoding="utf-8") as file:
-            surname = None
-            name = None
-
-            for line in file:
-                line = line.strip()
-
-                match_surname = re.match(r'^Фамилия:\s*(.+)$', line)
-                if match_surname:
-                    surname = match_surname.group(1)
-                    continue
-
-                match_name = re.match(r'^Имя:\s*(.+)$', line)
-                if match_name:
-                    name = match_name.group(1)
-
-                if surname and name:
-                    if is_valid_name(surname) and is_valid_name(name):
-                        result.append(f"{surname} {name[0]}.")
-                    surname = None
-                    name = None
-
+        records = read_names(parser.parse_args().filename)
     except FileNotFoundError:
         print("Файл не найден")
         return
-
-    result.sort()
-
-    with open("lab1_var21_output.txt", "w", encoding="utf-8") as out:
-        for item in result:
-            out.write(item + "\n")
-
-    print(f"Найдено корректных записей: {len(result)}")
-    for item in result:
-        print(item)
+    report = "".join(f"{line}\n" for line in records)
+    OUTPUT.write_text(report, encoding="utf-8")
+    print(f"Найдено корректных записей: {len(records)}")
+    print(report, end="")
 
 
 if __name__ == "__main__":
