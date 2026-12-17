@@ -1,0 +1,51 @@
+[project]
+name = "inventory"
+version = "0.1.0"
+description = "Простой консольный учёт товаров (учебный проект для ЛР №1)"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["."]
+extend-exclude = ["data.json"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "SIM",      # simplify
+    "ANN",      # аннотации типов
+    "D",        # docstrings
+    "C4",       # comprehensions
+    "RUF",      # ruff-specific
+]
+ignore = [
+    "D203",  # конфликтует с D211
+    "D213",  # конфликтует с D212
+    "RUF001", "RUF002", "RUF003",  # кириллица в строках/комментариях допустима
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ANN"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pyright]
+include = ["inventory", "tests"]
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
