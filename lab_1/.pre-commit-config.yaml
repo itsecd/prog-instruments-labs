@@ -1,0 +1,18 @@
+files: ^lab_1/
+
+repos:
+  - repo: local
+    hooks:
+      - id: lab1-quality
+        name: Lab 1 quality checks
+        entry: make -C lab_1 fullcheck
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: lab1-tests
+        name: Lab 1 quality checks and tests
+        entry: make -C lab_1 fulltest
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
