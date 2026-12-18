@@ -1,0 +1,5 @@
+numpy
+soundfile
+matplotlib
+pytest
+pytest-cov
