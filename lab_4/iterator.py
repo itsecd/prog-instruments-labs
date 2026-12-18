@@ -1,49 +1,38 @@
+from __future__ import annotations
+
 import csv
-from typing import Iterator, List
+from pathlib import Path
+from typing import Iterator
+
+from models import COL_ABSOLUTE_PATH
 
 
 class FilePathIterator:
-    """
-    Итератор для перебора путей к файлам из CSV-аннотации.
-    """
-    def __init__(self, annotation_file: str) -> None:
-        """
-        Инициализирует итератор.
-        """
-        self.data: List[str] = []
-        self.index: int = 0
-        self._load_data(annotation_file)
-        self.limit: int = len(self.data)
+    """Ленивый итерируемый объект для перебора путей к файлам из CSV-аннотации."""
 
-    def _load_data(self, filepath: str) -> None:
-        """
-        Загружает данные из CSV файла в память.
-        """
-        try:
-            with open(filepath, mode='r', encoding='utf-8') as file:
-                reader = csv.reader(file)
-                header = next(reader, None)
-                for row in reader:
-                    if row:
-                        self.data.append(row[0])
-        except FileNotFoundError:
-            print(f"Ошибка: Файл аннотации '{filepath}' не найден.")
-            self.data = []
-        except Exception as e:
-            print(f"Ошибка чтения аннотации: {e}")
-            self.data = []
+    def __init__(
+        self,
+        annotation_file: Path | str,
+        column: str = COL_ABSOLUTE_PATH,
+    ) -> None:
+        self.annotation_file = Path(annotation_file)
+        self.column = column
 
-    def __iter__(self) -> Iterator[str]:
-        """Возвращает экземпляр итератора."""
-        return self
+        if not self.annotation_file.is_file():
+            raise FileNotFoundError(
+                f"Файл аннотации не найден: '{self.annotation_file}'"
+            )
 
-    def __next__(self) -> str:
-        """
-        Возвращает следующий путь из списка.
-        """
-        if self.index < self.limit:
-            path = self.data[self.index]
-            self.index += 1
-            return path
-        else:
-            raise StopIteration
+    def __iter__(self) -> Iterator[Path]:
+        """Построчно читает CSV-файл и возвращает пути из указанной колонки."""
+        with self.annotation_file.open(mode="r", encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file)
+            if not reader.fieldnames or self.column not in reader.fieldnames:
+                raise ValueError(
+                    f"В файле '{self.annotation_file}' отсутствует колонка '{self.column}'."
+                )
+
+            for row in reader:
+                raw_path = (row.get(self.column) or "").strip()
+                if raw_path:
+                    yield Path(raw_path)
