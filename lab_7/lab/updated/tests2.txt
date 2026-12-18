@@ -1,0 +1,76 @@
+PS D:\Study\techmethprog\lab7\updated> python -c "import pstats; pstats.Stats('cpu_10mb_final2.prof').strip_dirs().sort_stats('cumulative').print_stats(20)"
+Fri Dec 18 23:52:17 2026    cpu_10mb_final2.prof
+
+         25177 function calls (24812 primitive calls) in 0.210 seconds
+
+   Ordered by: cumulative time
+   List reduced from 639 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     23/1    0.002    0.000    0.210    0.210 {built-in method builtins.exec}
+        1    0.006    0.006    0.210    0.210 lab_1.py:1(<module>)
+        1    0.000    0.000    0.196    0.196 lab_1.py:93(main)
+        1    0.022    0.022    0.095    0.095 lab_1.py:52(extract_surnames)
+        1    0.000    0.000    0.050    0.050 lab_1.py:74(save_surnames_in_file)
+        1    0.049    0.049    0.049    0.049 {method 'writelines' of '_io._IOBase' objects}
+       29    0.040    0.001    0.040    0.001 {method 'findall' of 're.Pattern' objects}
+        1    0.038    0.038    0.038    0.038 {method 'sort' of 'list' objects}
+      642    0.021    0.000    0.031    0.000 {method 'join' of 'str' objects}
+     28/5    0.000    0.000    0.019    0.004 <frozen importlib._bootstrap>:1360(_find_and_load)
+     28/5    0.000    0.000    0.019    0.004 <frozen importlib._bootstrap>:1308(_find_and_load_unlocked)
+     22/5    0.000    0.000    0.018    0.004 <frozen importlib._bootstrap>:914(_load_unlocked)
+     16/5    0.000    0.000    0.018    0.004 <frozen importlib._bootstrap_external>:753(exec_module)
+    58/10    0.000    0.000    0.016    0.002 <frozen importlib._bootstrap>:483(_call_with_frames_removed)
+        1    0.000    0.000    0.013    0.013 lab_1.py:15(parse_arguments)
+        1    0.000    0.000    0.012    0.012 argparse.py:1862(__init__)
+        3    0.000    0.000    0.012    0.004 argparse.py:1502(add_argument)
+        6    0.000    0.000    0.012    0.002 argparse.py:2731(_get_validation_formatter)
+        1    0.000    0.000    0.012    0.012 argparse.py:2726(_get_formatter)
+        1    0.000    0.000    0.012    0.012 argparse.py:164(__init__)
+
+
+PS D:\Study\techmethprog\lab7\updated> python -c "import pstats; pstats.Stats('cpu_50mb_final2.prof').strip_dirs().sort_stats('cumulative').print_stats(20)"
+Fri Dec 18 23:52:33 2026    cpu_50mb_final2.prof
+
+         35765 function calls (35400 primitive calls) in 1.011 seconds
+
+   Ordered by: cumulative time
+   List reduced from 639 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     23/1    0.002    0.000    1.011    1.011 {built-in method builtins.exec}
+        1    0.039    0.039    1.011    1.011 lab_1.py:1(<module>)
+        1    0.000    0.000    0.964    0.964 lab_1.py:93(main)
+        1    0.102    0.102    0.528    0.528 lab_1.py:52(extract_surnames)
+      145    0.253    0.002    0.253    0.002 {method 'findall' of 're.Pattern' objects}
+        1    0.000    0.000    0.228    0.228 lab_1.py:74(save_surnames_in_file)
+        1    0.225    0.225    0.225    0.225 {method 'writelines' of '_io._IOBase' objects}
+        1    0.196    0.196    0.196    0.196 {method 'sort' of 'list' objects}
+      758    0.110    0.000    0.159    0.000 {method 'join' of 'str' objects}
+     6403    0.002    0.000    0.048    0.000 <frozen codecs>:322(decode)
+     6403    0.046    0.000    0.046    0.000 {built-in method _codecs.utf_8_decode}
+     28/5    0.000    0.000    0.019    0.004 <frozen importlib._bootstrap>:1360(_find_and_load)
+     28/5    0.000    0.000    0.019    0.004 <frozen importlib._bootstrap>:1308(_find_and_load_unlocked)
+     22/5    0.000    0.000    0.018    0.004 <frozen importlib._bootstrap>:914(_load_unlocked)
+     16/5    0.000    0.000    0.017    0.003 <frozen importlib._bootstrap_external>:753(exec_module)
+    58/10    0.000    0.000    0.016    0.002 <frozen importlib._bootstrap>:483(_call_with_frames_removed)
+      177    0.015    0.000    0.015    0.000 {method 'extend' of 'list' objects}
+        1    0.000    0.000    0.012    0.012 lab_1.py:15(parse_arguments)
+        1    0.000    0.000    0.012    0.012 argparse.py:1862(__init__)
+        3    0.000    0.000    0.011    0.004 argparse.py:1502(add_argument)
+
+
+PS D:\Study\techmethprog\lab7\updated> python profile_memory.py data_10mb.txt memory_10mb_final.txt                                                         
+Файл memory_10mb_final.txt успешно создан/перезаписан
+
+--- Результаты профилирования RAM ---
+Текущее выделение: 18.04 MB
+Пиковое выделение: 20.40 MB
+Время выполнения: 0.762 сек.
+PS D:\Study\techmethprog\lab7\updated> python profile_memory.py data_50mb.txt memory_50mb_final.txt                                                         
+Файл memory_50mb_final.txt успешно создан/перезаписан
+
+--- Результаты профилирования RAM ---
+Текущее выделение: 89.92 MB
+Пиковое выделение: 93.94 MB
+Время выполнения: 3.922 сек.
