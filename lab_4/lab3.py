@@ -1,6 +1,6 @@
 import argparse
-import os
 import sys
+from pathlib import Path
 
 import cv2
 import matplotlib.pyplot as plt
@@ -16,19 +16,20 @@ CHANNEL_ORDER = {
     "BGR": (0, 1, 2),
 }
 
+IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
 
-def load_image(image_path: str) -> np.ndarray:
+
+def load_image(image_path: Path) -> np.ndarray:
     """Загрузка изображения"""
-    try:
-        image = cv2.imread(image_path)
-        if image is None:
-            print(f"Ошибка: не удалось загрузить изображение '{image_path}'")
-            return None
-        print(f"Изображение загружено: {image_path}")
-        return image
-    except Exception as e:
-        print(f"Ошибка при загрузке изображения: {e}")
-        return None
+    if not image_path.is_file():
+        raise FileNotFoundError(f"Файл '{image_path}' не найден")
+
+    image = cv2.imread(str(image_path))
+
+    if image is None:
+        raise OSError(f"Не удалось загрузить изображение '{image_path}'")
+
+    return image
 
 
 def get_dimensions(image: np.ndarray) -> tuple[int, int, int]:
@@ -93,23 +94,21 @@ def display_result(
     plt.show()
 
 
-def save_image(output_path: str, image: np.ndarray, swap_mode: str) -> None:
+def prepare_output_path(path: Path) -> Path:
+    if path.suffix.lower() not in IMAGE_EXTENSIONS:
+        return Path(f"{path}.jpg")
+    return path
+
+
+def save_image(output_path: Path, image: np.ndarray, swap_mode: str) -> None:
     """Сохранение изображения"""
-    try:
-        if not output_path.lower().endswith((".jpg", ".jpeg", ".png")):
-            output_path += ".jpg"
-            print(f"Добавлено расширение .jpg: {output_path}")
+    if swap_mode != "BGR":
+        save_img = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+    else:
+        save_img = image
 
-        if swap_mode != "BGR":
-            save_img = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-        else:
-            save_img = image
-
-        cv2.imwrite(output_path, save_img)
-        print(f"Изображение сохранено: {output_path}")
-
-    except Exception as e:
-        print(f"Ошибка при сохранении изображения: {e}")
+    if not cv2.imwrite(str(output_path), save_img):
+        raise OSError(f"Не удалось сохранить изображение '{output_path}'")
 
 
 def parse_args() -> argparse.Namespace:
@@ -117,10 +116,11 @@ def parse_args() -> argparse.Namespace:
         description="Программа для замены цветовых каналов изображения"
     )
     parser.add_argument(
-        "--input", "-i", required=True, help="Путь к исходному изображению"
+        "--input", "-i", required=True, type=Path,
+        help="Путь к исходному изображению"
     )
     parser.add_argument(
-        "--output", "-o", default="result_image.jpg",
+        "--output", "-o", default=Path("result_image.jpg"), type=Path,
         help="Путь для сохранения результата"
     )
     parser.add_argument(
@@ -138,28 +138,36 @@ def print_run_info(args: argparse.Namespace) -> None:
     print(f"Режим замены: {args.mode}\n")
 
 
-def main() -> None:
+def main() -> int:
     args = parse_args()
 
-    if not os.path.exists(args.input):
-        print(f"Ошибка: файл '{args.input}' не найден")
-        sys.exit(1)
+    try:
+        print_run_info(args)
 
-    print_run_info(args)
-    original_image = load_image(args.input)
+        original_image = load_image(args.input)
+        print(f"Изображение загружено: {args.input}")
+        print_dimensions(original_image)
 
-    if original_image is None:
-        sys.exit(1)
+        print("\nВыполняется замена цветовых каналов")
+        result_image = swap_channels(original_image, args.mode)
 
-    print_dimensions(original_image)
-    print("\nВыполняется замена цветовых каналов")
+        output_path = prepare_output_path(args.output)
 
-    result_image = swap_channels(original_image, args.mode)
-    save_image(args.output, result_image, args.mode)
-    display_result(original_image, result_image, args.mode)
+        if output_path != args.output:
+            print(f"Добавлено расширение .jpg: {output_path}")
+
+        save_image(output_path, result_image, args.mode)
+        print(f"Изображение сохранено: {output_path}")
+
+        display_result(original_image, result_image, args.mode)
+
+    except (OSError, cv2.error) as error:
+        print(f"Ошибка: {error}", file=sys.stderr)
+        return 1
 
     print("\nВсе работает без ошибок\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
