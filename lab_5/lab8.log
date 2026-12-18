@@ -1,0 +1,88 @@
+2026-12-14 23:28:03,193 | INFO | __main__ | <module> | QR decomposition laboratory started
+2026-12-14 23:28:03,194 | INFO | __main__ | <module> | QR methods evaluation started: methods_count=4
+2026-12-14 23:28:03,194 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,194 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,197 | INFO | __main__ | <module> | QR result checked: method=Классич. Г-Ш, orthogonality_error=3.958e-16, qr_error=2.664e-16
+2026-12-14 23:28:03,197 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,197 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,198 | INFO | __main__ | <module> | QR result checked: method=Модифиц. Г-Ш, orthogonality_error=3.958e-16, qr_error=2.664e-16
+2026-12-14 23:28:03,198 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,198 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,198 | INFO | __main__ | <module> | QR result checked: method=Хаусхолдер, orthogonality_error=2.970e-16, qr_error=1.933e-15
+2026-12-14 23:28:03,198 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,198 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,198 | INFO | __main__ | <module> | QR result checked: method=Гивенс, orthogonality_error=5.589e-16, qr_error=2.277e-15
+2026-12-14 23:28:03,198 | INFO | __main__ | <module> | Methods performance comparison started
+2026-12-14 23:28:03,198 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,198 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,200 | INFO | __main__ | <module> | Method evaluated: method=Классич. Г-Ш, time_ms=0.000, orthogonality_error=3.958e-16, qr_error=2.664e-16
+2026-12-14 23:28:03,200 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,200 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,200 | INFO | __main__ | <module> | Method evaluated: method=Модифиц. Г-Ш, time_ms=0.000, orthogonality_error=3.958e-16, qr_error=2.664e-16
+2026-12-14 23:28:03,200 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,200 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,200 | INFO | __main__ | <module> | Method evaluated: method=Хаусхолдер, time_ms=0.000, orthogonality_error=2.970e-16, qr_error=1.933e-15
+2026-12-14 23:28:03,200 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,200 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,200 | INFO | __main__ | <module> | Method evaluated: method=Гивенс, time_ms=0.000, orthogonality_error=5.589e-16, qr_error=2.277e-15
+2026-12-14 23:28:03,200 | INFO | __main__ | <module> | Linear system solving started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,200 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,200 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,201 | INFO | __main__ | <module> | Linear system solved: solution_difference=6.206e-17
+2026-12-14 23:28:03,201 | INFO | __main__ | <module> | Stability testing started: matrix_sizes=[3, 4, 5, 6, 7, 8]
+2026-12-14 23:28:03,201 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,201 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,202 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,202 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,202 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,202 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,203 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(3, 3)
+2026-12-14 23:28:03,203 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,203 | INFO | __main__ | <module> | Stability test completed: matrix_size=3
+2026-12-14 23:28:03,203 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(4, 4)
+2026-12-14 23:28:03,203 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,203 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(4, 4)
+2026-12-14 23:28:03,203 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,203 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(4, 4)
+2026-12-14 23:28:03,203 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,203 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(4, 4)
+2026-12-14 23:28:03,203 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | <module> | Stability test completed: matrix_size=4
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(5, 5)
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(5, 5)
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(5, 5)
+2026-12-14 23:28:03,204 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(5, 5)
+2026-12-14 23:28:03,204 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | <module> | Stability test completed: matrix_size=5
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(6, 6)
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(6, 6)
+2026-12-14 23:28:03,204 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,204 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(6, 6)
+2026-12-14 23:28:03,204 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,205 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(6, 6)
+2026-12-14 23:28:03,205 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,205 | INFO | __main__ | <module> | Stability test completed: matrix_size=6
+2026-12-14 23:28:03,205 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(7, 7)
+2026-12-14 23:28:03,205 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,205 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(7, 7)
+2026-12-14 23:28:03,205 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,205 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(7, 7)
+2026-12-14 23:28:03,205 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,205 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(7, 7)
+2026-12-14 23:28:03,205 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,205 | INFO | __main__ | <module> | Stability test completed: matrix_size=7
+2026-12-14 23:28:03,206 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt started: matrix_shape=(8, 8)
+2026-12-14 23:28:03,206 | INFO | __main__ | gram_schmidt_classical | Classical Gram-Schmidt completed successfully
+2026-12-14 23:28:03,206 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt started: matrix_shape=(8, 8)
+2026-12-14 23:28:03,206 | INFO | __main__ | gram_schmidt_modified | Modified Gram-Schmidt completed successfully
+2026-12-14 23:28:03,206 | INFO | __main__ | householder | Householder decomposition started: matrix_shape=(8, 8)
+2026-12-14 23:28:03,206 | INFO | __main__ | householder | Householder decomposition completed successfully
+2026-12-14 23:28:03,206 | INFO | __main__ | givens | Givens decomposition started: matrix_shape=(8, 8)
+2026-12-14 23:28:03,206 | INFO | __main__ | givens | Givens decomposition completed successfully
+2026-12-14 23:28:03,206 | INFO | __main__ | <module> | Stability test completed: matrix_size=8
+2026-12-14 23:28:04,604 | INFO | __main__ | <module> | Stability plot created successfully
+2026-12-14 23:28:11,828 | INFO | __main__ | <module> | QR decomposition laboratory finished successfully
