@@ -16,7 +16,7 @@ import argparse
 import csv
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import Iterable, Dict, List, Optional
+from typing import Iterable, Iterator, Dict, List, Optional
 from datetime import date, datetime
 from collections import defaultdict
 
@@ -59,11 +59,12 @@ def ensure_file_exists() -> None:
             writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
             writer.writeheader()
 
-def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
-    expense_date = row.get("date")
-    amount = row.get("amount")
-    category = row.get("category")
-
+def _expense_from_values(
+    expense_date: Optional[str],
+    amount: Optional[str],
+    category: Optional[str],
+    note: Optional[str],
+) -> Optional[Expense]:
     if not expense_date or not amount or not category:
         return None
 
@@ -76,22 +77,55 @@ def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
         date=expense_date,
         amount=amount_value,
         category=category,
-        note=row.get("note") or "",
+        note=note or "",
     )
 
-def read_expenses() -> List[Expense]:
+
+def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
+    return _expense_from_values(
+        row.get("date"),
+        row.get("amount"),
+        row.get("category"),
+        row.get("note"),
+    )
+
+
+def iter_expenses() -> Iterator[Expense]:
+    """Read valid expenses without loading the entire CSV."""
     ensure_file_exists()
-    items: List[Expense] = []
 
     with DATA_FILE.open("r", newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
+        reader = csv.reader(f)
+        header = next(reader, None)
 
-        for row in reader:
-            expense = _expense_from_row(row)
-            if expense is not None:
-                items.append(expense)
+        if header == list(CSV_FIELDS):
+            for row in reader:
+                if len(row) < 3:
+                    continue
 
-    return items
+                expense = _expense_from_values(
+                    row[0],
+                    row[1],
+                    row[2],
+                    row[3] if len(row) > 3 else None,
+                )
+
+                if expense is not None:
+                    yield expense
+        else:
+            f.seek(0)
+
+            for record in csv.DictReader(f):
+                expense = _expense_from_row(record)
+
+                if expense is not None:
+                    yield expense
+
+
+def read_expenses() -> List[Expense]:
+    """Return all expenses as a list for existing callers."""
+    return list(iter_expenses())
+
 
 def write_expense(expense: Expense) -> None:
     ensure_file_exists()
@@ -133,16 +167,21 @@ def summarize_by_month(items: Iterable[Expense]) -> Dict[str, float]:
     return dict(sorted(totals.items(), key=lambda kv: kv[0]))
 
 def cmd_summary(args: argparse.Namespace) -> None:
-    items = read_expenses()
-    if not items:
-        print("No expenses yet. Use 'add' to create one.")
-        return
+    items = iter_expenses()
+
     if args.by == "category":
         totals = summarize_by_category(items)
-        print("Summary by category")
+        heading = "Summary by category"
     else:
         totals = summarize_by_month(items)
-        print("Summary by month (YYYY-MM)")
+        heading = "Summary by month (YYYY-MM)"
+
+    if not totals:
+        print("No expenses yet. Use 'add' to create one.")
+        return
+
+    print(heading)
+
     print("-" * 40)
     grand = 0.0
     for k, v in totals.items():

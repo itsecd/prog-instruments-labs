@@ -266,7 +266,7 @@ def test_cmd_list_with_expenses(monkeypatch, capsys, expenses):
 
 def test_cmd_summary_empty(monkeypatch, capsys):
     monkeypatch.setattr(
-        tracker, "read_expenses", Mock(return_value=[])
+        tracker, "iter_expenses", Mock(return_value=[])
     )
 
     tracker.cmd_summary(argparse.Namespace(by="category"))
@@ -283,7 +283,7 @@ def test_cmd_summary_empty(monkeypatch, capsys):
 )
 def test_cmd_summary(monkeypatch, capsys, expenses, group, expected):
     read_mock = Mock(return_value=expenses)
-    monkeypatch.setattr(tracker, "read_expenses", read_mock)
+    monkeypatch.setattr(tracker, "iter_expenses", read_mock)
 
     tracker.cmd_summary(argparse.Namespace(by=group))
 
