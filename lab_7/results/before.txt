@@ -1,0 +1,122 @@
+Python: 3.14.2
+Platform: macOS-15.2-arm64-arm-64bit-Mach-O
+Architecture: arm64
+Dataset rows: 200000
+
+============================================================
+SUMMARY BY CATEGORY
+============================================================
+Runs: 5
+Median time: 0.256136 s
+Minimum time: 0.250840 s
+Maximum time: 0.261119 s
+Peak Python memory: 55.11 MiB
+Output SHA256: a14f129b59a14194a1347bc679de367d7b283391bac8b98600c47fc52e4ddb75
+
+CPU PROFILE: CUMULATIVE TIME
+         2601964 function calls in 0.623 seconds
+
+   Ordered by: cumulative time
+   List reduced from 44 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.008    0.008    0.622    0.622 benchmark.py:38(run_summary)
+        1    0.000    0.000    0.614    0.614 expense_tracker.py:135(cmd_summary)
+        1    0.071    0.071    0.603    0.603 expense_tracker.py:82(read_expenses)
+   200001    0.172    0.000    0.296    0.000 csv.py:173(__next__)
+   200000    0.150    0.000    0.222    0.000 expense_tracker.py:62(_expense_from_row)
+   200002    0.069    0.000    0.070    0.000 {built-in method builtins.next}
+   800000    0.056    0.000    0.056    0.000 {method 'get' of 'dict' objects}
+   400001    0.033    0.000    0.033    0.000 csv.py:159(fieldnames)
+   400000    0.022    0.000    0.022    0.000 {built-in method builtins.len}
+   200000    0.016    0.000    0.016    0.000 <string>:2(__init__)
+   200001    0.014    0.000    0.014    0.000 {method 'append' of 'list' objects}
+        1    0.012    0.012    0.012    0.012 expense_tracker.py:117(summarize_by_category)
+      952    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+      952    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_8_decode}
+        1    0.000    0.000    0.000    0.000 __init__.py:763(open)
+
+
+
+CPU PROFILE: INTERNAL TIME
+         2601964 function calls in 0.623 seconds
+
+   Ordered by: internal time
+   List reduced from 44 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   200001    0.172    0.000    0.296    0.000 csv.py:173(__next__)
+   200000    0.150    0.000    0.222    0.000 expense_tracker.py:62(_expense_from_row)
+        1    0.071    0.071    0.603    0.603 expense_tracker.py:82(read_expenses)
+   200002    0.069    0.000    0.070    0.000 {built-in method builtins.next}
+   800000    0.056    0.000    0.056    0.000 {method 'get' of 'dict' objects}
+   400001    0.033    0.000    0.033    0.000 csv.py:159(fieldnames)
+   400000    0.022    0.000    0.022    0.000 {built-in method builtins.len}
+   200000    0.016    0.000    0.016    0.000 <string>:2(__init__)
+   200001    0.014    0.000    0.014    0.000 {method 'append' of 'list' objects}
+        1    0.012    0.012    0.012    0.012 expense_tracker.py:117(summarize_by_category)
+        1    0.008    0.008    0.622    0.622 benchmark.py:38(run_summary)
+      952    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_8_decode}
+      952    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+        1    0.000    0.000    0.000    0.000 {built-in method posix.stat}
+
+
+
+============================================================
+SUMMARY BY MONTH
+============================================================
+Runs: 5
+Median time: 0.281320 s
+Minimum time: 0.269360 s
+Maximum time: 0.297578 s
+Peak Python memory: 55.11 MiB
+Output SHA256: b6f82b9afb3b38d9132d8e206c0b9b3f6e759286a57ef320dc02e6789c7d6439
+
+CPU PROFILE: CUMULATIVE TIME
+         2801973 function calls in 0.663 seconds
+
+   Ordered by: cumulative time
+   List reduced from 44 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.009    0.009    0.663    0.663 benchmark.py:38(run_summary)
+        1    0.000    0.000    0.654    0.654 expense_tracker.py:135(cmd_summary)
+        1    0.070    0.070    0.594    0.594 expense_tracker.py:82(read_expenses)
+   200001    0.164    0.000    0.289    0.000 csv.py:173(__next__)
+   200000    0.149    0.000    0.221    0.000 expense_tracker.py:62(_expense_from_row)
+   200002    0.069    0.000    0.069    0.000 {built-in method builtins.next}
+        1    0.044    0.044    0.060    0.060 expense_tracker.py:123(summarize_by_month)
+   800000    0.056    0.000    0.056    0.000 {method 'get' of 'dict' objects}
+   400001    0.033    0.000    0.033    0.000 csv.py:159(fieldnames)
+   400000    0.022    0.000    0.022    0.000 {built-in method builtins.len}
+   200000    0.016    0.000    0.016    0.000 {method 'split' of 'str' objects}
+   200000    0.016    0.000    0.016    0.000 <string>:2(__init__)
+   200001    0.014    0.000    0.014    0.000 {method 'append' of 'list' objects}
+      952    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+      952    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_8_decode}
+
+
+
+CPU PROFILE: INTERNAL TIME
+         2801973 function calls in 0.663 seconds
+
+   Ordered by: internal time
+   List reduced from 44 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   200001    0.164    0.000    0.289    0.000 csv.py:173(__next__)
+   200000    0.149    0.000    0.221    0.000 expense_tracker.py:62(_expense_from_row)
+        1    0.070    0.070    0.594    0.594 expense_tracker.py:82(read_expenses)
+   200002    0.069    0.000    0.069    0.000 {built-in method builtins.next}
+   800000    0.056    0.000    0.056    0.000 {method 'get' of 'dict' objects}
+        1    0.044    0.044    0.060    0.060 expense_tracker.py:123(summarize_by_month)
+   400001    0.033    0.000    0.033    0.000 csv.py:159(fieldnames)
+   400000    0.022    0.000    0.022    0.000 {built-in method builtins.len}
+   200000    0.016    0.000    0.016    0.000 {method 'split' of 'str' objects}
+   200000    0.016    0.000    0.016    0.000 <string>:2(__init__)
+   200001    0.014    0.000    0.014    0.000 {method 'append' of 'list' objects}
+        1    0.009    0.009    0.663    0.663 benchmark.py:38(run_summary)
+      952    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_8_decode}
+      952    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
