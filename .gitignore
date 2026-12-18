@@ -165,3 +165,8 @@ cython_debug/
 *.calltree
 __pycache__/
 *.pyc
+
+# Lab 7: profiling artifacts are part of the report
+!*.prof
+!*.calltree
+!*.lprof
