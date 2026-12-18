@@ -2,7 +2,7 @@
 """
 Expense Tracker (CLI)
 ---------------------
-A tiny, dependency-free CLI to log and summarize expenses.
+A tiny CLI to log and summarize expenses.
 Stores data in a CSV file: date,amount,category,note
 
 Examples:
@@ -20,7 +20,10 @@ from typing import Iterable, Dict, List, Optional
 from datetime import date, datetime
 from collections import defaultdict
 
-DATA_FILE = Path(__file__).with_name("expenses.csv")
+from omegaconf.errors import OmegaConfBaseException
+
+from settings import GROUPS, PROFILES, load_settings
+
 CSV_FIELDS = ("date", "amount", "category", "note")
 def parse_expense_date(value: str | None) -> date:
     """Parse expense date or use today's date."""
@@ -53,9 +56,10 @@ class Expense:
             note=(args.note or "").strip(),
         )
 
-def ensure_file_exists() -> None:
-    if not DATA_FILE.exists():
-        with DATA_FILE.open("w", newline="", encoding="utf-8") as f:
+def ensure_file_exists(data_file: Path) -> None:
+    if not data_file.exists():
+        data_file.parent.mkdir(parents=True, exist_ok=True)
+        with data_file.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
             writer.writeheader()
 
@@ -79,11 +83,11 @@ def _expense_from_row(row: Dict[str, str]) -> Optional[Expense]:
         note=row.get("note") or "",
     )
 
-def read_expenses() -> List[Expense]:
-    ensure_file_exists()
+def read_expenses(data_file: Path) -> List[Expense]:
+    ensure_file_exists(data_file)
     items: List[Expense] = []
 
-    with DATA_FILE.open("r", newline="", encoding="utf-8") as f:
+    with data_file.open("r", newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
 
         for row in reader:
@@ -93,19 +97,19 @@ def read_expenses() -> List[Expense]:
 
     return items
 
-def write_expense(expense: Expense) -> None:
-    ensure_file_exists()
-    with DATA_FILE.open("a", newline="", encoding="utf-8") as f:
+def write_expense(expense: Expense, data_file: Path) -> None:
+    ensure_file_exists(data_file)
+    with data_file.open("a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         writer.writerow(asdict(expense))
 
 def cmd_add(args: argparse.Namespace) -> None:
     exp = Expense.from_args(args)
-    write_expense(exp)
+    write_expense(exp, args.data_file)
     print(f"Added: {exp.date}  ${exp.amount:.2f}  {exp.category}  {exp.note}")
 
 def cmd_list(args: argparse.Namespace) -> None:
-    items = read_expenses()
+    items = read_expenses(args.data_file)
     if not items:
         print("No expenses yet. Use 'add' to create one.")
         return
@@ -133,7 +137,7 @@ def summarize_by_month(items: Iterable[Expense]) -> Dict[str, float]:
     return dict(sorted(totals.items(), key=lambda kv: kv[0]))
 
 def cmd_summary(args: argparse.Namespace) -> None:
-    items = read_expenses()
+    items = read_expenses(args.data_file)
     if not items:
         print("No expenses yet. Use 'add' to create one.")
         return
@@ -153,6 +157,10 @@ def cmd_summary(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Expense Tracker CLI")
+    p.add_argument(
+        "--profile", choices=PROFILES, default="prod",
+        help="Configuration profile (default: prod)",
+    )
     sub = p.add_subparsers(dest="command", required=True)
 
     p_add = sub.add_parser("add", help="Add a new expense")
@@ -166,7 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.set_defaults(func=cmd_list)
 
     p_sum = sub.add_parser("summary", help="Summarize expenses")
-    p_sum.add_argument("--by", choices=["category", "month"], default="category")
+    p_sum.add_argument("--by", choices=GROUPS, help="Override the profile grouping")
     p_sum.set_defaults(func=cmd_summary)
 
     return p
@@ -174,6 +182,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
+    try:
+        args.data_file, group_by = load_settings(args.profile)
+    except (OSError, ValueError, OmegaConfBaseException) as error:
+        parser.error(f"Cannot load {args.profile} configuration: {error}")
+    if args.command == "summary" and args.by is None:
+        args.by = group_by
     args.func(args)
 
 if __name__ == "__main__":
