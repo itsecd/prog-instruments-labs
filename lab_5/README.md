@@ -1,38 +1,41 @@
-# Технологии и методы программирования
+# Лабораторная работа №5: Логирование
 
-## Лабораторная работа №5 «Логирование»
-В рамках данной лабораторной работы требуется продемонстрировать способность к настройке логирования приложения.
+## Файлы
 
-## Способ выполнения лабратоной работы
-Лабораторную работу можно выполнить одним из двух способов:
+- `lab_5/snake.py` — **исходная версия** скрипта (до настройки логирования): использовались только `print()` и `print(f"Произошла ошибка: {e}")` в `except`.
+- `lab_5/snake_log.py` — **итоговая версия** с настроенным логированием.
+- `lab_5/logging_config.json` — конфигурация логирования для `dictConfig`.
 
-1. В форке данного репозитория.
-2. В собственном публичном GitHub-репозитории.
+## Что изменено по сравнению с `snake.py`
 
-Подробные правила для обоих способов описаны в [дискуссии](https://github.com/itsecd/prog-instruments-labs/discussions/2).
+1. Добавлены импорты `logging`, `logging.config`, `json`, `pathlib.Path`.
+2. Добавлена функция `configure_logging()` — загружает `logging_config.json` и применяет `logging.config.dictConfig()`; уровень консольного хендлера переопределяется через `--log-level`.
+3. Добавлен `AuditAdapter(logging.LoggerAdapter)` — реализация «авторского рецепта» из лекции: поля `user_id`, `key_id`, `ext_params` передаются через `extra`, формат аудит-лога: `asctime\tmessage\tuser_id\tkey_id\text_params`.
+4. Созданы логгеры `snake` (основной) и `snake.audit` (аудит) с `propagate: false`.
+5. Добавлен CLI-аргумент `--log-level` (выбор из `DEBUG/INFO/WARNING/ERROR/CRITICAL`).
+6. Все `print()` заменены на вызовы логгера:
+   - запуск приложения и CLI-аргументы → `logger.info` + `audit_logger.info("APP_STARTED", ...)`;
+   - нормализация цветов → `logger.debug`;
+   - недопустимые цвета → `logger.error` + `audit_logger.info("VALIDATION_ERROR", ...)`;
+   - некорректный `total_count` → `logger.error` + `audit_logger.info("VALIDATION_ERROR", ...)`;
+   - создание директории → `logger.info`;
+   - распределение по цветам → одна самодостаточная запись `logger.info`;
+   - старт/завершение скачивания по цвету → `logger.info` (до/после `crawler.crawl`) + `audit_logger.info("COLOR_DOWNLOAD_COMPLETED", ...)`;
+   - создание CSV → `logger.info` + `audit_logger.info("ANNOTATION_CREATED", ...)`;
+   - `ImageIterator` → `logger.debug` / `logger.warning`;
+   - глобальный `except` → `logger.exception(...)` + `audit_logger.info("APP_FAILED", ...)`.
+7. Сообщения переведены на английский, добавлены контекстные поля, метка времени — ISO8601 с миллисекундами (стандартный `asctime`).
 
-## Задание
-2. Подобрать код проекта, в котором вы будете настраивать логирование. Он может быть как вашим собственным, так и опесорсным.
-3. Настроить логирование в проекте, опираясь на [лекционный материал](https://github.com/xtrueman/prog_instruments/blob/main/presentations/Logging.pptx).
-4. Открыть [пул-риквест](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) в своем репозитории или в иcходный репозиторий и ждать ревью.
+## Настройка логирования (`logging_config.json`)
 
-## Условия сдачи
-* Изначальный код должен либо совсем не иметь логирования, либо иметь его в крайне примитивном виде.
-* Сам же код не должен быть крайне примитивным - он должен иметь несколько различных потенциальных точек для логирования.
-* В результате работы должно логироваться не менее **5** событий / точек логирования.
-* Изначальный код  приложения должен быть не менее **100** строк.
-* Для выполнения лабораторной разрешается использовать любые известные вам библиотеки ([logging](https://docs.python.org/3/library/logging.html), [loguru](https://pypi.org/project/loguru/), [structlog](https://pypi.org/project/structlog/) и т.д.).
-* Логирование можно реализовывать в любом виде - в консоль, в файл(ы), в бд, в лог-сервис и т.д.
-* В описании пул-риквеста есть описание редактируемого кода.
+- **Консоль** — `StreamHandler`, формат `simple`, уровень задаётся через `--log-level` (по умолчанию `INFO`).
+- **`snake_info.log`** — `RotatingFileHandler`, `INFO+`, формат `simple`.
+- **`snake_errors.log`** — `RotatingFileHandler`, `ERROR+`, формат `extra` (с `filename`, `lineno`, `funcName`).
+- **`snake_audit.log`** — `RotatingFileHandler`, `INFO+`, формат `audit` (через `\t`).
+- Ротация: `maxBytes=1048576`, `backupCount=3`.
 
-## Ремарки:
-Работать с git вы можете так, как вам удобно:
-* через интерфейс [командной строки](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git),
-* через [плагин](https://www.jetbrains.com/help/pycharm/set-up-a-git-repository.html#fetch) в IDE,
-* через десктопный клиент, типа [такого](https://desktop.github.com/).
+## Проверка
 
-Если вы столкнулись с непреодолимыми трудностями в ходе выполнения лабораторной работы, вы можете задать вопрос в:
-* в виде [ишью](https://github.com/itsecd/prog-instruments-labs/issues/new/choose) в этом репозитории,
-* в разделе [Q&A](https://github.com/itsecd/prog-instruments-labs/discussions/categories/questions) дискуссий в этом репозитории,
-* телеграм-чате предмета,
-* телеграм-чате вашего курса.
+```bash
+python lab_5/snake_log.py --help
+python lab_5/snake_log.py -c pink -t 5

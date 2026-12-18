@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "simple": {
+      "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    },
+    "extra": {
+      "format": "%(asctime)s %(name)s %(filename)s %(lineno)s %(funcName)s %(levelname)s %(message)s"
+    },
+    "audit": {
+      "format": "%(asctime)s\t%(message)s\t%(user_id)s\t%(key_id)s\t%(ext_params)s"
+    }
+  },
+  "handlers": {
+    "console_handler": {
+      "class": "logging.StreamHandler",
+      "level": "INFO",
+      "formatter": "simple",
+      "stream": "ext://sys.stdout"
+    },
+    "info_file_handler": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "INFO",
+      "formatter": "simple",
+      "filename": "snake_info.log",
+      "maxBytes": 1048576,
+      "backupCount": 3,
+      "encoding": "utf8"
+    },
+    "error_file_handler": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "ERROR",
+      "formatter": "extra",
+      "filename": "snake_errors.log",
+      "maxBytes": 1048576,
+      "backupCount": 3,
+      "encoding": "utf8"
+    },
+    "audit_file_handler": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "INFO",
+      "formatter": "audit",
+      "filename": "snake_audit.log",
+      "maxBytes": 1048576,
+      "backupCount": 3,
+      "encoding": "utf8"
+    }
+  },
+  "loggers": {
+    "snake": {
+      "level": "DEBUG",
+      "handlers": [
+        "console_handler",
+        "info_file_handler",
+        "error_file_handler"
+      ],
+      "propagate": false
+    },
+    "snake.audit": {
+      "level": "INFO",
+      "handlers": ["audit_file_handler"],
+      "propagate": false
+    }
+  },
+  "root": {
+    "level": "WARNING",
+    "handlers": ["console_handler"]
+  }
+}
