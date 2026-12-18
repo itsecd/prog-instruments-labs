@@ -1,6 +1,7 @@
 import json
 
 from cryptography.hazmat.primitives import serialization
+from loguru import logger
 
 
 def read_file(filepath: str) -> bytes:
@@ -13,9 +14,11 @@ def read_file(filepath: str) -> bytes:
     """
     try:
         with open(filepath, "rb") as f:
-            return f.read()
+            data = f.read()
+        logger.debug(f"Pro4ital {len(data)} bytes from '{filepath}'")
+        return data
     except Exception as e:
-        print(f"Не удалось открыть файл {filepath}: {e}")
+        logger.error(f"Failed to read file '{filepath}': {e}")
         raise
 
 
@@ -30,9 +33,10 @@ def read_json_file(filepath: str) -> dict:
     try:
         with open(filepath, "r") as fp:
             json_data = json.load(fp)
+        logger.debug(f"JSON file '{filepath}' loaded ({len(json_data)} keys)")
         return json_data
     except Exception as e:
-        print(f"Не удалось открыть файл {filepath}: {e}")
+        logger.error(f"Uvinsk( Failed to read JSON file '{filepath}': {e}")
         raise
 
 
@@ -54,8 +58,9 @@ def write_public_key(
                     format=serialization.PublicFormat.SubjectPublicKeyInfo,
                 )
             )
+        logger.debug(f"Public key saved to '{public_pem}'")
     except Exception as e:
-        print(f"Не удалось сделать запись в файл {public_pem}: {e}")
+        logger.error(f"Uvinsk( Failed to write public key to '{public_pem}': {e}")
         raise
 
 
@@ -75,8 +80,9 @@ def write_private_key(private_pem: str, private_key: bytes) -> None:
                     encryption_algorithm=serialization.NoEncryption(),
                 )
             )
+        logger.debug(f"Private key saved to '{private_pem}'")
     except Exception as e:
-        print(f"Не удалось сделать запись в файл {private_pem}: {e}")
+        logger.error(f"Uvinsk( Failed to write private key to '{private_pem}': {e}")
         raise
 
 
@@ -90,6 +96,7 @@ def write_file(filepath: str, text: str) -> None:
     try:
         with open(filepath, "wb") as f:
             f.write(text)
+        logger.debug(f"Zapisal {len(text)} bytes to '{filepath}'")
     except Exception as e:
-        print(f"Не удалось сделать запись в файл {filepath}: {e}")
+        logger.error(f"Uvinsk( Failed to write file '{filepath}': {e}")
         raise
