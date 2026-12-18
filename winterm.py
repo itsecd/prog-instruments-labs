@@ -25,6 +25,10 @@ class WinStyle:
     BRIGHT              = 0x08 # bright text, dim background
     BRIGHT_BACKGROUND   = 0x80 # dim text, bright background
 
+def _console_handle(on_stderr):
+    return win32.STDERR if on_stderr else win32.STDOUT
+
+
 class WinTerm:
 
     def __init__(self):
@@ -83,9 +87,7 @@ class WinTerm:
     def set_console(self, attrs=None, on_stderr=False):
         if attrs is None:
             attrs = self.get_attrs()
-        handle = win32.STDOUT
-        if on_stderr:
-            handle = win32.STDERR
+        handle = _console_handle(on_stderr)
         win32.SetConsoleTextAttribute(handle, attrs)
 
     def get_position(self, handle):
@@ -101,15 +103,11 @@ class WinTerm:
             # I'm not currently tracking the position, so there is no default.
             # position = self.get_position()
             return
-        handle = win32.STDOUT
-        if on_stderr:
-            handle = win32.STDERR
+        handle = _console_handle(on_stderr)
         win32.SetConsoleCursorPosition(handle, position)
 
     def cursor_adjust(self, x, y, on_stderr=False):
-        handle = win32.STDOUT
-        if on_stderr:
-            handle = win32.STDERR
+        handle = _console_handle(on_stderr)
         position = self.get_position(handle)
         adjusted_position = (position.Y + y, position.X + x)
         win32.SetConsoleCursorPosition(handle, adjusted_position, adjust=False)
@@ -118,9 +116,7 @@ class WinTerm:
         # 0 should clear from the cursor to the end of the screen.
         # 1 should clear from the cursor to the beginning of the screen.
         # 2 should clear the entire screen, and move cursor to (1,1)
-        handle = win32.STDOUT
-        if on_stderr:
-            handle = win32.STDERR
+        handle = _console_handle(on_stderr)
         csbi = win32.GetConsoleScreenBufferInfo(handle)
         # get the number of character cells in the current buffer
         cells_in_screen = csbi.dwSize.X * csbi.dwSize.Y
@@ -139,9 +135,7 @@ class WinTerm:
             # invalid mode
             return
         # fill the entire screen with blanks
-        win32.FillConsoleOutputCharacter(handle, ' ', cells_to_erase, from_coord)
-        # now set the buffer's attributes accordingly
-        win32.FillConsoleOutputAttribute(handle, self.get_attrs(), cells_to_erase, from_coord)
+        self._erase_cells(handle, cells_to_erase, from_coord)
         if mode == 2:
             # put the cursor where needed
             win32.SetConsoleCursorPosition(handle, (1, 1))
@@ -150,9 +144,7 @@ class WinTerm:
         # 0 should clear from the cursor to the end of the line.
         # 1 should clear from the cursor to the beginning of the line.
         # 2 should clear the entire line.
-        handle = win32.STDOUT
-        if on_stderr:
-            handle = win32.STDERR
+        handle = _console_handle(on_stderr)
         csbi = win32.GetConsoleScreenBufferInfo(handle)
         if mode == 0:
             from_coord = csbi.dwCursorPosition
@@ -167,9 +159,12 @@ class WinTerm:
             # invalid mode
             return
         # fill the entire screen with blanks
-        win32.FillConsoleOutputCharacter(handle, ' ', cells_to_erase, from_coord)
-        # now set the buffer's attributes accordingly
-        win32.FillConsoleOutputAttribute(handle, self.get_attrs(), cells_to_erase, from_coord)
+        self._erase_cells(handle, cells_to_erase, from_coord)
+
+    def _erase_cells(self, handle, count, coord):
+        """Clear the selected cells and restore their current attributes."""
+        win32.FillConsoleOutputCharacter(handle, ' ', count, coord)
+        win32.FillConsoleOutputAttribute(handle, self.get_attrs(), count, coord)
 
     def set_title(self, title):
         win32.SetConsoleTitle(title)
