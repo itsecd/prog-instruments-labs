@@ -88,19 +88,7 @@ class AnsiToWin32:
         # create the proxy wrapping our output stream
         self.stream = StreamWrapper(wrapped, self)
 
-        on_windows = os.name == 'nt'
-        # We test if the WinAPI works, because even if we are on Windows
-        # we may be using a terminal that doesn't support the WinAPI
-        # (e.g. Cygwin Terminal). In this case it's up to the terminal
-        # to support the ANSI codes.
-        conversion_supported = on_windows and winapi_test()
-        try:
-            fd = wrapped.fileno()
-        except Exception:
-            fd = -1
-        system_has_native_ansi = not on_windows or enable_vt_processing(fd)
-        have_tty = not self.stream.closed and self.stream.isatty()
-        need_conversion = conversion_supported and not system_has_native_ansi
+        need_conversion, have_tty = self._detect_stream_capabilities()
 
         # should we strip ANSI sequences from our output?
         if strip is None:
@@ -118,6 +106,24 @@ class AnsiToWin32:
         # are we wrapping stderr?
         self.on_stderr = self.wrapped is sys.stderr
 
+    def _detect_stream_capabilities(self):
+        """Return whether Windows conversion is needed and the stream is a TTY."""
+        on_windows = os.name == 'nt'
+        # We test if the WinAPI works, because even if we are on Windows
+        # we may be using a terminal that doesn't support the WinAPI
+        # (e.g. Cygwin Terminal). In this case it's up to the terminal
+        # to support the ANSI codes.
+        conversion_supported = on_windows and winapi_test()
+        try:
+            fd = self.wrapped.fileno()
+        except Exception:
+            fd = -1
+        system_has_native_ansi = not on_windows or enable_vt_processing(fd)
+        have_tty = not self.stream.closed and self.stream.isatty()
+        need_conversion = conversion_supported and not system_has_native_ansi
+
+        return need_conversion, have_tty
+
     def should_wrap(self):
         '''
         True if this class is actually needed. If false, then the output
@@ -129,48 +135,43 @@ class AnsiToWin32:
         return self.convert or self.strip or self.autoreset
 
     def get_win32_calls(self):
-        if self.convert and winterm:
-            return {
-                AnsiStyle.RESET_ALL: (winterm.reset_all, ),
-                AnsiStyle.BRIGHT: (winterm.style, WinStyle.BRIGHT),
-                AnsiStyle.DIM: (winterm.style, WinStyle.NORMAL),
-                AnsiStyle.NORMAL: (winterm.style, WinStyle.NORMAL),
-                AnsiFore.BLACK: (winterm.fore, WinColor.BLACK),
-                AnsiFore.RED: (winterm.fore, WinColor.RED),
-                AnsiFore.GREEN: (winterm.fore, WinColor.GREEN),
-                AnsiFore.YELLOW: (winterm.fore, WinColor.YELLOW),
-                AnsiFore.BLUE: (winterm.fore, WinColor.BLUE),
-                AnsiFore.MAGENTA: (winterm.fore, WinColor.MAGENTA),
-                AnsiFore.CYAN: (winterm.fore, WinColor.CYAN),
-                AnsiFore.WHITE: (winterm.fore, WinColor.GREY),
-                AnsiFore.RESET: (winterm.fore, ),
-                AnsiFore.LIGHTBLACK_EX: (winterm.fore, WinColor.BLACK, True),
-                AnsiFore.LIGHTRED_EX: (winterm.fore, WinColor.RED, True),
-                AnsiFore.LIGHTGREEN_EX: (winterm.fore, WinColor.GREEN, True),
-                AnsiFore.LIGHTYELLOW_EX: (winterm.fore, WinColor.YELLOW, True),
-                AnsiFore.LIGHTBLUE_EX: (winterm.fore, WinColor.BLUE, True),
-                AnsiFore.LIGHTMAGENTA_EX: (winterm.fore, WinColor.MAGENTA, True),
-                AnsiFore.LIGHTCYAN_EX: (winterm.fore, WinColor.CYAN, True),
-                AnsiFore.LIGHTWHITE_EX: (winterm.fore, WinColor.GREY, True),
-                AnsiBack.BLACK: (winterm.back, WinColor.BLACK),
-                AnsiBack.RED: (winterm.back, WinColor.RED),
-                AnsiBack.GREEN: (winterm.back, WinColor.GREEN),
-                AnsiBack.YELLOW: (winterm.back, WinColor.YELLOW),
-                AnsiBack.BLUE: (winterm.back, WinColor.BLUE),
-                AnsiBack.MAGENTA: (winterm.back, WinColor.MAGENTA),
-                AnsiBack.CYAN: (winterm.back, WinColor.CYAN),
-                AnsiBack.WHITE: (winterm.back, WinColor.GREY),
-                AnsiBack.RESET: (winterm.back, ),
-                AnsiBack.LIGHTBLACK_EX: (winterm.back, WinColor.BLACK, True),
-                AnsiBack.LIGHTRED_EX: (winterm.back, WinColor.RED, True),
-                AnsiBack.LIGHTGREEN_EX: (winterm.back, WinColor.GREEN, True),
-                AnsiBack.LIGHTYELLOW_EX: (winterm.back, WinColor.YELLOW, True),
-                AnsiBack.LIGHTBLUE_EX: (winterm.back, WinColor.BLUE, True),
-                AnsiBack.LIGHTMAGENTA_EX: (winterm.back, WinColor.MAGENTA, True),
-                AnsiBack.LIGHTCYAN_EX: (winterm.back, WinColor.CYAN, True),
-                AnsiBack.LIGHTWHITE_EX: (winterm.back, WinColor.GREY, True),
-            }
-        return dict()
+        if not (self.convert and winterm):
+            return {}
+
+        calls = {
+            AnsiStyle.RESET_ALL: (winterm.reset_all, ),
+            AnsiStyle.BRIGHT: (winterm.style, WinStyle.BRIGHT),
+            AnsiStyle.DIM: (winterm.style, WinStyle.NORMAL),
+            AnsiStyle.NORMAL: (winterm.style, WinStyle.NORMAL),
+        }
+        calls.update(self._color_calls(AnsiFore, winterm.fore))
+        calls.update(self._color_calls(AnsiBack, winterm.back))
+        return calls
+
+    @staticmethod
+    def _color_calls(ansi_colors, callback):
+        # The foreground and background palettes share the same Windows colors.
+        colors = (
+            ('BLACK', WinColor.BLACK),
+            ('RED', WinColor.RED),
+            ('GREEN', WinColor.GREEN),
+            ('YELLOW', WinColor.YELLOW),
+            ('BLUE', WinColor.BLUE),
+            ('MAGENTA', WinColor.MAGENTA),
+            ('CYAN', WinColor.CYAN),
+            ('WHITE', WinColor.GREY),
+        )
+        calls = {
+            getattr(ansi_colors, name): (callback, color)
+            for name, color in colors
+        }
+        calls[ansi_colors.RESET] = (callback, )
+        calls.update({
+            getattr(ansi_colors, 'LIGHT' + name + '_EX'): (callback, color, True)
+            for name, color in colors
+        })
+        return calls
+
 
     def write(self, text):
         if self.strip or self.convert:
