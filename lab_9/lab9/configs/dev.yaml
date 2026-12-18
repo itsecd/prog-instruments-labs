@@ -1,0 +1,8 @@
+analysis:
+  years: [2010, 2021]
+
+output:
+  directory: output/dev
+
+plot:
+  show: false
