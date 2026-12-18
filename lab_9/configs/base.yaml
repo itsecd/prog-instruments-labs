@@ -1,0 +1,4 @@
+storage:
+  csv_file: expenses.csv
+summary:
+  group_by: category

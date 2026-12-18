@@ -1,0 +1,4 @@
+storage:
+  csv_file: expenses.dev.csv
+summary:
+  group_by: month
