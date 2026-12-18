@@ -1,112 +1,141 @@
+from __future__ import annotations
+
 import os
-import csv
+import sys
+from pathlib import Path
+from types import TracebackType
+
 import requests
 from bs4 import BeautifulSoup
-from typing import List, Tuple, Optional
+
+from models import AudioRecord, ScraperConfig
+from storage import ensure_directory
 
 
-def create_directory(path: str) -> None:
-    """
-    Создает директорию, если она не существует.
-    """
-    if not os.path.exists(path):
+class MixkitAudioScraper:
+    """Парсер и загрузчик аудиофайлов с сайта Mixkit."""
+
+    def __init__(
+        self,
+        config: ScraperConfig | None = None,
+        session: requests.Session | None = None,
+    ) -> None:
+        self.config = config or ScraperConfig()
+        self._owns_session = session is None
+        self._session = session or requests.Session()
+
+    def __enter__(self) -> MixkitAudioScraper:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+        self.close()
+
+    def close(self) -> None:
+        """Закрывает HTTP-сессию, если она была создана внутри класса."""
+        if self._owns_session:
+            self._session.close()
+
+    def fetch_page_html(self, page: int) -> str | None:
+        """Загружает HTML указанной страницы. Возвращает None при достижении конца каталога."""
         try:
-            os.makedirs(path)
-        except OSError as e:
-            print(f"Ошибка при создании директории {path}: {e}")
+            response = self._session.get(
+                self.config.base_url,
+                params={"page": page},
+                headers=self.config.headers,
+                timeout=self.config.page_timeout,
+            )
+            response.raise_for_status()
+        except requests.RequestException as exc:
+            print(f"Не удалось загрузить страницу {page}: {exc}", file=sys.stderr)
+            return None
 
+        if page > 1 and response.url.rstrip("/") == self.config.base_url.rstrip("/"):
+            print(
+                f"Страница {page} перенаправила на базовый URL ({self.config.base_url}). "
+                "Достигнут конец каталога."
+            )
+            return None
 
-def save_annotation(data: List[Tuple[str, str]], filepath: str) -> None:
-    """
-    Сохраняет список путей в CSV файл.
-    """
-    header = ["Absolute Path", "Relative Path"]
-    try:
-        with open(filepath, mode='w', newline='', encoding='utf-8') as file:
-            writer = csv.writer(file)
-            writer.writerow(header)
-            writer.writerows(data)
-        print(f"Аннотация успешно сохранена в: {filepath}")
-    except IOError as e:
-        print(f"Ошибка при записи аннотации: {e}")
+        return response.text
 
+    def extract_audio_urls(self, html: str) -> list[str]:
+        """Извлекает список URL аудиофайлов из HTML-разметки страницы."""
+        soup = BeautifulSoup(html, "html.parser")
+        items = soup.find_all(
+            attrs={self.config.player_attr_name: self.config.player_attr_value}
+        )
+        urls: list[str] = []
+        for item in items:
+            audio_url = item.get(self.config.audio_url_attr)
+            if isinstance(audio_url, str) and audio_url.strip():
+                urls.append(audio_url.strip())
+        return urls
 
-def download_file(url: str, save_folder: str, filename: str) -> Optional[str]:
-    """
-    Скачивает файл по URL.
-    """
-    try:
-        response = requests.get(url, timeout=15)
-
-        path = os.path.join(save_folder, filename)
-        with open(path, 'wb') as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                f.write(chunk)
-        return path
-    except requests.exceptions.RequestException as e:
-        print(f"Ошибка сети при скачивании {filename}: {e}")
-    except IOError as e:
-        print(f"Ошибка записи файла {filename}: {e}")
-    return None
-
-
-def scrape_mixkit_audio(
-        limit: int,
-        save_dir: str
-) -> List[Tuple[str, str]]:
-    """
-    Основная функция парсинга аудио.
-    """
-    base_url = "https://mixkit.co/free-stock-music/instrument/piano/"
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
-                      'AppleWebKit/537.36 (KHTML, like Gecko) '
-                      'Chrome/91.0.4472.124 Safari/537.36'
-    }
-
-    create_directory(save_dir)
-    downloaded_files: List[Tuple[str, str]] = []
-    count = 0
-    page = 1
-
-    print(f"Запуск загрузки {limit} файлов в '{save_dir}'...")
-
-    while count < limit:
-        current_url = f"{base_url}?page={page}"
-        print(f"Обработка страницы: {page}")
-
+    def download_file(self, url: str, target_path: Path) -> bool:
+        """Скачивает один аудиофайл по URL в указанный путь."""
         try:
-            response = requests.get(current_url, headers=headers, timeout=10)
-            if response.status_code != 200:
-                print("Страница недоступна")
-                break
-            if page > 1 and response.url == base_url:
-                print(f" Страница {page} привела к перенаправлению на базовый URL ({base_url}).")
-                break
-            soup = BeautifulSoup(response.text, 'html.parser')
-            items = soup.find_all(attrs={"data-test-id": "audio-player"})
+            with self._session.get(
+                url,
+                headers=self.config.headers,
+                timeout=self.config.download_timeout,
+                stream=True,
+            ) as response:
+                response.raise_for_status()
+                with target_path.open("wb") as file:
+                    for chunk in response.iter_content(chunk_size=self.config.chunk_size):
+                        if chunk:
+                            file.write(chunk)
+            return True
+        except requests.RequestException as exc:
+            print(f"Ошибка сети при скачивании {target_path.name}: {exc}", file=sys.stderr)
+        except OSError as exc:
+            print(f"Ошибка записи файла {target_path.name}: {exc}", file=sys.stderr)
 
-            for item in items:
-                if count >= limit:
+        if target_path.exists():
+            target_path.unlink(missing_ok=True)
+        return False
+
+    def scrape(self, limit: int, save_dir: Path | str) -> list[AudioRecord]:
+        """Скачивает до `limit` аудиофайлов в указанную директорию."""
+        if limit <= 0:
+            raise ValueError("Параметр limit должен быть положительным целым числом.")
+
+        output_dir = ensure_directory(Path(save_dir))
+        records: list[AudioRecord] = []
+        page = 1
+
+        print(f"Запуск загрузки до {limit} файлов в '{output_dir}'...")
+
+        while len(records) < limit:
+            print(f"Обработка страницы {page}...")
+            html = self.fetch_page_html(page)
+            if html is None:
+                break
+
+            audio_urls = self.extract_audio_urls(html)
+            if not audio_urls:
+                print(f"На странице {page} не найдено аудиофайлов. Остановка.")
+                break
+
+            for audio_url in audio_urls:
+                if len(records) >= limit:
                     break
 
-                audio_url = item.get('data-audio-player-preview-url-value')
-                print(audio_url)
-                if audio_url:
-                    filename = f"track_{count + 1}.mp3"
-                    full_path = download_file(audio_url, save_dir, filename)
+                track_index = len(records) + 1
+                filename = self.config.filename_template.format(index=track_index)
+                target_path = output_dir / filename
 
-                    if full_path:
-                        abs_path = os.path.abspath(full_path)
-                        rel_path = os.path.relpath(full_path, start=os.getcwd())
-                        downloaded_files.append((abs_path, rel_path))
-                        print(f"[{count + 1}/{limit}] Скачано: {filename}")
-                        count += 1
+                if self.download_file(audio_url, target_path):
+                    abs_path = target_path.resolve()
+                    rel_path = Path(os.path.relpath(abs_path, start=Path.cwd()))
+                    records.append(AudioRecord(absolute_path=abs_path, relative_path=rel_path))
+                    print(f"[{track_index}/{limit}] Скачано: {filename}")
 
             page += 1
 
-        except Exception as e:
-            print(f"Критическая ошибка при парсинге: {e}")
-            break
-
-    return downloaded_files
+        return records
