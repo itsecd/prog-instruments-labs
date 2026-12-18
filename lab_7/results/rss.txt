@@ -1,0 +1,23 @@
+Python: 3.14.2
+Platform: macOS-15.2-arm64-arm-64bit-Mach-O
+Dataset rows: 200000
+Runs per version: 5
+Baseline commit: 6a0abd2
+
+SUMMARY BY CATEGORY
+Before samples: [83.1875, 82.828125, 82.828125, 84.0, 83.515625]
+After samples: [19.75, 19.25, 19.671875, 20.046875, 19.46875]
+Before RSS: 83.19 MiB
+After RSS: 19.67 MiB
+RSS reduction: 76.35%
+Memory reduction factor: 4.23x
+Output SHA256: identical
+
+SUMMARY BY MONTH
+Before samples: [83.171875, 83.40625, 82.921875, 83.359375, 82.828125]
+After samples: [19.421875, 19.46875, 19.375, 19.296875, 19.25]
+Before RSS: 83.17 MiB
+After RSS: 19.38 MiB
+RSS reduction: 76.70%
+Memory reduction factor: 4.29x
+Output SHA256: identical
