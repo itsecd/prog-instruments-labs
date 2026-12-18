@@ -1,6 +1,7 @@
 import json
 import hashlib
 from typing import List
+from pathlib import Path
 
 """
 В этом модуле обитают функции, необходимые для автоматизированной проверки результатов ваших трудов.
@@ -38,7 +39,12 @@ def serialize_result(variant: int, checksum: str) -> None:
     :param variant: номер вашего варианта
     :param checksum: контрольная сумма, вычисленная через calculate_checksum()
     """
-    pass
+    path = Path(__file__).with_name("result.json")
+    result = {"variant": str(variant), "checksum": checksum}
+    path.write_text(
+        json.dumps(result, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
