@@ -1,9 +1,20 @@
 import argparse
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
 import os
 import sys
+
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+CHANNEL_ORDER = {
+    "RGB": (2, 1, 0),
+    "RBG": (2, 0, 1),
+    "GRB": (1, 2, 0),
+    "GBR": (1, 0, 2),
+    "BRG": (0, 2, 1),
+    "BGR": (0, 1, 2),
+}
 
 
 def load_image(image_path: str) -> np.ndarray:
@@ -33,57 +44,49 @@ def print_dimensions(image: np.ndarray) -> None:
     print(f"Размер изображения: {width}x{height}, каналы: {channels}{suffix}")
 
 
+def is_color_image(image: np.ndarray) -> bool:
+    return image.ndim == 3 and image.shape[2] == 3
+
+
 def swap_channels(image: np.ndarray, swap_mode: str = "RGB") -> np.ndarray:
     """Перестановка цветовых каналов изображения"""
-    if len(image.shape) != 3 or image.shape[2] != 3:
+    if not is_color_image(image):
         print("Изображение не имеет 3 цветовых канала. Возвращаем исходное.")
         return image.copy()
 
-    # BGR в OpenCV: 0 = B, 1 = G, 2 = R
-    channel_order = {
-        "RGB": [2, 1, 0],
-        "RBG": [2, 0, 1],
-        "GRB": [1, 2, 0],
-        "GBR": [1, 0, 2],
-        "BRG": [0, 2, 1],
-        "BGR": [0, 1, 2],
-    }
-
-    if swap_mode not in channel_order:
+    if swap_mode not in CHANNEL_ORDER:
         print(f"Неизвестный режим '{swap_mode}'. Используется режим RGB.")
         swap_mode = "RGB"
 
-    indices = channel_order[swap_mode]
+    indices = CHANNEL_ORDER[swap_mode]
     swapped = image[:, :, indices]
 
     print(f"Каналы изменены: BGR -> {swap_mode}")
     return swapped
 
 
+def to_rgb(image: np.ndarray) -> np.ndarray:
+    if is_color_image(image):
+        return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    return image
+
+
 def display_result(
     original: np.ndarray, result: np.ndarray, swap_mode: str
 ) -> None:
-    """Отображение оригинального и результирующего изображений"""
+    """Отображение результата обработки"""
+    _, axes = plt.subplots(1, 2, figsize=(14, 6))
 
-    def to_rgb(img):
-        return (
-            cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-            if len(img.shape) == 3 and img.shape[2] == 3
-            else img
-        )
+    images = (original, result)
+    titles = (
+        "Исходное изображение",
+        f"После замены каналов ({swap_mode})",
+    )
 
-    original_rgb = to_rgb(original)
-    result_rgb = to_rgb(result)
-
-    fig, axes = plt.subplots(1, 2, figsize=(14, 6))
-
-    axes[0].imshow(original_rgb)
-    axes[0].set_title("Исходное изображение")
-    axes[0].axis("off")
-
-    axes[1].imshow(result_rgb)
-    axes[1].set_title(f"После замены каналов ({swap_mode})")
-    axes[1].axis("off")
+    for axis, image, title in zip(axes, images, titles):
+        axis.imshow(to_rgb(image))
+        axis.set_title(title)
+        axis.axis("off")
 
     plt.suptitle("Сравнение до и после замены цветовых каналов", fontsize=14)
     plt.tight_layout()
@@ -122,14 +125,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode", "-m", default="RGB",
-        choices=["RGB", "RBG", "GRB", "GBR", "BRG", "BGR"],
+        choices=tuple(CHANNEL_ORDER),
         help="Режим замены цветовых каналов"
     )
     return parser.parse_args()
 
 
 def print_run_info(args: argparse.Namespace) -> None:
-    print("\nЛабораторная №2\n")
+    print("\nПерестановка цветовых каналов изображения\n")
     print(f"Исходный файл: {args.input}")
     print(f"Выходной файл: {args.output}")
     print(f"Режим замены: {args.mode}\n")
