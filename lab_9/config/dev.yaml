@@ -1,0 +1,4 @@
+limit: 2
+timeout: 5.0
+output: downloads/dev
+log_level: DEBUG
