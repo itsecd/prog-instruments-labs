@@ -1,0 +1,5291 @@
+event: ns : Nanoseconds
+events: ns
+summary: 381307100
+fl=<frozen _collections_abc>
+fn=keys
+786 13200
+cfl=<frozen _collections_abc>
+cfn=__init__
+calls=4 812
+786 6500
+
+fl=<frozen _collections_abc>
+fn=__init__
+812 6500
+
+fl=<frozen _collections_abc>
+fn=__iter__
+835 166000
+cfl=<frozen os>
+cfn=__iter__
+calls=368 697
+835 167000
+
+fl=<frozen abc>
+fn=__new__
+105 47200
+cfl=~
+cfn=<built-in method __new__ of type object at 0x00007FFE7C5C0FD0>
+calls=7 0
+105 288000
+cfl=~
+cfn=<built-in method _abc._abc_init>
+calls=7 0
+105 82400
+
+fl=<frozen importlib._bootstrap>
+fn=_new_module
+48 52700
+
+fl=<frozen importlib._bootstrap>
+fn=__init__:71
+71 85200
+cfl=~
+cfn=<built-in method _thread.allocate_lock>
+calls=78 0
+71 244300
+
+fl=<frozen importlib._bootstrap>
+fn=acquire
+100 184400
+cfl=~
+cfn=<built-in method _thread.get_ident>
+calls=39 0
+100 14000
+cfl=~
+cfn=<method '__exit__' of '_thread.lock' objects>
+calls=39 0
+100 17800
+
+fl=<frozen importlib._bootstrap>
+fn=release
+125 181200
+cfl=~
+cfn=<built-in method _thread.get_ident>
+calls=39 0
+125 17700
+cfl=~
+cfn=<method '__exit__' of '_thread.lock' objects>
+calls=39 0
+125 17700
+
+fl=<frozen importlib._bootstrap>
+fn=__init__:165
+165 33700
+
+fl=<frozen importlib._bootstrap>
+fn=__enter__:169
+169 108900
+cfl=<frozen importlib._bootstrap>
+cfn=acquire
+calls=39 100
+169 216200
+cfl=<frozen importlib._bootstrap>
+cfn=_get_module_lock
+calls=39 179
+169 681800
+
+fl=<frozen importlib._bootstrap>
+fn=__exit__:173
+173 67300
+cfl=<frozen importlib._bootstrap>
+cfn=release
+calls=39 125
+173 216600
+
+fl=<frozen importlib._bootstrap>
+fn=_get_module_lock
+179 320200
+cfl=<frozen importlib._bootstrap>
+cfn=__init__:71
+calls=39 71
+179 329500
+cfl=~
+cfn=<built-in method _imp.acquire_lock>
+calls=39 0
+179 18900
+cfl=~
+cfn=<built-in method _imp.release_lock>
+calls=39 0
+179 13200
+
+fl=<frozen importlib._bootstrap>
+fn=cb
+198 105600
+cfl=~
+cfn=<built-in method _imp.acquire_lock>
+calls=39 0
+198 14300
+cfl=~
+cfn=<built-in method _imp.release_lock>
+calls=39 0
+198 12000
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=39 0
+198 17100
+
+fl=<frozen importlib._bootstrap>
+fn=_call_with_frames_removed
+233 166300
+cfl=~
+cfn=<built-in method _imp.create_builtin>
+calls=8 0
+233 156000
+cfl=~
+cfn=<built-in method _imp.create_dynamic>
+calls=4 0
+233 6075100
+cfl=~
+cfn=<built-in method _imp.exec_builtin>
+calls=8 0
+233 177900
+cfl=~
+cfn=<built-in method _imp.exec_dynamic>
+calls=4 0
+233 383100
+cfl=~
+cfn=<built-in method _imp.find_frozen>
+calls=31 0
+233 34300
+cfl=~
+cfn=<built-in method _imp.get_frozen_object>
+calls=3 0
+233 3500
+cfl=~
+cfn=<built-in method builtins.__import__>
+calls=2 0
+233 14314900
+cfl=~
+cfn=<built-in method builtins.exec>
+calls=22 0
+233 61945700
+
+fl=<frozen importlib._bootstrap>
+fn=_verbose_message
+244 376900
+
+fl=<frozen importlib._bootstrap>
+fn=_requires_builtin_wrapper
+254 25200
+cfl=<frozen importlib._bootstrap>
+cfn=is_package
+calls=8 795
+254 3100
+
+fl=<frozen importlib._bootstrap>
+fn=__init__:357
+357 53900
+
+fl=<frozen importlib._bootstrap>
+fn=cached
+392 70300
+cfl=<frozen importlib._bootstrap_external>
+cfn=_get_cached
+calls=26 567
+392 1148600
+
+fl=<frozen importlib._bootstrap>
+fn=parent
+405 135900
+cfl=~
+cfn=<method 'rpartition' of 'str' objects>
+calls=88 0
+405 47200
+
+fl=<frozen importlib._bootstrap>
+fn=has_location
+413 11600
+
+fl=<frozen importlib._bootstrap>
+fn=spec_from_loader
+422 54400
+cfl=<frozen importlib._bootstrap>
+cfn=_requires_builtin_wrapper
+calls=8 254
+422 28300
+cfl=<frozen importlib._bootstrap>
+cfn=__init__:357
+calls=11 357
+422 12800
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=8 0
+422 6000
+
+fl=<frozen importlib._bootstrap>
+fn=_init_module_attrs
+493 306800
+cfl=<frozen importlib._bootstrap>
+cfn=cached
+calls=48 392
+493 1218900
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=37 405
+493 69700
+cfl=<frozen importlib._bootstrap>
+cfn=has_location
+calls=37 413
+493 11600
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=200 0
+493 331100
+
+fl=<frozen importlib._bootstrap>
+fn=module_from_spec
+566 164800
+cfl=<frozen importlib._bootstrap>
+cfn=_new_module
+calls=22 48
+566 48400
+cfl=<frozen importlib._bootstrap>
+cfn=_init_module_attrs
+calls=37 493
+566 1938100
+cfl=<frozen importlib._bootstrap>
+cfn=create_module:770
+calls=8 770
+566 186900
+cfl=<frozen importlib._bootstrap>
+cfn=create_module:962
+calls=3 962
+566 11300
+cfl=<frozen importlib._bootstrap_external>
+cfn=create_module:931
+calls=22 931
+566 7600
+cfl=<frozen importlib._bootstrap_external>
+cfn=create_module:1231
+calls=4 1231
+566 6138800
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=37 0
+566 15000
+
+fl=<frozen importlib._bootstrap>
+fn=_load_unlocked
+666 323400
+cfl=<frozen importlib._bootstrap>
+cfn=_verbose_message
+calls=37 244
+666 24400
+cfl=<frozen importlib._bootstrap>
+cfn=module_from_spec
+calls=37 566
+666 8510900
+cfl=<frozen importlib._bootstrap>
+cfn=exec_module:778
+calls=8 778
+666 200300
+cfl=<frozen importlib._bootstrap>
+cfn=exec_module:975
+calls=3 975
+666 3562500
+cfl=<frozen importlib._bootstrap_external>
+cfn=exec_module:934
+calls=22 934
+666 65198700
+cfl=<frozen importlib._bootstrap_external>
+cfn=exec_module:1239
+calls=4 1239
+666 444200
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=37 0
+666 24300
+cfl=~
+cfn=<method 'pop' of 'dict' objects>
+calls=37 0
+666 27100
+
+fl=<frozen importlib._bootstrap>
+fn=find_spec:748
+748 68700
+cfl=<frozen importlib._bootstrap>
+cfn=spec_from_loader
+calls=8 422
+748 87500
+cfl=~
+cfn=<built-in method _imp.is_builtin>
+calls=39 0
+748 131600
+
+fl=<frozen importlib._bootstrap>
+fn=create_module:770
+770 20200
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=8 233
+770 166700
+
+fl=<frozen importlib._bootstrap>
+fn=exec_module:778
+778 13500
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=8 233
+778 186800
+
+fl=<frozen importlib._bootstrap>
+fn=is_package
+795 3100
+
+fl=<frozen importlib._bootstrap>
+fn=_resolve_filename
+895 12700
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=3 0
+895 1500
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=3 0
+895 2200
+
+fl=<frozen importlib._bootstrap>
+fn=find_spec:920
+920 81800
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=31 233
+920 71600
+cfl=<frozen importlib._bootstrap>
+cfn=spec_from_loader
+calls=3 422
+920 14000
+cfl=<frozen importlib._bootstrap>
+cfn=_resolve_filename
+calls=3 895
+920 16400
+
+fl=<frozen importlib._bootstrap>
+fn=create_module:962
+962 7000
+cfl=<frozen importlib._bootstrap>
+cfn=_new_module
+calls=3 48
+962 4300
+
+fl=<frozen importlib._bootstrap>
+fn=exec_module:975
+975 9800
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=3 233
+975 9500
+cfl=~
+cfn=<built-in method builtins.exec>
+calls=3 0
+975 3547900
+
+fl=<frozen importlib._bootstrap>
+fn=__enter__:1026
+1026 84300
+cfl=~
+cfn=<built-in method _imp.acquire_lock>
+calls=137 0
+1026 37400
+
+fl=<frozen importlib._bootstrap>
+fn=__exit__:1030
+1030 97100
+cfl=~
+cfn=<built-in method _imp.release_lock>
+calls=137 0
+1030 42600
+
+fl=<frozen importlib._bootstrap>
+fn=_find_spec
+1054 668600
+cfl=<frozen importlib._bootstrap>
+cfn=find_spec:748
+calls=39 748
+1054 287800
+cfl=<frozen importlib._bootstrap>
+cfn=find_spec:920
+calls=31 920
+1054 183800
+cfl=<frozen importlib._bootstrap>
+cfn=__enter__:1026
+calls=137 1026
+1054 121700
+cfl=<frozen importlib._bootstrap>
+cfn=__exit__:1030
+calls=137 1030
+1054 139700
+cfl=<frozen importlib._bootstrap_external>
+cfn=find_spec:1499
+calls=28 1499
+1054 23405200
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\.venv\Lib\site-packages\_distutils_hack\__init__.py
+cfn=find_spec
+calls=39 89
+1054 338700
+
+fl=<frozen importlib._bootstrap>
+fn=_find_and_load_unlocked
+1120 422800
+cfl=<frozen importlib._bootstrap>
+cfn=_load_unlocked
+calls=37 666
+1120 65631100
+cfl=<frozen importlib._bootstrap>
+cfn=_find_spec
+calls=39 1054
+1120 25145500
+cfl=~
+cfn=<built-in method builtins.setattr>
+calls=9 0
+1120 12200
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=9 0
+1120 8900
+cfl=~
+cfn=<method 'format' of 'str' objects>
+calls=2 0
+1120 4800
+cfl=~
+cfn=<method 'pop' of 'list' objects>
+calls=9 0
+1120 12000
+cfl=~
+cfn=<method 'rpartition' of 'str' objects>
+calls=48 0
+1120 23300
+
+fl=<frozen importlib._bootstrap>
+fn=_find_and_load
+1165 595800
+cfl=<frozen importlib._bootstrap>
+cfn=__init__:165
+calls=39 165
+1165 33700
+cfl=<frozen importlib._bootstrap>
+cfn=__enter__:169
+calls=39 169
+1165 1006900
+cfl=<frozen importlib._bootstrap>
+cfn=__exit__:173
+calls=39 173
+1165 283900
+cfl=<frozen importlib._bootstrap>
+cfn=cb
+calls=39 198
+1165 149000
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load_unlocked
+calls=39 1120
+1165 67578000
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=78 0
+1165 31300
+
+fl=<frozen importlib._bootstrap>
+fn=_handle_fromlist
+1207 55300
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=2 233
+1207 14319900
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=20 0
+1207 18800
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=20 0
+1207 6000
+cfl=~
+cfn=<method 'format' of 'str' objects>
+calls=2 0
+1207 4500
+
+fl=<frozen importlib._bootstrap_external>
+fn=_relax_case
+67 138800
+
+fl=<frozen importlib._bootstrap_external>
+fn=_unpack_uint32
+84 58600
+cfl=~
+cfn=<built-in method builtins.len>
+calls=22 0
+84 4000
+cfl=~
+cfn=<built-in method from_bytes>
+calls=22 0
+84 20900
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_join
+96 5153600
+cfl=<frozen importlib._bootstrap_external>
+cfn=<listcomp>
+calls=538 119
+96 967200
+cfl=~
+cfn=<built-in method builtins.len>
+calls=1076 0
+96 223100
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=582 0
+96 163200
+cfl=~
+cfn=<method 'endswith' of 'str' objects>
+calls=1702 0
+96 562000
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=538 0
+96 255600
+cfl=~
+cfn=<method 'rstrip' of 'str' objects>
+calls=538 0
+96 182700
+cfl=~
+cfn=<method 'startswith' of 'str' objects>
+calls=1120 0
+96 445000
+
+fl=<frozen importlib._bootstrap_external>
+fn=<listcomp>
+119 705900
+cfl=~
+cfn=<method 'rstrip' of 'str' objects>
+calls=1120 0
+119 261300
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_split
+132 152900
+cfl=~
+cfn=<built-in method builtins.max>
+calls=44 0
+132 285800
+
+fl=<frozen importlib._bootstrap_external>
+fn=<genexpr>:134
+134 116500
+cfl=~
+cfn=<method 'rfind' of 'str' objects>
+calls=88 0
+134 57300
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_stat
+140 165100
+cfl=~
+cfn=<built-in method nt.stat>
+calls=160 0
+140 14047800
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_is_mode_type
+150 56100
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_stat
+calls=27 140
+150 2494400
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_isfile
+159 48000
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_is_mode_type
+calls=26 150
+159 2479900
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_isdir
+164 2000
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_is_mode_type
+calls=1 150
+164 70600
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_isabs
+172 112100
+cfl=~
+cfn=<built-in method builtins.len>
+calls=27 0
+172 6600
+cfl=~
+cfn=<built-in method nt._path_splitroot>
+calls=27 0
+172 56100
+cfl=~
+cfn=<method 'endswith' of 'str' objects>
+calls=27 0
+172 13100
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=27 0
+172 15300
+cfl=~
+cfn=<method 'startswith' of 'str' objects>
+calls=27 0
+172 13400
+
+fl=<frozen importlib._bootstrap_external>
+fn=cache_from_source
+437 373900
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_join
+calls=44 96
+437 891700
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_split
+calls=44 132
+437 438700
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=44 0
+437 13200
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=44 0
+437 24800
+cfl=~
+cfn=<method 'rpartition' of 'str' objects>
+calls=44 0
+437 20200
+
+fl=<frozen importlib._bootstrap_external>
+fn=_get_cached
+567 96200
+cfl=<frozen importlib._bootstrap_external>
+cfn=cache_from_source
+calls=22 437
+567 1035000
+cfl=~
+cfn=<method 'endswith' of 'str' objects>
+calls=30 0
+567 17400
+
+fl=<frozen importlib._bootstrap_external>
+fn=_check_name_wrapper
+599 62700
+cfl=<frozen importlib._bootstrap_external>
+cfn=get_filename
+calls=22 1122
+599 8200
+
+fl=<frozen importlib._bootstrap_external>
+fn=_classify_pyc
+642 109400
+cfl=<frozen importlib._bootstrap_external>
+cfn=_unpack_uint32
+calls=22 84
+642 83500
+cfl=~
+cfn=<built-in method builtins.len>
+calls=22 0
+642 11100
+
+fl=<frozen importlib._bootstrap_external>
+fn=_validate_hash_pyc
+703 26900
+
+fl=<frozen importlib._bootstrap_external>
+fn=_compile_bytecode
+727 130700
+cfl=<frozen importlib._bootstrap>
+cfn=_verbose_message
+calls=22 244
+727 20900
+cfl=~
+cfn=<built-in method _imp._fix_co_filename>
+calls=22 0
+727 79600
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=22 0
+727 8800
+cfl=~
+cfn=<built-in method marshal.loads>
+calls=22 0
+727 5229100
+
+fl=<frozen importlib._bootstrap_external>
+fn=spec_from_file_location
+778 212800
+cfl=<frozen importlib._bootstrap>
+cfn=__init__:357
+calls=26 357
+778 38300
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_isabs
+calls=26 172
+778 206400
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=26 0
+778 14000
+
+fl=<frozen importlib._bootstrap_external>
+fn=create_module:931
+931 7600
+
+fl=<frozen importlib._bootstrap_external>
+fn=exec_module:934
+934 168000
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=22 233
+934 61953500
+cfl=<frozen importlib._bootstrap_external>
+cfn=get_code
+calls=22 1007
+934 18724000
+
+fl=<frozen importlib._bootstrap_external>
+fn=get_code
+1007 789500
+cfl=<frozen importlib._bootstrap>
+cfn=_verbose_message
+calls=22 244
+1007 25900
+cfl=<frozen importlib._bootstrap_external>
+cfn=cache_from_source
+calls=22 437
+1007 727500
+cfl=<frozen importlib._bootstrap_external>
+cfn=_check_name_wrapper
+calls=22 599
+1007 70900
+cfl=<frozen importlib._bootstrap_external>
+cfn=_classify_pyc
+calls=22 642
+1007 204000
+cfl=<frozen importlib._bootstrap_external>
+cfn=_validate_hash_pyc
+calls=22 703
+1007 26900
+cfl=<frozen importlib._bootstrap_external>
+cfn=_compile_bytecode
+calls=22 727
+1007 5469100
+cfl=<frozen importlib._bootstrap_external>
+cfn=get_data
+calls=44 1127
+1007 9008200
+cfl=<frozen importlib._bootstrap_external>
+cfn=path_stats
+calls=22 1146
+1007 2115500
+cfl=~
+cfn=<built-in method _imp.source_hash>
+calls=22 0
+1007 286500
+
+fl=<frozen importlib._bootstrap_external>
+fn=__init__:1097
+1097 16700
+
+fl=<frozen importlib._bootstrap_external>
+fn=get_filename
+1122 8200
+
+fl=<frozen importlib._bootstrap_external>
+fn=get_data
+1127 290200
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=44 0
+1127 23900
+cfl=~
+cfn=<built-in method io.open_code>
+calls=44 0
+1127 4824000
+cfl=~
+cfn=<method '__exit__' of '_io._IOBase' objects>
+calls=44 0
+1127 688900
+cfl=~
+cfn=<method 'read' of '_io.BufferedReader' objects>
+calls=44 0
+1127 3181200
+
+fl=<frozen importlib._bootstrap_external>
+fn=path_stats
+1146 49400
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_stat
+calls=22 140
+1146 2066100
+
+fl=<frozen importlib._bootstrap_external>
+fn=__init__:1220
+1220 8500
+
+fl=<frozen importlib._bootstrap_external>
+fn=create_module:1231
+1231 35000
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=4 233
+1231 6093300
+cfl=<frozen importlib._bootstrap>
+cfn=_verbose_message
+calls=4 244
+1231 10500
+
+fl=<frozen importlib._bootstrap_external>
+fn=exec_module:1239
+1239 21000
+cfl=<frozen importlib._bootstrap>
+cfn=_call_with_frames_removed
+calls=4 233
+1239 418800
+cfl=<frozen importlib._bootstrap>
+cfn=_verbose_message
+calls=4 244
+1239 4400
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_hooks
+1411 21000
+cfl=<frozen importlib._bootstrap_external>
+cfn=path_hook_for_FileFinder
+calls=1 1699
+1411 115800
+cfl=<frozen zipimport>
+cfn=__init__
+calls=1 64
+1411 134200
+
+fl=<frozen importlib._bootstrap_external>
+fn=_path_importer_cache
+1424 136400
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_hooks
+calls=1 1411
+1424 271000
+
+fl=<frozen importlib._bootstrap_external>
+fn=_get_spec:1467
+1467 473600
+cfl=<frozen importlib._bootstrap>
+cfn=__init__:357
+calls=2 357
+1467 2800
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_importer_cache
+calls=130 1424
+1467 407400
+cfl=<frozen importlib._bootstrap_external>
+cfn=find_spec:1607
+calls=110 1607
+1467 22359100
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=110 0
+1467 54500
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=130 0
+1467 37100
+
+fl=<frozen importlib._bootstrap_external>
+fn=find_spec:1499
+1499 70700
+cfl=<frozen importlib._bootstrap_external>
+cfn=_get_spec:1467
+calls=28 1467
+1499 23334500
+
+fl=<frozen importlib._bootstrap_external>
+fn=__init__:1562
+1562 10500
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_isabs
+calls=1 172
+1562 10200
+cfl=~
+cfn=<method 'extend' of 'list' objects>
+calls=3 0
+1562 10500
+
+fl=<frozen importlib._bootstrap_external>
+fn=<genexpr>:1568
+1568 3700
+
+fl=<frozen importlib._bootstrap_external>
+fn=_get_spec:1602
+1602 136500
+cfl=<frozen importlib._bootstrap_external>
+cfn=spec_from_file_location
+calls=26 778
+1602 471500
+cfl=<frozen importlib._bootstrap_external>
+cfn=__init__:1097
+calls=22 1097
+1602 16700
+cfl=<frozen importlib._bootstrap_external>
+cfn=__init__:1220
+calls=4 1220
+1602 8500
+
+fl=<frozen importlib._bootstrap_external>
+fn=find_spec:1607
+1607 1875400
+cfl=<frozen importlib._bootstrap>
+cfn=_verbose_message
+calls=494 244
+1607 290800
+cfl=<frozen importlib._bootstrap_external>
+cfn=_relax_case
+calls=110 67
+1607 138800
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_join
+calls=494 96
+1607 7060700
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_stat
+calls=110 140
+1607 9528400
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_isfile
+calls=26 159
+1607 2527900
+cfl=<frozen importlib._bootstrap_external>
+cfn=_get_spec:1602
+calls=26 1602
+1607 633200
+cfl=<frozen importlib._bootstrap_external>
+cfn=_fill_cache
+calls=1 1658
+1607 266600
+cfl=~
+cfn=<method 'rpartition' of 'str' objects>
+calls=110 0
+1607 37300
+
+fl=<frozen importlib._bootstrap_external>
+fn=_fill_cache
+1658 44400
+cfl=<frozen importlib._bootstrap_external>
+cfn=<setcomp>
+calls=1 1687
+1658 14000
+cfl=~
+cfn=<built-in method nt.listdir>
+calls=1 0
+1658 185800
+cfl=~
+cfn=<method 'add' of 'set' objects>
+calls=12 0
+1658 6000
+cfl=~
+cfn=<method 'format' of 'str' objects>
+calls=9 0
+1658 6300
+cfl=~
+cfn=<method 'lower' of 'str' objects>
+calls=9 0
+1658 2800
+cfl=~
+cfn=<method 'partition' of 'str' objects>
+calls=12 0
+1658 5400
+cfl=~
+cfn=<method 'startswith' of 'str' objects>
+calls=2 0
+1658 1900
+
+fl=<frozen importlib._bootstrap_external>
+fn=<setcomp>
+1687 6900
+cfl=~
+cfn=<method 'lower' of 'str' objects>
+calls=12 0
+1687 7100
+
+fl=<frozen importlib._bootstrap_external>
+fn=path_hook_for_FileFinder
+1699 12000
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_isdir
+calls=1 164
+1699 72600
+cfl=<frozen importlib._bootstrap_external>
+cfn=__init__:1562
+calls=1 1562
+1699 31200
+
+fl=<frozen importlib.util>
+fn=<module>
+1 121600
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=11 405
+1 12300
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 1631000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py
+cfn=contextmanager
+calls=1 272
+1 23000
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=2 0
+1 78500
+
+fl=<frozen importlib.util>
+fn=_LazyModule
+223 2200
+
+fl=<frozen importlib.util>
+fn=LazyLoader
+286 8600
+
+fl=<frozen ntpath>
+fn=normcase
+51 8600
+cfl=~
+cfn=<built-in method _winapi.LCMapStringEx>
+calls=2 0
+51 8700
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=2 0
+51 500
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=2 0
+51 500
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=2 0
+51 1200
+
+fl=<frozen ntpath>
+fn=isabs
+87 30700
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=4 0
+87 2200
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=4 0
+87 2400
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=4 0
+87 3200
+cfl=~
+cfn=<method 'startswith' of 'str' objects>
+calls=8 0
+87 7900
+
+fl=<frozen ntpath>
+fn=join
+107 30500
+cfl=<frozen ntpath>
+cfn=splitdrive
+calls=6 154
+107 46300
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=3 0
+107 1500
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=3 0
+107 1300
+
+fl=<frozen ntpath>
+fn=splitdrive
+154 33400
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=3 0
+154 800
+cfl=~
+cfn=<built-in method builtins.len>
+calls=6 0
+154 1300
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=6 0
+154 1300
+cfl=~
+cfn=<method 'find' of 'str' objects>
+calls=6 0
+154 5900
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=3 0
+154 1700
+cfl=~
+cfn=<method 'upper' of 'str' objects>
+calls=3 0
+154 1900
+
+fl=<frozen ntpath>
+fn=normpath
+538 12600
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=4 0
+538 1000
+cfl=~
+cfn=<built-in method nt._path_normpath>
+calls=4 0
+538 7800
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=4 0
+538 900
+
+fl=<frozen os>
+fn=__getitem__
+674 403900
+cfl=<frozen os>
+cfn=encodekey
+calls=364 748
+674 818300
+
+fl=<frozen os>
+fn=__iter__
+697 167000
+
+fl=<frozen os>
+fn=copy
+713 438700
+cfl=<frozen _collections_abc>
+cfn=keys
+calls=4 786
+713 19700
+cfl=<frozen _collections_abc>
+cfn=__iter__
+calls=368 835
+713 333000
+cfl=<frozen os>
+cfn=__getitem__
+calls=364 674
+713 1222200
+
+fl=<frozen os>
+fn=check_str
+742 185700
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=364 0
+742 60500
+
+fl=<frozen os>
+fn=encodekey
+748 480200
+cfl=<frozen os>
+cfn=check_str
+calls=364 742
+748 246200
+cfl=~
+cfn=<method 'upper' of 'str' objects>
+calls=364 0
+748 91900
+
+fl=<frozen os>
+fn=fsdecode
+818 1800
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=1 0
+818 600
+cfl=~
+cfn=<built-in method nt.fspath>
+calls=1 0
+818 500
+
+fl=<frozen posixpath>
+fn=<module>
+1 64500
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 1342500
+
+fl=<frozen runpy>
+fn=<module>
+1 29200
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 1994000
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=3 0
+1 96600
+
+fl=<frozen runpy>
+fn=_TempModule
+26 2300
+
+fl=<frozen runpy>
+fn=_ModifiedArgv0
+49 1900
+
+fl=<frozen runpy>
+fn=_Error
+166 700
+
+fl=<frozen zipimport>
+fn=__init__
+64 9500
+cfl=<frozen importlib._bootstrap_external>
+cfn=_path_stat
+calls=1 140
+64 124000
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=1 0
+64 200
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=1 0
+64 500
+
+fl=<string>
+fn=<module>
+1 600
+
+fl=<timeit-src>
+fn=<module>
+1 600
+
+fl=<timeit-src>
+fn=inner
+2 12600
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+cfn=<lambda>:45
+calls=6 45
+2 3450200
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+cfn=<lambda>:49
+calls=6 49
+2 372092600
+cfl=~
+cfn=<built-in method time.perf_counter>
+calls=24 0
+2 8100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_compression.py
+fn=<module>
+1 9300
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=2 0
+1 147800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_compression.py
+fn=BaseStream
+9 2200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_compression.py
+fn=DecompressReader
+33 6400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_weakrefset.py
+fn=add
+85 28700
+cfl=~
+cfn=<method 'add' of 'set' objects>
+calls=7 0
+85 6000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\bisect.py
+fn=<module>
+1 15300
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 179500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\bz2.py
+fn=<module>
+1 25800
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=2 1165
+1 3978800
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=1 0
+1 79800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\bz2.py
+fn=BZ2File
+26 9400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\collections\__init__.py
+fn=namedtuple
+350 197900
+cfl=~
+cfn=<built-in method builtins.eval>
+calls=2 0
+350 252400
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=2 0
+350 1000
+cfl=~
+cfn=<built-in method builtins.len>
+calls=4 0
+350 1200
+cfl=~
+cfn=<built-in method sys._getframe>
+calls=2 0
+350 1300
+cfl=~
+cfn=<built-in method sys.intern>
+calls=9 0
+350 4800
+cfl=~
+cfn=<method '__contains__' of 'frozenset' objects>
+calls=9 0
+350 3700
+cfl=~
+cfn=<method 'add' of 'set' objects>
+calls=7 0
+350 2300
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=2 0
+350 800
+cfl=~
+cfn=<method 'isidentifier' of 'str' objects>
+calls=9 0
+350 3500
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=4 0
+350 18600
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=1 0
+350 900
+cfl=~
+cfn=<method 'split' of 'str' objects>
+calls=1 0
+350 1500
+cfl=~
+cfn=<method 'startswith' of 'str' objects>
+calls=7 0
+350 3700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\collections\__init__.py
+fn=<genexpr>
+424 6400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py
+fn=contextmanager
+272 15800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=update_wrapper
+calls=2 35
+272 28900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=wraps
+calls=2 65
+272 5800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\copyreg.py
+fn=_slotnames
+113 13300
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=2 0
+113 3800
+cfl=~
+cfn=<method 'get' of 'mappingproxy' objects>
+calls=2 0
+113 2800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+fn=__get__
+193 6300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+cfn=value
+calls=3 1257
+193 2300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+fn=__call__
+688 36100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+cfn=__new__
+calls=12 1095
+688 14900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+fn=__new__
+1095 14900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+fn=value
+1257 2300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+fn=_get_value
+1507 48600
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=60 0
+1507 21300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+fn=__and__
+1525 73900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+cfn=__call__
+calls=12 688
+1525 51000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+cfn=_get_value
+calls=36 1507
+1525 69900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\fnmatch.py
+fn=<module>
+1 25500
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 1589800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=lru_cache
+calls=1 479
+1 2800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=decorating_function
+calls=1 518
+1 26500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+fn=update_wrapper
+35 42700
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=28 0
+35 17300
+cfl=~
+cfn=<built-in method builtins.setattr>
+calls=19 0
+35 10100
+cfl=~
+cfn=<method 'update' of 'dict' objects>
+calls=4 0
+35 3600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+fn=wraps
+65 8900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+fn=lru_cache
+479 2500
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=1 0
+479 300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+fn=decorating_function
+518 7100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=update_wrapper
+calls=1 35
+518 19400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\heapq.py
+fn=<module>
+1 22100
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 194700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\importlib\_abc.py
+fn=<module>
+1 13300
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=1 405
+1 3000
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=1 1207
+1 4400
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=1 0
+1 59000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\importlib\_abc.py
+fn=Loader
+7 4200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\locale.py
+fn=<module>
+1 339400
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 187000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=update_wrapper
+calls=1 35
+1 25400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\functools.py
+cfn=wraps
+calls=1 65
+1 3100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+cfn=compile
+calls=1 225
+1 745800
+cfl=~
+cfn=<built-in method builtins.globals>
+calls=2 0
+1 1000
+cfl=~
+cfn=<built-in method builtins.sorted>
+calls=1 0
+1 15300
+cfl=~
+cfn=<method 'items' of 'dict' objects>
+calls=1 0
+1 300
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=44 0
+1 11800
+cfl=~
+cfn=<method 'setdefault' of 'dict' objects>
+calls=44 0
+1 11700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\lzma.py
+fn=<module>
+1 50100
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 2867300
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=1 0
+1 129800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\lzma.py
+fn=LZMAFile
+38 13400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=<module>
+1 144100
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+1 4600
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=2 1165
+1 28363900
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=2 1207
+1 9400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+cfn=register
+calls=2 43
+1 3400
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=8 0
+1 217400
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=1 0
+1 2500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=arbitrary_address
+70 29000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=mktemp
+calls=3 401
+70 455900
+cfl=~
+cfn=<built-in method builtins.next>
+calls=3 0
+70 2000
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=3 0
+70 2000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=_ConnectionBase
+115 18500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=__init__
+118 12400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=_check_closed
+135 10900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=readable
+159 15700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=writable
+164 10000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=fileno
+169 21200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=_check_closed
+calls=16 135
+169 10900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=PipeConnection
+268 4600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=Connection
+364 5100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=Listener
+448 6900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=Pipe
+552 71300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=arbitrary_address
+calls=3 70
+552 488900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=__init__
+calls=6 118
+552 12400
+cfl=~
+cfn=<built-in method _winapi.ConnectNamedPipe>
+calls=3 0
+552 67800
+cfl=~
+cfn=<built-in method _winapi.CreateFile>
+calls=3 0
+552 46200
+cfl=~
+cfn=<built-in method _winapi.CreateNamedPipe>
+calls=3 0
+552 132600
+cfl=~
+cfn=<built-in method _winapi.SetNamedPipeHandleState>
+calls=3 0
+552 21200
+cfl=~
+cfn=<method 'GetOverlappedResult' of '_winapi.Overlapped' objects>
+calls=3 0
+552 9200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=SocketListener
+596 2000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=PipeListener
+656 6800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=ConnectionWrapper
+782 1500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=XmlListener
+804 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+fn=reduce_pipe_connection
+973 141000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=readable
+calls=32 159
+973 15700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=writable
+calls=32 164
+973 10000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=fileno
+calls=16 169
+973 32100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+cfn=__init__:106
+calls=16 106
+973 374900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=Lock
+65 31700
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+65 6100
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+65 1688700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_context:187
+calls=3 187
+65 1700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=__init__:168
+calls=3 168
+65 232600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=SimpleQueue
+110 38300
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+110 6700
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+110 1551700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_context:187
+calls=3 187
+110 1200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+cfn=__init__
+calls=3 339
+110 2846700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=Pool
+115 49100
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=1 405
+115 5800
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+115 59751200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_context:237
+calls=1 237
+115 1500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=__init__:183
+calls=1 183
+115 277343000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=get_context:187
+187 2900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=get_start_method:197
+197 2000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=get_context:237
+237 1500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=get_start_method:253
+253 6300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=_Popen
+333 103500
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=4 405
+333 8400
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+333 4838200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=__init__
+calls=4 45
+333 266091400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=get_spawning_popen
+365 31500
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=40 0
+365 15800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=set_spawning_popen
+368 22600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+fn=assert_spawning
+371 16800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_spawning_popen
+calls=16 365
+371 19400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=<module>
+1 61700
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+1 6700
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=3 1165
+1 46667900
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=2 1207
+1 10877700
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=10 0
+1 284200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=RemoteTraceback
+57 1500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=ExceptionWithTraceback
+63 1400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=MaybeEncodingError
+80 2100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_PoolCache
+150 2600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=__init__:157
+157 4900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=Pool
+173 34300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=Process
+179 33900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=__init__
+calls=4 80
+179 145400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=__init__:183
+183 89800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=SimpleQueue
+calls=1 110
+183 188900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=__init__:157
+calls=1 157
+183 4900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_get_sentinels
+calls=1 279
+183 3200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_repopulate_pool
+calls=1 305
+183 271509900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_setup_queues
+calls=1 345
+183 4265500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=__init__
+calls=1 189
+183 9100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=__init__:856
+calls=3 856
+183 158700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=start
+calls=3 945
+183 1105200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=daemon:1221
+calls=3 1221
+183 7800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_get_sentinels
+279 3200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_repopulate_pool
+305 9100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_repopulate_pool_static
+calls=1 314
+305 271500800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_repopulate_pool_static
+314 80100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=Process
+calls=4 179
+314 179300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=start
+calls=4 110
+314 271209800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=name:189
+calls=4 189
+314 2400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=name:193
+calls=4 193
+314 8600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=daemon
+calls=4 205
+314 5500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=debug
+calls=4 48
+314 4900
+cfl=~
+cfn=<built-in method builtins.len>
+calls=1 0
+314 300
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=4 0
+314 2100
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=4 0
+314 7800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_setup_queues
+345 9800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=SimpleQueue
+calls=2 110
+345 4255700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_check_running
+351 2400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=map
+362 26200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_map_async
+calls=3 471
+362 149900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=get
+calls=3 767
+362 31779900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=_map_async
+471 45100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_check_running
+calls=3 351
+471 2400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=__init__:796
+calls=3 796
+471 75400
+cfl=~
+cfn=<built-in method builtins.divmod>
+calls=3 0
+471 1800
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=3 0
+471 3300
+cfl=~
+cfn=<built-in method builtins.len>
+calls=12 0
+471 1500
+cfl=~
+cfn=<method 'put' of '_queue.SimpleQueue' objects>
+calls=3 0
+471 20400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=ApplyResult
+745 13600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=__init__:747
+747 16000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=__init__:562
+calls=3 562
+747 43000
+cfl=~
+cfn=<built-in method builtins.next>
+calls=3 0
+747 1200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=ready
+756 6000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=is_set
+calls=3 575
+756 1600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=wait
+764 9100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=wait:611
+calls=3 611
+764 31747600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=get
+767 15600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=ready
+calls=3 756
+767 7600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=wait
+calls=3 764
+767 31756700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=MapResult
+794 1500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=__init__:796
+796 15200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=__init__:747
+calls=3 747
+796 60200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=IMapIterator
+837 2500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=IMapUnorderedIterator
+906 800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+fn=ThreadPool
+921 8000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=<module>
+1 31700
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+1 7200
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=2 1207
+1 3475700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=_path_eq
+calls=1 23
+1 27800
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=1 0
+1 21800
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=1 0
+1 2600
+cfl=~
+cfn=<method 'endswith' of 'str' objects>
+calls=1 0
+1 500
+cfl=~
+cfn=<method 'lower' of 'str' objects>
+calls=1 0
+1 1600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=_path_eq
+23 10600
+cfl=<frozen ntpath>
+cfn=normcase
+calls=2 51
+23 19500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=Popen
+39 3300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=__init__
+45 368100
+cfl=<frozen os>
+cfn=copy
+calls=4 713
+45 2013600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=set_spawning_popen
+calls=8 368
+45 22600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=_path_eq
+calls=4 23
+45 2300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+cfn=dump
+calls=8 58
+45 1743800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=get_executable
+calls=4 45
+45 1100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=get_command_line
+calls=4 83
+45 232200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=get_preparation_data
+calls=4 160
+45 272000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=__init__
+calls=4 189
+45 67800
+cfl=~
+cfn=<built-in method _winapi.CloseHandle>
+calls=4 0
+45 16200
+cfl=~
+cfn=<built-in method _winapi.CreatePipe>
+calls=4 0
+45 231300
+cfl=~
+cfn=<built-in method _winapi.CreateProcess>
+calls=4 0
+45 260732700
+cfl=~
+cfn=<built-in method io.open>
+calls=4 0
+45 137500
+cfl=~
+cfn=<built-in method msvcrt.open_osfhandle>
+calls=4 0
+45 12200
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=4 0
+45 2100
+cfl=~
+cfn=<method '__exit__' of '_io._IOBase' objects>
+calls=4 0
+45 192400
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=4 0
+45 43500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=<genexpr>
+70 22600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=duplicate_for_child
+99 26100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_spawning_popen
+calls=8 365
+99 6200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+cfn=duplicate
+calls=8 71
+99 42600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=wait
+103 31600
+cfl=~
+cfn=<built-in method _winapi.WaitForSingleObject>
+calls=6 0
+103 14200
+cfl=~
+cfn=<built-in method builtins.max>
+calls=6 0
+103 6200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+fn=poll
+121 16500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=wait
+calls=6 103
+121 52000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=current_process
+37 6000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=_cleanup
+61 25500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=poll
+calls=6 121
+61 68500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=__init__
+80 86000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_weakrefset.py
+cfn=add
+calls=4 85
+80 20900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=name:189
+calls=4 189
+80 3300
+cfl=~
+cfn=<built-in method builtins.next>
+calls=4 0
+80 1300
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=4 0
+80 2000
+cfl=~
+cfn=<method 'copy' of 'dict' objects>
+calls=4 0
+80 2700
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=4 0
+80 29200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=<genexpr>
+94 12300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=_check_closed
+99 3100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=start
+110 65200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=_Popen
+calls=4 333
+110 271041500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=_cleanup
+calls=4 61
+110 94000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=_check_closed
+calls=4 99
+110 3100
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=4 0
+110 1200
+cfl=~
+cfn=<method 'add' of 'set' objects>
+calls=4 0
+110 2500
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=4 0
+110 2300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=name:189
+189 5700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=name:193
+193 6500
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=4 0
+193 2100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=daemon
+205 5500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=authkey
+213 3100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+fn=__reduce__
+350 97900
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=8 405
+350 31000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_spawning_popen
+calls=8 365
+350 14700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+fn=<module>
+1 48800
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+1 7300
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=2 1207
+1 9400
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=3 0
+1 96000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+fn=Queue
+35 12000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+fn=JoinableQueue
+294 4100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+fn=SimpleQueue
+337 8800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+fn=__init__
+339 36300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=Pipe
+calls=3 552
+339 849600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=Lock
+calls=3 65
+339 1960800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+fn=__getstate__
+355 26900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=assert_spawning
+calls=8 371
+355 16900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+fn=__init__:38
+38 107700
+cfl=~
+cfn=<method 'copy' of 'dict' objects>
+calls=8 0
+38 7600
+cfl=~
+cfn=<method 'update' of 'dict' objects>
+calls=8 0
+38 17000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+fn=register
+43 3400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+fn=dump
+58 79700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+cfn=__init__:38
+calls=8 38
+58 132300
+cfl=~
+cfn=<method 'dump' of '_pickle.Pickler' objects>
+calls=8 0
+58 1531800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+fn=duplicate
+71 17800
+cfl=~
+cfn=<built-in method _winapi.DuplicateHandle>
+calls=8 0
+71 21700
+cfl=~
+cfn=<built-in method _winapi.GetCurrentProcess>
+calls=8 0
+71 3100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\reduction.py
+fn=__init__:106
+106 96700
+cfl=~
+cfn=<built-in method _winapi.CloseHandle>
+calls=16 0
+106 25600
+cfl=~
+cfn=<built-in method _winapi.DuplicateHandle>
+calls=16 0
+106 46200
+cfl=~
+cfn=<built-in method _winapi.GetCurrentProcess>
+calls=16 0
+106 8000
+cfl=~
+cfn=<built-in method _winapi.OpenProcess>
+calls=16 0
+106 192200
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=16 0
+106 6200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=<module>
+1 36200
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=4 405
+1 5200
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 2278300
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=3 1207
+1 9500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=set_executable
+calls=1 36
+1 8200
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=1 0
+1 4800
+cfl=~
+cfn=<method 'endswith' of 'str' objects>
+calls=1 0
+1 1400
+cfl=~
+cfn=<method 'lower' of 'str' objects>
+calls=1 0
+1 7900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=set_executable
+36 5300
+cfl=<frozen os>
+cfn=fsdecode
+calls=1 818
+36 2900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=get_executable
+45 3300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=get_command_line
+83 67900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=get_executable
+calls=4 45
+83 2200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=_args_from_interpreter_flags
+calls=4 300
+83 100000
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=4 0
+83 19300
+cfl=~
+cfn=<method 'items' of 'dict' objects>
+calls=4 0
+83 2200
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=4 0
+83 40600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=<genexpr>
+92 21400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=_check_not_importing_main
+138 12500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=current_process
+calls=4 37
+138 2900
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=4 0
+138 2700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+fn=get_preparation_data
+160 127800
+cfl=<frozen ntpath>
+cfn=isabs
+calls=4 87
+160 46400
+cfl=<frozen ntpath>
+cfn=normpath
+calls=4 538
+160 22300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_start_method:253
+calls=4 253
+160 6300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=current_process
+calls=4 37
+160 1300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=authkey
+calls=4 213
+160 3100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=_check_not_importing_main
+calls=4 138
+160 18100
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=8 0
+160 3800
+cfl=~
+cfn=<built-in method nt.getcwd>
+calls=4 0
+160 17500
+cfl=~
+cfn=<method 'copy' of 'list' objects>
+calls=4 0
+160 4400
+cfl=~
+cfn=<method 'index' of 'list' objects>
+calls=4 0
+160 10500
+cfl=~
+cfn=<method 'update' of 'dict' objects>
+calls=4 0
+160 10500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=<module>
+1 40700
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=3 405
+1 5800
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=3 1207
+1 9300
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=8 0
+1 210400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=SemLock
+46 12500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=__init__:50
+50 63500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_start_method:197
+calls=3 197
+50 2000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=_make_methods
+calls=3 90
+50 5700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=_make_name
+calls=3 121
+50 143500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=debug
+calls=3 48
+50 2500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=_make_methods
+90 5700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=__getstate__
+100 59100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=get_spawning_popen
+calls=8 365
+100 7000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=assert_spawning
+calls=8 371
+100 19300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=duplicate_for_child
+calls=8 99
+100 74900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=_make_name
+121 14600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=current_process
+calls=3 37
+121 1800
+cfl=~
+cfn=<built-in method builtins.next>
+calls=3 0
+121 127100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=Semaphore
+130 1300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=BoundedSemaphore
+149 800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=Lock
+166 800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=__init__:168
+168 15400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=__init__:50
+calls=3 50
+168 217200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=RLock
+191 700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=Condition
+217 3100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=Event
+328 4800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+fn=Barrier
+370 6200
+cfl=~
+cfn=<method 'setter' of 'property' objects>
+calls=2 0
+370 2100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=<module>
+1 83400
+cfl=<frozen importlib._bootstrap>
+cfn=parent
+calls=1 405
+1 3300
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=2 1165
+1 9183200
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=1 1207
+1 4600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=_platform_supports_abstract_sockets
+calls=1 108
+1 5300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\weakref.py
+cfn=__init__
+calls=1 104
+1 21900
+cfl=~
+cfn=<built-in method atexit.register>
+calls=1 0
+1 1000
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=3 0
+1 77900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=debug
+48 7400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=_platform_supports_abstract_sockets
+108 1400
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=1 0
+108 3900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=Finalize
+185 6800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=__init__
+189 64400
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=1 0
+189 600
+cfl=~
+cfn=<built-in method builtins.next>
+calls=5 0
+189 4400
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=5 0
+189 7500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=ForkAwareThreadLock
+371 2400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+fn=ForkAwareLocal
+388 1000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+fn=<module>
+1 44600
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=2 1165
+1 4401200
+cfl=<frozen importlib._bootstrap>
+cfn=_handle_fromlist
+calls=1 1207
+1 4500
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=5 0
+1 142300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+fn=Full
+23 1000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+fn=Queue
+28 14100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+fn=PriorityQueue
+223 1600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+fn=LifoQueue
+242 10100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+fn=_PySimpleQueue
+258 7000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=<module>
+1 107800
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=3 1165
+1 2880600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=__init__
+calls=1 119
+1 51600
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=2 0
+1 121200
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=1 0
+1 4800
+cfl=~
+cfn=<built-in method math.exp>
+calls=1 0
+1 2500
+cfl=~
+cfn=<built-in method math.log>
+calls=2 0
+1 9000
+cfl=~
+cfn=<built-in method math.sqrt>
+calls=1 0
+1 10900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=Random
+103 27100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=__init__
+119 18700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=seed
+calls=3 128
+119 102100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=seed
+128 34000
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=6 0
+128 4200
+cfl=~
+cfn=<function Random.seed at 0x00000206E6E07380>
+calls=3 0
+128 63900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=__init_subclass__
+215 6000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=choices
+480 31700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=<listcomp>
+calls=6 493
+480 83400
+cfl=~
+cfn=<built-in method builtins.len>
+calls=6 0
+480 2400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=<listcomp>
+493 55300
+cfl=~
+cfn=<built-in method math.floor>
+calls=48 0
+493 12700
+cfl=~
+cfn=<method 'random' of '_random.Random' objects>
+calls=48 0
+493 15400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+fn=SystemRandom
+787 3600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+fn=compile
+225 17200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+cfn=_compile
+calls=6 272
+225 5719400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+fn=escape
+253 4600
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=1 0
+253 300
+cfl=~
+cfn=<method 'translate' of 'str' objects>
+calls=1 0
+253 3300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+fn=_compile
+272 121600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+cfn=__get__
+calls=3 193
+272 8600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\enum.py
+cfn=__and__
+calls=12 1525
+272 194800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=isstring
+calls=6 570
+272 10100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=compile
+calls=6 740
+272 5375800
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=12 0
+272 6700
+cfl=~
+cfn=<built-in method builtins.len>
+calls=6 0
+272 1800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_combine_flags
+31 8100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_compile
+37 444900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_combine_flags
+calls=5 31
+37 3000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_compile
+calls=36 37
+37 914500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_compile_charset
+calls=21 216
+37 103600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_optimize_charset
+calls=21 243
+37 344100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_simple
+calls=13 398
+37 51900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__getitem__
+calls=88 168
+37 78500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=getwidth
+calls=4 178
+37 19500
+cfl=~
+cfn=<built-in method builtins.len>
+calls=124 0
+37 19500
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=238 0
+37 42700
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=8 0
+37 3800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_compile_charset
+216 82800
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=105 0
+216 21100
+cfl=~
+cfn=<method 'extend' of 'list' objects>
+calls=5 0
+216 3400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_optimize_charset
+243 219600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_mk_bitmap
+calls=5 386
+243 70000
+cfl=~
+cfn=<built-in method builtins.len>
+calls=72 0
+243 12000
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=72 0
+243 12400
+cfl=~
+cfn=<method 'find' of 'bytearray' objects>
+calls=78 0
+243 48100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_mk_bitmap
+386 30800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=<listcomp>
+calls=5 388
+386 33900
+cfl=~
+cfn=<built-in method builtins.len>
+calls=5 0
+386 800
+cfl=~
+cfn=<method 'translate' of 'bytearray' objects>
+calls=5 0
+386 4500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=<listcomp>
+388 33900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_simple
+398 21300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__getitem__
+calls=12 168
+398 10300
+cfl=~
+cfn=<built-in method builtins.len>
+calls=13 0
+398 20300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_generate_overlap_table
+407 3100
+cfl=~
+cfn=<built-in method builtins.len>
+calls=2 0
+407 400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_get_iscased
+428 6500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_get_literal_prefix
+436 46800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_combine_flags
+calls=3 31
+436 3100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_get_iscased
+calls=9 428
+436 5100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_get_literal_prefix
+calls=3 436
+436 8000
+cfl=~
+cfn=<built-in method builtins.len>
+calls=3 0
+436 1000
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=1 0
+436 300
+cfl=~
+cfn=<method 'extend' of 'list' objects>
+calls=3 0
+436 900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_get_charset_prefix
+467 21000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_combine_flags
+calls=3 31
+467 2000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_get_iscased
+calls=5 428
+467 1400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__len__
+calls=1 164
+467 900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__getitem__
+calls=1 168
+467 1500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_compile_info
+511 91200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_compile_charset
+calls=1 216
+511 3700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_optimize_charset
+calls=1 243
+511 18000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_generate_overlap_table
+calls=1 407
+511 3500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_get_literal_prefix
+calls=6 436
+511 57200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_get_charset_prefix
+calls=5 467
+511 26800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=getwidth
+calls=6 178
+511 55700
+cfl=~
+cfn=<built-in method builtins.len>
+calls=14 0
+511 2100
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=32 0
+511 7200
+cfl=~
+cfn=<method 'extend' of 'list' objects>
+calls=2 0
+511 800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=isstring
+570 13800
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=12 0
+570 3400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=_code
+573 82900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_compile
+calls=6 37
+573 1111500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_compile_info
+calls=6 511
+573 266200
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=6 0
+573 1300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+fn=compile
+740 101300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=isstring
+calls=6 570
+740 7100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_compiler.py
+cfn=_code
+calls=6 573
+740 1461900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=groups
+calls=12 83
+740 8800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=parse
+calls=6 979
+740 3777900
+cfl=~
+cfn=<built-in method _sre.compile>
+calls=6 0
+740 16000
+cfl=~
+cfn=<method 'items' of 'dict' objects>
+calls=6 0
+740 2800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__init__:77
+77 8200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=groups
+83 20900
+cfl=~
+cfn=<built-in method builtins.len>
+calls=26 0
+83 6100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=opengroup
+86 21100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=groups
+calls=10 83
+86 10200
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=5 0
+86 2700
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=2 0
+86 800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=closegroup
+98 21400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=getwidth
+calls=5 178
+98 101800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__init__:113
+113 31000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__len__
+164 50200
+cfl=~
+cfn=<built-in method builtins.len>
+calls=85 0
+164 17000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__getitem__
+168 177000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__init__:113
+calls=13 113
+168 7400
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=226 0
+168 55200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__setitem__
+172 21400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__len__
+calls=3 164
+172 2200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__getitem__
+calls=6 168
+172 7000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=append
+176 41300
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=58 0
+176 13700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=getwidth
+178 142400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=getwidth
+calls=24 178
+178 84700
+cfl=~
+cfn=<built-in method builtins.max>
+calls=8 0
+178 2500
+cfl=~
+cfn=<built-in method builtins.min>
+calls=76 0
+178 32100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__init__:231
+231 23200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__next
+calls=6 240
+231 10600
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=6 0
+231 1400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=__next
+240 542700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=match
+256 123700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__next
+calls=56 240
+256 43600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=get
+261 333900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__next
+calls=499 240
+261 481800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=getuntil
+274 12400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__next
+calls=14 240
+274 6700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=tell
+293 56100
+cfl=~
+cfn=<built-in method builtins.len>
+calls=72 0
+293 17800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=checkgroupname
+304 2500
+cfl=~
+cfn=<method 'isidentifier' of 'str' objects>
+calls=2 0
+304 1100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=_class_escape
+316 178300
+cfl=~
+cfn=<built-in method builtins.len>
+calls=31 0
+316 7300
+cfl=~
+cfn=<built-in method builtins.ord>
+calls=31 0
+316 6400
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=86 0
+316 47800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=_escape
+376 24800
+cfl=~
+cfn=<built-in method builtins.len>
+calls=2 0
+376 700
+cfl=~
+cfn=<built-in method builtins.ord>
+calls=2 0
+376 600
+cfl=~
+cfn=<method 'get' of 'dict' objects>
+calls=8 0
+376 3100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=_uniq
+453 39500
+cfl=~
+cfn=<built-in method fromkeys>
+calls=19 0
+453 33800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=_parse_sub
+456 330100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__init__:113
+calls=4 113
+456 2100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__len__
+calls=8 164
+456 5900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__getitem__
+calls=12 168
+456 9400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=append
+calls=4 176
+456 4200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=match
+calls=29 256
+456 17400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=tell
+calls=23 293
+456 26800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=_parse
+calls=29 516
+456 3405400
+cfl=~
+cfn=<built-in method builtins.len>
+calls=28 0
+456 10200
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=29 0
+456 6700
+cfl=~
+cfn=<method 'extend' of 'list' objects>
+calls=1 0
+456 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=_parse
+516 1252900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=groups
+calls=4 83
+516 8000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=opengroup
+calls=5 86
+516 34800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=closegroup
+calls=5 98
+516 123200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__init__:113
+calls=29 113
+516 21500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__len__
+calls=26 164
+516 20800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__getitem__
+calls=107 168
+516 132900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__setitem__
+calls=16 172
+516 30600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=append
+calls=54 176
+516 50800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=match
+calls=173 256
+516 149900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=get
+calls=499 261
+516 815700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=getuntil
+calls=2 274
+516 19100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=tell
+calls=49 293
+516 47100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=checkgroupname
+calls=2 304
+516 3600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=_class_escape
+calls=43 316
+516 239800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=_escape
+calls=6 376
+516 29200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=_uniq
+calls=19 453
+516 73300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=_parse_sub
+calls=17 456
+516 2691700
+cfl=~
+cfn=<built-in method builtins.len>
+calls=48 0
+516 61900
+cfl=~
+cfn=<built-in method builtins.ord>
+calls=56 0
+516 11800
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=89 0
+516 20200
+cfl=~
+cfn=<method 'insert' of 'list' objects>
+calls=7 0
+516 5800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=fix_flags
+963 69900
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=6 0
+963 1700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+fn=parse
+979 96700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__init__:77
+calls=6 77
+979 8200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__init__:231
+calls=6 231
+979 35200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=_parse_sub
+calls=6 456
+979 3566200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=fix_flags
+calls=6 963
+979 71600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=<module>
+1 93900
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=4 1165
+1 14393100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\collections\__init__.py
+cfn=namedtuple
+calls=1 350
+1 237900
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=7 0
+1 139100
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=4 0
+1 10000
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=1 0
+1 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=Error
+61 900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=SameFileError
+64 600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=SpecialFileError
+67 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=ExecError
+71 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=ReadError
+74 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=RegistryError
+77 600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+fn=_GiveupOnFastCopy
+81 500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=<module>
+1 89600
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=3 1165
+1 5742800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=_use_posix_spawn
+calls=1 695
+1 600
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=7 0
+1 405500
+cfl=~
+cfn=<method 'extend' of 'list' objects>
+calls=1 0
+1 600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=SubprocessError
+123 1000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=CalledProcessError
+126 7900
+cfl=~
+cfn=<method 'setter' of 'property' objects>
+calls=1 0
+126 1200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=TimeoutExpired
+163 3100
+cfl=~
+cfn=<method 'setter' of 'property' objects>
+calls=1 0
+163 600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=STARTUPINFO
+192 2200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=Handle
+215 3800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=_optim_args_from_interpreter_flags
+290 10000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=_args_from_interpreter_flags
+300 76000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=_optim_args_from_interpreter_flags
+calls=4 290
+300 10000
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=28 0
+300 12400
+cfl=~
+cfn=<method 'items' of 'dict' objects>
+calls=4 0
+300 1600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=CompletedProcess
+470 11100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=_use_posix_spawn
+695 600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+fn=Popen
+749 61300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py
+cfn=contextmanager
+calls=1 272
+749 27500
+cfl=~
+cfn=<method 'setter' of 'property' objects>
+calls=1 0
+749 1600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=<module>
+1 62000
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=2 1165
+1 23110900
+cfl=~
+cfn=<built-in method _thread.allocate_lock>
+calls=1 0
+1 7000
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=5 0
+1 208400
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=3 0
+1 2900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=_exists
+77 11900
+cfl=~
+cfn=<built-in method nt.lstat>
+calls=3 0
+77 152000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=_RandomNameSequence
+133 4000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=rng
+143 23500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=__init__
+calls=2 119
+143 69200
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=6 0
+143 2400
+cfl=~
+cfn=<built-in method nt.getpid>
+calls=6 0
+143 3100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=__next__
+154 52900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=choices
+calls=6 480
+154 117500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=rng
+calls=6 143
+154 98200
+cfl=~
+cfn=<method 'join' of 'str' objects>
+calls=6 0
+154 3300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=_get_candidate_names
+230 9900
+cfl=~
+cfn=<method 'acquire' of '_thread.lock' objects>
+calls=1 0
+230 500
+cfl=~
+cfn=<method 'release' of '_thread.lock' objects>
+calls=1 0
+230 400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=mktemp
+401 45100
+cfl=<frozen ntpath>
+cfn=join
+calls=3 107
+401 79600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=_exists
+calls=3 77
+401 163900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=_get_candidate_names
+calls=3 230
+401 10800
+cfl=~
+cfn=<built-in method builtins.next>
+calls=3 0
+401 156500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=_TemporaryFileCloser
+433 3200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=_TemporaryFileWrapper
+476 2800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=SpooledTemporaryFile
+682 26300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+fn=TemporaryDirectory
+857 12900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\textwrap.py
+fn=<module>
+1 21500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+cfn=compile
+calls=2 225
+1 570000
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=1 0
+1 4516200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\textwrap.py
+fn=TextWrapper
+17 41200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+cfn=compile
+calls=3 225
+17 4420800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\__init__.py
+cfn=escape
+calls=1 253
+17 8200
+cfl=~
+cfn=<built-in method builtins.ord>
+calls=1 0
+17 300
+cfl=~
+cfn=<built-in method fromkeys>
+calls=1 0
+17 2900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=__init__:243
+243 54200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=__enter__
+271 10500
+cfl=~
+cfn=<method '__enter__' of '_thread.lock' objects>
+calls=6 0
+271 3200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=__exit__
+274 7600
+cfl=~
+cfn=<method '__exit__' of '_thread.lock' objects>
+calls=6 0
+274 2000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=_release_save
+280 17300
+cfl=~
+cfn=<method 'release' of '_thread.lock' objects>
+calls=6 0
+280 1800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=_acquire_restore
+283 10300
+cfl=~
+cfn=<method 'acquire' of '_thread.lock' objects>
+calls=6 0
+283 3600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=_is_owned
+286 5800
+cfl=~
+cfn=<method 'acquire' of '_thread.lock' objects>
+calls=6 0
+286 3900
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=wait:295
+295 84000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=_release_save
+calls=6 280
+295 19100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=_acquire_restore
+calls=6 283
+295 13900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=_is_owned
+calls=6 286
+295 9700
+cfl=~
+cfn=<built-in method _thread.allocate_lock>
+calls=6 0
+295 16400
+cfl=~
+cfn=<method 'acquire' of '_thread.lock' objects>
+calls=12 0
+295 32339200
+cfl=~
+cfn=<method 'append' of 'collections.deque' objects>
+calls=6 0
+295 2400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=__init__:562
+562 22600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=__init__:243
+calls=6 243
+562 54200
+cfl=~
+cfn=<built-in method _thread.allocate_lock>
+calls=6 0
+562 24500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=is_set
+575 4700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=wait:611
+611 61400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=__enter__
+calls=6 271
+611 13700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=__exit__
+calls=6 274
+611 9600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=wait:295
+calls=6 295
+611 32484700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=_newname
+811 10500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=__init__:856
+856 58900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_weakrefset.py
+cfn=add
+calls=3 85
+856 13800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=__init__:562
+calls=3 562
+856 58300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=_newname
+calls=3 811
+856 10500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=daemon:1206
+calls=3 1206
+856 2200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=_make_invoke_excepthook
+calls=3 1324
+856 8300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=current_thread
+calls=3 1453
+856 6700
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=start
+945 30600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=is_set
+calls=3 575
+945 2000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=wait:611
+calls=3 611
+945 821800
+cfl=~
+cfn=<built-in method _thread.start_new_thread>
+calls=3 0
+945 248800
+cfl=~
+cfn=<method '__exit__' of '_thread.RLock' objects>
+calls=3 0
+945 2000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=daemon:1206
+1206 2200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=daemon:1221
+1221 6700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+cfn=is_set
+calls=3 575
+1221 1100
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=_make_invoke_excepthook
+1324 8300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py
+fn=current_thread
+1453 5200
+cfl=~
+cfn=<built-in method _thread.get_ident>
+calls=3 0
+1453 1500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+fn=reindent
+81 25300
+cfl=~
+cfn=<method 'replace' of 'str' objects>
+calls=12 0
+81 4500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+fn=__init__
+104 134400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+cfn=reindent
+calls=12 81
+104 29800
+cfl=~
+cfn=<built-in method builtins.callable>
+calls=12 0
+104 4600
+cfl=~
+cfn=<built-in method builtins.compile>
+calls=24 0
+104 1565900
+cfl=~
+cfn=<built-in method builtins.exec>
+calls=12 0
+104 48700
+cfl=~
+cfn=<built-in method builtins.globals>
+calls=12 0
+104 4500
+cfl=~
+cfn=<built-in method builtins.isinstance>
+calls=24 0
+104 10600
+cfl=~
+cfn=<method 'format' of 'str' objects>
+calls=12 0
+104 46300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+fn=timeit:166
+166 325000
+cfl=<timeit-src>
+cfn=inner
+calls=1 2
+166 4889600
+cfl=~
+cfn=<built-in method gc.disable>
+calls=12 0
+166 3300
+cfl=~
+cfn=<built-in method gc.enable>
+calls=12 0
+166 3600
+cfl=~
+cfn=<built-in method gc.isenabled>
+calls=12 0
+166 12800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+fn=timeit:234
+234 74600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+cfn=__init__
+calls=12 104
+234 1844800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+cfn=timeit:166
+calls=12 166
+234 375975500
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+fn=<module>
+1 77900
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=1 1165
+1 6711400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\collections\__init__.py
+cfn=namedtuple
+calls=1 350
+1 255700
+cfl=~
+cfn=<built-in method builtins.__build_class__>
+calls=5 0
+1 165800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+fn=_Sentinel
+90 1600
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+fn=FrameSummary
+244 11000
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+fn=StackSummary
+369 10300
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+fn=_ExceptionPrintContext
+651 2400
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+fn=TracebackException
+674 6800
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\weakref.py
+fn=__init__
+104 14700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\weakref.py
+cfn=update
+calls=1 289
+104 7200
+
+fl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\weakref.py
+fn=update
+289 5700
+cfl=~
+cfn=<built-in method builtins.hasattr>
+calls=1 0
+289 600
+cfl=~
+cfn=<method 'items' of 'dict' objects>
+calls=2 0
+289 900
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\.venv\Lib\site-packages\_distutils_hack\__init__.py
+fn=find_spec
+89 164600
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\.venv\Lib\site-packages\_distutils_hack\__init__.py
+cfn=<lambda>
+calls=30 96
+89 8700
+cfl=~
+cfn=<built-in method builtins.getattr>
+calls=30 0
+89 28600
+cfl=~
+cfn=<built-in method builtins.locals>
+calls=30 0
+89 53800
+cfl=~
+cfn=<method 'format' of 'str' objects>
+calls=30 0
+89 74800
+cfl=~
+cfn=<method 'startswith' of 'str' objects>
+calls=9 0
+89 8200
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\.venv\Lib\site-packages\_distutils_hack\__init__.py
+fn=<lambda>
+96 8700
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+fn=_repeat_text
+15 850000
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+fn=compare_sequential_and_parallel
+22 974900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\timeit.py
+cfn=timeit:234
+calls=12 234
+22 377894900
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+cfn=_repeat_text
+calls=6 15
+22 850000
+cfl=~
+cfn=<built-in method builtins.len>
+calls=12 0
+22 3100
+cfl=~
+cfn=<built-in method builtins.print>
+calls=7 0
+22 1470900
+cfl=~
+cfn=<method 'format' of 'str' objects>
+calls=7 0
+22 113300
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+fn=<lambda>:45
+45 12300
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+cfn=naive_string_matcher
+calls=6 17
+45 3437900
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_aft.py
+fn=<lambda>:49
+49 49900
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+cfn=parallel_naive_string_matcher
+calls=6 49
+49 372042700
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+fn=_get_pool
+10 10600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\context.py
+cfn=Pool
+calls=1 115
+10 337150600
+cfl=~
+cfn=<built-in method builtins.min>
+calls=1 0
+10 300
+cfl=~
+cfn=<built-in method nt.cpu_count>
+calls=1 0
+10 15900
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+fn=naive_string_matcher
+17 2207500
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=4421 0
+17 456500
+cfl=~
+cfn=<method 'find' of 'str' objects>
+calls=4430 0
+17 1014800
+
+fl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+fn=parallel_naive_string_matcher
+49 1747800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=map
+calls=3 362
+49 31956000
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+cfn=_get_pool
+calls=3 10
+49 337177400
+cfl=C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core_aft.py
+cfn=naive_string_matcher
+calls=3 17
+49 240900
+cfl=~
+cfn=<built-in method builtins.len>
+calls=12 0
+49 4300
+cfl=~
+cfn=<built-in method builtins.max>
+calls=3 0
+49 2600
+cfl=~
+cfn=<built-in method builtins.min>
+calls=12 0
+49 4200
+cfl=~
+cfn=<method 'add' of 'set' objects>
+calls=4009 0
+49 485100
+cfl=~
+cfn=<method 'append' of 'list' objects>
+calls=4021 0
+49 405300
+cfl=~
+cfn=<method 'sort' of 'list' objects>
+calls=3 0
+49 19100
+
+fl=~
+fn=<built-in method __new__ of type object at 0x00007FFE7C5C0FD0>
+0 288000
+
+fl=~
+fn=<built-in method _abc._abc_init>
+0 82400
+
+fl=~
+fn=<built-in method _imp._fix_co_filename>
+0 79600
+
+fl=~
+fn=<built-in method _imp.acquire_lock>
+0 70600
+
+fl=~
+fn=<built-in method _imp.create_builtin>
+0 156000
+
+fl=~
+fn=<built-in method _imp.create_dynamic>
+0 6075100
+
+fl=~
+fn=<built-in method _imp.exec_builtin>
+0 177900
+
+fl=~
+fn=<built-in method _imp.exec_dynamic>
+0 383100
+
+fl=~
+fn=<built-in method _imp.find_frozen>
+0 34300
+
+fl=~
+fn=<built-in method _imp.get_frozen_object>
+0 3500
+
+fl=~
+fn=<built-in method _imp.is_builtin>
+0 131600
+
+fl=~
+fn=<built-in method _imp.release_lock>
+0 67800
+
+fl=~
+fn=<built-in method _imp.source_hash>
+0 286500
+
+fl=~
+fn=<built-in method _sre.compile>
+0 16000
+
+fl=~
+fn=<built-in method _thread.allocate_lock>
+0 292200
+
+fl=~
+fn=<built-in method _thread.get_ident>
+0 33200
+
+fl=~
+fn=<built-in method _thread.start_new_thread>
+0 248800
+
+fl=~
+fn=<built-in method _winapi.CloseHandle>
+0 41800
+
+fl=~
+fn=<built-in method _winapi.ConnectNamedPipe>
+0 67800
+
+fl=~
+fn=<built-in method _winapi.CreateFile>
+0 46200
+
+fl=~
+fn=<built-in method _winapi.CreateNamedPipe>
+0 132600
+
+fl=~
+fn=<built-in method _winapi.CreatePipe>
+0 231300
+
+fl=~
+fn=<built-in method _winapi.CreateProcess>
+0 260732700
+
+fl=~
+fn=<built-in method _winapi.DuplicateHandle>
+0 67900
+
+fl=~
+fn=<built-in method _winapi.GetCurrentProcess>
+0 11100
+
+fl=~
+fn=<built-in method _winapi.LCMapStringEx>
+0 8700
+
+fl=~
+fn=<built-in method _winapi.OpenProcess>
+0 192200
+
+fl=~
+fn=<built-in method _winapi.SetNamedPipeHandleState>
+0 21200
+
+fl=~
+fn=<built-in method _winapi.WaitForSingleObject>
+0 14200
+
+fl=~
+fn=<built-in method atexit.register>
+0 1000
+
+fl=~
+fn=<built-in method builtins.__build_class__>
+0 1793300
+cfl=<frozen abc>
+cfn=__new__
+calls=7 105
+0 417600
+cfl=<frozen importlib.util>
+cfn=_LazyModule
+calls=1 223
+0 2200
+cfl=<frozen importlib.util>
+cfn=LazyLoader
+calls=1 286
+0 8600
+cfl=<frozen runpy>
+cfn=_TempModule
+calls=1 26
+0 2300
+cfl=<frozen runpy>
+cfn=_ModifiedArgv0
+calls=1 49
+0 1900
+cfl=<frozen runpy>
+cfn=_Error
+calls=1 166
+0 700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_compression.py
+cfn=BaseStream
+calls=1 9
+0 2200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_compression.py
+cfn=DecompressReader
+calls=1 33
+0 6400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\bz2.py
+cfn=BZ2File
+calls=1 26
+0 9400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\importlib\_abc.py
+cfn=Loader
+calls=1 7
+0 4200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\lzma.py
+cfn=LZMAFile
+calls=1 38
+0 13400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=_ConnectionBase
+calls=1 115
+0 18500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=PipeConnection
+calls=1 268
+0 4600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=Connection
+calls=1 364
+0 5100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=Listener
+calls=1 448
+0 6900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=SocketListener
+calls=1 596
+0 2000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=PipeListener
+calls=1 656
+0 6800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=ConnectionWrapper
+calls=1 782
+0 1500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=XmlListener
+calls=1 804
+0 500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=RemoteTraceback
+calls=1 57
+0 1500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=ExceptionWithTraceback
+calls=1 63
+0 1400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=MaybeEncodingError
+calls=1 80
+0 2100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=_PoolCache
+calls=1 150
+0 2600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=Pool
+calls=1 173
+0 34300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=ApplyResult
+calls=1 745
+0 13600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=MapResult
+calls=1 794
+0 1500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=IMapIterator
+calls=1 837
+0 2500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=IMapUnorderedIterator
+calls=1 906
+0 800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=ThreadPool
+calls=1 921
+0 8000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=Popen
+calls=1 39
+0 3300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+cfn=Queue
+calls=1 35
+0 12000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+cfn=JoinableQueue
+calls=1 294
+0 4100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+cfn=SimpleQueue
+calls=1 337
+0 8800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=SemLock
+calls=1 46
+0 12500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=Semaphore
+calls=1 130
+0 1300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=BoundedSemaphore
+calls=1 149
+0 800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=Lock
+calls=1 166
+0 800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=RLock
+calls=1 191
+0 700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=Condition
+calls=1 217
+0 3100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=Event
+calls=1 328
+0 4800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=Barrier
+calls=1 370
+0 8300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=Finalize
+calls=1 185
+0 6800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=ForkAwareThreadLock
+calls=1 371
+0 2400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=ForkAwareLocal
+calls=1 388
+0 1000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+cfn=Full
+calls=1 23
+0 1000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+cfn=Queue
+calls=1 28
+0 14100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+cfn=PriorityQueue
+calls=1 223
+0 1600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+cfn=LifoQueue
+calls=1 242
+0 10100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+cfn=_PySimpleQueue
+calls=1 258
+0 7000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=Random
+calls=1 103
+0 27100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=__init_subclass__
+calls=1 215
+0 6000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=SystemRandom
+calls=1 787
+0 3600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=Error
+calls=1 61
+0 900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=SameFileError
+calls=1 64
+0 600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=SpecialFileError
+calls=1 67
+0 500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=ExecError
+calls=1 71
+0 500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=ReadError
+calls=1 74
+0 500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=RegistryError
+calls=1 77
+0 600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=_GiveupOnFastCopy
+calls=1 81
+0 500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=SubprocessError
+calls=1 123
+0 1000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=CalledProcessError
+calls=1 126
+0 9100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=TimeoutExpired
+calls=1 163
+0 3700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=STARTUPINFO
+calls=1 192
+0 2200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=Handle
+calls=1 215
+0 3800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=CompletedProcess
+calls=1 470
+0 11100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=Popen
+calls=1 749
+0 90400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=_RandomNameSequence
+calls=1 133
+0 4000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=_TemporaryFileCloser
+calls=1 433
+0 3200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=_TemporaryFileWrapper
+calls=1 476
+0 2800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=SpooledTemporaryFile
+calls=1 682
+0 26300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=TemporaryDirectory
+calls=1 857
+0 12900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\textwrap.py
+cfn=TextWrapper
+calls=1 17
+0 4473400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+cfn=_Sentinel
+calls=1 90
+0 1600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+cfn=FrameSummary
+calls=1 244
+0 11000
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+cfn=StackSummary
+calls=1 369
+0 10300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+cfn=_ExceptionPrintContext
+calls=1 651
+0 2400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+cfn=TracebackException
+calls=1 674
+0 6800
+
+fl=~
+fn=<built-in method builtins.__import__>
+0 9100
+cfl=<frozen importlib._bootstrap>
+cfn=_find_and_load
+calls=2 1165
+0 14305800
+
+fl=~
+fn=<built-in method builtins.callable>
+0 4600
+
+fl=~
+fn=<built-in method builtins.compile>
+0 1565900
+
+fl=~
+fn=<built-in method builtins.divmod>
+0 1800
+
+fl=~
+fn=<built-in method builtins.eval>
+0 251100
+cfl=<string>
+cfn=<module>
+calls=1 1
+0 600
+
+fl=~
+fn=<built-in method builtins.exec>
+0 495200
+cfl=<frozen importlib.util>
+cfn=<module>
+calls=1 1
+0 1866400
+cfl=<frozen posixpath>
+cfn=<module>
+calls=1 1
+0 1407000
+cfl=<frozen runpy>
+cfn=<module>
+calls=1 1
+0 2119800
+cfl=<timeit-src>
+cfn=<module>
+calls=1 1
+0 600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\_compression.py
+cfn=<module>
+calls=1 1
+0 157100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\bisect.py
+cfn=<module>
+calls=1 1
+0 194800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\bz2.py
+cfn=<module>
+calls=1 1
+0 4084400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\fnmatch.py
+cfn=<module>
+calls=1 1
+0 1644600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\heapq.py
+cfn=<module>
+calls=1 1
+0 216800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\importlib\_abc.py
+cfn=<module>
+calls=1 1
+0 79700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\locale.py
+cfn=<module>
+calls=1 1
+0 1340800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\lzma.py
+cfn=<module>
+calls=1 1
+0 3047200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=<module>
+calls=1 1
+0 28745300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py
+cfn=<module>
+calls=1 1
+0 57898200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=<module>
+calls=1 1
+0 3568900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+cfn=<module>
+calls=1 1
+0 161500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=<module>
+calls=1 1
+0 2351500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=<module>
+calls=1 1
+0 266200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\util.py
+cfn=<module>
+calls=1 1
+0 9380600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\queue.py
+cfn=<module>
+calls=1 1
+0 4592600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\random.py
+cfn=<module>
+calls=1 1
+0 3188400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\shutil.py
+cfn=<module>
+calls=1 1
+0 14874500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py
+cfn=<module>
+calls=1 1
+0 6239100
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=<module>
+calls=1 1
+0 23391200
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\textwrap.py
+cfn=<module>
+calls=1 1
+0 5107700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\traceback.py
+cfn=<module>
+calls=1 1
+0 7210800
+
+fl=~
+fn=<built-in method builtins.getattr>
+0 442300
+
+fl=~
+fn=<built-in method builtins.globals>
+0 5500
+
+fl=~
+fn=<built-in method builtins.hasattr>
+0 150400
+
+fl=~
+fn=<built-in method builtins.isinstance>
+0 251900
+
+fl=~
+fn=<built-in method builtins.len>
+0 400400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\re\_parser.py
+cfn=__len__
+calls=47 164
+0 37400
+
+fl=~
+fn=<built-in method builtins.locals>
+0 53800
+
+fl=~
+fn=<built-in method builtins.max>
+0 123300
+cfl=<frozen importlib._bootstrap_external>
+cfn=<genexpr>:134
+calls=132 134
+0 173800
+
+fl=~
+fn=<built-in method builtins.min>
+0 36600
+
+fl=~
+fn=<built-in method builtins.next>
+0 20600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\tempfile.py
+cfn=__next__
+calls=6 154
+0 271900
+
+fl=~
+fn=<built-in method builtins.ord>
+0 19100
+
+fl=~
+fn=<built-in method builtins.print>
+0 1470900
+
+fl=~
+fn=<built-in method builtins.setattr>
+0 22300
+
+fl=~
+fn=<built-in method builtins.sorted>
+0 15300
+
+fl=~
+fn=<built-in method from_bytes>
+0 20900
+
+fl=~
+fn=<built-in method fromkeys>
+0 36700
+
+fl=~
+fn=<built-in method gc.disable>
+0 3300
+
+fl=~
+fn=<built-in method gc.enable>
+0 3600
+
+fl=~
+fn=<built-in method gc.isenabled>
+0 12800
+
+fl=~
+fn=<built-in method io.open>
+0 137500
+
+fl=~
+fn=<built-in method io.open_code>
+0 4824000
+
+fl=~
+fn=<built-in method marshal.loads>
+0 5229100
+
+fl=~
+fn=<built-in method math.exp>
+0 2500
+
+fl=~
+fn=<built-in method math.floor>
+0 12700
+
+fl=~
+fn=<built-in method math.log>
+0 9000
+
+fl=~
+fn=<built-in method math.sqrt>
+0 10900
+
+fl=~
+fn=<built-in method msvcrt.open_osfhandle>
+0 12200
+
+fl=~
+fn=<built-in method nt._path_normpath>
+0 7800
+
+fl=~
+fn=<built-in method nt._path_splitroot>
+0 56100
+
+fl=~
+fn=<built-in method nt.cpu_count>
+0 15900
+
+fl=~
+fn=<built-in method nt.fspath>
+0 34100
+
+fl=~
+fn=<built-in method nt.getcwd>
+0 17500
+
+fl=~
+fn=<built-in method nt.getpid>
+0 24100
+
+fl=~
+fn=<built-in method nt.listdir>
+0 185800
+
+fl=~
+fn=<built-in method nt.lstat>
+0 152000
+
+fl=~
+fn=<built-in method nt.stat>
+0 14047800
+
+fl=~
+fn=<built-in method sys._getframe>
+0 1300
+
+fl=~
+fn=<built-in method sys.intern>
+0 4800
+
+fl=~
+fn=<built-in method time.perf_counter>
+0 8100
+
+fl=~
+fn=<function Random.seed at 0x00000206E6E07380>
+0 63900
+
+fl=~
+fn=<method 'GetOverlappedResult' of '_winapi.Overlapped' objects>
+0 9200
+
+fl=~
+fn=<method '__contains__' of 'frozenset' objects>
+0 3700
+
+fl=~
+fn=<method '__enter__' of '_thread.lock' objects>
+0 3200
+
+fl=~
+fn=<method '__exit__' of '_io._IOBase' objects>
+0 881300
+
+fl=~
+fn=<method '__exit__' of '_thread.RLock' objects>
+0 2000
+
+fl=~
+fn=<method '__exit__' of '_thread.lock' objects>
+0 37500
+
+fl=~
+fn=<method 'acquire' of '_thread.lock' objects>
+0 32347200
+
+fl=~
+fn=<method 'add' of 'set' objects>
+0 501900
+
+fl=~
+fn=<method 'append' of 'collections.deque' objects>
+0 2400
+
+fl=~
+fn=<method 'append' of 'list' objects>
+0 1164800
+
+fl=~
+fn=<method 'copy' of 'dict' objects>
+0 10300
+
+fl=~
+fn=<method 'copy' of 'list' objects>
+0 4400
+
+fl=~
+fn=<method 'disable' of '_lsprof.Profiler' objects>
+0 900
+
+fl=~
+fn=<method 'dump' of '_pickle.Pickler' objects>
+0 590500
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\copyreg.py
+cfn=_slotnames
+calls=2 113
+0 19900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\connection.py
+cfn=reduce_pipe_connection
+calls=16 973
+0 573700
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=__reduce__
+calls=8 350
+0 143600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\queues.py
+cfn=__getstate__
+calls=8 355
+0 43800
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\synchronize.py
+cfn=__getstate__
+calls=8 100
+0 160300
+
+fl=~
+fn=<method 'endswith' of 'str' objects>
+0 594400
+
+fl=~
+fn=<method 'extend' of 'list' objects>
+0 13000
+cfl=<frozen importlib._bootstrap_external>
+cfn=<genexpr>:1568
+calls=8 1568
+0 3700
+
+fl=~
+fn=<method 'find' of 'bytearray' objects>
+0 48100
+
+fl=~
+fn=<method 'find' of 'str' objects>
+0 1020700
+
+fl=~
+fn=<method 'format' of 'str' objects>
+0 250000
+
+fl=~
+fn=<method 'get' of 'dict' objects>
+0 107000
+
+fl=~
+fn=<method 'get' of 'mappingproxy' objects>
+0 2800
+
+fl=~
+fn=<method 'index' of 'list' objects>
+0 10500
+
+fl=~
+fn=<method 'insert' of 'list' objects>
+0 5800
+
+fl=~
+fn=<method 'isidentifier' of 'str' objects>
+0 4600
+
+fl=~
+fn=<method 'items' of 'dict' objects>
+0 7800
+
+fl=~
+fn=<method 'join' of 'str' objects>
+0 352900
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\collections\__init__.py
+cfn=<genexpr>
+calls=9 424
+0 6400
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\popen_spawn_win32.py
+cfn=<genexpr>
+calls=20 70
+0 22600
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\process.py
+cfn=<genexpr>
+calls=8 94
+0 12300
+cfl=C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\spawn.py
+cfn=<genexpr>
+calls=12 92
+0 21400
+
+fl=~
+fn=<method 'lower' of 'str' objects>
+0 19400
+
+fl=~
+fn=<method 'partition' of 'str' objects>
+0 5400
+
+fl=~
+fn=<method 'pop' of 'dict' objects>
+0 27100
+
+fl=~
+fn=<method 'pop' of 'list' objects>
+0 12000
+
+fl=~
+fn=<method 'put' of '_queue.SimpleQueue' objects>
+0 20400
+
+fl=~
+fn=<method 'random' of '_random.Random' objects>
+0 15400
+
+fl=~
+fn=<method 'read' of '_io.BufferedReader' objects>
+0 3181200
+
+fl=~
+fn=<method 'release' of '_thread.lock' objects>
+0 2200
+
+fl=~
+fn=<method 'replace' of 'str' objects>
+0 49100
+
+fl=~
+fn=<method 'rfind' of 'str' objects>
+0 57300
+
+fl=~
+fn=<method 'rpartition' of 'str' objects>
+0 128000
+
+fl=~
+fn=<method 'rstrip' of 'str' objects>
+0 444000
+
+fl=~
+fn=<method 'setdefault' of 'dict' objects>
+0 11700
+
+fl=~
+fn=<method 'setter' of 'property' objects>
+0 5500
+
+fl=~
+fn=<method 'sort' of 'list' objects>
+0 19100
+
+fl=~
+fn=<method 'split' of 'str' objects>
+0 1500
+
+fl=~
+fn=<method 'startswith' of 'str' objects>
+0 480100
+
+fl=~
+fn=<method 'translate' of 'bytearray' objects>
+0 4500
+
+fl=~
+fn=<method 'translate' of 'str' objects>
+0 3300
+
+fl=~
+fn=<method 'update' of 'dict' objects>
+0 31100
+
+fl=~
+fn=<method 'upper' of 'str' objects>
+0 93800
+

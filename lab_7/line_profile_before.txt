@@ -1,0 +1,24 @@
+Timer unit: 1e-07 s
+
+Total time: 0.0204455 s
+File: C:\Users\Lenovo\Desktop\прога\5_семестр\TiMP\prog-instruments-labs\lab_7\string_matcher_core.py
+Function: naive_string_matcher at line 5
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+     5                                           def naive_string_matcher(text: str, pattern: str) -> list[int]:
+     6         1         18.0     18.0      0.0      n = len(text)
+     7         1          3.0      3.0      0.0      m = len(pattern)
+     8         1          4.0      4.0      0.0      indices: list[int] = []
+     9                                           
+    10     12799      17442.0      1.4      8.5      for start in range(n - m + 1):
+    11     12798      15521.0      1.2      7.6          matched = True
+    12     21598      57437.0      2.7     28.1          for offset in range(m):
+    13     19998      60804.0      3.0     29.7              if text[start + offset] != pattern[offset]:
+    14     11198      13970.0      1.2      6.8                  matched = False
+    15     11198      16584.0      1.5      8.1                  break
+    16     12798      17216.0      1.3      8.4          if matched:
+    17      1600       5451.0      3.4      2.7              indices.append(start)
+    18                                           
+    19         1          5.0      5.0      0.0      return indices
+
