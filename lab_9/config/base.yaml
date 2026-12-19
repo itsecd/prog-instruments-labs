@@ -1,0 +1,5 @@
+limit: 5
+timeout: 15.0
+max_mib: 10
+output: downloads
+log_level: INFO
