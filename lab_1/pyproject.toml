@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mixkit-scraper"
+version = "0.1.0"
+description = "Audio scraper for Mixkit with CSV annotation and file path iterator"
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit>=3.6.0",
+    "pyright>=1.1.380",
+    "ruff>=0.15.0",
+    "types-beautifulsoup4>=4.12.0",
+    "types-requests>=2.31.0",
+]
+
+[tool.setuptools]
+py-modules = ["iterator", "main", "scraper"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+exclude = [".venv", "venv", "dataset"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "BLE", # flake8-blind-except
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RET", # flake8-return
+    "C4",  # flake8-comprehensions
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+include = ["iterator.py", "main.py", "scraper.py"]
+exclude = [".venv", "venv", "**/__pycache__", "dataset"]
