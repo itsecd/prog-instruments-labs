@@ -1,9 +1,12 @@
 import csv
+import logging
 import re
 from dataclasses import asdict, dataclass, fields
 from html.parser import HTMLParser
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent
 SKU = re.compile(r"[A-Z]{2,4}-[0-9]{4}")
 PRICE = re.compile(
@@ -77,10 +80,13 @@ def parse_card(sku: str, text: str) -> Mouse:
 
 
 def export_catalog(source: Path, target: Path) -> tuple[int, int]:
+    logger.info("Чтение каталога %s", source.name)
     parser = CatalogParser()
     parser.feed(source.read_text(encoding="utf-8-sig"))
     parser.close()
+    logger.info("Найдено карточек: %d", len(parser.cards))
     seen: set[str] = set()
+    logger.info("Создание CSV: %s", target.name)
     with target.open("w", encoding="utf-8-sig", newline="") as output:
         writer = csv.DictWriter(output, [f.name for f in fields(Mouse)], delimiter=";")
         writer.writeheader()
@@ -90,13 +96,42 @@ def export_catalog(source: Path, target: Path) -> tuple[int, int]:
                 if sku in seen:
                     raise ValueError("повтор артикула")
             except ValueError as error:
-                print(f"Пропуск {sku}: {error}")
+                logger.warning("Пропуск %r: %s", sku, error)
                 continue
             writer.writerow(asdict(mouse))
             seen.add(sku)
+            logger.debug("Записан товар %s, остаток: %d", sku, mouse.stock)
     return len(seen), len(parser.cards) - len(seen)
 
 
+def configure_logging(log_file: Path) -> None:
+    formatter = logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(message)s", datefmt="%Y-%m-%d %H:%M:%S"
+    )
+    console = logging.StreamHandler()
+    console.setLevel(logging.INFO)
+    console.setFormatter(formatter)
+    file_handler = RotatingFileHandler(
+        log_file, maxBytes=1_000_000, backupCount=3, encoding="utf-8"
+    )
+    file_handler.setLevel(logging.DEBUG)
+    file_handler.setFormatter(formatter)
+    logging.basicConfig(
+        level=logging.DEBUG, handlers=[console, file_handler], force=True
+    )
+
+
+def main(source: Path, target: Path) -> int:
+    logger.info("Начало обработки каталога")
+    try:
+        saved, skipped = export_catalog(source, target)
+    except (OSError, UnicodeError, csv.Error):
+        logger.exception("Ошибка обработки каталога %s", source.name)
+        return 1
+    logger.info("Записано в %s: %d. Пропущено: %d.", target.name, saved, skipped)
+    return 0
+
+
 if __name__ == "__main__":
-    saved, skipped = export_catalog(ROOT / "catalog.html", ROOT / "mice.csv")
-    print(f"Записано в mice.csv: {saved}. Пропущено: {skipped}.")
+    configure_logging(ROOT / "catalog.log")
+    raise SystemExit(main(ROOT / "catalog.html", ROOT / "mice.csv"))
