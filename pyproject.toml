@@ -1,3 +1,5 @@
+[tool.ruff]
+include = ["lab_1/**/*.py"]
 line-length = 88
 target-version = "py310"
 

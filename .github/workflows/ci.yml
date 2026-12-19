@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - lab_1
 
 jobs:
   quality:

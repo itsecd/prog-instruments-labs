@@ -1,14 +1,15 @@
-from typing import Any
-
 import matplotlib.pyplot as plt
 import numpy as np
+from numpy.typing import NDArray
+
+FloatArray = NDArray[np.float64]
 
 
-def f(x: Any) -> Any:
+def f(x: FloatArray) -> FloatArray:
     return 1.0 / (1.0 + 16.0 * (x**2))
 
 
-def lagrange(x: float, x_nodes: Any, y_nodes: Any) -> float:
+def lagrange(x: float | np.float64, x_nodes: FloatArray, y_nodes: FloatArray) -> float:
     n = len(x_nodes)
     result = 0.0
     for i in range(n):
@@ -20,7 +21,7 @@ def lagrange(x: float, x_nodes: Any, y_nodes: Any) -> float:
     return float(result)
 
 
-def least_squares(x_nodes: Any, y_nodes: Any, degree: int) -> Any:
+def least_squares(x_nodes: FloatArray, y_nodes: FloatArray, degree: int) -> FloatArray:
     m = degree + 1
     A = np.zeros((m, m))
     b = np.zeros(m)
@@ -28,12 +29,12 @@ def least_squares(x_nodes: Any, y_nodes: Any, degree: int) -> Any:
         for j in range(m):
             A[i, j] = np.sum(x_nodes ** (i + j))
         b[i] = np.sum(y_nodes * (x_nodes**i))
-    coeff = np.linalg.solve(A, b)
+    coeff = np.asarray(np.linalg.solve(A, b), dtype=np.float64)
     return coeff
 
 
-def approx_poly(x: Any, coeff: Any) -> Any:
-    return np.polyval(coeff[::-1], x)
+def approx_poly(x: FloatArray, coeff: FloatArray) -> FloatArray:
+    return np.asarray(np.polyval(coeff[::-1], x), dtype=np.float64)
 
 
 def main() -> None:
@@ -46,7 +47,9 @@ def main() -> None:
     x_nodes = np.linspace(-1.0, 1.0, n_base)
     y_nodes = f(x_nodes)
 
-    x_extended = np.arange(x_nodes[0] - 0.5, x_nodes[-1] + 0.50001, 0.05)
+    x_extended = np.arange(
+        x_nodes[0] - 0.5, x_nodes[-1] + 0.50001, 0.05, dtype=np.float64
+    )
     y_lagrange_ext = [lagrange(xi, x_nodes, y_nodes) for xi in x_extended]
 
     print("\n--- Задание 1: Значения полинома Лагранжа (шаг 0.05, фрагмент) ---")

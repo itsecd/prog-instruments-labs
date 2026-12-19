@@ -1,7 +1,6 @@
 {
-  "include": ["."],
+  "include": ["lab_1"],
   "exclude": ["**/node_modules", "**/__pycache__"],
   "typeCheckingMode": "basic",
-  "reportMissingImports": false,
   "reportMissingTypeStubs": false
 }
