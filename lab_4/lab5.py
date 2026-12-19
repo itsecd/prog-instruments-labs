@@ -10,27 +10,36 @@ def f(x: FloatArray) -> FloatArray:
 
 
 def lagrange(x: float | np.float64, x_nodes: FloatArray, y_nodes: FloatArray) -> float:
-    n = len(x_nodes)
     result = 0.0
-    for i in range(n):
-        li = 1.0
-        for j in range(n):
-            if j != i:
-                li *= (x - x_nodes[j]) / (x_nodes[i] - x_nodes[j])
-        result += y_nodes[i] * li
+    for i, node in enumerate(x_nodes):
+        basis = 1.0
+        for j, other in enumerate(x_nodes):
+            if i != j:
+                basis *= (x - other) / (node - other)
+        result += y_nodes[i] * basis
     return float(result)
 
 
+def interpolate(
+    points: FloatArray, x_nodes: FloatArray, y_nodes: FloatArray
+) -> FloatArray:
+    return np.array([lagrange(x, x_nodes, y_nodes) for x in points], dtype=np.float64)
+
+
+def sample_function(count: int) -> tuple[FloatArray, FloatArray]:
+    points = np.linspace(-1.0, 1.0, count, dtype=np.float64)
+    return points, f(points)
+
+
 def least_squares(x_nodes: FloatArray, y_nodes: FloatArray, degree: int) -> FloatArray:
-    m = degree + 1
-    A = np.zeros((m, m))
-    b = np.zeros(m)
-    for i in range(m):
-        for j in range(m):
-            A[i, j] = np.sum(x_nodes ** (i + j))
-        b[i] = np.sum(y_nodes * (x_nodes**i))
-    coeff = np.asarray(np.linalg.solve(A, b), dtype=np.float64)
-    return coeff
+    size = degree + 1
+    matrix = np.zeros((size, size))
+    rhs = np.zeros(size)
+    for i in range(size):
+        for j in range(size):
+            matrix[i, j] = np.sum(x_nodes ** (i + j))
+        rhs[i] = np.sum(y_nodes * (x_nodes**i))
+    return np.asarray(np.linalg.solve(matrix, rhs), dtype=np.float64)
 
 
 def approx_poly(x: FloatArray, coeff: FloatArray) -> FloatArray:
@@ -44,13 +53,12 @@ def main() -> None:
 
     n_base = 5
     degree_base = 2
-    x_nodes = np.linspace(-1.0, 1.0, n_base, dtype=np.float64)
-    y_nodes = f(x_nodes)
+    x_nodes, y_nodes = sample_function(n_base)
 
     x_extended = np.arange(
         x_nodes[0] - 0.5, x_nodes[-1] + 0.50001, 0.05, dtype=np.float64
     )
-    y_lagrange_ext = [lagrange(xi, x_nodes, y_nodes) for xi in x_extended]
+    y_lagrange_ext = interpolate(x_extended, x_nodes, y_nodes)
 
     print("\n--- Задание 1: Значения полинома Лагранжа (шаг 0.05, фрагмент) ---")
     for xi, yi in zip(x_extended[::5], y_lagrange_ext[::5]):
@@ -65,7 +73,7 @@ def main() -> None:
         f"{'x':<8} {'y (исх.)':<12} {'Интерполяция':<15} {'Погр. инт.':<12} {'Аппроксимация':<15} {'Погр. аппр.':<12}"
     )
     print("-" * 76)
-    y_lagr_nodes = [lagrange(xi, x_nodes, y_nodes) for xi in x_nodes]
+    y_lagr_nodes = interpolate(x_nodes, x_nodes, y_nodes)
     y_appr_nodes = approx_poly(x_nodes, coeff)
     for i in range(n_base):
         err_l = abs(y_lagr_nodes[i] - y_nodes[i])
@@ -74,9 +82,8 @@ def main() -> None:
             f"{x_nodes[i]:<8.2f} {y_nodes[i]:<12.4f} {y_lagr_nodes[i]:<15.4f} {err_l:<12.2e} {y_appr_nodes[i]:<15.4f} {err_a:<12.4f}"
         )
 
-    x_plot = np.linspace(-1.0, 1.0, 300, dtype=np.float64)
-    y_true = f(x_plot)
-    y_plot_lagr = [lagrange(xi, x_nodes, y_nodes) for xi in x_plot]
+    x_plot, y_true = sample_function(300)
+    y_plot_lagr = interpolate(x_plot, x_nodes, y_nodes)
     y_plot_appr = approx_poly(x_plot, coeff)
 
     plt.figure(figsize=(8, 5))
@@ -105,9 +112,8 @@ def main() -> None:
     plt.plot(x_plot, y_true, "k-", linewidth=2.5, label="Точная f(x)")
     styles = ["g--", "c-.", "m:", "r-"]
     for n_val, st in zip(n_values, styles):
-        xn = np.linspace(-1.0, 1.0, n_val, dtype=np.float64)
-        yn = f(xn)
-        y_int = [lagrange(xi, xn, yn) for xi in x_plot]
+        xn, yn = sample_function(n_val)
+        y_int = interpolate(x_plot, xn, yn)
         max_e = np.max(np.abs(np.array(y_int) - y_true))
         plt.plot(
             x_plot,
