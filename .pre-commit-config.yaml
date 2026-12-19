@@ -1,0 +1,36 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff lint
+        entry: ruff check --fix
+        language: system
+        files: ^lab_1/.*\.py$
+        stages: [pre-commit]
+      - id: ruff-format
+        name: Ruff format
+        entry: ruff format
+        language: system
+        files: ^lab_1/.*\.py$
+        stages: [pre-commit]
+      - id: ruff-check
+        name: Ruff lint
+        entry: ruff check lab_1
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: ruff-format-check
+        name: Ruff format check
+        entry: ruff format --check lab_1
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: pyright
+        name: Pyright
+        entry: pyright
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
