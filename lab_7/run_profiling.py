@@ -12,14 +12,25 @@ import sys
 import os
 import cProfile
 import pstats
+import importlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 suffix = sys.argv[1] if len(sys.argv) > 1 else "before"
+if suffix not in ("before", "after"):
+    print("Usage: python run_profiling.py [before|after]")
+    sys.exit(1)
 
-from string_matcher import compare_sequential_and_parallel
-from string_matcher_core import naive_string_matcher
+if suffix == "after":
+    matcher_mod = importlib.import_module("string_matcher_aft")
+    core_mod = importlib.import_module("string_matcher_core_aft")
+else:
+    matcher_mod = importlib.import_module("string_matcher")
+    core_mod = importlib.import_module("string_matcher_core")
+
+compare_sequential_and_parallel = matcher_mod.compare_sequential_and_parallel
+naive_string_matcher = core_mod.naive_string_matcher
 
 # Representative workload for the naive matcher (from lab_7/string_matcher.py case E)
 HEAVY_TEXT = "3212312131223123" * 800

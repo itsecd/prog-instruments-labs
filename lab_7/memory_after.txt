@@ -1,0 +1,17 @@
+Workload: text_len=12800, pattern='123'
+Samples: 10
+Min memory: 40.44 MiB
+Max memory: 40.50 MiB
+Delta:      0.06 MiB
+
+Timeline (MiB):
+   0.00s  40.44
+   0.01s  40.46
+   0.02s  40.48
+   0.03s  40.50
+   0.04s  40.50
+   0.05s  40.50
+   0.06s  40.50
+   0.07s  40.50
+   0.08s  40.50
+   0.09s  40.50
