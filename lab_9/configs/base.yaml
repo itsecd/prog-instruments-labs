@@ -1,0 +1,8 @@
+paths:
+  csv_file: urls.csv
+  output: images
+download:
+  concurrency: 20
+  timeout: 30
+logging:
+  level: INFO

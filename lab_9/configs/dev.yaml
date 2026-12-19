@@ -1,0 +1,6 @@
+paths:
+  output: images/dev
+download:
+  concurrency: 3
+logging:
+  level: DEBUG
