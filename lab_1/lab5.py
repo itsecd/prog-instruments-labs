@@ -44,7 +44,7 @@ def main() -> None:
 
     n_base = 5
     degree_base = 2
-    x_nodes = np.linspace(-1.0, 1.0, n_base)
+    x_nodes = np.linspace(-1.0, 1.0, n_base, dtype=np.float64)
     y_nodes = f(x_nodes)
 
     x_extended = np.arange(
@@ -74,7 +74,7 @@ def main() -> None:
             f"{x_nodes[i]:<8.2f} {y_nodes[i]:<12.4f} {y_lagr_nodes[i]:<15.4f} {err_l:<12.2e} {y_appr_nodes[i]:<15.4f} {err_a:<12.4f}"
         )
 
-    x_plot = np.linspace(-1.0, 1.0, 300)
+    x_plot = np.linspace(-1.0, 1.0, 300, dtype=np.float64)
     y_true = f(x_plot)
     y_plot_lagr = [lagrange(xi, x_nodes, y_nodes) for xi in x_plot]
     y_plot_appr = approx_poly(x_plot, coeff)
@@ -105,7 +105,7 @@ def main() -> None:
     plt.plot(x_plot, y_true, "k-", linewidth=2.5, label="Точная f(x)")
     styles = ["g--", "c-.", "m:", "r-"]
     for n_val, st in zip(n_values, styles):
-        xn = np.linspace(-1.0, 1.0, n_val)
+        xn = np.linspace(-1.0, 1.0, n_val, dtype=np.float64)
         yn = f(xn)
         y_int = [lagrange(xi, xn, yn) for xi in x_plot]
         max_e = np.max(np.abs(np.array(y_int) - y_true))
