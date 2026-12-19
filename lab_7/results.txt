@@ -1,0 +1,45 @@
+Windows AMD64, Python 3.13.0, NumPy 2.2.6
+15 узлов, интервал [-1, 1], медиана из 7 запусков
+
+Точек на сетке: 300
+До (мс): 22.9320
+После (мс): 0.6179
+Ускорение: 37.11x
+Максимальная абсолютная разница: 0.000e+00
+До, замеры (мс): 23.5973, 22.8061, 22.9320, 22.8337, 22.8178, 23.0267, 23.0382
+После, замеры (мс): 0.6762, 0.6487, 0.6722, 0.6179, 0.5803, 0.5754, 0.5838
+
+Точек на сетке: 10001
+До (мс): 755.7501
+После (мс): 3.0486
+Ускорение: 247.90x
+Максимальная абсолютная разница: 0.000e+00
+До, замеры (мс): 793.8243, 785.4890, 755.7501, 766.4417, 754.3258, 744.8327, 747.8021
+После, замеры (мс): 3.0486, 3.0049, 3.0364, 3.0004, 3.1077, 3.0708, 3.1754
+
+cProfile — До
+10004 function calls in 0.755 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10001    0.752    0.000    0.752    0.000 baseline.py:11(lagrange)
+        1    0.003    0.003    0.755    0.755 baseline.py:22(interpolate)
+        1    0.000    0.000    0.000    0.000 {built-in method numpy.array}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+cProfile — После
+67 function calls in 0.003 seconds
+
+   Ordered by: internal time
+   List reduced from 9 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003    0.003    0.003 optimized.py:5(interpolate)
+       15    0.000    0.000    0.000    0.000 numeric.py:213(ones_like)
+        1    0.000    0.000    0.000    0.000 numeric.py:64(zeros_like)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       16    0.000    0.000    0.000    0.000 multiarray.py:1098(copyto)
+       16    0.000    0.000    0.000    0.000 multiarray.py:107(empty_like)
+       15    0.000    0.000    0.000    0.000 numeric.py:207(_ones_like_dispatcher)
+        1    0.000    0.000    0.000    0.000 {built-in method numpy.zeros}
