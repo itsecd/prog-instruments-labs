@@ -1,0 +1,4 @@
+cryptography==50.0.2
+PyQt5==5.15.11
+pytest==9.2.0
+pytest-cov==7.1.0
