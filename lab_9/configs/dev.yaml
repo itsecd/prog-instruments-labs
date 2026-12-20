@@ -1,0 +1,13 @@
+﻿defaults:
+  - base
+
+report:
+  print_matrix: true
+  print_table: true
+
+task5:
+  n: 4
+  start: 1
+
+logging:
+  level: "DEBUG"
