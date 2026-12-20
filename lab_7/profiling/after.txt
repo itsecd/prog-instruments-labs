@@ -1,0 +1,26 @@
+Median time (7 runs): 0.057689 s
+Peak tracemalloc: 97.28 MiB
+
+         70 function calls in 0.053 seconds
+
+   Ordered by: internal time
+   List reduced from 45 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.039    0.039    0.052    0.052 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_7\interpollation.py:5(lagrange)
+        2    0.013    0.006    0.013    0.006 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.001    0.001    0.053    0.053 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_7\profiling\benchmark.py:45(workload_after)
+        1    0.000    0.000    0.000    0.000 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_7\interpollation.py:23(least_squares)
+        1    0.000    0.000    0.000    0.000 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\linalg\_linalg.py:374(solve)
+        1    0.000    0.000    0.000    0.000 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\lib\_twodim_base_impl.py:587(vander)
+        2    0.000    0.000    0.013    0.006 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:66(_wrapreduction)
+        1    0.000    0.000    0.000    0.000 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\lib\_twodim_base_impl.py:178(eye)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 {method 'accumulate' of 'numpy.ufunc' objects}
+        2    0.000    0.000    0.013    0.006 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:3325(prod)
+        1    0.000    0.000    0.000    0.000 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\lib\_index_tricks_impl.py:794(fill_diagonal)
+        1    0.000    0.000    0.000    0.000 C:\Users\egor_\OneDrive\Рабочий стол\prog-instruments-labs\lab_6\.venv\Lib\site-packages\numpy\linalg\_linalg.py:201(_commonType)
+        1    0.000    0.000    0.000    0.000 {built-in method numpy.zeros}
+        8    0.000    0.000    0.000    0.000 {built-in method numpy.asarray}
+
+
