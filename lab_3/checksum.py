@@ -1,5 +1,6 @@
 import json
 import hashlib
+from pathlib import Path
 from typing import List
 
 """
@@ -17,7 +18,7 @@ def calculate_checksum(row_numbers: List[int]) -> str:
 
     Надеюсь, я расписал это максимально подробно.
     Хотя что-то мне подсказывает, что обязательно найдется человек, у которого с этим возникнут проблемы.
-    Которому я отвечу, что все написано в докстринге ¯\_(ツ)_/¯
+    Которому я отвечу, что все написано в докстринге ¯\\_(ツ)_/¯
 
     :param row_numbers: список целочисленных номеров строк csv-файла, на которых были найдены ошибки валидации
     :return: md5 хеш для проверки через github action
@@ -38,7 +39,11 @@ def serialize_result(variant: int, checksum: str) -> None:
     :param variant: номер вашего варианта
     :param checksum: контрольная сумма, вычисленная через calculate_checksum()
     """
-    pass
+    result = {"variant": str(variant), "checksum": checksum}
+    result_path = Path(__file__).with_name("result.json")
+    with result_path.open("w", encoding="utf-8") as file:
+        json.dump(result, file, indent=2)
+        file.write("\n")
 
 
 if __name__ == "__main__":
