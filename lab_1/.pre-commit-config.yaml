@@ -1,0 +1,53 @@
+# pre-commit config scoped to lab_1/.
+# Install hooks from lab_1/ with:  make precommit
+# Hooks run from repository root, so paths below are relative to repo root.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        files: ^lab_1/
+      - id: end-of-file-fixer
+        files: ^lab_1/
+      - id: check-yaml
+        files: ^(lab_1/|\.github/workflows/lab_1)
+      - id: check-toml
+        files: ^lab_1/
+      - id: check-merge-conflict
+        files: ^lab_1/
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        name: ruff check (lint)
+        args: [--config, lab_1/pyproject.toml]
+        files: ^lab_1/.*\.py$
+      - id: ruff-format
+        name: ruff format --check
+        args: [--config, lab_1/pyproject.toml, --check, --diff]
+        files: ^lab_1/.*\.py$
+
+  - repo: https://github.com/RobertCraigie/pyright-python
+    rev: v1.1.414
+    hooks:
+      - id: pyright
+        name: pyright (type check)
+        args: [--project, lab_1]
+        files: ^lab_1/.*\.py$
+        pass_filenames: false
+        additional_dependencies: [pytest==9.2.0]
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest (unit tests)
+        entry: python -m pytest -c lab_1/pyproject.toml --rootdir lab_1 lab_1/tests
+        language: python
+        additional_dependencies: [pytest==9.2.0]
+        files: ^lab_1/.*\.py$
+        pass_filenames: false
+        stages: [pre-push]

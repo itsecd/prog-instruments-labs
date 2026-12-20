@@ -1,13 +1,16 @@
-from typing import List
+"""Enemy entities."""
 
-from gear import Armor, Buff
-from player import Target
+from collections.abc import Sequence
+
+from fantasy_battle.gear import Armor, Buff, Target
 
 
 class SimpleEnemy(Target):
-    armor: Armor
-    buffs: List[Buff]
+    """Basic enemy with armor and active buffs."""
 
-    def __init__(self, armor: Armor, buffs: List[Buff]) -> None:
+    armor: Armor
+    buffs: Sequence[Buff]
+
+    def __init__(self, armor: Armor, buffs: Sequence[Buff]) -> None:
         self.armor = armor
         self.buffs = buffs

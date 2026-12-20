@@ -1,0 +1,64 @@
+[project]
+name = "fantasy-battle"
+version = "0.1.0"
+description = "FantasyBattle damage calculator (lab 1: code quality tools and CI)"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff", "pyright", "pytest", "pre-commit"]
+
+# ---------------------------------------------------------------- ruff ---
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["."]
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "A",    # flake8-builtins
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "RET",  # flake8-return
+    "PIE",  # flake8-pie
+    "PT",   # flake8-pytest-style
+    "S",    # flake8-bandit (security)
+    "ANN",  # flake8-annotations
+    "PL",   # pylint
+    "RUF",  # ruff-specific rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",     # assert is idiomatic in pytest tests
+    "PLR2004",  # magic values in test assertions are expected
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+
+# ------------------------------------------------------------- pyright ---
+[tool.pyright]
+include = ["fantasy_battle", "tests"]
+exclude = [".venv", "**/__pycache__"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = true
+reportUnnecessaryTypeIgnoreComment = "error"
+
+# -------------------------------------------------------------- pytest ---
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

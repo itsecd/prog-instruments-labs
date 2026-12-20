@@ -1,0 +1,48 @@
+name: Lab 1 - code quality
+
+on:
+  push:
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab_1_quality.yml"
+  pull_request:
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab_1_quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab_1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: lab_1/requirements-dev.txt
+
+      - name: Install dev dependencies
+        run: make install
+
+      - name: Lint (ruff check)
+        run: make lint
+
+      - name: Format check (ruff format --check)
+        run: make format-check
+
+      - name: Type check (pyright)
+        run: make typecheck
+
+      - name: Tests (pytest)
+        run: make test
