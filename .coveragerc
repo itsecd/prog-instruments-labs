@@ -1,0 +1,5 @@
+[run]
+source = lab_6/image_noise
+
+[report]
+show_missing = True
