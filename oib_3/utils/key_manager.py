@@ -30,16 +30,15 @@ class KeyManager:
         
         if private_exists and public_exists:
             return
-        else:
-            self.generate_and_save_rsa_keys()
+        self.generate_and_save_rsa_keys()
     
     def generate_and_save_rsa_keys(self) -> None:
         """Генерирует и сохраняет RSA ключи."""
         private_key, public_key = self.asymmetric_crypto.generate_rsa_keypair()
         private_bytes = self.asymmetric_crypto.save_private_key_to_bytes(private_key)
         public_bytes = self.asymmetric_crypto.save_public_key_to_bytes(public_key)
-        self.file_manager.write_file(self._private_path, private_bytes, binary=True)
-        self.file_manager.write_file(self._public_path, public_bytes, binary=True)
+        self.file_manager.write_bytes(self._private_path, private_bytes)
+        self.file_manager.write_bytes(self._public_path, public_bytes)
     
     def load_public_key(self) -> rsa.RSAPublicKey:
         """
@@ -48,7 +47,7 @@ class KeyManager:
         Returns:
             rsa.RSAPublicKey: публичный ключ
         """
-        public_bytes = self.file_manager.read_file(self._public_path, binary=True)
+        public_bytes = self.file_manager.read_bytes(self._public_path)
         return self.asymmetric_crypto.load_public_key(public_bytes)
     
     def load_private_key(self) -> rsa.RSAPrivateKey:
@@ -58,7 +57,7 @@ class KeyManager:
         Returns:
             rsa.RSAPrivateKey: приватный ключ
         """
-        private_bytes = self.file_manager.read_file(self._private_path, binary=True)
+        private_bytes = self.file_manager.read_bytes(self._private_path)
         return self.asymmetric_crypto.load_private_key(private_bytes)
     
     def get_key_paths(self) -> tuple[str, str]:
