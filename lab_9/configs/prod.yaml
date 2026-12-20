@@ -1,0 +1,13 @@
+﻿defaults:
+  - base
+
+report:
+  print_matrix: false
+  print_table: true
+
+task5:
+  n: 5
+  start: 1
+
+logging:
+  level: "WARNING"

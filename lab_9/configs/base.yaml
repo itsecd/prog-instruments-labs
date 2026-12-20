@@ -1,0 +1,24 @@
+﻿report:
+  lab_title: "ЛАБОРАТОРНАЯ РАБОТА №8 — Вариант 4"
+  separator: "="
+  separator_width: 60
+  print_matrix: true
+  print_table: true
+
+task5:
+  n: 5
+  start: 1
+  tol: 1.0e-15
+
+task6:
+  b: [1.0, 2.0, 3.0, 4.0, 5.0]
+
+methods:
+  enabled:
+    - "Классич. Г-Ш"
+    - "Модифиц. Г-Ш"
+    - "Хаусхолдер"
+    - "Гивенс"
+
+logging:
+  level: "INFO"
