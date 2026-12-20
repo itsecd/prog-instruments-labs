@@ -91,4 +91,13 @@ def test_largeStraight():
 def test_fullHouse():
         assert 18 == Yahtzee.fullHouse(6,2,2,2,6)
         assert 0 == Yahtzee.fullHouse(2,3,4,5,6)
+
+
+def test_snake_case_aliases_and_edge_cases():
+        assert Yahtzee.small_straight(5, 4, 3, 2, 1) == 15
+        assert Yahtzee.large_straight(6, 5, 4, 3, 2) == 20
+        assert Yahtzee.full_house(2, 2, 3, 3, 3) == 13
+        assert Yahtzee.score_pair(1, 2, 3, 4, 5) == 0
+        assert Yahtzee.four_of_a_kind(1, 2, 3, 4, 5) == 0
+
    
