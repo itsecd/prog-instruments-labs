@@ -1,0 +1,6 @@
+app:
+  env: "dev"
+
+cryptography:
+  asymmetric_crypt:
+    key_bits: 1024

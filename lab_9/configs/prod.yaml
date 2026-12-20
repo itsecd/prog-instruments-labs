@@ -1,0 +1,6 @@
+app:
+  env: "prod"
+
+cryptography:
+  asymmetric_crypt:
+    key_bits: 4096
