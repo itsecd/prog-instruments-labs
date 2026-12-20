@@ -1,0 +1,11 @@
+# Optional developer-specific local override layer.
+# Copy this file to local.yaml (do not commit secrets) to override dev/prod locally.
+company:
+  name: Acme Corp (LOCAL)
+
+compensation:
+  tax_rate: 0.10
+  currency: EUR
+
+logging:
+  level: DEBUG

@@ -1,0 +1,25 @@
+# Production environment overrides (merged on top of base.yaml).
+# Supports environment variable interpolation via OmegaConf's oc.env resolver.
+company:
+  name: ${oc.env:COMPANY_NAME,Acme Corp}
+  environment: prod
+  debug: false
+
+vacation:
+  default_days: 28
+  fixed_payout_days: 5
+  allow_payout: false
+
+compensation:
+  currency: RUB
+  tax_rate: 0.13
+  default_hourly_rate: 1200.0
+  default_hours_worked: 160
+  default_monthly_salary: 150000.0
+
+logging:
+  level: INFO
+  log_to_file: true
+  file_path: logs/payroll.log
+
+seed_employees: []

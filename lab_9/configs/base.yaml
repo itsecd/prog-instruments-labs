@@ -1,0 +1,26 @@
+# Shared base configuration layer (lowest file priority).
+# Overridden by <env>.yaml (dev.yaml / prod.yaml), optional local.yaml,
+# and CLI dotlist overrides.
+company:
+  name: Acme Corp
+  environment: base
+  debug: false
+
+vacation:
+  default_days: 25
+  fixed_payout_days: 5
+  allow_payout: true
+
+compensation:
+  currency: USD
+  tax_rate: 0.0
+  default_hourly_rate: 50.0
+  default_hours_worked: 10
+  default_monthly_salary: 5000.0
+
+logging:
+  level: INFO
+  log_to_file: false
+  file_path: logs/payroll.log
+
+seed_employees: []

@@ -1,0 +1,26 @@
+# Development environment overrides (merged on top of base.yaml).
+company:
+  name: Acme Corp (DEV)
+  environment: dev
+  debug: true
+
+compensation:
+  default_hourly_rate: 60.0
+
+logging:
+  level: DEBUG
+  log_to_file: false
+
+seed_employees:
+  - name: Louis
+    role: MANAGER
+    kind: salaried
+    monthly_salary: 5500.0
+  - name: Brenda
+    role: PRESIDENT
+    kind: hourly
+    hourly_rate: 85.0
+    hours_worked: 12
+  - name: Tim
+    role: INTERN
+    kind: hourly
