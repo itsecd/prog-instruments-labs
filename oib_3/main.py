@@ -236,8 +236,8 @@ class CryptoGUI:
                     plaintext.encode('utf-8'), algorithm, public_key, custom_key
                 )
                 
-                self.file_manager.write_file(enc_file, encrypted_data, binary=True)
-                self.file_manager.write_file(key_file, encrypted_key, binary=True)
+                self.file_manager.write_bytes(enc_file, encrypted_data)
+                self.file_manager.write_bytes(key_file, encrypted_key)
                 
                 self.root.after(0, lambda: self._show_encrypt_result(encrypted_data, encrypted_key, enc_file, key_file))
             except Exception as e:
@@ -305,8 +305,8 @@ class CryptoGUI:
         def decrypt_thread() -> None:
             """Поток расшифрования."""
             try:
-                encrypted_data = self.file_manager.read_file(ciphertext_file, binary=True)
-                encrypted_key = self.file_manager.read_file(key_file, binary=True)
+                encrypted_data = self.file_manager.read_bytes(ciphertext_file)
+                encrypted_key = self.file_manager.read_bytes(key_file)
                 private_key = self.key_manager.load_private_key()
                 plaintext_bytes = self.hybrid_crypto.decrypt_hybrid(
                     encrypted_data, encrypted_key, algorithm, private_key
