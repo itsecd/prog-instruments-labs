@@ -1,21 +1,27 @@
+"""Optimized text-to-HTML converter using bounded-memory chunk escaping."""
 
-# This is for Python 3
+from __future__ import annotations
+
 import html as html_converter
+from itertools import islice
 
-# for Python 2 uncomment this line
-#import cgi as html_converter
+CHUNK_LINES = 2000
 
-class UnicodeFileToHtmlTextConverter(object):
 
-    def __init__(self, full_filename_with_path):
+class UnicodeFileToHtmlTextConverter:
+    """Converts a UTF-8 text file into an escaped HTML string."""
+
+    def __init__(self, full_filename_with_path: str) -> None:
         self.full_filename_with_path = full_filename_with_path
 
-    def convert_to_html(self):
-        f = open(self.full_filename_with_path, "r")
-        html = ""
-        for line in f:
-            line = line.rstrip()
-            html += html_converter.escape(line, quote=True)
-            html += "<br />"
-
-        return html
+    def convert_to_html(self) -> str:
+        """Read in bounded chunks, escape in bulk, strip trailing spaces, and join."""
+        parts: list[str] = []
+        with open(self.full_filename_with_path, encoding="utf-8") as file:
+            while chunk := list(islice(file, CHUNK_LINES)):
+                escaped = html_converter.escape("".join(chunk), quote=True)
+                parts.append(
+                    "<br />".join(line.rstrip() for line in escaped.splitlines())
+                    + "<br />"
+                )
+        return "".join(parts)

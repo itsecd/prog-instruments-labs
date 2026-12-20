@@ -1,0 +1,55 @@
+=== TextConverter Benchmark (optimized) ===
+Dataset: 100000 lines, 100 pages
+Checksum (full_html_len, pages_len): (9190584, 9189000)
+Wall time: 0.7224 s
+Peak traced memory: 17.54 MiB
+
+--- cProfile Top 15 by tottime ---
+         403963 function calls in 0.215 seconds
+
+   Ordered by: internal time
+   List reduced from 23 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      755    0.048    0.000    0.048    0.000 {method 'replace' of 'str' objects}
+        1    0.042    0.042    0.049    0.049 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\html_pages.py:14(__init__)
+   200099    0.024    0.000    0.024    0.000 {method 'rstrip' of 'str' objects}
+      203    0.017    0.000    0.045    0.000 {method 'join' of 'str' objects}
+        1    0.017    0.017    0.096    0.096 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\text_converter.py:17(convert_to_html)
+      100    0.017    0.000    0.069    0.001 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\html_pages.py:26(get_html_page)
+   100150    0.017    0.000    0.028    0.000 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\text_converter.py:24(<genexpr>)
+      151    0.016    0.000    0.016    0.000 {method 'splitlines' of 'str' objects}
+   100200    0.007    0.000    0.007    0.000 {built-in method builtins.len}
+      102    0.005    0.000    0.005    0.000 {built-in method _io.open}
+      100    0.002    0.000    0.002    0.000 {method 'read' of '_io.BufferedReader' objects}
+      102    0.001    0.000    0.001    0.000 {method '__exit__' of '_io._IOBase' objects}
+        1    0.001    0.001    0.215    0.215 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\benchmark.py:41(run_workload)
+      151    0.001    0.000    0.049    0.000 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\html\__init__.py:12(escape)
+      746    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_8_decode}
+
+
+
+--- cProfile Top 15 by cumtime ---
+         403963 function calls in 0.215 seconds
+
+   Ordered by: cumulative time
+   List reduced from 23 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.215    0.215 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\benchmark.py:41(run_workload)
+        1    0.017    0.017    0.096    0.096 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\text_converter.py:17(convert_to_html)
+      100    0.017    0.000    0.069    0.001 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\html_pages.py:26(get_html_page)
+        1    0.042    0.042    0.049    0.049 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\html_pages.py:14(__init__)
+      151    0.001    0.000    0.049    0.000 C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\html\__init__.py:12(escape)
+      755    0.048    0.000    0.048    0.000 {method 'replace' of 'str' objects}
+      203    0.017    0.000    0.045    0.000 {method 'join' of 'str' objects}
+   100150    0.017    0.000    0.028    0.000 C:\Users\max-v\Desktop\labs\tehmet\lab1\lab_7\text_converter.py:24(<genexpr>)
+   200099    0.024    0.000    0.024    0.000 {method 'rstrip' of 'str' objects}
+      151    0.016    0.000    0.016    0.000 {method 'splitlines' of 'str' objects}
+   100200    0.007    0.000    0.007    0.000 {built-in method builtins.len}
+      102    0.005    0.000    0.005    0.000 {built-in method _io.open}
+      100    0.002    0.000    0.002    0.000 {method 'read' of '_io.BufferedReader' objects}
+      102    0.001    0.000    0.001    0.000 {method '__exit__' of '_io._IOBase' objects}
+      746    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+
+

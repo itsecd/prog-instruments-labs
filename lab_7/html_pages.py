@@ -1,41 +1,45 @@
-"""This is a second, slightly harder problem on the same theme as the first."""
+"""Optimized HTML page converter with binary offset indexing."""
 
-# This is for Python 3
+from __future__ import annotations
+
 import html as html_converter
 
-# for Python 2 uncomment this line
-#import cgi as html_converter
+PAGE_BREAK_MARKER = b"PAGE_BREAK"
+PAGE_BREAK_STR = "PAGE_BREAK"
+
 
 class HtmlPagesConverter:
+    """Indexes page breaks by byte offset and renders individual HTML pages."""
 
-    def __init__(self, filename):
-        """Read the file and note the positions of the page breaks so we can access them quickly"""
+    def __init__(self, filename: str) -> None:
+        """Scan ``filename`` in binary mode and record exact byte offsets."""
         self.filename = filename
-        self.breaks = [0]
-        with open(self.filename, "r", encoding="UTF-8") as f:
-            while True:
-                line = f.readline()
-                if not line:
-                    break
-                line = line.rstrip()
-                if "PAGE_BREAK" in line:
-                    page_break_position = f.tell()
-                    self.breaks.append(f.tell())
-            self.breaks.append(f.tell())                
+        self.breaks: list[int] = [0]
+        offset = 0
+        with open(self.filename, "rb") as file:
+            for raw_line in file:
+                offset += len(raw_line)
+                if PAGE_BREAK_MARKER in raw_line:
+                    self.breaks.append(offset)
+        self.breaks.append(offset)
 
-    def get_html_page(self, page):
-        """Return html page with the given number (zero indexed)"""
+    def get_html_page(self, page: int) -> str:
+        """Return escaped HTML for the zero-indexed ``page``."""
         page_start = self.breaks[page]
-        page_end = self.breaks[page+1]
-        html = ""
-        with open(self.filename, "r", encoding="UTF-8") as f:
-            f.seek(page_start)
-            while f.tell() != page_end:
-                line = f.readline()
-                line = line.rstrip()
-                if "PAGE_BREAK" in line:
-                    continue
-                html += html_converter.escape(line, quote=True)
-                html += "<br />"
-        return html
+        page_end = self.breaks[page + 1]
+        if page_end <= page_start:
+            return ""
 
+        with open(self.filename, "rb") as file:
+            file.seek(page_start)
+            raw_chunk = file.read(page_end - page_start)
+
+        escaped_chunk = html_converter.escape(raw_chunk.decode("utf-8"), quote=True)
+        rendered_lines = [
+            line.rstrip()
+            for line in escaped_chunk.splitlines()
+            if PAGE_BREAK_STR not in line
+        ]
+        if not rendered_lines:
+            return ""
+        return "<br />".join(rendered_lines) + "<br />"
