@@ -1,0 +1,86 @@
+         862800 function calls in 0.471 seconds
+
+   Ordered by: cumulative time
+   List reduced from 46 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.006    0.000    0.465    0.002 baseline.py:19(send_date_once)
+    20000    0.034    0.000    0.456    0.000 connection.py:403(send)
+    20000    0.014    0.000    0.188    0.000 contextlib.py:214(__aexit__)
+    40000    0.020    0.000    0.179    0.000 connection.py:864(send_context)
+    20000    0.012    0.000    0.164    0.000 protocol.py:318(send_text)
+    20000    0.010    0.000    0.149    0.000 protocol.py:753(send_frame)
+    20000    0.011    0.000    0.145    0.000 connection.py:967(send_data)
+    20000    0.032    0.000    0.136    0.000 frames.py:274(serialize)
+    20000    0.017    0.000    0.132    0.000 selector_events.py:1055(write)
+    20000    0.113    0.000    0.113    0.000 {method 'send' of '_socket.socket' objects}
+    20000    0.028    0.000    0.086    0.000 permessage_deflate.py:165(encode)
+    20000    0.041    0.000    0.041    0.000 {method 'flush' of 'zlib.Compress' objects}
+    20000    0.011    0.000    0.038    0.000 contextlib.py:205(__aenter__)
+    40000    0.007    0.000    0.022    0.000 {built-in method builtins.anext}
+    20000    0.007    0.000    0.017    0.000 contextlib.py:332(helper)
+    20000    0.005    0.000    0.014    0.000 base_events.py:556(_asyncgen_firstiter_hook)
+    20000    0.012    0.000    0.012    0.000 {method 'compress' of 'zlib.Compress' objects}
+    20000    0.008    0.000    0.010    0.000 contextlib.py:104(__init__)
+    20000    0.007    0.000    0.010    0.000 _weakrefset.py:85(add)
+    20000    0.007    0.000    0.009    0.000 _weakrefset.py:39(_remove)
+    40000    0.007    0.000    0.007    0.000 <string>:2(__init__)
+    20000    0.005    0.000    0.007    0.000 connection.py:1065(drain)
+    20000    0.004    0.000    0.006    0.000 protocol.py:517(close_expected)
+    40000    0.006    0.000    0.006    0.000 {method 'write' of '_io.BytesIO' objects}
+      200    0.005    0.000    0.005    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+    40400    0.004    0.000    0.004    0.000 {built-in method builtins.isinstance}
+    40000    0.004    0.000    0.004    0.000 {built-in method builtins.len}
+    20000    0.004    0.000    0.004    0.000 frames.py:334(check)
+    20000    0.004    0.000    0.004    0.000 {built-in method _struct.pack}
+    40000    0.004    0.000    0.004    0.000 protocol.py:160(state)
+    20000    0.003    0.000    0.003    0.000 {method 'encode' of 'str' objects}
+    20000    0.003    0.000    0.003    0.000 {method 'discard' of 'set' objects}
+    20000    0.003    0.000    0.003    0.000 {method 'getvalue' of '_io.BytesIO' objects}
+    20000    0.003    0.000    0.003    0.000 {method 'add' of 'set' objects}
+    20000    0.002    0.000    0.002    0.000 {method 'append' of 'list' objects}
+    20000    0.002    0.000    0.002    0.000 {built-in method builtins.getattr}
+    20000    0.002    0.000    0.002    0.000 protocol.py:497(data_to_send)
+    20000    0.002    0.000    0.002    0.000 selector_events.py:845(is_closing)
+      200    0.000    0.000    0.001    0.000 __init__.py:183(dumps)
+      200    0.000    0.000    0.001    0.000 encoder.py:183(encode)
+
+
+         862800 function calls in 0.471 seconds
+
+   Ordered by: internal time
+   List reduced from 46 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    20000    0.113    0.000    0.113    0.000 {method 'send' of '_socket.socket' objects}
+    20000    0.041    0.000    0.041    0.000 {method 'flush' of 'zlib.Compress' objects}
+    20000    0.034    0.000    0.456    0.000 connection.py:403(send)
+    20000    0.032    0.000    0.136    0.000 frames.py:274(serialize)
+    20000    0.028    0.000    0.086    0.000 permessage_deflate.py:165(encode)
+    40000    0.020    0.000    0.179    0.000 connection.py:864(send_context)
+    20000    0.017    0.000    0.132    0.000 selector_events.py:1055(write)
+    20000    0.014    0.000    0.188    0.000 contextlib.py:214(__aexit__)
+    20000    0.012    0.000    0.164    0.000 protocol.py:318(send_text)
+    20000    0.012    0.000    0.012    0.000 {method 'compress' of 'zlib.Compress' objects}
+    20000    0.011    0.000    0.145    0.000 connection.py:967(send_data)
+    20000    0.011    0.000    0.038    0.000 contextlib.py:205(__aenter__)
+    20000    0.010    0.000    0.149    0.000 protocol.py:753(send_frame)
+    20000    0.008    0.000    0.010    0.000 contextlib.py:104(__init__)
+    40000    0.007    0.000    0.022    0.000 {built-in method builtins.anext}
+    20000    0.007    0.000    0.017    0.000 contextlib.py:332(helper)
+    20000    0.007    0.000    0.010    0.000 _weakrefset.py:85(add)
+    40000    0.007    0.000    0.007    0.000 <string>:2(__init__)
+    20000    0.007    0.000    0.009    0.000 _weakrefset.py:39(_remove)
+      200    0.006    0.000    0.465    0.002 baseline.py:19(send_date_once)
+    40000    0.006    0.000    0.006    0.000 {method 'write' of '_io.BytesIO' objects}
+    20000    0.005    0.000    0.007    0.000 connection.py:1065(drain)
+    20000    0.005    0.000    0.014    0.000 base_events.py:556(_asyncgen_firstiter_hook)
+      200    0.005    0.000    0.005    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+    20000    0.004    0.000    0.006    0.000 protocol.py:517(close_expected)
+    40400    0.004    0.000    0.004    0.000 {built-in method builtins.isinstance}
+    40000    0.004    0.000    0.004    0.000 {built-in method builtins.len}
+    20000    0.004    0.000    0.004    0.000 frames.py:334(check)
+    20000    0.004    0.000    0.004    0.000 {built-in method _struct.pack}
+    40000    0.004    0.000    0.004    0.000 protocol.py:160(state)
+
+

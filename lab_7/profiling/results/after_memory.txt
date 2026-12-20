@@ -1,0 +1,31 @@
+Live allocation differences: connected/warmed vs no clients
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/datastructures.py:110: size=185 KiB (+185 KiB), count=3689 (+3689), average=51 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/datastructures.py:111: size=76.5 KiB (+76.5 KiB), count=1370 (+1370), average=57 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/messages.py:32: size=74.2 KiB (+74.2 KiB), count=200 (+200), average=380 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:136: size=74.2 KiB (+74.2 KiB), count=200 (+200), average=380 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:798: size=74.2 KiB (+74.2 KiB), count=200 (+200), average=380 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:448: size=53.7 KiB (+53.5 KiB), count=398 (+396), average=138 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/http11.py:371: size=40.3 KiB (+40.3 KiB), count=700 (+700), average=59 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/http11.py:370: size=37.1 KiB (+37.1 KiB), count=700 (+700), average=54 B
+<frozen abc>:123: size=36.0 KiB (+36.0 KiB), count=377 (+377), average=98 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:808: size=29.7 KiB (+29.7 KiB), count=200 (+200), average=152 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:799: size=28.2 KiB (+28.2 KiB), count=200 (+200), average=144 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:406: size=27.2 KiB (+27.2 KiB), count=101 (+101), average=275 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/server.py:376: size=26.6 KiB (+26.6 KiB), count=200 (+200), average=136 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/protocol.py:156: size=25.0 KiB (+25.0 KiB), count=100 (+100), average=256 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:457: size=25.0 KiB (+24.9 KiB), count=200 (+199), average=128 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/server.py:567: size=24.2 KiB (+24.2 KiB), count=100 (+100), average=248 B
+<frozen importlib._bootstrap_external>:757: size=22.4 KiB (+22.4 KiB), count=195 (+195), average=118 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:72: size=22.3 KiB (+22.3 KiB), count=201 (+201), average=114 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/tasks.py:922: size=21.0 KiB (+21.0 KiB), count=198 (+198), average=109 B
+/workspace/scratch/724039753def/ws-http-server-lab7/profiling/benchmark.py:60: size=20.3 KiB (+20.3 KiB), count=100 (+100), average=208 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/tasks.py:905: size=20.1 KiB (+20.1 KiB), count=195 (+195), average=105 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py:88: size=19.0 KiB (+18.9 KiB), count=403 (+400), average=48 B
+<frozen importlib._bootstrap>:488: size=18.8 KiB (+18.8 KiB), count=156 (+156), average=124 B
+/workspace/scratch/724039753def/ws-http-server-lab7/main.py:40: size=18.8 KiB (+18.8 KiB), count=100 (+100), average=192 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/protocol.py:575: size=18.0 KiB (+18.0 KiB), count=100 (+100), average=184 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:78: size=17.2 KiB (+17.2 KiB), count=193 (+193), average=91 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:662: size=15.6 KiB (+15.6 KiB), count=400 (+400), average=40 B
+/tmp/lab9-venv/lib/python3.12/site-packages/websockets/asyncio/connection.py:1008: size=15.1 KiB (+15.1 KiB), count=200 (+200), average=77 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:295: size=13.4 KiB (+13.4 KiB), count=298 (+298), average=46 B
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/selector_events.py:783: size=13.4 KiB (+13.4 KiB), count=298 (+298), average=46 B
