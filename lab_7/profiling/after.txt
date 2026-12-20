@@ -1,0 +1,24 @@
+Python: 3.9.6, platform: macOS-27.2.1-arm64-arm-64bit
+Input: 1,260,000 characters; 7 runs, one warm-up
+Seconds: 0.060200, 0.060971, 0.061115, 0.061021, 0.060843, 0.061068, 0.061153
+Median: 0.061021 s
+tracemalloc peak: 21.63 MiB
+
+cProfile (one run, includes correctness check):
+         12 function calls in 0.062 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.062    0.062 benchmark.py:23(workload)
+        2    0.059    0.029    0.059    0.029 {method 'translate' of 'str' objects}
+        1    0.000    0.000    0.031    0.031 cipher.py:13(encrypt_text)
+        1    0.000    0.000    0.030    0.030 cipher.py:18(decrypt_text)
+        2    0.003    0.002    0.003    0.002 {method 'upper' of 'str' objects}
+        2    0.000    0.000    0.000    0.000 {built-in method maketrans}
+        1    0.000    0.000    0.000    0.000 cipher.py:20(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+
+
+
