@@ -36,10 +36,17 @@ select = [
     "RUF",  # ruff-specific rules
 ]
 
+[tool.ruff.lint.isort]
+known-first-party = ["fantasy_battle"]
+
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = [
     "S101",     # assert is idiomatic in pytest tests
     "PLR2004",  # magic values in test assertions are expected
+]
+"lab_1/tests/**" = [
+    "S101",
+    "PLR2004",
 ]
 
 [tool.ruff.format]
