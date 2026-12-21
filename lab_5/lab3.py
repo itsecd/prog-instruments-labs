@@ -1,5 +1,37 @@
+import logging
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
+
+
+# Настройка журнала событий приложения.
+LOG_FILE = Path(__file__).with_name("app.log")
+LOG_LEVEL = logging.DEBUG
+
+
+def configure_logging():
+    logger = logging.getLogger("numerical_methods")
+    logger.setLevel(LOG_LEVEL)
+    logger.propagate = False
+
+    # Повторная настройка не должна дублировать записи.
+    if not logger.handlers:
+        handler = RotatingFileHandler(
+            LOG_FILE, maxBytes=1024 * 1024, backupCount=3, encoding="utf-8"
+        )
+        handler.setLevel(LOG_LEVEL)
+        handler.setFormatter(logging.Formatter(
+            "%(asctime)s | %(levelname)-8s | %(name)s | "
+            "%(funcName)s:%(lineno)d | %(message)s"
+        ))
+        logger.addHandler(handler)
+    return logger
+
+
+logger = configure_logging()
+logger.info("Numerical methods application started (variant 2)")
 
 print("=" * 60)
 print("ЛАБОРАТОРНАЯ РАБОТА №3 (ВАРИАНТ 2)")
@@ -21,20 +53,40 @@ def df(x):
 # =============================================================
 
 def newton(f, df, x0, eps=1e-8, max_iter=100):
+    logger.info(
+        "Newton method started: x0=%g, eps=%g, max_iter=%d",
+        x0, eps, max_iter
+    )
     x = x0
     history = [x]
     for i in range(max_iter):
         fx = f(x)
         dfx = df(x)
         if abs(dfx) < 1e-15:
+            logger.error(
+                "Newton method failed: near-zero derivative at x=%g, "
+                "df(x)=%g, iteration=%d, x0=%g",
+                x, dfx, i + 1, x0
+            )
             raise ValueError("Производная близка к нулю (метод Ньютона не применим)")
         
         x_new = x - fx / dfx
         history.append(x_new)
+        logger.debug(
+            "Newton iteration %d: x0=%g, x=%.12g, f(x)=%.6g, next=%.12g",
+            i + 1, x0, x, fx, x_new
+        )
         
         if abs(x_new - x) < eps or abs(f(x_new)) < eps:
+            logger.info(
+                "Newton method converged: x0=%g, root=%.12g, iterations=%d",
+                x0, x_new, i + 1
+            )
             return x_new, i + 1, history
         x = x_new
+    logger.error(
+        "Newton method did not converge: x0=%g, max_iter=%d", x0, max_iter
+    )
     raise RuntimeError("Метод Ньютона не сошёлся за заданное число итераций")
 
 x0_fixed = 1.5
@@ -58,19 +110,39 @@ def phi(x):
     return x - TAU * f(x)
 
 def fixed_point(phi, x0, eps=1e-8, max_iter=2000):
+    logger.info(
+        "Fixed-point method started: x0=%g, eps=%g, max_iter=%d",
+        x0, eps, max_iter
+    )
     x = x0
     history = [x]
     for i in range(max_iter):
         x_new = phi(x)
         history.append(x_new)
+        logger.debug(
+            "Fixed-point iteration %d: x0=%g, x=%.12g, next=%.12g",
+            i + 1, x0, x, x_new
+        )
         
         if not np.isfinite(x_new) or abs(x_new) > 1e10:
+            logger.warning(
+                "Fixed-point method diverged: x0=%g, iteration=%d, x=%g",
+                x0, i + 1, x_new
+            )
             return None, i + 1, history
         if abs(x_new - x) < eps:
+            logger.info(
+                "Fixed-point method converged: x0=%g, root=%.12g, iterations=%d",
+                x0, x_new, i + 1
+            )
             return x_new, i + 1, history
         x = x_new
+    logger.warning(
+        "Fixed-point iteration limit reached: x0=%g, max_iter=%d", x0, max_iter
+    )
     return None, max_iter, history
 
+logger.info("Relaxation parameter: tau=%g", TAU)
 root_fp, iter_fp, hist_fp = fixed_point(phi, x0_fixed, eps=1e-8)
 
 print("\n--- Задание 2: Метод простых итераций ---")
@@ -94,7 +166,9 @@ print("-" * len(header))
 
 test_x0 = [1.0, 1.5, 2.0]
 
+logger.info("Method comparison started: initial guesses=%s", test_x0)
 for x0 in test_x0:
+    logger.info("Comparing methods: x0=%g, eps=%g", x0, 1e-10)
     # Метод Ньютона (точность 1e-10)
     try:
         r_n, it_n, _ = newton(f, df, x0, eps=1e-10)
@@ -102,6 +176,7 @@ for x0 in test_x0:
         res_n_str = f"{abs(f(r_n)):.2e}"
         it_n_str = str(it_n)
     except Exception:
+        logger.exception("Newton comparison failed: x0=%g", x0)
         r_n_str, it_n_str, res_n_str = "-", "не сошёлся", "-"
     print(f"{'Ньютон':<18} {x0:<12.2f} {it_n_str:<10} {r_n_str:<16} {res_n_str:<12}")
 
@@ -122,6 +197,7 @@ for x0 in test_x0:
 print("\n--- Задание 4: Построение графиков ---")
 
 # График 1: Функция и шаги метода Ньютона
+logger.info("Building Newton method root and iteration plot")
 x_vals = np.linspace(0.8, 2.2, 400)
 y_vals = f(x_vals)
 
@@ -141,7 +217,10 @@ plt.grid(True, alpha=0.6)
 plt.tight_layout()
 plt.show()
 
+logger.info("Newton method plot displayed")
+
 # График 2: Сравнение скорости сходимости
+logger.info("Building convergence comparison plot")
 plt.figure(figsize=(9, 5))
 plt.plot(range(len(hist_n)), hist_n, 'o-', color='darkred', linewidth=1.5, label='Метод Ньютона')
 plt.plot(range(len(hist_fp)), hist_fp, 's--', color='darkblue', linewidth=1.5, label=f'Простые итерации (tau={TAU})')
@@ -155,6 +234,8 @@ plt.grid(True, alpha=0.6)
 plt.tight_layout()
 plt.show()
 
+logger.info("Convergence comparison plot displayed")
+logger.info("Numerical methods application completed successfully")
 print("\n" + "=" * 60)
 print("ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ")
 print("=" * 60)
