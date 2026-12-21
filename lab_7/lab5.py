@@ -8,15 +8,20 @@ degree = 2
 
 
 def lagrange(x, x_nodes, y_nodes):
-    n = len(x_nodes)
-    result = 0.0
-    for i in range(n):
-        li = 1.0
-        for j in range(n):
-            if j != i:
-                li *= (x - x_nodes[j]) / (x_nodes[i] - x_nodes[j])
-        result += y_nodes[i] * li
-    return result
+    """Вычислить полином Лагранжа для точки или сразу для сетки."""
+    x = np.asarray(x, dtype=float)
+    nodes = np.asarray(x_nodes, dtype=float)
+    result = np.zeros_like(x)
+
+    for i, value in enumerate(y_nodes):
+        # Один набор знаменателей для всех точек сетки.
+        mask = np.arange(len(nodes)) != i
+        others = nodes[mask]
+        factors = (x[..., np.newaxis] - others) / (nodes[i] - others)
+        basis = np.prod(factors, axis=-1)
+        result += value * basis
+
+    return result[()] if result.ndim == 0 else result
 
 
 def least_squares(x_nodes, y_nodes, degree):
@@ -41,8 +46,8 @@ def runge(x):
 
 
 def interpolate_grid(grid, nodes, values):
-    """Вычислить интерполяцию на сетке исходным скалярным способом."""
-    return [lagrange(x, nodes, values) for x in grid]
+    """Вычислить интерполяцию на сетке одним векторным вызовом."""
+    return lagrange(grid, nodes, values)
 
 
 def calculate_curves():

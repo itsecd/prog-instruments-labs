@@ -1,0 +1,79 @@
+Python 3.12.16, NumPy 2.3.5, Matplotlib 3.10.8
+Platform: Linux x86_64
+Interpolation points in one run: 1306
+
+--- Numerical calculations: cProfile (top 15 by self time) ---
+         601 function calls in 0.001 seconds
+
+   Ordered by: internal time
+   List reduced from 55 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        6    0.001    0.000    0.001    0.000 lab5.py:10(lagrange)
+       61    0.000    0.000    0.000    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.000    0.000    0.000    0.000 lab5.py:27(least_squares)
+       61    0.000    0.000    0.000    0.000 fromnumeric.py:69(_wrapreduction)
+        5    0.000    0.000    0.000    0.000 function_base.py:26(linspace)
+       55    0.000    0.000    0.000    0.000 {built-in method numpy.arange}
+       49    0.000    0.000    0.000    0.000 fromnumeric.py:3328(prod)
+        1    0.000    0.000    0.001    0.001 lab5.py:53(calculate_curves)
+        1    0.000    0.000    0.000    0.000 _linalg.py:382(solve)
+        5    0.000    0.000    0.000    0.000 lab5.py:44(runge)
+        8    0.000    0.000    0.000    0.000 numeric.py:98(zeros_like)
+        2    0.000    0.000    0.000    0.000 _polynomial_impl.py:711(polyval)
+       12    0.000    0.000    0.000    0.000 fromnumeric.py:2338(sum)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       61    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+
+
+Lagrange function:
+         601 function calls in 0.001 seconds
+
+   Ordered by: internal time
+   List reduced from 55 to 1 due to restriction <'lagrange'>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        6    0.001    0.000    0.001    0.000 lab5.py:10(lagrange)
+
+
+
+--- Full application (headless): cProfile (top 15 by self time) ---
+         224845 function calls (216951 primitive calls) in 0.149 seconds
+
+   Ordered by: internal time
+   List reduced from 1065 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     18/3    0.028    0.002    0.021    0.007 backend_agg.py:206(get_text_width_height_descent)
+ 5122/104    0.004    0.000    0.010    0.000 copy.py:118(deepcopy)
+     2136    0.004    0.000    0.004    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      604    0.002    0.000    0.010    0.000 artist.py:1188(_update_props)
+      136    0.002    0.000    0.013    0.000 lines.py:301(__init__)
+       41    0.002    0.000    0.002    0.000 backend_agg.py:248(_prepare_font)
+    16544    0.002    0.000    0.002    0.000 {method 'get' of 'dict' objects}
+     2121    0.002    0.000    0.002    0.000 transforms.py:109(__init__)
+     6305    0.002    0.000    0.004    0.000 __init__.py:781(__getitem__)
+7825/7765    0.002    0.000    0.004    0.000 {built-in method builtins.getattr}
+     1791    0.002    0.000    0.004    0.000 copy.py:61(copy)
+8990/7962    0.002    0.000    0.003    0.000 artist.py:315(stale)
+     82/2    0.002    0.000    0.037    0.018 text.py:358(_get_layout)
+     3286    0.001    0.000    0.002    0.000 __init__.py:100(check_in_list)
+     1583    0.001    0.000    0.003    0.000 cbook.py:348(process)
+
+
+Lagrange function:
+         224845 function calls (216951 primitive calls) in 0.149 seconds
+
+   Ordered by: internal time
+   List reduced from 1065 to 1 due to restriction <'lagrange'>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        6    0.001    0.000    0.001    0.000 lab5.py:10(lagrange)
+
+
+
+--- Timing (without profiler) ---
+Numerical calculations: median=1.0237 ms
+Samples (ms): 1.0814, 1.0237, 1.0072, 1.0312, 1.0062, 0.9871, 1.0690
+Full application (headless): median=61.9427 ms
+Samples (ms): 63.4907, 57.5302, 78.2555, 63.4633, 59.7175, 61.9427, 58.2956
