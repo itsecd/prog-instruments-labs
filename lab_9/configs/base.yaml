@@ -1,0 +1,17 @@
+# Общие параметры исходной лабораторной работы.
+differentiation:
+  point: 0.5
+  steps: [1.0e-1, 1.0e-2, 1.0e-3, 1.0e-4, 1.0e-5, 1.0e-6, 1.0e-7, 1.0e-8]
+
+integration:
+  lower: 0.0
+  upper: 1.5707963267948966  # pi / 2
+  subdivisions: [2, 4, 8, 16, 32, 64]
+
+plot:
+  differentiation_size: [8, 5]
+  integration_size: [9, 6]
+  show: true
+  save: false
+  output_dir: plots
+  dpi: 120
