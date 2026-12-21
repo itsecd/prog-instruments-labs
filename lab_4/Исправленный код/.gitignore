@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+application.log
+session_key/
+private_keys/
+public_keys/
+encrypted_keys/
+*.enc
