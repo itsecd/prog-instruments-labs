@@ -2,42 +2,54 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
+PIVOT_TOLERANCE = 1e-15
+
+
+def _find_pivot_row(matrix, column):
+    """Найти строку с максимальным по модулю элементом."""
+    pivot_row = column
+    pivot_value = abs(matrix[column, column])
+    for row in range(column + 1, len(matrix)):
+        if abs(matrix[row, column]) > pivot_value:
+            pivot_value = abs(matrix[row, column])
+            pivot_row = row
+    return pivot_row
+
+
+def _forward_elimination(matrix, rhs):
+    """Привести систему к верхнетреугольному виду."""
+    for column in range(len(matrix)):
+        pivot_row = _find_pivot_row(matrix, column)
+        if pivot_row != column:
+            matrix[[column, pivot_row]] = matrix[[pivot_row, column]]
+            rhs[[column, pivot_row]] = rhs[[pivot_row, column]]
+
+        if abs(matrix[column, column]) < PIVOT_TOLERANCE:
+            raise ValueError(
+                "Матрица вырождена (главный элемент близок к нулю)"
+            )
+
+        for row in range(column + 1, len(matrix)):
+            factor = matrix[row, column] / matrix[column, column]
+            matrix[row, column:] -= factor * matrix[column, column:]
+            rhs[row] -= factor * rhs[column]
+
+
+def _back_substitution(matrix, rhs):
+    """Найти решение верхнетреугольной системы."""
+    solution = np.zeros(len(matrix))
+    for row in range(len(matrix) - 1, -1, -1):
+        known_sum = np.dot(matrix[row, row + 1:], solution[row + 1:])
+        solution[row] = (rhs[row] - known_sum) / matrix[row, row]
+    return solution
+
+
 def gauss_solve(A, b):
-    n = len(A)
-    a = A.astype(float).copy()
-    bb = b.astype(float).copy()
-
-    # Прямой ход
-    for i in range(n):
-        # Поиск главного элемента в столбце i (начиная со строки i)
-        max_row = i
-        max_val = abs(a[i][i])
-        for k in range(i + 1, n):
-            if abs(a[k][i]) > max_val:
-                max_val = abs(a[k][i])
-                max_row = k
-
-        # Перестановка строк
-        if max_row != i:
-            a[[i, max_row]] = a[[max_row, i]]
-            bb[[i, max_row]] = bb[[max_row, i]]
-
-        # Проверка на вырожденность
-        if abs(a[i][i]) < 1e-15:
-            raise ValueError("Матрица вырождена (главный элемент близок к нулю)")
-
-        # Исключение элементов ниже главной диагонали
-        for j in range(i + 1, n):
-            factor = a[j][i] / a[i][i]
-            a[j][i:] -= factor * a[i][i:]
-            bb[j] -= factor * bb[i]
-
-    # Обратный ход
-    x = np.zeros(n)
-    for i in range(n - 1, -1, -1):
-        x[i] = (bb[i] - np.dot(a[i][i + 1:], x[i + 1:])) / a[i][i]
-
-    return x
+    """Решить СЛАУ методом Гаусса с выбором главного элемента."""
+    matrix = A.astype(float).copy()
+    rhs = b.astype(float).copy()
+    _forward_elimination(matrix, rhs)
+    return _back_substitution(matrix, rhs)
 
 
 def hilbert(n):
