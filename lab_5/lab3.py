@@ -1,4 +1,5 @@
 import argparse
+import logging
 import sys
 from pathlib import Path
 
@@ -17,10 +18,25 @@ CHANNEL_ORDER = {
 }
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
+LOG_FILE = Path(__file__).with_name("image_processor.log")
+LOGGER = logging.getLogger(__name__)
+
+
+def setup_logging() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler(LOG_FILE, encoding="utf-8"),
+        ],
+    )
 
 
 def load_image(image_path: Path) -> np.ndarray:
-    """Загрузка изображения"""
+    """Загружает изображение из файла."""
+    LOGGER.info("Загрузка изображения: %s", image_path)
+
     if not image_path.is_file():
         raise FileNotFoundError(f"Файл '{image_path}' не найден")
 
@@ -29,53 +45,72 @@ def load_image(image_path: Path) -> np.ndarray:
     if image is None:
         raise OSError(f"Не удалось загрузить изображение '{image_path}'")
 
+    LOGGER.info("Изображение загружено: %s", image_path)
     return image
 
 
 def get_dimensions(image: np.ndarray) -> tuple[int, int, int]:
-    """Получение размеров изображения"""
+    """Возвращает высоту, ширину и число каналов изображения."""
     height, width = image.shape[:2]
     channels = image.shape[2] if image.ndim == 3 else 1
     return height, width, channels
 
 
-def print_dimensions(image: np.ndarray) -> None:
+def log_dimensions(image: np.ndarray) -> None:
+    """Записывает размеры изображения в журнал."""
     height, width, channels = get_dimensions(image)
     suffix = " (grayscale)" if image.ndim == 2 else ""
-    print(f"Размер изображения: {width}x{height}, каналы: {channels}{suffix}")
+
+    LOGGER.info(
+        "Размер изображения: %sx%s, каналов: %s%s",
+        width,
+        height,
+        channels,
+        suffix,
+    )
 
 
 def is_color_image(image: np.ndarray) -> bool:
+    """Проверяет, является ли изображение цветным с тремя каналами."""
     return image.ndim == 3 and image.shape[2] == 3
 
 
 def swap_channels(image: np.ndarray, swap_mode: str = "RGB") -> np.ndarray:
-    """Перестановка цветовых каналов изображения"""
+    """Переставляет цветовые каналы изображения."""
     if not is_color_image(image):
-        print("Изображение не имеет 3 цветовых канала. Возвращаем исходное.")
+        LOGGER.warning(
+            "Изображение не имеет трёх цветовых каналов; "
+            "оно останется без изменений"
+        )
         return image.copy()
 
     if swap_mode not in CHANNEL_ORDER:
-        print(f"Неизвестный режим '{swap_mode}'. Используется режим RGB.")
+        LOGGER.warning(
+            "Неизвестный режим '%s'; вместо него используется RGB",
+            swap_mode,
+        )
         swap_mode = "RGB"
 
+    LOGGER.info("Перестановка цветовых каналов в режиме %s", swap_mode)
     indices = CHANNEL_ORDER[swap_mode]
-    swapped = image[:, :, indices]
-
-    print(f"Каналы изменены: BGR -> {swap_mode}")
-    return swapped
+    return image[:, :, indices]
 
 
 def to_rgb(image: np.ndarray) -> np.ndarray:
+    """Преобразует BGR-изображение в RGB для отображения."""
     if is_color_image(image):
         return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
     return image
 
 
 def display_result(
-    original: np.ndarray, result: np.ndarray, swap_mode: str
+    original: np.ndarray,
+    result: np.ndarray,
+    swap_mode: str,
 ) -> None:
-    """Отображение результата обработки"""
+    """Показывает исходное изображение и результат обработки."""
+    LOGGER.info("Подготовка изображений для отображения")
+
     _, axes = plt.subplots(1, 2, figsize=(14, 6))
 
     images = (original, result)
@@ -93,79 +128,94 @@ def display_result(
     plt.tight_layout()
     plt.show()
 
+    LOGGER.info("Отображение изображений завершено")
+
 
 def prepare_output_path(path: Path) -> Path:
+    """Добавляет расширение JPG, если у файла нет поддерживаемого расширения."""
     if path.suffix.lower() not in IMAGE_EXTENSIONS:
-        return Path(f"{path}.jpg")
+        new_path = Path(f"{path}.jpg")
+        LOGGER.info("К выходному пути добавлено расширение JPG: %s", new_path)
+        return new_path
+
     return path
 
 
 def save_image(output_path: Path, image: np.ndarray, swap_mode: str) -> None:
-    """Сохранение изображения"""
-    if swap_mode != "BGR":
-        save_img = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-    else:
-        save_img = image
+    """Сохраняет обработанное изображение."""
+    LOGGER.info("Сохранение изображения: %s", output_path)
 
-    if not cv2.imwrite(str(output_path), save_img):
+    if swap_mode != "BGR":
+        image_to_save = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+    else:
+        image_to_save = image
+
+    if not cv2.imwrite(str(output_path), image_to_save):
         raise OSError(f"Не удалось сохранить изображение '{output_path}'")
+
+    LOGGER.info("Изображение сохранено: %s", output_path)
 
 
 def parse_args() -> argparse.Namespace:
+    """Читает аргументы командной строки."""
     parser = argparse.ArgumentParser(
         description="Программа для замены цветовых каналов изображения"
     )
     parser.add_argument(
-        "--input", "-i", required=True, type=Path,
-        help="Путь к исходному изображению"
+        "--input",
+        "-i",
+        required=True,
+        type=Path,
+        help="Путь к исходному изображению",
     )
     parser.add_argument(
-        "--output", "-o", default=Path("result_image.jpg"), type=Path,
-        help="Путь для сохранения результата"
+        "--output",
+        "-o",
+        default=Path("result_image.jpg"),
+        type=Path,
+        help="Путь для сохранения результата",
     )
     parser.add_argument(
-        "--mode", "-m", default="RGB",
+        "--mode",
+        "-m",
+        default="RGB",
         choices=tuple(CHANNEL_ORDER),
-        help="Режим замены цветовых каналов"
+        help="Режим замены цветовых каналов",
     )
     return parser.parse_args()
 
 
-def print_run_info(args: argparse.Namespace) -> None:
-    print("\nПерестановка цветовых каналов изображения\n")
-    print(f"Исходный файл: {args.input}")
-    print(f"Выходной файл: {args.output}")
-    print(f"Режим замены: {args.mode}\n")
+def log_run_info(args: argparse.Namespace) -> None:
+    """Записывает параметры запуска программы."""
+    LOGGER.info(
+        "Запуск обработки: входной файл=%s, выходной файл=%s, режим=%s",
+        args.input,
+        args.output,
+        args.mode,
+    )
 
 
 def main() -> int:
+    setup_logging()
     args = parse_args()
 
     try:
-        print_run_info(args)
+        log_run_info(args)
 
         original_image = load_image(args.input)
-        print(f"Изображение загружено: {args.input}")
-        print_dimensions(original_image)
+        log_dimensions(original_image)
 
-        print("\nВыполняется замена цветовых каналов")
         result_image = swap_channels(original_image, args.mode)
-
         output_path = prepare_output_path(args.output)
 
-        if output_path != args.output:
-            print(f"Добавлено расширение .jpg: {output_path}")
-
         save_image(output_path, result_image, args.mode)
-        print(f"Изображение сохранено: {output_path}")
-
         display_result(original_image, result_image, args.mode)
 
-    except (OSError, cv2.error) as error:
-        print(f"Ошибка: {error}", file=sys.stderr)
+    except (OSError, cv2.error):
+        LOGGER.exception("Не удалось обработать изображение")
         return 1
 
-    print("\nВсе работает без ошибок\n")
+    LOGGER.info("Обработка изображения успешно завершена")
     return 0
 
 
