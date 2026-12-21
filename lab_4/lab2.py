@@ -1,8 +1,21 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 PIVOT_TOLERANCE = 1e-15
+HILBERT_SIZES = tuple(range(2, 11))
+SEPARATOR = "=" * 60
+
+NORM_METRICS = (
+    (1, "1-норма:             "),
+    (np.inf, "Бесконечная норма:   "),
+    ("fro", "Норма Фробениуса:    "),
+)
+CONDITION_METRICS = (
+    (1, "cond_1 (по 1-норме):            "),
+    (np.inf, "cond_inf (по бесконечной норме): "),
+    ("fro", "cond_fro (по норме Фробениуса): "),
+)
 
 
 def _find_pivot_row(matrix, column):
@@ -53,36 +66,31 @@ def gauss_solve(A, b):
 
 
 def hilbert(n):
-    H = np.zeros((n, n))
+    """Построить матрицу Гильберта порядка n."""
+    matrix = np.zeros((n, n))
     for i in range(n):
         for j in range(n):
-            H[i, j] = 1.0 / (i + j + 1)
-    return H
+            matrix[i, j] = 1.0 / (i + j + 1)
+    return matrix
 
 
-def run_matrix_norms(A):
+def _print_metrics(matrix, calculate, metrics):
+    """Вычислить и вывести набор характеристик матрицы."""
+    for order, label in metrics:
+        value = calculate(matrix, order)
+        print(f"{label}{value:.4f}")
+
+
+def run_matrix_norms(matrix):
     print("\n--- Задание 1: Нормы матрицы ---")
     print("Матрица A:")
-    print(A)
-
-    norm1 = np.linalg.norm(A, ord=1)
-    norm_inf = np.linalg.norm(A, ord=np.inf)
-    norm_fro = np.linalg.norm(A, ord='fro')
-
-    print(f"1-норма:             {norm1:.4f}")
-    print(f"Бесконечная норма:   {norm_inf:.4f}")
-    print(f"Норма Фробениуса:    {norm_fro:.4f}")
+    print(matrix)
+    _print_metrics(matrix, np.linalg.norm, NORM_METRICS)
 
 
-def run_condition_numbers(A):
-    cond_1 = np.linalg.cond(A, p=1)
-    cond_inf = np.linalg.cond(A, p=np.inf)
-    cond_fro = np.linalg.cond(A, p='fro')
-
+def run_condition_numbers(matrix):
     print("\n--- Задание 2: Число обусловленности ---")
-    print(f"cond_1 (по 1-норме):            {cond_1:.4f}")
-    print(f"cond_inf (по бесконечной норме): {cond_inf:.4f}")
-    print(f"cond_fro (по норме Фробениуса): {cond_fro:.4f}")
+    _print_metrics(matrix, np.linalg.cond, CONDITION_METRICS)
 
 
 def run_gauss_demo(A, b):
@@ -102,18 +110,13 @@ def run_gauss_demo(A, b):
     print(f"Максимальная погрешность (бесконечная норма): {error:.2e}")
 
 
-def run_hilbert_experiment():
-    print("\n--- Задание 4: Исследование плохо обусловленных матриц ---")
+def hilbert_condition_numbers(sizes):
+    """Вычислить числа обусловленности для заданных размеров."""
+    return [np.linalg.cond(hilbert(size), p=np.inf) for size in sizes]
 
-    sizes = [2, 3, 4, 5, 6, 7, 8, 9, 10]
-    cond_numbers = []
 
-    for n in sizes:
-        H = hilbert(n)
-        cond = np.linalg.cond(H, p=np.inf)
-        cond_numbers.append(cond)
-        print(f"n = {n:2d}: cond(H) = {cond:.2e}")
-
+def plot_hilbert_conditions(sizes, cond_numbers):
+    """Построить график зависимости обусловленности от размера."""
     plt.figure(figsize=(8, 5))
     plt.semilogy(sizes, cond_numbers, 'o-', color='red', linewidth=2)
     plt.title('Рост числа обусловленности матрицы Гильберта')
@@ -124,10 +127,18 @@ def run_hilbert_experiment():
     plt.show()
 
 
+def run_hilbert_experiment():
+    print("\n--- Задание 4: Исследование плохо обусловленных матриц ---")
+    cond_numbers = hilbert_condition_numbers(HILBERT_SIZES)
+    for size, cond in zip(HILBERT_SIZES, cond_numbers):
+        print(f"n = {size:2d}: cond(H) = {cond:.2e}")
+    plot_hilbert_conditions(HILBERT_SIZES, cond_numbers)
+
+
 def main():
-    print("=" * 60)
+    print(SEPARATOR)
     print("ЛАБОРАТОРНАЯ РАБОТА №2 (ВАРИАНТ 2)")
-    print("=" * 60)
+    print(SEPARATOR)
 
     A = np.array([
         [4.0, 1.0, 0.0],
@@ -141,9 +152,9 @@ def main():
     run_gauss_demo(A, b)
     run_hilbert_experiment()
 
-    print("\n" + "=" * 60)
+    print("\n" + SEPARATOR)
     print("ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ")
-    print("=" * 60)
+    print(SEPARATOR)
 
 
 if __name__ == "__main__":
