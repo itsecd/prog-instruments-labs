@@ -53,7 +53,7 @@ def create_output_list(data: list[tuple[str, str]]) -> list[str]:
     """
     Создание файла и запись подходящий фамилии и номера телефона
     """
-    output = []
+    output: list[str] = []
     for last_name, phone in data:
         norm_phone = normalize_phone(phone)
         if norm_phone:
