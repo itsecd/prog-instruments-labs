@@ -1,0 +1,7 @@
+monitor:
+  interval_seconds: 15
+  timeout_seconds: 3
+  max_concurrency: 10
+
+logging:
+  level: DEBUG

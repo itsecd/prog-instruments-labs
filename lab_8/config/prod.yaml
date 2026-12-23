@@ -1,0 +1,7 @@
+monitor:
+  interval_seconds: 60
+  timeout_seconds: 8
+  max_concurrency: 100
+
+logging:
+  level: WARNING

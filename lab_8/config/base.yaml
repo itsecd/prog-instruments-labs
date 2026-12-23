@@ -1,0 +1,9 @@
+monitor:
+  targets_file: "data/targets.csv"
+  output_file: "output/status.json"
+  interval_seconds: 60
+  timeout_seconds: 5
+  max_concurrency: 100
+
+logging:
+  level: INFO
