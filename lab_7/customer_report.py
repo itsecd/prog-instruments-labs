@@ -9,7 +9,7 @@ from typing import Iterable, TypedDict
 class OrderRecord(TypedDict):
     customer: str
     status: str
-    total: float
+    total: Decimal | float | int
 
 
 @dataclass
@@ -20,18 +20,17 @@ class CustomerSummary:
 
 def summarize_orders(orders: Iterable[OrderRecord]) -> dict[str, CustomerSummary]:
     """Сгруппировать выполненные заказы по клиентам в порядке их появления."""
-    completed = [order for order in orders if order["status"] == "COMPLETED"]
-    customers = dict.fromkeys(order["customer"] for order in completed)
-    report = {}
-    for customer in customers:
-        customer_orders = [
-            order for order in completed if order["customer"] == customer
-        ]
-        total = sum(
-            (Decimal(str(order["total"])) for order in customer_orders),
-            Decimal(0),
-        )
-        report[customer] = CustomerSummary(len(customer_orders), total)
+    report: dict[str, CustomerSummary] = {}
+    for order in orders:
+        if order["status"] != "COMPLETED":
+            continue
+        customer = order["customer"]
+        summary = report.get(customer)
+        if summary is None:
+            summary = CustomerSummary(0, Decimal(0))
+            report[customer] = summary
+        summary.order_count += 1
+        summary.total += Decimal(str(order["total"]))
     return report
 
 
