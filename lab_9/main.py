@@ -2,7 +2,7 @@
 
 import argparse
 
-from io_utils import dump_blob, dump_json, load_blob, load_json
+from io_utils import dump_blob, load_blob
 from rsa_crypto import (
     dump_private_key,
     dump_public_key,
@@ -11,7 +11,7 @@ from rsa_crypto import (
     unwrap_key,
     wrap_key,
 )
-from settings import Settings, parse_settings
+from settings import Settings, load_settings
 from tdes_crypto import (
     decrypt_file_3des,
     encrypt_file_3des,
@@ -19,41 +19,13 @@ from tdes_crypto import (
 )
 
 
-def prompt_paths(settings: Settings) -> Settings:
-    """
-    Запрашивает у пользователя пути к ключам и обновляет настройки.
-
-    :param settings: исходный словарь настроек
-    :return: обновлённый словарь настроек
-    """
-    private = input(f"Путь к приватному ключу [{settings['private_key']}]: ")
-    if private:
-        settings["private_key"] = private
-
-    public = input(f"Путь к публичному ключу [{settings['public_key']}]: ")
-    if public:
-        settings["public_key"] = public
-
-    symmetric = input(
-        f"Путь к симметричному ключу [{settings['symmetric_key']}]: "
-    )
-    if symmetric:
-        settings["symmetric_key"] = symmetric
-
-    return settings
-
-
-def generation_mode(settings: Settings, settings_path: str) -> None:
+def generation_mode(settings: Settings) -> None:
     """
     Генерирует ключи гибридной криптосистемы.
 
     :param settings: словарь с настройками
-    :param settings_path: путь к JSON-файлу настроек
     :return: None
     """
-    settings = prompt_paths(settings)
-    dump_json(settings_path, settings)
-
     print("[1/6] Генерация ключа 3DES")
     symmetric_key = make_3des_key(settings["key_size"])
 
@@ -136,57 +108,31 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Гибридная криптосистема RSA + 3DES",
     )
-
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--gen", "--generation", dest="generation")
-    group.add_argument("--enc", "--encryption", dest="encryption")
-    group.add_argument("--dec", "--decryption", dest="decryption")
-
-    parser.add_argument("--private-key", dest="private_key")
-    parser.add_argument("--public-key", dest="public_key")
-    parser.add_argument("--symmetric-key", dest="symmetric_key")
+    parser.add_argument("mode", choices=("gen", "enc", "dec"))
     parser.add_argument(
-        "--key-size", dest="key_size", type=int, choices=(64, 128, 192)
+        "--env",
+        choices=("dev", "prod"),
+        default="dev",
+        help="набор настроек из configs/<env>.yaml",
     )
     return parser
-
-
-def apply_overrides(settings: Settings, args: argparse.Namespace) -> Settings:
-    """
-    Подменяет значения настроек аргументами командной строки.
-
-    :param settings: настройки из JSON-файла
-    :param args: разобранные аргументы командной строки
-    :return: обновлённый словарь настроек
-    """
-    if args.private_key is not None:
-        settings["private_key"] = args.private_key
-    if args.public_key is not None:
-        settings["public_key"] = args.public_key
-    if args.symmetric_key is not None:
-        settings["symmetric_key"] = args.symmetric_key
-    if args.key_size is not None:
-        settings["key_size"] = args.key_size
-    return settings
 
 
 def main() -> None:
     """Запускает выбранный режим программы."""
     args = build_parser().parse_args()
-    settings_path = args.generation or args.encryption or args.decryption
 
     try:
-        settings = parse_settings(load_json(settings_path), settings_path)
-        settings = apply_overrides(settings, args)
+        settings = load_settings(args.env)
 
-        if args.generation is not None:
-            print("Режим генерации ключей")
-            generation_mode(settings, settings_path)
-        elif args.encryption is not None:
-            print("Режим шифрования")
+        if args.mode == "gen":
+            print(f"Режим генерации ключей ({args.env})")
+            generation_mode(settings)
+        elif args.mode == "enc":
+            print(f"Режим шифрования ({args.env})")
             encryption_mode(settings)
         else:
-            print("Режим дешифрования")
+            print(f"Режим дешифрования ({args.env})")
             decryption_mode(settings)
     except (OSError, ValueError) as error:
         print(f"Ошибка: {error}")

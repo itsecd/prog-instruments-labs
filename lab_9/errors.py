@@ -25,18 +25,6 @@ class FileWriteError(OSError):
         super().__init__(f"Ошибка записи файла: {file_path}")
 
 
-class JsonFormatError(ValueError):
-    """Файл настроек не является корректным JSON."""
-
-    def __init__(self, file_path: str) -> None:
-        """
-        Формирует сообщение об ошибке разбора JSON.
-
-        :param file_path: путь к JSON-файлу
-        """
-        super().__init__(f"Ошибка чтения JSON-файла: {file_path}")
-
-
 class KeySizeError(ValueError):
     """Недопустимая длина ключа 3DES."""
 
@@ -61,7 +49,7 @@ class PrivateKeyError(ValueError):
 
 
 class SettingsError(ValueError):
-    """Файл настроек не содержит нужных полей."""
+    """Конфиг не содержит нужных полей или не читается."""
 
     def __init__(self, file_path: str, reason: str) -> None:
         """
@@ -70,4 +58,4 @@ class SettingsError(ValueError):
         :param file_path: путь к файлу настроек
         :param reason: что именно не так
         """
-        super().__init__(f"Некорректный файл настроек {file_path}: {reason}")
+        super().__init__(f"Некорректный конфиг {file_path}: {reason}")

@@ -1,41 +1,8 @@
-"""Чтение и запись JSON-настроек и бинарных файлов."""
+"""Чтение и запись бинарных файлов."""
 
-import json
-from collections.abc import Mapping
 from pathlib import Path
 
-from errors import FileWriteError, JsonFormatError, MissingFileError
-
-
-def load_json(file_path: str) -> object:
-    """
-    Читает JSON-файл.
-
-    :param file_path: путь к JSON-файлу
-    :return: данные из JSON-файла
-    """
-    try:
-        with Path(file_path).open(encoding="utf-8") as file:
-            return json.load(file)
-    except FileNotFoundError as error:
-        raise MissingFileError(file_path) from error
-    except json.JSONDecodeError as error:
-        raise JsonFormatError(file_path) from error
-
-
-def dump_json(file_path: str, data: Mapping[str, object]) -> None:
-    """
-    Записывает словарь в JSON-файл.
-
-    :param file_path: путь к JSON-файлу
-    :param data: данные для записи
-    :return: None
-    """
-    try:
-        with Path(file_path).open("w", encoding="utf-8") as file:
-            json.dump(data, file, indent=4, ensure_ascii=False)
-    except OSError as error:
-        raise FileWriteError(file_path) from error
+from errors import FileWriteError, MissingFileError
 
 
 def load_blob(file_path: str) -> bytes:

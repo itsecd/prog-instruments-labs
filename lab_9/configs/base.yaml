@@ -1,0 +1,9 @@
+environment: base
+key_size: 192
+input_file: input.txt
+encrypted_file: encrypted.bin
+decrypted_file: decrypted.txt
+keys_dir: keys
+private_key: ${keys_dir}/private_key.pem
+public_key: ${keys_dir}/public_key.pem
+symmetric_key: ${keys_dir}/encrypted_3des_key.bin

@@ -1,0 +1,3 @@
+environment: dev
+key_size: 128
+keys_dir: keys/dev
