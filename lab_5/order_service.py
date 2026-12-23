@@ -5,21 +5,22 @@ import os
 from typing import ClassVar
 
 logger = logging.getLogger("order_service")
-logger.setLevel(logging.DEBUG)
-
-formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s")
-
-console_handler = logging.StreamHandler()
-console_handler.setLevel(logging.INFO)
-console_handler.setFormatter(formatter)
 
 
-file_handler = logging.FileHandler("lab_5/app.log", encoding="utf-8")
-file_handler.setLevel(logging.DEBUG)
-file_handler.setFormatter(formatter)
+def setup_logging(log_file: str = "lab_5/app.log") -> None:
+    logger.setLevel(logging.DEBUG)
+    formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 
-logger.addHandler(console_handler)
-logger.addHandler(file_handler)
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(logging.INFO)
+    console_handler.setFormatter(formatter)
+
+    file_handler = logging.FileHandler(log_file, encoding="utf-8")
+    file_handler.setLevel(logging.DEBUG)
+    file_handler.setFormatter(formatter)
+
+    logger.addHandler(console_handler)
+    logger.addHandler(file_handler)
 
 
 class OrderProcessor:
@@ -96,6 +97,7 @@ class OrderProcessor:
 
 
 if __name__ == "__main__":
+    setup_logging()
     processor = OrderProcessor()
 
     processor.process_order(
@@ -107,5 +109,4 @@ if __name__ == "__main__":
     )
 
     processor.process_order({"id": "102", "items": []})
-
     processor.delete_all_orders("wrong_pass")
