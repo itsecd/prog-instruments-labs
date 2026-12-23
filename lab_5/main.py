@@ -9,6 +9,15 @@ from parser_module import collect_audio_links
 logger = logging.getLogger(__name__)
 
 
+def configure_logging(verbose: bool) -> None:
+    """Configure logging for the application and its HTTP dependency."""
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    )
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
+
+
 def main() -> None:
     """Program entry point."""
     parser = argparse.ArgumentParser(description="Lab 2 Variant 21")
@@ -19,11 +28,7 @@ def main() -> None:
 
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
-        format="%(asctime)s %(levelname)s %(name)s %(message)s",
-    )
-    logging.getLogger("urllib3").setLevel(logging.WARNING)
+    configure_logging(args.verbose)
     logger.info(
         "Начало сбора: нужно %d файлов, длительность свыше %d с",
         args.count,
