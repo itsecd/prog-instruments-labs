@@ -52,6 +52,13 @@ def field(row: Row, key: str) -> str:
 log = logging.getLogger("stock")
 
 
+def configure_logging(debug: bool = False) -> None:
+    logging.basicConfig(
+        level=logging.DEBUG if debug else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    )
+
+
 def analyze(rows: list[Row]) -> list[Row]:
     log.info("Начало обработки: %d", len(rows))
     balances = Counter()
@@ -68,7 +75,7 @@ def analyze(rows: list[Row]) -> list[Row]:
             continue
         seen.add(identifier)
         balances[sku] += delta
-        log.info("Проведено %s: %s %+d", identifier, sku, delta)
+        log.debug("Проведено %s: %s %+d", identifier, sku, delta)
         log.debug("Остаток %s: %d", sku, balances[sku])
     log.info("Принято операций: %d", len(seen))
     return [dict(sku=k, quantity=v) for k, v in sorted(balances.items())]
@@ -161,11 +168,13 @@ def parser() -> argparse.ArgumentParser:
     cli.add_argument("--limit", type=int, help="Максимум строк отчёта")
     cli.add_argument("--sample", action="store_true", help="Показать пример входа")
     cli.add_argument("--describe", action="store_true", help="Статистика входных полей")
+    cli.add_argument("--debug", action="store_true", help="Показать операции и остатки")
     return cli
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    configure_logging(args.debug)
     try:
         if args.sample:
             rows = EXAMPLE
@@ -185,7 +194,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
-    )
     raise SystemExit(main())
