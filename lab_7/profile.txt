@@ -1,0 +1,49 @@
+Python 3.13.17, Windows, 24.csv
+Ошибочных строк: 1000, сумма: 8f5fa3df7ced4ed52799c6d8101f3c5c
+
+До, время в мс: 80.71 80.53 87.73 80.47 81.00 80.13 80.13 80.16 80.56 79.65
+Медиана: 80.50 мс
+         337623 function calls in 0.170 seconds
+
+   Ordered by: internal time
+   List reduced from 25 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    95500    0.049    0.000    0.049    0.000 {method 'fullmatch' of 're.Pattern' objects}
+        1    0.035    0.035    0.170    0.170 benchmark.py:31(original_rows)
+    95500    0.033    0.000    0.083    0.000 benchmark.py:19(is_valid)
+   105500    0.031    0.000    0.114    0.000 benchmark.py:41(<genexpr>)
+    10000    0.016    0.000    0.130    0.000 {built-in method builtins.any}
+    20002    0.003    0.000    0.003    0.000 {built-in method builtins.len}
+     9000    0.002    0.000    0.002    0.000 {built-in method fromisoformat}
+      368    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_16_le_decode}
+      369    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+     1000    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+      369    0.000    0.000    0.001    0.000 utf_16.py:58(_buffer_decode)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+
+
+
+После, время в мс: 46.30 46.13 46.37 46.06 46.09 45.92 46.82 45.87 46.09 45.70
+Медиана: 46.09 мс
+         60249 function calls in 0.064 seconds
+
+   Ordered by: internal time
+   List reduced from 33 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.032    0.032    0.064    0.064 validate.py:45(invalid_rows)
+    10000    0.020    0.000    0.020    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    10001    0.004    0.000    0.004    0.000 {method 'join' of 'str' objects}
+     9000    0.003    0.000    0.004    0.000 validate.py:26(valid_date)
+    20002    0.002    0.000    0.002    0.000 {built-in method builtins.len}
+     9000    0.002    0.000    0.002    0.000 {built-in method fromisoformat}
+      368    0.001    0.000    0.001    0.000 {built-in method _codecs.utf_16_le_decode}
+      369    0.000    0.000    0.001    0.000 <frozen codecs>:322(decode)
+     1010    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+      369    0.000    0.000    0.001    0.000 utf_16.py:58(_buffer_decode)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+        1    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+
+
+Ускорение: 1.75 раза
