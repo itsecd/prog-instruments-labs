@@ -1,0 +1,19 @@
+Python 3.12.6 | Windows-10-10.0.19045-SP0
+Orders: 50000, customers: 1000, runs: 5
+Samples (s): 1.8179, 1.8410, 1.8270, 1.9428, 1.7980
+Median: 1.8270 s
+Peak traced memory: 632,168 bytes
+         99006 function calls in 1.936 seconds
+
+   Ordered by: cumulative time
+   List reduced from 10 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.936    1.936 benchmark_report.py:37(run)
+        1    1.841    1.841    1.935    1.935 customer_report.py:21(summarize_orders)
+     1000    0.013    0.000    0.081    0.000 {built-in method builtins.sum}
+    48500    0.069    0.000    0.069    0.000 customer_report.py:31(<genexpr>)
+        1    0.007    0.007    0.012    0.012 {built-in method fromkeys}
+    47501    0.005    0.000    0.005    0.000 customer_report.py:24(<genexpr>)
+     1000    0.000    0.000    0.000    0.000 <string>:2(__init__)
+     1000    0.000    0.000    0.000    0.000 {built-in method builtins.len}

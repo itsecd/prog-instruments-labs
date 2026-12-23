@@ -1,0 +1,16 @@
+Python 3.12.6 | Windows-10-10.0.19045-SP0
+Orders: 50000, customers: 1000, runs: 5
+Samples (s): 0.0428, 0.0428, 0.0428, 0.0428, 0.0427
+Median: 0.0428 s
+Peak traced memory: 210,224 bytes
+         48504 function calls in 0.067 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.067    0.067 benchmark_report.py:37(run)
+        1    0.059    0.059    0.067    0.067 customer_report.py:21(summarize_orders)
+    47500    0.008    0.000    0.008    0.000 {method 'get' of 'dict' objects}
+     1000    0.000    0.000    0.000    0.000 <string>:2(__init__)
+        1    0.000    0.000    0.000    0.000 cProfile.py:119(__exit__)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
