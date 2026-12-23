@@ -24,7 +24,7 @@ def tmp_dir():
 @pytest.fixture
 def rsa_keypair(tmp_dir, crypto_config):
     """Готовая пара RSA-ключей на диске."""
-    from src.asymmetric import generate_rsa_keypair, save_public_key, save_private_key
+    from asymmetric import generate_rsa_keypair, save_public_key, save_private_key
     private_key, public_key = generate_rsa_keypair(crypto_config)
     pub_path = os.path.join(tmp_dir, "public.pem")
     priv_path = os.path.join(tmp_dir, "private.pem")
@@ -36,7 +36,7 @@ def rsa_keypair(tmp_dir, crypto_config):
 @pytest.fixture
 def full_key_setup(tmp_dir, crypto_config):
     """Полная генерация ключей (RSA + Camellia + зашифрованный симм. ключ)."""
-    from src.key_generator import run_key_generation
+    from key_generator import run_key_generation
     paths = {
         "public_key": os.path.join(tmp_dir, "public.pem"),
         "private_key": os.path.join(tmp_dir, "private.pem"),

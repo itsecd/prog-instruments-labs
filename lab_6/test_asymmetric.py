@@ -1,7 +1,7 @@
 """Тесты RSA-модуля."""
 import os
 import pytest
-from src.asymmetric import (
+from asymmetric import (
     generate_rsa_keypair,
     save_public_key,
     load_public_key,
@@ -30,7 +30,7 @@ class TestAsymmetric:
 
     def test_rsa_decrypt_with_wrong_key_raises(self, tmp_dir, crypto_config):
         """Расшифровка чужим приватным ключом → ValueError."""
-        from src.asymmetric import generate_rsa_keypair, save_private_key
+        from asymmetric import generate_rsa_keypair, save_private_key
         pk2, _ = generate_rsa_keypair(crypto_config)
         wrong_priv = os.path.join(tmp_dir, "wrong.pem")
         save_private_key(pk2, wrong_priv)

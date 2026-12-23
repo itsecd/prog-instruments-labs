@@ -1,7 +1,7 @@
 """Тесты Camellia."""
 import os
 import pytest
-from src.symmetric import generate_camellia_key, encrypt_with_camellia, decrypt_with_camellia
+from symmetric import generate_camellia_key, encrypt_with_camellia, decrypt_with_camellia
 
 
 class TestSymmetric:

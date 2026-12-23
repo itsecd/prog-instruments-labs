@@ -1,7 +1,7 @@
 """Тесты utils: pad/unpad."""
 import os
 import pytest
-from src.utils import pad_data, unpad_data
+from utils import pad_data, unpad_data
 
 
 class TestPadding:

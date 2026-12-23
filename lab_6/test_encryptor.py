@@ -1,7 +1,7 @@
 """Тесты шифрования."""
 import os
 import pytest
-from src.encryptor import run_encryption
+from encryptor import run_encryption
 
 
 class TestEncryptor:

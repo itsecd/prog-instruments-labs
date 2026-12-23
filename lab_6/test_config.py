@@ -2,7 +2,7 @@
 import os
 import json
 import pytest
-from src.config import crypto_config, save_settings
+from config import crypto_config, save_settings
 
 
 class TestConfig:

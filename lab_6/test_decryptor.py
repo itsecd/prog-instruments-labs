@@ -1,8 +1,8 @@
 """Тесты дешифрования."""
 import os
 import pytest
-from src.encryptor import run_encryption
-from src.decryptor import run_decryption
+from encryptor import run_encryption
+from decryptor import run_decryption
 
 
 class TestDecryptor:

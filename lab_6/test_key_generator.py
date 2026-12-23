@@ -2,7 +2,7 @@
 import os
 import pytest
 from unittest.mock import patch, MagicMock
-from src.key_generator import run_key_generation
+from key_generator import run_key_generation
 
 
 class TestKeyGenerator:
