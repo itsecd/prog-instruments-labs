@@ -1,0 +1,3 @@
+email,telephone,http_status,height,snils,inn,passport,ipv4,hex_color,uuid
+alex@example.org,+7-(999)-123-45-67,200 OK,1.82,12345678901,123456789012,45 09 123456,192.168.1.1,#aabbcc,550e8400-e29b-41d4-a716-446655440000
+bad-email,+7-999-123-45-67,700 Broken,3.55,123,1234,4509123456,999.1.1.1,blue,not-a-uuid
