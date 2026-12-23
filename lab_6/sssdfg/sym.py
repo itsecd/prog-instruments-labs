@@ -2,6 +2,7 @@ import os
 
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from loguru import logger
 
 import util
 
@@ -19,13 +20,21 @@ def encrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
         text = util.read_file(init_file)
         padder = padding.ANSIX923(128).padder()
         padded_text = padder.update(text) + padder.finalize()
+        logger.debug(
+            f"Plaintext from '{init_file}' padded with ANSIX923 ({len(text)} -> {len(padded_text)} bytes)"
+        )
 
         iv = os.urandom(16)
         cipher = Cipher(algorithm(key), modes.CBC(iv))
         encryptor = cipher.encryptor()
         c_text = encryptor.update(padded_text) + encryptor.finalize()
-        return iv + c_text
+        result = iv + c_text
+        logger.info(
+            f"File '{init_file}' encrypted using {algorithm.__name__}-CBC ({len(result)} bytes)"
+        )
+        return result
     except FileNotFoundError:
+        logger.error(f"Input file for encryption not found: '{init_file}'")
         raise FileNotFoundError(f"Не удалось открыть файл {init_file}, увы")
 
 
@@ -42,6 +51,9 @@ def decrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
         iv_c_text = util.read_file(init_file)
         iv = iv_c_text[:16]
         c_text = iv_c_text[16:]
+        logger.debug(
+            f"Ciphertext read from '{init_file}' ({len(iv_c_text)} bytes), 16-byte IV extracted"
+        )
 
         cipher = Cipher(algorithm(key), modes.CBC(iv))
         decryptor = cipher.decryptor()
@@ -49,8 +61,12 @@ def decrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
 
         unpadder = padding.ANSIX923(128).unpadder()
         unpadded_dc_text = unpadder.update(dc_text) + unpadder.finalize()
+        logger.info(
+            f"File '{init_file}' decrypted using {algorithm.__name__}-CBC ({len(unpadded_dc_text)} bytes)"
+        )
         return unpadded_dc_text
     except FileNotFoundError:
+        logger.error(f"Ciphertext file for decryption not found: '{init_file}'")
         raise FileNotFoundError(f"Не удалось открыть файл {init_file}, увы")
 
 
