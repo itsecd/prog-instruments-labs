@@ -1,4 +1,4 @@
 pytest
 pyright
 ruff
-pre-commit
+pre-commit>=3.2

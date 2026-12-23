@@ -11,4 +11,4 @@ test:
 	python -m pytest -q
 fulltest: fullcheck test
 precommit:
-	cd ../.. && pre-commit install --config lab_1/study/.pre-commit-config.yaml
+	cd ../.. && pre-commit install --config lab_1/study/.pre-commit-config.yaml --hook-type pre-commit --hook-type pre-push --allow-missing-config

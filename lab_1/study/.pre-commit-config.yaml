@@ -1,9 +1,18 @@
+minimum_pre_commit_version: "3.2.0"
 repos:
   - repo: local
     hooks:
-      - id: study
-        name: Study checks
+      - id: study-static
+        name: Study static checks
+        language: system
+        entry: make -C lab_1/study fullcheck
+        stages: [pre-commit]
+        pass_filenames: false
+        files: ^lab_1/study/
+      - id: study-full
+        name: Study static checks and tests
         language: system
         entry: make -C lab_1/study fulltest
+        stages: [pre-push]
         pass_filenames: false
         files: ^lab_1/study/
