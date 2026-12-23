@@ -1,0 +1,5 @@
+monitor:
+  interval_seconds: 10
+  max_concurrency: 5
+logging:
+  level: DEBUG
