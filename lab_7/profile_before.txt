@@ -1,0 +1,28 @@
+         489144 function calls (489139 primitive calls) in 0.512 seconds
+
+   Ordered by: cumulative time
+   List reduced from 96 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        7    0.001    0.000    0.812    0.116 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:397(pollresponse)
+       12    0.012    0.001    0.542    0.045 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:383(pollmessage)
+    10000    0.128    0.000    0.422    0.000 C:\Users\erwin\OneDrive\Desktop\lab7\slow_validator.py:40(validate_row)
+       11    0.004    0.000    0.352    0.032 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:352(pollpacket)
+        1    0.000    0.000    0.178    0.178 C:\Users\erwin\OneDrive\Desktop\lab7\slow_validator.py:59(main)
+    95500    0.159    0.000    0.159    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    16/11    0.049    0.003    0.125    0.011 {built-in method select.select}
+    95500    0.019    0.000    0.093    0.000 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\re\__init__.py:287(compile)
+    95500    0.032    0.000    0.074    0.000 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\re\__init__.py:330(_compile)
+        2    0.000    0.000    0.050    0.025 {built-in method builtins.print}
+        4    0.000    0.000    0.050    0.012 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\run.py:474(write)
+        5    0.000    0.000    0.050    0.010 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:216(remotecall)
+        5    0.000    0.000    0.049    0.010 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:246(asyncreturn)
+        1    0.001    0.001    0.048    0.048 C:\Users\erwin\OneDrive\Desktop\lab7\slow_validator.py:50(validate_data)
+        4    0.000    0.000    0.043    0.011 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:559(__getattr__)
+        1    0.000    0.000    0.043    0.043 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:577(__getmethods)
+    95522    0.042    0.000    0.042    0.000 {built-in method builtins.isinstance}
+    95509    0.042    0.000    0.042    0.000 {method 'get' of 'dict' objects}
+        5    0.000    0.000    0.037    0.007 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:290(getresponse)
+        2    0.014    0.007    0.014    0.007 {method 'splitlines' of 'str' objects}
+
+

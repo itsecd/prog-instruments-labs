@@ -1,0 +1,28 @@
+         202535 function calls (202531 primitive calls) in 0.410 seconds
+
+   Ordered by: cumulative time
+   List reduced from 95 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        5    0.000    0.000    0.351    0.070 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:397(pollresponse)
+    10000    0.115    0.000    0.325    0.000 C:\Users\erwin\OneDrive\Desktop\lab7\fast_validator.py:47(validate_row)
+        8    0.000    0.000    0.315    0.039 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:383(pollmessage)
+        8    0.054    0.007    0.315    0.039 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:352(pollpacket)
+    95500    0.167    0.000    0.167    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    95508    0.044    0.000    0.044    0.000 {method 'get' of 'dict' objects}
+        1    0.000    0.000    0.041    0.041 C:\Users\erwin\OneDrive\Desktop\lab7\fast_validator.py:67(main)
+        1    0.006    0.006    0.032    0.032 C:\Users\erwin\OneDrive\Desktop\lab7\fast_validator.py:57(validate_data)
+        1    0.001    0.001    0.015    0.015 C:\Users\erwin\OneDrive\Desktop\lab7\fast_validator.py:36(iter_rows)
+        2    0.012    0.006    0.012    0.006 {method 'splitlines' of 'str' objects}
+        2    0.000    0.000    0.007    0.004 {built-in method builtins.print}
+        4    0.000    0.000    0.007    0.002 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\run.py:474(write)
+        4    0.000    0.000    0.007    0.002 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:606(__call__)
+        4    0.000    0.000    0.007    0.002 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:216(remotecall)
+        4    0.000    0.000    0.006    0.002 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:246(asyncreturn)
+        4    0.000    0.000    0.006    0.002 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\idlelib\rpc.py:290(getresponse)
+     12/8    0.006    0.000    0.005    0.001 {built-in method select.select}
+        1    0.000    0.000    0.002    0.002 C:\Users\erwin\OneDrive\Desktop\lab7\checksum.py:10(calculate_checksum)
+        2    0.001    0.001    0.001    0.001 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py:205(iterencode)
+        1    0.000    0.000    0.001    0.001 C:\Users\erwin\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py:183(dumps)
+
+
