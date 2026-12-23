@@ -1,73 +1,8 @@
-from collections.abc import Callable
-from math import isfinite
-
 import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 
-
-# ============================================================
-# ЗАДАНИЕ 1: Метод Ньютона
-# ============================================================
-# f(x) = x^3 + x - 1, f'(x) = 3x^2 + 1
-def f(x: float) -> float:
-    return x**3 + x - 1
-
-
-def df(x: float) -> float:
-    return 3 * x**2 + 1
-
-
-def newton(
-    f: Callable[[float], float],
-    df: Callable[[float], float],
-    x0: float,
-    eps: float = 1e-8,
-    max_iter: int = 100,
-) -> tuple[float, int, list[float]]:
-    """Метод Ньютона. Возвращает (корень, число итераций, список приближений)."""
-    x = x0
-    history = [x]
-    for i in range(max_iter):
-        fx = f(x)
-        dfx = df(x)
-        if abs(dfx) < 1e-15:
-            raise ValueError("Производная равна нулю (метод Ньютона не применим)")
-        x_new = x - fx / dfx
-        history.append(x_new)
-        if abs(x_new - x) < eps or abs(f(x_new)) < eps:
-            return x_new, i + 1, history
-        x = x_new
-    raise RuntimeError("Метод Ньютона не сошёлся за заданное число итераций")
-
-
-# ============================================================
-# ЗАДАНИЕ 2: Метод простых итераций
-# ============================================================
-# x = phi(x) = x - tau*f(x). Условие сходимости: |1 - tau*f'(x*)| < 1.
-# f'(x*) ~ 2.397 -> tau = 0.3 даёт q = |1 - 0.3*2.397| ~ 0.28
-TAU = 0.3
-
-
-def phi(x: float) -> float:
-    return x - TAU * f(x)
-
-
-def fixed_point(
-    phi: Callable[[float], float], x0: float, eps: float = 1e-8, max_iter: int = 2000
-) -> tuple[float | None, int, list[float]]:
-    """Метод простых итераций. Возвращает (корень | None, итерации, history)."""
-    x = x0
-    history = [x]
-    for i in range(max_iter):
-        x_new = phi(x)
-        history.append(x_new)
-        if not isfinite(x_new) or abs(x_new) > 1e10:
-            return None, i + 1, history
-        if abs(x_new - x) < eps:
-            return x_new, i + 1, history
-        x = x_new
-    return None, max_iter, history
+from methods import TAU, df, f, fixed_point, newton, phi
 
 
 def main() -> None:
