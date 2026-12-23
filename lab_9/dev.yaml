@@ -1,0 +1,11 @@
+app:
+  environment: dev
+
+crawler:
+  input_file: domains.csv
+  output_file: domain_status_dev.json
+  concurrency: 10
+  timeout_seconds: 30
+
+logging:
+  level: DEBUG

@@ -1,0 +1,61 @@
+[
+  {
+    "domain": "example.com",
+    "http_status": 200,
+    "http_server": "cloudflare",
+    "http_content_length": 577,
+    "http_content_language": [],
+    "http_cookies": [],
+    "https_status": "Ok",
+    "https_server": "cloudflare",
+    "https_content_length": 577,
+    "https_content_language": [],
+    "https_cookies": []
+  },
+  {
+    "domain": "python.org",
+    "http_status": 200,
+    "http_server": "nginx",
+    "http_content_length": 52404,
+    "http_content_language": [],
+    "http_cookies": [],
+    "https_status": "Ok",
+    "https_server": "nginx",
+    "https_content_length": 52404,
+    "https_content_language": [],
+    "https_cookies": []
+  },
+  {
+    "domain": "ya.ru",
+    "http_status": 200,
+    "http_server": null,
+    "http_content_length": 485322,
+    "http_content_language": [],
+    "http_cookies": [
+      "yandex_gid=Set-Cookie: yandex_gid=101538; Domain=ya.ru; expires=Fri, 22 Jan 2027 21:02:55 GMT; Path=/",
+      "yp=Set-Cookie: yp=1800651775.ygu.1; Domain=ya.ru; expires=Sat, 20 Dec 2036 21:02:55 GMT; Path=/",
+      "is_gdpr_b=Set-Cookie: is_gdpr_b=CPeeBhDYrgMoAg==; Domain=.ya.ru; expires=Fri, 22 Dec 2028 21:02:55 GMT; Path=/",
+      "_yasc=Set-Cookie: _yasc=+xrmy3kj3H0oF1XVqz+uWYWsr1tlmhEdQeC+vnVKcsKq1epAnqJMNP1BkIUnfpYxdDzi2RGC; Domain=.ya.ru; expires=Sat, 20 Dec 2036 21:02:55 GMT; Path=/; SameSite=None; Secure",
+      "pi=Set-Cookie: pi=st7oFK1rby0fakcR6uOeHbW6Nb1ECReRv9t34dpMQHqno+0Pgs6ECdyWa1jZnK7g0vxhvopqsHyQRO3MvZdW3+wAuR0=; Domain=.ya.ru; expires=Fri, 22-Dec-2028 21:02:55 GMT; HttpOnly; Path=/; Secure",
+      "i=Set-Cookie: i=Cye2gfRaJYXvB22OckeoE7AnbrOCXkwiaSr+V3xy6096kVn6OJn8LaTBCOM9ncaSvi/4UWllmUjXPyzHEZfLNcx3y7c=; Domain=.ya.ru; expires=Fri, 22-Dec-2028 21:02:55 GMT; HttpOnly; Path=/; Secure",
+      "yandexuid=Set-Cookie: yandexuid=7913765441798059775; Domain=.ya.ru; expires=Fri, 22-Dec-2028 21:02:55 GMT; Path=/; Secure",
+      "bh=Set-Cookie: bh=YP/tsNkGagX+za6vDg==; Domain=.ya.ru; expires=Thu, 27 Jan 2028 21:02:55 GMT; Path=/"
+    ],
+    "https_status": "Ok",
+    "https_server": null,
+    "https_content_length": 485023,
+    "https_content_language": [],
+    "https_cookies": [
+      "yandex_gid=Set-Cookie: yandex_gid=101538; Domain=ya.ru; expires=Fri, 22 Jan 2027 21:02:55 GMT; Path=/",
+      "yp=Set-Cookie: yp=1800651775.ygu.1; Domain=ya.ru; expires=Sat, 20 Dec 2036 21:02:55 GMT; Path=/",
+      "is_gdpr=Set-Cookie: is_gdpr=0; Domain=.ya.ru; expires=Fri, 22 Dec 2028 21:02:55 GMT; Path=/",
+      "is_gdpr_b=Set-Cookie: is_gdpr_b=CPeeBhDYrgMoAg==; Domain=.ya.ru; expires=Fri, 22 Dec 2028 21:02:55 GMT; Path=/",
+      "_yasc=Set-Cookie: _yasc=71gCBQMJRkq+r6mpcouFO/R4wjFJHwcXbPwAiBpjXk2p3hWscGyL7LM8G1qnNXba9dPE/N/1xQ==; Domain=.ya.ru; expires=Sat, 20 Dec 2036 21:02:55 GMT; Path=/; SameSite=None; Secure",
+      "pi=Set-Cookie: pi=N7vCcPHNVW9VT3np7VysVoC9mP2uPjvN+OVRz6bGdtYoWL4JkT+zKW9DgfVSgi5Rj0DjJMfuTRIa7q32DEUKtrdHSj8=; Domain=.ya.ru; expires=Fri, 22-Dec-2028 21:02:55 GMT; HttpOnly; Path=/; Secure",
+      "i=Set-Cookie: i=GP2nAl2vd4JTfldVLzIlWfyqipbJzrEZkf7zng8gIXjqb6I3ZGWoXqpUykp88q4dZGhLfygWFBYrlsp00mqSCvFhJSQ=; Domain=.ya.ru; expires=Fri, 22-Dec-2028 21:02:55 GMT; HttpOnly; Path=/; Secure",
+      "yandexuid=Set-Cookie: yandexuid=2909238111798059775; Domain=.ya.ru; expires=Fri, 22-Dec-2028 21:02:55 GMT; Path=/; Secure",
+      "yashr=Set-Cookie: yashr=7471856621798059775; Domain=.ya.ru; expires=Thu, 23 Dec 2027 21:02:55 GMT; HttpOnly; Path=/; Secure",
+      "bh=Set-Cookie: bh=YP/tsNkGagX+za6vDg==; Domain=.ya.ru; expires=Thu, 27 Jan 2028 21:02:55 GMT; Path=/"
+    ]
+  }
+]

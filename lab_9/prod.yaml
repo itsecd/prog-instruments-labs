@@ -1,0 +1,11 @@
+app:
+  environment: prod
+
+crawler:
+  input_file: domains.csv
+  output_file: domain_status.json
+  concurrency: 1000
+  timeout_seconds: 15
+
+logging:
+  level: WARNING

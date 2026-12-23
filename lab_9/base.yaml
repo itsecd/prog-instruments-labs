@@ -1,0 +1,14 @@
+app:
+  name: async-domain-crawler
+  environment: base
+
+crawler:
+  input_file: domains.csv
+  output_file: domain_status.json
+  concurrency: 100
+  timeout_seconds: 15
+  headers:
+    Accept-Language: ru-RU
+
+logging:
+  level: INFO
