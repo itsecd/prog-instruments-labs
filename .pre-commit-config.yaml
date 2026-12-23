@@ -1,0 +1,31 @@
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff lint
+        entry: ruff check --fix
+        language: system
+        types: [python]
+        files: ^lab_1/
+
+      - id: ruff-format
+        name: Ruff format
+        entry: ruff format
+        language: system
+        types: [python]
+        files: ^lab_1/
+
+      - id: pyright
+        name: Pyright strict type check
+        entry: pyright --project lab_1/pyrightconfig.json
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: pytest
+        name: Run tests
+        entry: pytest lab_1/tests -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
