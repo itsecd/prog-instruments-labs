@@ -4,6 +4,8 @@ import argparse
 import csv
 import json
 import sys
+from dataclasses import dataclass
+from dataclasses import field as data_field
 from pathlib import Path
 from typing import Any
 
@@ -73,58 +75,70 @@ def analyze(rows: list[Row]) -> list[Row]:
         grams = integer(row, "grams", 1)
         express = integer(row, "express")
         total = price(zone, grams, express)
-        result.append(dict(zone=zone, grams=grams, rubles=total))
+        result.append({"zone": zone, "grams": grams, "rubles": total})
     return result
 
 
+@dataclass
+class ColumnStats:
+    filled: int = 0
+    values: set[str] = data_field(default_factory=set)
+    max_length: int = 0
+
+    def add(self, value: Any) -> None:
+        text = "" if value is None else str(value).strip()
+        if text:
+            self.filled += 1
+            self.values.add(text)
+            self.max_length = max(self.max_length, len(text))
+
+    def summary(self, name: str, total: int) -> Row:
+        return {
+            "column": name,
+            "filled": self.filled,
+            "missing": total - self.filled,
+            "distinct": len(self.values),
+            "max_length": self.max_length,
+        }
+
+
 def describe(rows: list[Row]) -> list[Row]:
-    """Проверить заполненность столбцов до обработки данных."""
-    columns = sorted({key for row in rows for key in row})
-    summary = []
-    for key in columns:
-        missing = 0
-        unique: set[str] = set()
-        longest = 0
-        for row in rows:
-            value = row.get(key)
-            if value is None or not str(value).strip():
-                missing += 1
-                continue
-            text = str(value).strip()
-            unique.add(text)
-            longest = max(longest, len(text))
-        summary.append(
-            dict(
-                column=key,
-                filled=len(rows) - missing,
-                missing=missing,
-                distinct=len(unique),
-                max_length=longest,
-            )
-        )
-    return summary
+    """Собрать статистику за один проход по имеющимся полям."""
+    stats: dict[str, ColumnStats] = {}
+    for row in rows:
+        for name, value in row.items():
+            if name not in stats:
+                stats[name] = ColumnStats()
+            stats[name].add(value)
+    return [stats[name].summary(name, len(rows)) for name in sorted(stats)]
+
+
+def column_names(rows: list[Row]) -> list[str]:
+    """Сохранить порядок первого появления полей для таблицы и CSV."""
+    return list(dict.fromkeys(key for row in rows for key in row))
+
+
+def format_line(values: list[str], widths: list[int]) -> str:
+    cells = (value.ljust(width) for value, width in zip(values, widths, strict=True))
+    return " | ".join(cells).rstrip()
+
+
+def render_table(rows: list[Row]) -> str:
+    if not rows:
+        return "Нет результатов"
+    headers = column_names(rows)
+    cells = [[str(row.get(key, "")) for key in headers] for row in rows]
+    widths = [max(map(len, column)) for column in zip(headers, *cells, strict=True)]
+    separator = "-+-".join("-" * width for width in widths)
+    lines = [format_line(headers, widths), separator]
+    lines.extend(format_line(row, widths) for row in cells)
+    return "\n".join(lines)
 
 
 def render(rows: list[Row], style: str) -> str:
     if style == "json":
         return json.dumps(rows, ensure_ascii=False, indent=2)
-    if not rows:
-        return "Нет результатов"
-    columns = list(dict.fromkeys(key for row in rows for key in row))
-    cells = [[str(row.get(k, "")) for k in columns] for row in rows]
-    widths = [
-        max(len(name), *(len(line[i]) for line in cells))
-        for i, name in enumerate(columns)
-    ]
-
-    def line_text(values: list[str]) -> str:
-        return " | ".join(
-            value.ljust(width) for value, width in zip(values, widths, strict=True)
-        ).rstrip()
-
-    lines = [line_text(columns), "-+-".join("-" * w for w in widths)]
-    lines.extend(line_text(line) for line in cells)
-    return "\n".join(lines)
+    return render_table(rows)
 
 
 def save_report(path: Path, rows: list[Row]) -> None:
@@ -133,7 +147,7 @@ def save_report(path: Path, rows: list[Row]) -> None:
         raise ValueError("Выберите .csv, .json или .txt")
     with path.open("x", encoding="utf-8", newline="") as stream:
         if suffix == ".csv":
-            keys = list(dict.fromkeys(k for row in rows for k in row))
+            keys = column_names(rows)
             writer = csv.DictWriter(stream, fieldnames=keys)
             writer.writeheader()
             writer.writerows(rows)
