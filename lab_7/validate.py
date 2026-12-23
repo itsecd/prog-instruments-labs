@@ -23,16 +23,23 @@ PATTERNS = {
 }
 
 
-def is_valid(field: str, value: str) -> bool:
-    """Сначала проверяем формат, для даты дополнительно проверяем календарь."""
-    if not PATTERNS[field].fullmatch(value):
+def valid_date(value: str) -> bool:
+    try:
+        date.fromisoformat(value)
+    except ValueError:
         return False
-    if field == "date":
-        try:
-            date.fromisoformat(value)
-        except ValueError:
-            return False
     return True
+
+
+def row_pattern(fields: list[str]) -> re.Pattern[str]:
+    """Составить выражение в порядке столбцов, указанном в заголовке."""
+    parts = []
+    for field in fields:
+        pattern = PATTERNS[field]
+        # Флаг нечувствительности к регистру нужен только для UUID.
+        flags = "i" if pattern.flags & re.IGNORECASE else ""
+        parts.append(f"(?{flags}:{pattern.pattern})")
+    return re.compile(";".join(parts))
 
 
 def invalid_rows(path: Path) -> list[int]:
@@ -44,9 +51,14 @@ def invalid_rows(path: Path) -> list[int]:
         if len(fields) != len(PATTERNS) or set(fields) != PATTERNS.keys():
             raise ValueError("Заголовок не соответствует варианту 24")
 
+        pattern = row_pattern(fields)
+        date_index = fields.index("date")
         for number, row in enumerate(reader):
-            if len(row) != len(fields) or any(
-                not is_valid(field, value) for field, value in zip(fields, row, strict=True)
+            # Ни одно допустимое значение в варианте 24 не содержит точку с запятой.
+            if (
+                len(row) != len(fields)
+                or not pattern.fullmatch(";".join(row))
+                or not valid_date(row[date_index])
             ):
                 errors.append(number)
     return errors
