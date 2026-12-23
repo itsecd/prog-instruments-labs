@@ -1,16 +1,21 @@
 """Построение графиков без открытия графического окна."""
 
+import logging
+
 import numpy as np
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 from methods import TAU, f
 
+logger = logging.getLogger("solver.plots")
+
 
 def save_plot(figure: Figure, ax: Axes, filename: str) -> None:
     ax.legend()
     ax.grid(True, alpha=0.6)
     figure.savefig(filename, dpi=150, bbox_inches="tight")
+    logger.info("Сохранён график %s", filename)
 
 
 def plot_newton(root: float, history: list[float]) -> None:

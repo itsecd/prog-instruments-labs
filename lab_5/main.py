@@ -1,11 +1,36 @@
 """Сравнение методов решения уравнения x³ + x − 1 = 0."""
 
+import logging
+from logging.handlers import RotatingFileHandler
+
 from methods import TAU, df, f, fixed_point, newton, phi
 from plots import plot_convergence, plot_newton
 
+logger = logging.getLogger("solver")
 START = 0.5
 COMPARISON_STARTS = (0.0, START, 1.0)
 COMPARISON_EPS = 1e-10
+
+
+def configure_logging() -> None:
+    """Подробный журнал в файле, предупреждения и ошибки в stderr."""
+    logger.setLevel(logging.DEBUG)
+    logger.propagate = False
+    for handler in logger.handlers[:]:
+        logger.removeHandler(handler)
+        handler.close()
+
+    console = logging.StreamHandler()
+    console.setLevel(logging.WARNING)
+    console.setFormatter(logging.Formatter("%(levelname)s | %(message)s"))
+    logger.addHandler(console)
+
+    log_file = RotatingFileHandler(
+        "solver.log", maxBytes=1_000_000, backupCount=3, encoding="utf-8"
+    )
+    log_file.setLevel(logging.DEBUG)
+    log_file.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s"))
+    logger.addHandler(log_file)
 
 
 def print_result(root: float | None, iterations: int, history: list[float]) -> None:
@@ -27,13 +52,15 @@ def print_row(method: str, start: float, root: float | None, iterations: int | N
 
 
 def compare_methods() -> None:
+    logger.info("Сравнение методов для x0=%s, eps=%g", COMPARISON_STARTS, COMPARISON_EPS)
     print("\n--- Задание 3: Сравнение методов ---")
     print(f"{'Метод':<20} {'Нач. прибл.':<12} {'Итераций':<10} {'Корень':<15} {'Невязка':<12}")
     print("-" * 70)
     for start in COMPARISON_STARTS:
         try:
             root, steps, _ = newton(f, df, start, eps=COMPARISON_EPS)
-        except (ValueError, RuntimeError):
+        except (ValueError, RuntimeError) as error:
+            logger.warning("Метод Ньютона пропущен при x0=%g. %s", start, error)
             print_row("Ньютон", start, None, None)
         else:
             print_row("Ньютон", start, root, steps)
@@ -49,6 +76,7 @@ def print_errors(root: float, newton_history: list[float], fixed_history: list[f
 
 
 def main() -> None:
+    logger.info("Начало расчёта, x0=%g, tau=%g", START, TAU)
     print("=" * 60)
     print(f"ЛАБОРАТОРНАЯ РАБОТА №3. Вариант 13: x^3 + x - 1 = 0, x0 = {START}")
     print("=" * 60)
@@ -72,7 +100,13 @@ def main() -> None:
     print("ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ")
     print("=" * 60)
     print_errors(root, history, fixed_history)
+    logger.info("Расчёт завершён")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        configure_logging()
+        main()
+    except Exception:
+        logger.exception("Не удалось завершить расчёт")
+        raise SystemExit(1) from None
