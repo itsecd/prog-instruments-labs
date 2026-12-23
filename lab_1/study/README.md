@@ -30,3 +30,5 @@ make precommit
 ```sh
 pre-commit run --config lab_1/study/.pre-commit-config.yaml --hook-stage pre-push --all-files
 ```
+
+[Успешная проверка Study в GitHub Actions для коммита ee19832](https://github.com/SemyonSuper777/prog-instruments-labs/actions/runs/51379626566)
