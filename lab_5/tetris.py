@@ -47,11 +47,13 @@ class Tetris(tk.Tk):
         self.protocol("WM_DELETE_WINDOW", self.on_close)
         self.bind("<Key>", self.key_press)
 
+        logger.info("Инициализация окна игры")
         self.reset_game()
         self.after(self.delay, self.fall)
 
     def reset_game(self):
         """Сбросить состояние игры."""
+        logger.info("Сброс/старт новой игры")
         self.board = [[0] * BOARD_WIDTH for _ in range(BOARD_HEIGHT)]
         self.score = 0
         self.lines_cleared = 0
@@ -63,6 +65,10 @@ class Tetris(tk.Tk):
         self.next_color = random.choice(COLORS)
         self.new_shape()
         self.redraw()
+        logger.debug(
+            "Игра инициализирована: уровень=%s, задержка=%s мс",
+            self.level, self.delay
+        )
 
     def new_shape(self):
         """Создать новую фигуру и взять следующую из очереди."""
@@ -72,19 +78,29 @@ class Tetris(tk.Tk):
         self.shape_y = 0
         self.next_shape = random.choice(SHAPES)
         self.next_color = random.choice(COLORS)
+        logger.debug(
+            "Новая фигура: цвет=%s, позиция=(%s, %s), следующая=%s",
+            self.color, self.shape_x, self.shape_y, self.next_color
+        )
 
     def key_press(self, event):
         """Обработка нажатий клавиш."""
         key = event.keysym
+        logger.debug("Нажата клавиша: %s", key)
 
         if key == 'r' or key == 'R':
             if self.game_over:
+                logger.info("Рестарт игры по клавише R")
                 self.reset_game()
             return
 
         if key == 'p' or key == 'P':
             if not self.game_over:
                 self.paused = not self.paused
+                logger.info(
+                    "Пауза: %s",
+                    "включена" if self.paused else "выключена"
+                )
                 self.redraw()
             return
 
@@ -95,15 +111,19 @@ class Tetris(tk.Tk):
             rotated = list(zip(*reversed(self.shape)))
             if self.can_move_shape(rotated, self.shape_x, self.shape_y):
                 self.shape = [list(row) for row in rotated]
+                logger.debug("Фигура повёрнута")
         elif key == 'Down':
             if self.can_move(0, 1):
                 self.shape_y += 1
+                logger.debug("Движение вниз: y=%s", self.shape_y)
         elif key == 'Left':
             if self.can_move(-1, 0):
                 self.shape_x -= 1
+                logger.debug("Движение влево: x=%s", self.shape_x)
         elif key == 'Right':
             if self.can_move(1, 0):
                 self.shape_x += 1
+                logger.debug("Движение вправо: x=%s", self.shape_x)
 
         self.redraw()
 
@@ -121,6 +141,7 @@ class Tetris(tk.Tk):
             self.new_shape()
             if not self.can_move(0, 0):
                 self.game_over = True
+                logger.warning("Game Over! Итоговый счёт: %s", self.score)
 
         self.redraw()
         if not self.game_over:
@@ -145,6 +166,10 @@ class Tetris(tk.Tk):
 
     def add_to_board(self):
         """Зафиксировать текущую фигуру на доске."""
+        logger.info(
+            "Фиксация фигуры: цвет=%s, позиция=(%s, %s)",
+            self.color, self.shape_x, self.shape_y
+        )
         for i, row in enumerate(self.shape):
             for j, cell in enumerate(row):
                 if cell:
@@ -161,10 +186,18 @@ class Tetris(tk.Tk):
         if cleared:
             self.lines_cleared += cleared
             self.score += cleared * 10 * self.level
+            logger.info(
+                "Очищено линий: %s, всего линий: %s, счёт: %s",
+                cleared, self.lines_cleared, self.score
+            )
             new_level = self.lines_cleared // LEVEL_STEP + 1
             if new_level != self.level:
                 self.level = new_level
                 self.delay = max(MIN_DELAY, BASE_DELAY - (self.level - 1) * 100)
+                logger.info(
+                    "Новый уровень: %s, задержка: %s мс",
+                    self.level, self.delay
+                )
 
     def draw_shape(self, shape, shape_x, shape_y, color):
         """Нарисовать матрицу shape в координатах (shape_x, shape_y)."""
@@ -221,6 +254,7 @@ class Tetris(tk.Tk):
 
     def on_close(self):
         """Обработка закрытия окна."""
+        logger.info("Закрытие окна игры. Итоговый счёт: %s", self.score)
         self.destroy()
 
 
