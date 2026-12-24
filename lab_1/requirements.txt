@@ -1,0 +1,5 @@
+matplotlib
+opencv-python>=4.12
+pre-commit
+pyright
+ruff

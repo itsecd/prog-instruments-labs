@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lab1-ruff
+        name: Ruff
+        entry: python -m ruff check --config lab_1/ruff.toml lab_1
+        language: system
+        files: ^lab_1/
+        pass_filenames: false
+      - id: lab1-format
+        name: Ruff format
+        entry: python -m ruff format --check --config lab_1/ruff.toml lab_1
+        language: system
+        files: ^lab_1/
+        pass_filenames: false
+      - id: lab1-pyright
+        name: Pyright
+        entry: python -m pyright --project lab_1/pyrightconfig.json
+        language: system
+        files: ^lab_1/
+        pass_filenames: false
