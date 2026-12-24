@@ -1,13 +1,14 @@
 import asyncio
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
 from aiohttp import web
 from aiohttp.test_utils import TestServer
 
 from download import download_all, read_urls
+from settings import load_settings
 
 
 class DownloadTests(unittest.IsolatedAsyncioTestCase):
@@ -15,6 +16,7 @@ class DownloadTests(unittest.IsolatedAsyncioTestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
+        self.transfer = load_settings("dev").transfer
         self.active = self.peak = 0
         self.overlap = asyncio.Event()
         app = web.Application()
@@ -48,7 +50,7 @@ class DownloadTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_parallel_limit_and_filenames(self):
         urls = [self.base + f"parallel{i}" for i in range(6)]
-        self.assertEqual(await download_all(urls, self.folder, limit=2), 0)
+        self.assertEqual(await download_all(urls, self.folder, self.transfer), 0)
         self.assertEqual(self.peak, 2)
         for i in range(6):
             path = self.folder / f"{i + 1:04d}.png"
@@ -58,32 +60,35 @@ class DownloadTests(unittest.IsolatedAsyncioTestCase):
         urls = [self.base + name for name in ("missing", "text", "empty", "ok")]
         urls.insert(0, "bad-url")
         with self.assertLogs("download", level="WARNING") as logs:
-            self.assertEqual(await download_all(urls, self.folder, limit=1), 4)
+            self.assertEqual(
+                await download_all(urls, self.folder, replace(self.transfer, limit=1)), 4
+            )
         self.assertEqual(len(logs.records), 4)
         self.assertEqual(list(self.folder.iterdir()), [self.folder / "0005.png"])
 
     async def test_timeout(self):
         with self.assertLogs("download", level="WARNING"):
-            errors = await download_all([self.base + "slow"], self.folder, 1, timeout=0.1)
+            errors = await download_all(
+                [self.base + "slow"], self.folder, replace(self.transfer, timeout=0.1)
+            )
         self.assertEqual(errors, 1)
         self.assertFalse(list(self.folder.iterdir()))
 
     async def test_cleanup_and_existing_files(self):
         existing = self.folder / "0001.png"
         existing.write_bytes(b"original")
-        with (
-            patch("download.MAX_BYTES", 3),
-            patch("download.CHUNK_SIZE", 2),
-            self.assertLogs("download", level="WARNING"),
-        ):
-            errors = await download_all([self.base + "ok", self.base + "large"], self.folder, 2)
+        transfer = replace(self.transfer, max_bytes=3, chunk_size=2)
+        with self.assertLogs("download", level="WARNING"):
+            errors = await download_all(
+                [self.base + "ok", self.base + "large"], self.folder, transfer
+            )
         self.assertEqual(errors, 2)
         self.assertEqual(existing.read_bytes(), b"original")
         self.assertFalse((self.folder / "0002.png").exists())
 
-    async def test_invalid_limit(self):
+    def test_invalid_limit(self):
         with self.assertRaises(ValueError):
-            await download_all([], self.folder, 0)
+            load_settings(limit=0)
 
     def test_csv(self):
         path = self.folder / "images.csv"

@@ -1,0 +1,7 @@
+output: images
+log_level: INFO
+
+transfer:
+  timeout: 30
+  chunk_size: 65536    # 64 КиБ
+  max_bytes: 20971520  # 20 МиБ

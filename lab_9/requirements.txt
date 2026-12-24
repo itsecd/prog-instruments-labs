@@ -1,2 +1,4 @@
 aiohttp>=3.10,<4
 aiofiles>=24,<26
+omegaconf>=2.3,<3
+PyYAML>=6,<7

@@ -1,0 +1,6 @@
+output: images-dev
+log_level: DEBUG
+
+transfer:
+  limit: 2
+  timeout: 5
