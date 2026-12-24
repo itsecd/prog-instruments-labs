@@ -1,5 +1,6 @@
-import json
 import hashlib
+import json
+from pathlib import Path
 from typing import List
 
 """
@@ -8,7 +9,7 @@ from typing import List
 
 
 def calculate_checksum(row_numbers: List[int]) -> str:
-    """
+    r"""
     Вычисляет md5 хеш от списка целочисленных значений.
 
     ВНИМАНИЕ, ВАЖНО! Чтобы сумма получилась корректной, считать, что первая строка с данными csv-файла имеет номер 0
@@ -23,7 +24,7 @@ def calculate_checksum(row_numbers: List[int]) -> str:
     :return: md5 хеш для проверки через github action
     """
     row_numbers.sort()
-    return hashlib.md5(json.dumps(row_numbers).encode('utf-8')).hexdigest()
+    return hashlib.md5(json.dumps(row_numbers).encode("utf-8")).hexdigest()
 
 
 def serialize_result(variant: int, checksum: str) -> None:
@@ -38,7 +39,9 @@ def serialize_result(variant: int, checksum: str) -> None:
     :param variant: номер вашего варианта
     :param checksum: контрольная сумма, вычисленная через calculate_checksum()
     """
-    pass
+    path = Path(__file__).with_name("result.json")
+    result = {"variant": str(variant), "checksum": checksum}
+    path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
