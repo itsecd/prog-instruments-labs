@@ -1,5 +1,7 @@
 import argparse
 import csv
+import logging
+import logging.config
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,6 +11,43 @@ from icrawler.builtin import BingImageCrawler
 COLORS = ("white", "black", "red", "blue", "yellow", "green",
           "orange", "pink", "purple", "gray", "brown")
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+logger = logging.getLogger("football_dataset")
+
+
+def configure_logging() -> None:
+    Path("logs").mkdir(exist_ok=True)
+    logging.config.dictConfig({
+        "version": 1,
+        "disable_existing_loggers": False,
+        "formatters": {
+            "standard": {
+                "format": "%(asctime)s | %(levelname)-8s | "
+                          "%(name)s | %(funcName)s:%(lineno)d | %(message)s"
+            }
+        },
+        "handlers": {
+            "console": {
+                "class": "logging.StreamHandler",
+                "level": "INFO",
+                "formatter": "standard",
+                "stream": "ext://sys.stdout",
+            },
+            "file": {
+                "class": "logging.FileHandler",
+                "level": "DEBUG",
+                "formatter": "standard",
+                "filename": "logs/application.log",
+                "encoding": "utf-8",
+            },
+        },
+        "loggers": {
+            "football_dataset": {
+                "handlers": ["console", "file"],
+                "level": "DEBUG",
+                "propagate": False,
+            }
+        },
+    })
 
 
 @dataclass(frozen=True)
@@ -109,19 +148,27 @@ def show_preview(filename: Path, limit: int = 5) -> None:
 def main() -> int:
     options = read_options()
     try:
+        configure_logging()
+    except (OSError, ValueError):
+        print("Error: failed to initialize logging.")
+        return 1
+
+    logger.info("Dataset collection started")
+    try:
         tasks = build_plan(options.colors, options.total_count)
         prepare_directory(options.output_dir)
         downloaded = collect_images(options.output_dir, tasks)
         records = write_annotation(options.output_dir, options.annotation)
         show_preview(options.annotation)
-        print(f"Downloaded {downloaded} images; CSV contains {records} rows.")
-        print(f"Requested images: {options.total_count}.")
+        logger.info("Collection completed: downloaded=%d; records=%d",
+                    downloaded, records)
+        logger.info("Requested image count: %d", options.total_count)
         return 0
     except (ValueError, OSError) as exc:
-        print(f"Error: {exc}")
+        logger.error("Dataset collection failed: %s", exc)
         return 1
     except Exception as exc:
-        print(f"Unexpected error: {exc}")
+        logger.exception("Unexpected dataset collection failure")
         return 1
 
 
