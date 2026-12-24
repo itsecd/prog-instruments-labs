@@ -1,10 +1,17 @@
-# Profiling report
+# Лабораторная работа №7 — профилирование и оптимизация
 
-The measured bottleneck is membership testing while filtering many CSV
-annotations. The baseline uses a list and costs O(n*m). The optimized
-implementation builds a set once and costs O(n+m).
+## Исходный код
 
-Run python benchmark.py. It creates before.txt and after.txt with cProfile
-sorted by cumulative time for the same 100,000-row input. Compare the
-baseline_filter and optimized_filter rows. The optimization is isolated in a
-separate commit and covered by tests.
+Профилируется асинхронный загрузчик из текущей работы по Лабораторной №8 (`lab_8/async_downloader.py` в ветке `lab8`). Исходная реализация считывает весь HTTP-ответ через `response.read()` и только затем записывает файл.
+
+## Методика и исходный профиль
+
+`benchmark.py` поднимает локальный HTTP-сервер и выдаёт шесть ответов по 8 MiB. Считаются wall time, пик памяти через `tracemalloc`, верхние функции `cProfile`, размер и SHA-256 файлов. Внешняя сеть не используется.
+
+Исходный профиль сохранён в `profiles/before_profile.txt`. При запуске зафиксированы wall time 0.0993 s и пиковая traced memory 40.14 MiB. Все шесть файлов имеют размер 8 MiB и одинаковый SHA-256.
+
+```bash
+python -m pip install -r requirements.txt
+pytest -q
+python benchmark.py
+```
