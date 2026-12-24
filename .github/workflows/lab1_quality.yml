@@ -1,6 +1,11 @@
 name: Lab 1 quality
 
 on:
+  push:
+    branches: [lab1]
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab1_quality.yml"
   pull_request:
     paths:
       - "lab_1/**"
