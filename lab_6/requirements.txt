@@ -1,0 +1,6 @@
+pytest
+pytest
+pytest-cov
+numpy
+opencv-python
+matplotlib
