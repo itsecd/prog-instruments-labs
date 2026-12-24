@@ -1,0 +1,51 @@
+Thu Dec 24 16:21:22 2026    profiling/profile_before.prof
+
+         43654 function calls (43074 primitive calls) in 0.692 seconds
+
+   Ordered by: cumulative time
+   List reduced from 692 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     54/1    0.000    0.000    0.692    0.692 {built-in method builtins.exec}
+        1    0.002    0.002    0.692    0.692 profile_scenario.py:1(<module>)
+        1    0.004    0.004    0.509    0.509 profile_scenario.py:45(run_scenario)
+       40    0.311    0.008    0.311    0.008 {method 'update' of 'cryptography.hazmat.bindings._rust.openssl.ciphers.CipherContext' objects}
+       20    0.009    0.000    0.183    0.009 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\symmetric_cipher.py:13(encrypt)
+     61/6    0.001    0.000    0.181    0.030 <frozen importlib._bootstrap>:1167(_find_and_load)
+     61/6    0.000    0.000    0.180    0.030 <frozen importlib._bootstrap>:1122(_find_and_load_unlocked)
+     59/6    0.000    0.000    0.179    0.030 <frozen importlib._bootstrap>:666(_load_unlocked)
+     49/6    0.000    0.000    0.178    0.030 <frozen importlib._bootstrap_external>:934(exec_module)
+       20    0.004    0.000    0.153    0.008 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\symmetric_cipher.py:51(decrypt)
+   146/16    0.000    0.000    0.127    0.008 <frozen importlib._bootstrap>:233(_call_with_frames_removed)
+     20/6    0.000    0.000    0.117    0.020 {built-in method builtins.__import__}
+        1    0.000    0.000    0.115    0.115 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\asymmetric_cipher.py:1(<module>)
+      200    0.000    0.000    0.115    0.001 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\asymmetric_cipher.py:54(decrypt)
+     37/8    0.000    0.000    0.109    0.014 <frozen importlib._bootstrap>:1209(_handle_fromlist)
+       49    0.000    0.000    0.088    0.002 <frozen importlib._bootstrap_external>:1007(get_code)
+      200    0.080    0.000    0.080    0.000 {method 'decrypt' of 'cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey' objects}
+        1    0.000    0.000    0.080    0.080 C:\Users\krivi\AppData\Local\Programs\Python\Python311\Lib\site-packages\cryptography\hazmat\primitives\asymmetric\padding.py:1(<module>)
+       53    0.000    0.000    0.078    0.001 <frozen importlib._bootstrap_external>:1127(get_data)
+        1    0.000    0.000    0.070    0.070 C:\Users\krivi\AppData\Local\Programs\Python\Python311\Lib\site-packages\cryptography\hazmat\primitives\hashes.py:1(<module>)
+       53    0.066    0.001    0.066    0.001 {built-in method io.open_code}
+       59    0.000    0.000    0.055    0.001 <frozen importlib._bootstrap>:566(module_from_spec)
+        2    0.000    0.000    0.053    0.026 <frozen importlib._bootstrap_external>:1231(create_module)
+        2    0.053    0.026    0.053    0.026 {built-in method _imp.create_dynamic}
+        1    0.000    0.000    0.042    0.042 profile_scenario.py:17(prepare_files)
+        1    0.000    0.000    0.041    0.041 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\key_generator.py:16(generate)
+      2/1    0.000    0.000    0.031    0.031 <frozen importlib._bootstrap_external>:1239(exec_module)
+      2/1    0.013    0.006    0.031    0.031 {built-in method _imp.exec_dynamic}
+        1    0.000    0.000    0.029    0.029 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\asymmetric_cipher.py:21(_get_private_key)
+        1    0.000    0.000    0.025    0.025 C:\Users\krivi\AppData\Local\Programs\Python\Python311\Lib\site-packages\cryptography\hazmat\primitives\asymmetric\rsa.py:164(generate_private_key)
+        1    0.025    0.025    0.025    0.025 {built-in method rsa.generate_private_key}
+        1    0.000    0.000    0.025    0.025 C:\Users\krivi\AppData\Local\Programs\Python\Python311\Lib\site-packages\cryptography\hazmat\primitives\serialization\__init__.py:1(<module>)
+        1    0.024    0.024    0.024    0.024 {built-in method keys.load_pem_private_key}
+        1    0.000    0.000    0.022    0.022 C:\Users\krivi\AppData\Local\Programs\Python\Python311\Lib\site-packages\cryptography\hazmat\primitives\serialization\ssh.py:1(<module>)
+      658    0.020    0.000    0.020    0.000 {built-in method nt.stat}
+      201    0.000    0.000    0.020    0.000 C:\Users\krivi\Desktop\VUZ\“ËÃœ\prog-instruments-labs\lab_7\asymmetric_cipher.py:33(encrypt)
+       61    0.000    0.000    0.016    0.000 <frozen importlib._bootstrap>:1056(_find_spec)
+       53    0.000    0.000    0.015    0.000 <frozen importlib._bootstrap_external>:1496(find_spec)
+       53    0.000    0.000    0.015    0.000 <frozen importlib._bootstrap_external>:1464(_get_spec)
+        7    0.014    0.002    0.014    0.002 {built-in method io.open}
+
+
+“‡ÍÊÂ Total time: 0.5088 s
