@@ -79,13 +79,21 @@ def collect_images(root: Path, tasks: list[SearchTask]) -> int:
 
 def write_annotation(root: Path, destination: Path) -> int:
     images = image_files(root)
+    # Cache path calculations for each shared parent directory.
+    parent_paths: dict[Path, tuple[Path, Path]] = {}
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["color", "absolute_path", "relative_path"])
         for path in images:
-            relative = path.relative_to(root)
-            writer.writerow([relative.parts[0], path.resolve(), relative])
+            parent = path.parent
+            if parent not in parent_paths:
+                parent_paths[parent] = (parent.relative_to(root), parent.resolve())
+            relative_parent, absolute_parent = parent_paths[parent]
+            relative = relative_parent / path.name
+            # A symbolic link can refer outside its parent: preserve resolve().
+            absolute = path.resolve() if path.is_symlink() else absolute_parent / path.name
+            writer.writerow([relative.parts[0], absolute, relative])
     return len(images)
 
 
