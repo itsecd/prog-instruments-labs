@@ -1,0 +1,26 @@
+﻿32 images, 2048 x 2048 pixels
+Result SHA-256: f4c2e1ad118e76c97527daba105f9372af483693abdad05b98a1e60d12938bf3
+Median of 5 trials: 0.3587 s
+Peak traced memory: 8,398,034 bytes
+         10658 function calls in 0.272 seconds
+
+   Ordered by: cumulative time
+   List reduced from 89 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.014    0.014    0.271    0.271 profile_brightness.py:31(measure)
+       32    0.010    0.000    0.258    0.008 brightness.py:14(compute_brightness)
+       32    0.001    0.000    0.084    0.003 {built-in method numpy.asarray}
+       32    0.008    0.000    0.083    0.003 Image.py:809(__array_interface__)
+       32    0.000    0.000    0.080    0.003 {method 'mean' of 'numpy.ndarray' objects}
+       32    0.001    0.000    0.080    0.002 _methods.py:115(_mean)
+       32    0.078    0.002    0.078    0.002 {method 'reduce' of 'numpy.ufunc' objects}
+       32    0.001    0.000    0.075    0.002 Image.py:847(tobytes)
+       32    0.000    0.000    0.073    0.002 Image.py:1016(convert)
+       32    0.000    0.000    0.067    0.002 Image.py:1355(copy)
+       32    0.066    0.002    0.066    0.002 {method 'copy' of 'ImagingCore' objects}
+     2048    0.046    0.000    0.046    0.000 {method 'encode' of 'ImagingEncoder' objects}
+       32    0.026    0.001    0.026    0.001 {method 'join' of 'bytes' objects}
+       32    0.000    0.000    0.010    0.000 Image.py:3600(open)
+       64    0.008    0.000    0.008    0.000 {built-in method _io.open}
+       64    0.002    0.000    0.006    0.000 ImageFile.py:296(load)
