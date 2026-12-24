@@ -32,7 +32,7 @@ class TestKeyGenerator:
         with open(paths["symmetric_key"], "rb") as f:
             assert len(f.read()) == crypto_config["symmetric_key_size"]
 
-    # === НЕПРИМИТИВНЫЙ ТЕСТ №2: моки ===
+       # === НЕПРИМИТИВНЫЙ ТЕСТ №2: моки ===
     def test_key_generation_calls_correct_sequence(self, tmp_dir, crypto_config):
         """МОК: проверяем последовательность вызовов без реальной криптографии."""
         paths = {
@@ -41,12 +41,12 @@ class TestKeyGenerator:
             "symmetric_key": "/tmp/sym.key",
             "encrypted_symmetric_key": "/tmp/enc.key",
         }
-        with patch("src.key_generator.generate_camellia_key", return_value=b"K" * 32) as mock_sym, \
-             patch("src.key_generator.generate_rsa_keypair", return_value=(MagicMock(), MagicMock())) as mock_rsa, \
-             patch("src.key_generator.save_public_key") as mock_save_pub, \
-             patch("src.key_generator.save_private_key") as mock_save_priv, \
-             patch("src.key_generator.encrypt_with_rsa", return_value=b"E" * 256) as mock_enc, \
-             patch("src.key_generator.write_binary_file") as mock_write:
+        with patch("key_generator.generate_camellia_key", return_value=b"K" * 32) as mock_sym, \
+             patch("key_generator.generate_rsa_keypair", return_value=(MagicMock(), MagicMock())) as mock_rsa, \
+             patch("key_generator.save_public_key") as mock_save_pub, \
+             patch("key_generator.save_private_key") as mock_save_priv, \
+             patch("key_generator.encrypt_with_rsa", return_value=b"E" * 256) as mock_enc, \
+             patch("key_generator.write_binary_file") as mock_write:
 
             run_key_generation(crypto_config=crypto_config, **paths)
 

@@ -2,7 +2,7 @@
 import os
 import json
 import pytest
-from config import crypto_config, save_settings
+from config import crypto_config as load_crypto_config, save_settings
 
 
 class TestConfig:
@@ -11,9 +11,9 @@ class TestConfig:
     def test_load_crypto_config(self, tmp_dir, crypto_config):
         """Валидный JSON с крипто-параметрами загружается корректно."""
         path = os.path.join(tmp_dir, "crypto.json")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             json.dump(crypto_config, f)
-        loaded = crypto_config(path)
+        loaded = load_crypto_config(path)
         assert loaded == crypto_config
 
     def test_save_and_reload_settings(self, tmp_dir):
