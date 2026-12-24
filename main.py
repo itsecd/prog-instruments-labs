@@ -33,10 +33,12 @@ def configure_logging() -> None:
                 "stream": "ext://sys.stdout",
             },
             "file": {
-                "class": "logging.FileHandler",
+                "class": "logging.handlers.RotatingFileHandler",
                 "level": "DEBUG",
                 "formatter": "standard",
                 "filename": "logs/application.log",
+                "maxBytes": 1_048_576,
+                "backupCount": 3,
                 "encoding": "utf-8",
             },
         },
@@ -81,10 +83,14 @@ def build_plan(colors: list[str], total: int) -> list[SearchTask]:
     if not 50 <= total <= 1000:
         raise ValueError("Total image count must be between 50 and 1000.")
     base, remainder = divmod(total, len(selected))
-    return [
+    tasks = [
         SearchTask(color, base + int(index < remainder))
         for index, color in enumerate(selected)
     ]
+    logger.info("Search plan created: colors=%d; total=%d", len(tasks), total)
+    for task in tasks:
+        logger.debug("Planned search: color=%s; limit=%d", task.color, task.limit)
+    return tasks
 
 
 def image_files(folder: Path) -> list[Path]:
@@ -97,7 +103,9 @@ def image_files(folder: Path) -> list[Path]:
 def prepare_directory(folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     if any(folder.iterdir()):
+        logger.warning("Output directory is not empty; existing files are preserved")
         raise ValueError("Output directory must be empty. Choose a new one.")
+    logger.info("Output directory prepared")
 
 
 def collect_images(root: Path, tasks: list[SearchTask]) -> int:
@@ -105,13 +113,18 @@ def collect_images(root: Path, tasks: list[SearchTask]) -> int:
     for task in tasks:
         folder = root / task.color
         folder.mkdir(parents=True, exist_ok=True)
-        print(f"Searching for {task.color} footballs: {task.limit}")
+        logger.info("Image search started: color=%s; requested=%d",
+                    task.color, task.limit)
         crawler = BingImageCrawler(storage={"root_dir": str(folder)})
+        logger.debug("Search query: %s", task.query)
         crawler.crawl(keyword=task.query, max_num=task.limit)
         actual = len(image_files(folder))
         downloaded += actual
+        logger.info("Image search finished: color=%s; found=%d",
+                    task.color, actual)
         if actual < task.limit:
-            print(f"Only {actual} of {task.limit} images found.")
+            logger.warning("Image shortage: color=%s; requested=%d; found=%d",
+                           task.color, task.limit, actual)
     return downloaded
 
 
@@ -124,6 +137,7 @@ def write_annotation(root: Path, destination: Path) -> int:
         for path in images:
             relative = path.relative_to(root)
             writer.writerow([relative.parts[0], path.resolve(), relative])
+    logger.info("CSV annotation created: records=%d", len(images))
     return len(images)
 
 
@@ -138,6 +152,7 @@ class DatasetIndex:
 
 def show_preview(filename: Path, limit: int = 5) -> None:
     index = DatasetIndex(filename)
+    logger.debug("Reading CSV annotation for preview: limit=%d", limit)
     print("Dataset preview:")
     for number, row in enumerate(index, start=1):
         print(f"{number}. {row['relative_path']} ({row['color']})")
@@ -160,14 +175,20 @@ def main() -> int:
         downloaded = collect_images(options.output_dir, tasks)
         records = write_annotation(options.output_dir, options.annotation)
         show_preview(options.annotation)
-        logger.info("Collection completed: downloaded=%d; records=%d",
+        logger.info("Collection summary: downloaded=%d; records=%d",
                     downloaded, records)
-        logger.info("Requested image count: %d", options.total_count)
+        if downloaded == 0:
+            logger.error("No images were downloaded; dataset is empty")
+            return 1
+        if records != downloaded:
+            logger.warning("Image count mismatch: downloaded=%d; records=%d",
+                           downloaded, records)
+        logger.info("Dataset collection finished successfully")
         return 0
     except (ValueError, OSError) as exc:
         logger.error("Dataset collection failed: %s", exc)
         return 1
-    except Exception as exc:
+    except Exception:
         logger.exception("Unexpected dataset collection failure")
         return 1
 
