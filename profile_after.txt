@@ -1,0 +1,91 @@
+Python: 3.12.16 | Linux x86_64
+Local dataset: 1000 PNG files; 11 possible color directories
+Timing repetitions: 15
+Wall median: 33.481 ms
+CPU median: 33.455 ms
+Wall samples (ms): 34.302, 31.291, 35.231, 33.526, 36.542, 30.930, 33.481, 33.257, 32.546, 29.454, 33.078, 31.154, 39.922, 36.699, 35.951
+CPU samples (ms): 34.293, 31.286, 35.185, 33.503, 36.517, 30.899, 33.455, 32.987, 32.486, 29.431, 33.053, 31.129, 39.900, 36.666, 35.442
+Peak traced Python allocations: 1253.78 KiB
+CSV verification: PASSED
+
+=== cProfile: cumulative time ===
+         195225 function calls (195038 primitive calls) in 0.076 seconds
+
+   Ordered by: cumulative time
+   List reduced from 100 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.076    0.076 profiling_demo.py:52(workload)
+        1    0.004    0.004    0.075    0.075 main.py:80(write_annotation)
+        1    0.000    0.000    0.020    0.020 main.py:49(image_files)
+        1    0.001    0.001    0.020    0.020 {built-in method builtins.sorted}
+     5078    0.002    0.000    0.017    0.000 pathlib.py:551(drive)
+     1001    0.003    0.000    0.017    0.000 {method 'writerow' of '_csv.writer' objects}
+     2033    0.002    0.000    0.016    0.000 pathlib.py:407(_load_parts)
+     7116    0.003    0.000    0.014    0.000 pathlib.py:437(__str__)
+     1001    0.001    0.000    0.013    0.000 main.py:50(<genexpr>)
+     4166    0.003    0.000    0.013    0.000 pathlib.py:380(with_segments)
+     2034    0.004    0.000    0.009    0.000 pathlib.py:387(_parse_path)
+     1000    0.001    0.000    0.009    0.000 pathlib.py:702(parts)
+     4166    0.002    0.000    0.009    0.000 pathlib.py:1157(__init__)
+     2000    0.001    0.000    0.009    0.000 pathlib.py:719(__truediv__)
+     2000    0.001    0.000    0.008    0.000 pathlib.py:711(joinpath)
+     1012    0.000    0.000    0.008    0.000 pathlib.py:1097(rglob)
+     1012    0.000    0.000    0.007    0.000 pathlib.py:234(_select_from)
+     2024    0.001    0.000    0.007    0.000 pathlib.py:835(stat)
+     4166    0.004    0.000    0.007    0.000 pathlib.py:358(__init__)
+     6263    0.003    0.000    0.006    0.000 pathlib.py:531(__lt__)
+     2024    0.005    0.000    0.006    0.000 {built-in method posix.stat}
+     1023    0.001    0.000    0.006    0.000 pathlib.py:200(_select_from)
+     1001    0.001    0.000    0.005    0.000 pathlib.py:731(parent)
+     1000    0.001    0.000    0.005    0.000 pathlib.py:909(is_symlink)
+     1089    0.001    0.000    0.004    0.000 pathlib.py:420(_from_parsed_parts)
+     1033    0.001    0.000    0.004    0.000 pathlib.py:1065(_make_child_relpath)
+     2110    0.002    0.000    0.004    0.000 <frozen posixpath>:71(join)
+     1000    0.000    0.000    0.004    0.000 pathlib.py:842(lstat)
+     1011    0.001    0.000    0.004    0.000 pathlib.py:886(is_file)
+    12526    0.002    0.000    0.003    0.000 pathlib.py:496(_parts_normcase)
+
+
+
+=== cProfile: internal time ===
+         195225 function calls (195038 primitive calls) in 0.076 seconds
+
+   Ordered by: internal time
+   List reduced from 100 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2024    0.005    0.000    0.006    0.000 {built-in method posix.stat}
+     4166    0.004    0.000    0.007    0.000 pathlib.py:358(__init__)
+     2034    0.004    0.000    0.009    0.000 pathlib.py:387(_parse_path)
+        1    0.004    0.004    0.075    0.075 main.py:80(write_annotation)
+     1001    0.003    0.000    0.017    0.000 {method 'writerow' of '_csv.writer' objects}
+     7116    0.003    0.000    0.014    0.000 pathlib.py:437(__str__)
+     6263    0.003    0.000    0.006    0.000 pathlib.py:531(__lt__)
+    11243    0.003    0.000    0.003    0.000 {built-in method sys.intern}
+     4166    0.003    0.000    0.013    0.000 pathlib.py:380(with_segments)
+     2110    0.002    0.000    0.004    0.000 <frozen posixpath>:71(join)
+     6000    0.002    0.000    0.003    0.000 pathlib.py:484(_str_normcase)
+    22861    0.002    0.000    0.002    0.000 {built-in method builtins.isinstance}
+     2033    0.002    0.000    0.016    0.000 pathlib.py:407(_load_parts)
+     4166    0.002    0.000    0.009    0.000 pathlib.py:1157(__init__)
+     5078    0.002    0.000    0.017    0.000 pathlib.py:551(drive)
+    12526    0.002    0.000    0.003    0.000 pathlib.py:496(_parts_normcase)
+     1033    0.001    0.000    0.004    0.000 pathlib.py:1065(_make_child_relpath)
+     1023    0.001    0.000    0.006    0.000 pathlib.py:200(_select_from)
+     3111    0.001    0.000    0.002    0.000 pathlib.py:429(_format_parsed_parts)
+     9332    0.001    0.000    0.001    0.000 {built-in method posix.fspath}
+
+
+
+=== cProfile: target path operations ===
+         195225 function calls (195038 primitive calls) in 0.076 seconds
+
+   Ordered by: cumulative time
+   List reduced from 100 to 2 due to restriction <'\\((relative_to|resolve)\\)'>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       11    0.000    0.000    0.001    0.000 pathlib.py:663(relative_to)
+       11    0.000    0.000    0.001    0.000 pathlib.py:1228(resolve)
+
+
