@@ -1,0 +1,3 @@
+output: weather-prod.json
+parallel: 8
+timeout: 15

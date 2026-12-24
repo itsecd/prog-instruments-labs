@@ -1,0 +1,5 @@
+endpoint: https://api.open-meteo.com/v1/forecast
+source: cities.csv
+output: weather.json
+parallel: 4
+timeout: 10
