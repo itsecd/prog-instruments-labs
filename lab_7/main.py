@@ -21,9 +21,24 @@ class MainWindow(QWidget):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("Гибридная система — SEED + RSA")
+        self.setWindowTitle("Гибридная система — SEED + RSA (Optimized)")
         self.resize(500, 400)
+
+        # ОПТИМИЗАЦИЯ: Загружаем настройки ОДИН РАЗ при старте
+        self.settings = self._load_settings()
+
         self.init_ui()
+
+    def _load_settings(self) -> dict:
+        """Загружает настройки из JSON. Если файла нет — программа завершается."""
+        try:
+            return FileManager.load_json("settings.json")
+        except FileNotFoundError:
+            QMessageBox.critical(self, "Ошибка", "settings.json не найден. Программа будет закрыта.")
+            sys.exit(1)
+        except json.JSONDecodeError:
+            QMessageBox.critical(self, "Ошибка", "Ошибка формата JSON. Программа будет закрыта.")
+            sys.exit(1)
 
     def init_ui(self) -> None:
         layout = QVBoxLayout()
@@ -50,42 +65,32 @@ class MainWindow(QWidget):
     def log_message(self, message: str) -> None:
         self.log.append(message)
 
-    def _load_settings(self) -> dict:
-        try:
-            return FileManager.load_json("settings.json")
-        except FileNotFoundError:
-            QMessageBox.critical(self, "Ошибка", "settings.json не найден. Программа будет закрыта.")
-            sys.exit(1)
-        except json.JSONDecodeError:
-            QMessageBox.critical(self, "Ошибка", "Ошибка формата JSON. Программа будет закрыта.")
-            sys.exit(1)
-
     def safe_generate(self) -> None:
         try:
-            settings = self._load_settings()
-            KeyGenerator.generate(settings, self.log_message)
+            KeyGenerator.generate(self.settings, self.log_message)
             QMessageBox.information(self, "Успех", "Ключи созданы.")
         except Exception as exc:
             self.handle_error(exc)
 
     def safe_encrypt(self) -> None:
         try:
-            settings = self._load_settings()
-            encrypted_key = FileManager.read(settings["symmetric_key"])
+            # Используем self.settings
+            encrypted_key = FileManager.read(self.settings["symmetric_key"])
             symmetric_key = AsymmetricCipher.decrypt(
                 encrypted_key,
-                Path(settings["private_key"])
+                Path(self.settings["private_key"])
             )
+
             self.log_message("SEED ключ расшифрован.")
 
-            data = FileManager.read(settings["initial_file"])
+            data = FileManager.read(self.settings["initial_file"])
             encrypted = SymmetricCipher.encrypt(
                 data,
                 symmetric_key,
-                settings["seed_block_size"],
-                settings["seed_key_size"]
+                self.settings["seed_block_size"],
+                self.settings["seed_key_size"]
             )
-            FileManager.write(settings["encrypted_file"], encrypted)
+            FileManager.write(self.settings["encrypted_file"], encrypted)
 
             self.log_message("Файл успешно зашифрован.")
             QMessageBox.information(self, "Успех", "Файл зашифрован.")
@@ -94,22 +99,23 @@ class MainWindow(QWidget):
 
     def safe_decrypt(self) -> None:
         try:
-            settings = self._load_settings()
-            encrypted_key = FileManager.read(settings["symmetric_key"])
+            # Используем self.settings
+            encrypted_key = FileManager.read(self.settings["symmetric_key"])
             symmetric_key = AsymmetricCipher.decrypt(
                 encrypted_key,
-                Path(settings["private_key"])
+                Path(self.settings["private_key"])
             )
+
             self.log_message("SEED ключ расшифрован.")
 
-            encrypted_data = FileManager.read(settings["encrypted_file"])
+            encrypted_data = FileManager.read(self.settings["encrypted_file"])
             decrypted = SymmetricCipher.decrypt(
                 encrypted_data,
                 symmetric_key,
-                settings["seed_block_size"],
-                settings["seed_key_size"]
+                self.settings["seed_block_size"],
+                self.settings["seed_key_size"]
             )
-            FileManager.write(settings["decrypted_file"], decrypted)
+            FileManager.write(self.settings["decrypted_file"], decrypted)
 
             self.log_message("Файл успешно расшифрован.")
             QMessageBox.information(self, "Успех", "Файл расшифрован.")

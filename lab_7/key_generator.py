@@ -16,6 +16,9 @@ class KeyGenerator:
     @staticmethod
     def generate(settings: dict, log_callback) -> None:
         try:
+            # ОПТИМИЗАЦИЯ: Очищаем кэш старых ключей перед генерацией новых
+            AsymmetricCipher.clear_key_cache()
+
             symmetric_key = os.urandom(settings["symmetric_key_size"])
             log_callback("SEED ключ сгенерирован.")
 
