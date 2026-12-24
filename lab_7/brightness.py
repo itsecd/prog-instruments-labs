@@ -4,16 +4,15 @@ import math
 import sys
 from pathlib import Path
 
-import numpy as np
 from matplotlib import pyplot as plt
-from PIL import Image
+from PIL import Image, ImageStat
 
 DEFAULT_STEP = 16
 
 
 def compute_brightness(path: Path) -> float:
     with Image.open(path) as image:
-        return float(np.asarray(image.convert("L")).mean())
+        return ImageStat.Stat(image.convert("L")).mean[0]
 
 
 def measure_images(source: Path) -> tuple[list[str], list[dict[str, str | float]]]:
