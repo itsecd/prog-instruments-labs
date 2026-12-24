@@ -1,4 +1,4 @@
-"""Correctness checks for the async downloader."""
+"""Correctness checks for buffered and streaming downloader implementations."""
 
 from __future__ import annotations
 
@@ -8,12 +8,16 @@ from pathlib import Path
 import pytest
 from aiohttp import ClientSession, web
 
-from downloader import DownloadOne, download_one
+from downloader import DownloadOne, download_one, download_one_buffered
 
 
 @pytest.mark.asyncio
-async def test_download_one_writes_response_bytes(tmp_path: Path) -> None:
-    payload = b"audio-data" * 10_000
+@pytest.mark.parametrize("downloader", [download_one_buffered, download_one])
+async def test_downloader_writes_response_bytes(
+    tmp_path: Path,
+    downloader: DownloadOne,
+) -> None:
+    payload = bytes(range(256)) * 40_000
 
     async def handler(_request: web.Request) -> web.Response:
         return web.Response(body=payload)
@@ -30,7 +34,7 @@ async def test_download_one_writes_response_bytes(tmp_path: Path) -> None:
     try:
         destination = tmp_path / "audio.bin"
         async with ClientSession() as session:
-            result = await download_one(
+            result = await downloader(
                 session,
                 f"http://127.0.0.1:{port}/audio",
                 destination,

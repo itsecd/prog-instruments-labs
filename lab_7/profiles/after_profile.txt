@@ -1,0 +1,37 @@
+=== Async downloader after ===
+Input: 6 local HTTP responses, 8 MiB each
+Concurrency limit: 4
+Output: 6 files, 48 MiB total
+SHA-256 values: 0c77bc0a0795a93612d45256897456d0fcb24f151c44c150d07ecd03f4ef5168
+Wall time (tracemalloc run): 0.0924 s
+Peak traced memory: 1.87 MiB
+
+--- cProfile, sorted by cumulative time ---
+         82612 function calls (82605 primitive calls) in 0.100 seconds
+
+   Ordered by: cumulative time
+   List reduced from 730 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.100    0.100 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:170(run)
+        3    0.000    0.000    0.100    0.033 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:684(run_until_complete)
+        3    0.000    0.000    0.100    0.033 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:673(run_forever)
+        1    0.000    0.000    0.100    0.100 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py:88(run)
+      163    0.001    0.000    0.100    0.001 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py:1984(_run_once)
+      739    0.000    0.000    0.098    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/events.py:92(_run)
+      739    0.000    0.000    0.098    0.000 {method 'run' of '_contextvars.Context' objects}
+      214    0.001    0.000    0.033    0.000 /private/tmp/lab7-rework/lab_7/downloader.py:31(download_one)
+        7    0.000    0.000    0.030    0.004 /private/tmp/lab7-rework/lab_7/benchmark.py:38(run_workload)
+        6    0.000    0.000    0.027    0.004 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/hashlib.py:195(file_digest)
+      192    0.021    0.000    0.021    0.000 {method 'update' of '_hashlib.HASH' objects}
+       49    0.000    0.000    0.019    0.000 /private/tmp/lab7-rework-venv/lib/python3.14/site-packages/aiohttp/web_protocol.py:500(_handle_request)
+       49    0.000    0.000    0.019    0.000 /private/tmp/lab7-rework-venv/lib/python3.14/site-packages/aiohttp/web_app.py:527(_handle)
+       49    0.000    0.000    0.018    0.000 /private/tmp/lab7-rework/lab_7/benchmark.py:25(payload_handler)
+      811    0.000    0.000    0.018    0.000 /private/tmp/lab7-rework-venv/lib/python3.14/site-packages/aiohttp/web_response.py:550(write)
+      811    0.001    0.000    0.017    0.000 /private/tmp/lab7-rework-venv/lib/python3.14/site-packages/aiohttp/http_writer.py:155(write)
+      768    0.001    0.000    0.016    0.000 /private/tmp/lab7-rework-venv/lib/python3.14/site-packages/aiohttp/http_writer.py:112(_write_chunked_payload)
+      768    0.001    0.000    0.016    0.000 /private/tmp/lab7-rework-venv/lib/python3.14/site-packages/aiohttp/http_writer.py:98(_writelines)
+      768    0.001    0.000    0.015    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/selector_events.py:1176(writelines)
+      811    0.001    0.000    0.014    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/selector_events.py:1095(_write_sendmsg)
+
+

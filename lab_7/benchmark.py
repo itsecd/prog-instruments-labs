@@ -1,4 +1,4 @@
-"""Reproducible local baseline benchmark for the Lab 8 async downloader."""
+"""Reproducible local before/after benchmark for the Lab 8 async downloader."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from aiohttp import web
 
-from downloader import download_all
+from downloader import DownloadOne, download_all, download_one, download_one_buffered
 
 PAYLOAD_BYTES = 8 * 1024 * 1024
 SERVER_CHUNK = b"x" * (64 * 1024)
@@ -35,7 +35,7 @@ async def payload_handler(request: web.Request) -> web.StreamResponse:
     return response
 
 
-async def run_workload() -> tuple[tuple[int, str], ...]:
+async def run_workload(download_one_fn: DownloadOne) -> tuple[tuple[int, str], ...]:
     """Download six identical 8 MiB responses and return size/hash checks."""
     app = web.Application()
     app.router.add_get("/payload/{number}", payload_handler)
@@ -49,7 +49,13 @@ async def run_workload() -> tuple[tuple[int, str], ...]:
     try:
         urls = [f"http://127.0.0.1:{port}/payload/{number}" for number in range(URL_COUNT)]
         with tempfile.TemporaryDirectory() as temporary_directory:
-            paths = await download_all(urls, Path(temporary_directory), limit=CONCURRENCY)
+            destination = Path(temporary_directory)
+            paths = await download_all(
+                urls,
+                destination,
+                limit=CONCURRENCY,
+                download_one_fn=download_one_fn,
+            )
             results: list[tuple[int, str]] = []
             for path in paths:
                 with path.open("rb") as stream:
@@ -60,17 +66,17 @@ async def run_workload() -> tuple[tuple[int, str], ...]:
         await runner.cleanup()
 
 
-def measure() -> str:
+def measure(label: str, download_one_fn: DownloadOne) -> tuple[str, tuple[tuple[int, str], ...], float, float]:
     """Measure wall time, peak traced memory, and cProfile hotspots."""
     tracemalloc.start()
     started = time.perf_counter()
-    result = asyncio.run(run_workload())
+    result = asyncio.run(run_workload(download_one_fn))
     wall_seconds = time.perf_counter() - started
     _current_bytes, peak_bytes = tracemalloc.get_traced_memory()
     tracemalloc.stop()
 
     profiler = cProfile.Profile()
-    profiled_result = profiler.runcall(asyncio.run, run_workload())
+    profiled_result = profiler.runcall(asyncio.run, run_workload(download_one_fn))
     if profiled_result != result:
         raise AssertionError("profiled output differs from measured output")
 
@@ -78,9 +84,9 @@ def measure() -> str:
     pstats.Stats(profiler, stream=profile_text).sort_stats("cumulative").print_stats(20)
     total_bytes = sum(size for size, _digest in result)
     unique_hashes = sorted({digest for _size, digest in result})
-    return "\n".join(
+    report = "\n".join(
         [
-            "=== Async downloader baseline ===",
+            f"=== Async downloader {label} ===",
             f"Input: {URL_COUNT} local HTTP responses, {PAYLOAD_BYTES // (1024 * 1024)} MiB each",
             f"Concurrency limit: {CONCURRENCY}",
             f"Output: {len(result)} files, {total_bytes // (1024 * 1024)} MiB total",
@@ -92,15 +98,38 @@ def measure() -> str:
             profile_text.getvalue(),
         ]
     )
+    return report, result, wall_seconds, peak_bytes / (1024 * 1024)
 
 
 def main() -> None:
-    report = measure()
-    output = Path("profiles/before_profile.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(report, encoding="utf-8")
-    print(report)
-    print(f"Saved {output}")
+    cases: tuple[tuple[str, DownloadOne], ...] = (
+        ("before", download_one_buffered),
+        ("after", download_one),
+    )
+    results: dict[str, tuple[tuple[int, str], ...]] = {}
+    metrics: dict[str, tuple[float, float]] = {}
+
+    for label, download_one_fn in cases:
+        report, result, wall_seconds, peak_mib = measure(label, download_one_fn)
+        results[label] = result
+        metrics[label] = (wall_seconds, peak_mib)
+        output = Path(f"profiles/{label}_profile.txt")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(report, encoding="utf-8")
+        print(report)
+        print(f"Saved {output}")
+
+    if results["before"] != results["after"]:
+        raise AssertionError("before and after downloads produced different files")
+
+    before_wall, before_peak = metrics["before"]
+    after_wall, after_peak = metrics["after"]
+    print(
+        "\nSummary: "
+        f"wall {before_wall:.4f}s -> {after_wall:.4f}s; "
+        f"peak traced memory {before_peak:.2f} MiB -> {after_peak:.2f} MiB; "
+        "downloaded files are byte-identical."
+    )
 
 
 if __name__ == "__main__":
