@@ -81,6 +81,7 @@ def validate_colors(colors: list[str]) -> list[str]:
     Проверка корректности введенных цветов
     """
 
+    logger.debug("Validating colors: %s", colors)
     validated_colors = []
     invalid_colors = []
 
@@ -92,8 +93,9 @@ def validate_colors(colors: list[str]) -> list[str]:
             invalid_colors.append(color)
 
     if invalid_colors:
-        raise ValueError(f"Недопустимые цвета: {invalid_colors}. Допустимые цвета: {', '.join(ALLOWED_COLORS)}")
+        raise ValueError(f"Invalid colors: {invalid_colors}. Allowed colors: {', '.join(ALLOWED_COLORS)}")
 
+    logger.debug("Validated colors: %s", validated_colors)
     return validated_colors
 
 
@@ -102,22 +104,22 @@ def download_colored_snakes(colors: list[str], total_count: int, output_dir: str
     Скачивание изображений змей разных цветов в одну папку
     """
 
+    logger.debug("Requested image count: %d", total_count)
     if not 50 <= total_count <= 1000:
-        raise ValueError("Общее количество должно быть от 50 до 1000")
+        raise ValueError("Total image count must be between 50 and 1000")
 
     colors = validate_colors(colors)
 
     os.makedirs(output_dir, exist_ok=True)
-    print(f"Папка создана: {os.path.abspath(output_dir)}")
+    logger.info("Output directory is ready: %s", output_dir)
 
     counts = [1] * len(colors)
     for _ in range(total_count - len(colors)):
         counts[random.randint(0, len(colors) - 1)] += 1
 
-    print(f"Общее количество: {total_count}")
-    print("Распределение по цветам:")
+    logger.info("Requested total image count: %d", total_count)
     for color, count in zip(colors, counts):
-        print(f"  {color}: {count}")
+        logger.debug("Image allocation: color=%s, count=%d", color, count)
 
     time.sleep(5)
 
@@ -127,10 +129,14 @@ def download_colored_snakes(colors: list[str], total_count: int, output_dir: str
         color_dir = os.path.join(output_dir, color)
         os.makedirs(color_dir, exist_ok=True)
 
-        print(f"Скачиваем {count} изображений цвета '{color}' в папку '{color_dir}'...")
+        logger.info(
+            "Starting image download: color=%s, requested=%d, directory=%s",
+            color, count, color_dir
+        )
 
         crawler = BingImageCrawler(storage={'root_dir': color_dir})
         crawler.crawl(keyword=f"snake {color}", max_num=count)
+        logger.info("Crawler finished: color=%s", color)
 
 
 def create_annotation(output_dir: str, annotation_file: str) -> None:
@@ -138,6 +144,7 @@ def create_annotation(output_dir: str, annotation_file: str) -> None:
     Создание CSV файла с аннотацией путей к изображениям
     """
 
+    logger.info("Creating CSV annotation from directory: %s", output_dir)
     image_paths = []
     for root, dirs, files in os.walk(output_dir):
         for file in files:
@@ -151,7 +158,9 @@ def create_annotation(output_dir: str, annotation_file: str) -> None:
     with open(annotation_file, "w", newline="", encoding="utf-8-sig") as file:
         csv.writer(file).writerows(data)
 
-    print(f"Создан файл аннотации: {annotation_file} ({len(image_paths)} записей)")
+    logger.info("CSV annotation created: %s, records=%d", annotation_file, len(image_paths))
+    if not image_paths:
+        logger.warning("No images found in directory: %s", output_dir)
 
 
 class ImageIterator:
