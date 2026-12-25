@@ -21,6 +21,14 @@ ORDERS = [
     {"id": 20, "region": "West", "category": "software", "amount": 658.50, "qty": 7, "status": "paid", "manager": "Anna"},
 ]
 
+PAID, REFUNDED, PENDING = "paid", "refunded", "pending"
+
+# (minimum quantity, discount), highest threshold first
+QUANTITY_DISCOUNTS = ((10, 0.1), (5, 0.05))
+# (sales must exceed, bonus rate), highest threshold first
+BONUS_RATES = ((5000, 0.07), (2000, 0.05))
+BASE_BONUS_RATE = 0.02
+
 def build_report(path="report.txt"):
     report = ""
     report = report + "SALES REPORT\n"
@@ -28,7 +36,7 @@ def build_report(path="report.txt"):
     # regions
     region_totals = {}
     for order in ORDERS:
-        if order["status"] == "paid":
+        if order["status"] == PAID:
             amount = order["amount"]
             if order["qty"] >= 10:
                 amount = amount - amount * 0.1
@@ -43,7 +51,7 @@ def build_report(path="report.txt"):
     # categories
     category_totals = {}
     for order in ORDERS:
-        if order["status"] == "paid":
+        if order["status"] == PAID:
             amount = order["amount"]
             if order["qty"] >= 10:
                 amount = amount - amount * 0.1
@@ -58,7 +66,7 @@ def build_report(path="report.txt"):
     # managers
     manager_totals = {}
     for order in ORDERS:
-        if order["status"] == "paid":
+        if order["status"] == PAID:
             amount = order["amount"]
             if order["qty"] >= 10:
                 amount = amount - amount * 0.1
@@ -84,9 +92,9 @@ def build_report(path="report.txt"):
     refunded = 0
     pending = 0
     for order in ORDERS:
-        if order["status"] == "refunded":
+        if order["status"] == REFUNDED:
             refunded = refunded + 1
-        if order["status"] == "pending":
+        if order["status"] == PENDING:
             pending = pending + 1
     report = report + "Refunded orders: " + str(refunded) + "\n"
     report = report + "Pending orders: " + str(pending) + "\n"
