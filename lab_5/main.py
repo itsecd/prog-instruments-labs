@@ -179,6 +179,13 @@ class ImageIterator:
                 reader = csv.reader(file)
                 next(reader)
                 self.data = [row for row in reader]
+            logger.debug(
+                "Iterator loaded annotation: %s, records=%d",
+                self.annotation_file, len(self.data)
+            )
+        else:
+            self.data = []
+            logger.warning("Annotation file not found: %s", self.annotation_file)
         self.index = 0
         return self
 
@@ -188,28 +195,35 @@ class ImageIterator:
             self.index += 1
             return result
         else:
+            logger.debug("Iterator exhausted: records=%d", self.index)
             raise StopIteration
 
 
 def main() -> None:
     configure_logging()
     logger.info("Application started")
-    args = parse_arguments()
-    logger.debug("Command-line arguments parsed: %s", args)
-
     try:
+        try:
+            args = parse_arguments()
+        except SystemExit as exc:
+            if exc.code != 0:
+                logger.error("Command-line argument parsing failed: exit code=%s", exc.code)
+            raise
+        logger.debug("Command-line arguments parsed: %s", args)
+
         download_colored_snakes(args.colors, args.total_count, args.output_dir)
         create_annotation(args.output_dir, args.annotation)
 
-        print("\nДемонстрация итератора:")
+        logger.info("Starting iterator demonstration: %s", args.annotation)
         iterator = ImageIterator(args.annotation)
 
         for i, (abs_path, rel_path) in enumerate(iterator):
             print(f"  {i+1}. {os.path.basename(rel_path)}")
 
-        print("Готово! Все изображения скачаны.")
-    except Exception as e:
-        print(f"Произошла ошибка: {e}")
+        logger.info("Application finished successfully")
+    except Exception:
+        logger.exception("Application failed")
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":
