@@ -1,0 +1,47 @@
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        files: ^lab_1/
+      - id: end-of-file-fixer
+        files: ^lab_1/
+      - id: check-yaml
+        files: ^lab_1/
+      - id: check-json
+        files: ^lab_1/
+      - id: check-added-large-files
+        files: ^lab_1/
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.0
+    hooks:
+      - id: ruff
+        name: ruff lint (lab_1)
+        files: ^lab_1/.*\.py$
+        args: [--config, lab_1/pyproject.toml]
+      - id: ruff-format
+        name: ruff format check (lab_1)
+        files: ^lab_1/.*\.py$
+        args: [--check, --config, lab_1/pyproject.toml]
+
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright typecheck (lab_1)
+        entry: make -C lab_1 typecheck
+        language: system
+        pass_filenames: false
+        files: ^lab_1/
+        stages: [pre-push]
+
+      - id: unittest
+        name: unit tests (lab_1)
+        entry: make -C lab_1 test
+        language: system
+        pass_filenames: false
+        files: ^lab_1/
+        stages: [pre-push]
