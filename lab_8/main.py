@@ -30,10 +30,32 @@ def parse_args():
     return parser.parse_args()
 
 
+async def check_site(session, semaphore, url):
+    async with semaphore:
+        try:
+            async with session.get(url, allow_redirects=True) as response:
+                return response.status
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+            log.warning("Check failed for %s: %s", url, type(exc).__name__)
+            return None
+
+
+async def check_all(session, semaphore, sites):
+    return await asyncio.gather(*(
+        check_site(session, semaphore, site["url"].strip()) for site in sites
+    ))
+
+
+async def run_once(sites, concurrency):
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as session:
+        statuses = await check_all(session, asyncio.Semaphore(concurrency), sites)
+        for site, status in zip(sites, statuses):
+            log.info("%s: %s", site["url"], status)
+
+
 def main():
     args = parse_args()
-    sites = read_sites(args.csv)
-    log.info("Loaded %d sites", len(sites))
+    asyncio.run(run_once(read_sites(args.csv), args.concurrency))
 
 
 if __name__ == "__main__":
