@@ -165,7 +165,7 @@ cython_debug/
 .ruff_cache/
 
 # Lab 1
-/lab_1/result.txt
+/result.txt
 
 # IDE
 .idea/
