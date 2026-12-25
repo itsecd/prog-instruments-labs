@@ -1,5 +1,3 @@
-import os, sys, math
-
 data = [
     {"id": 1, "region": "South", "category": "software", "amount": 522.99, "qty": 7, "status": "paid", "manager": "Anna"},
     {"id": 2, "region": "North", "category": "hardware", "amount": 181.50, "qty": 9, "status": "paid", "manager": "Anna"},
@@ -23,13 +21,7 @@ data = [
     {"id": 20, "region": "West", "category": "software", "amount": 658.50, "qty": 7, "status": "paid", "manager": "Anna"},
 ]
 
-res = []
-
-def calc(a, b):
-    return a * b
-
 def r(f="report.txt"):
-    global res
     s = ""
     s = s + "SALES REPORT\n"
     s = s + "============\n"
@@ -45,7 +37,6 @@ def r(f="report.txt"):
             if data[i]["region"] not in t:
                 t[data[i]["region"]] = 0
             t[data[i]["region"]] = t[data[i]["region"]] + x
-            res.append(data[i])
     s = s + "\nBy region:\n"
     for k in sorted(t):
         s = s + "  " + k + ": $" + "{:,.2f}".format(t[k]) + "\n"
