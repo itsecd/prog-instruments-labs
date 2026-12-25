@@ -1,4 +1,4 @@
-data = [
+ORDERS = [
     {"id": 1, "region": "South", "category": "software", "amount": 522.99, "qty": 7, "status": "paid", "manager": "Anna"},
     {"id": 2, "region": "North", "category": "hardware", "amount": 181.50, "qty": 9, "status": "paid", "manager": "Anna"},
     {"id": 3, "region": "South", "category": "service", "amount": 2298.50, "qty": 5, "status": "pending", "manager": "Anna"},
@@ -21,80 +21,80 @@ data = [
     {"id": 20, "region": "West", "category": "software", "amount": 658.50, "qty": 7, "status": "paid", "manager": "Anna"},
 ]
 
-def r(f="report.txt"):
-    s = ""
-    s = s + "SALES REPORT\n"
-    s = s + "============\n"
+def build_report(path="report.txt"):
+    report = ""
+    report = report + "SALES REPORT\n"
+    report = report + "============\n"
     # regions
-    t = {}
-    for i in range(len(data)):
-        if data[i]["status"] == "paid":
-            x = data[i]["amount"]
-            if data[i]["qty"] >= 10:
-                x = x - x * 0.1
-            elif data[i]["qty"] >= 5:
-                x = x - x * 0.05
-            if data[i]["region"] not in t:
-                t[data[i]["region"]] = 0
-            t[data[i]["region"]] = t[data[i]["region"]] + x
-    s = s + "\nBy region:\n"
-    for k in sorted(t):
-        s = s + "  " + k + ": $" + "{:,.2f}".format(t[k]) + "\n"
+    region_totals = {}
+    for order in ORDERS:
+        if order["status"] == "paid":
+            amount = order["amount"]
+            if order["qty"] >= 10:
+                amount = amount - amount * 0.1
+            elif order["qty"] >= 5:
+                amount = amount - amount * 0.05
+            if order["region"] not in region_totals:
+                region_totals[order["region"]] = 0
+            region_totals[order["region"]] = region_totals[order["region"]] + amount
+    report = report + "\nBy region:\n"
+    for key in sorted(region_totals):
+        report = report + "  " + key + ": $" + "{:,.2f}".format(region_totals[key]) + "\n"
     # categories
-    t2 = {}
-    for i in range(len(data)):
-        if data[i]["status"] == "paid":
-            x = data[i]["amount"]
-            if data[i]["qty"] >= 10:
-                x = x - x * 0.1
-            elif data[i]["qty"] >= 5:
-                x = x - x * 0.05
-            if data[i]["category"] not in t2:
-                t2[data[i]["category"]] = 0
-            t2[data[i]["category"]] = t2[data[i]["category"]] + x
-    s = s + "\nBy category:\n"
-    for k in sorted(t2):
-        s = s + "  " + k + ": $" + "{:,.2f}".format(t2[k]) + "\n"
+    category_totals = {}
+    for order in ORDERS:
+        if order["status"] == "paid":
+            amount = order["amount"]
+            if order["qty"] >= 10:
+                amount = amount - amount * 0.1
+            elif order["qty"] >= 5:
+                amount = amount - amount * 0.05
+            if order["category"] not in category_totals:
+                category_totals[order["category"]] = 0
+            category_totals[order["category"]] = category_totals[order["category"]] + amount
+    report = report + "\nBy category:\n"
+    for key in sorted(category_totals):
+        report = report + "  " + key + ": $" + "{:,.2f}".format(category_totals[key]) + "\n"
     # managers
-    t3 = {}
-    for i in range(len(data)):
-        if data[i]["status"] == "paid":
-            x = data[i]["amount"]
-            if data[i]["qty"] >= 10:
-                x = x - x * 0.1
-            elif data[i]["qty"] >= 5:
-                x = x - x * 0.05
-            if data[i]["manager"] not in t3:
-                t3[data[i]["manager"]] = 0
-            t3[data[i]["manager"]] = t3[data[i]["manager"]] + x
-    s = s + "\nManager bonuses:\n"
-    for k in sorted(t3):
-        if t3[k] > 5000:
-            b = t3[k] * 0.07
-        elif t3[k] > 2000:
-            b = t3[k] * 0.05
+    manager_totals = {}
+    for order in ORDERS:
+        if order["status"] == "paid":
+            amount = order["amount"]
+            if order["qty"] >= 10:
+                amount = amount - amount * 0.1
+            elif order["qty"] >= 5:
+                amount = amount - amount * 0.05
+            if order["manager"] not in manager_totals:
+                manager_totals[order["manager"]] = 0
+            manager_totals[order["manager"]] = manager_totals[order["manager"]] + amount
+    report = report + "\nManager bonuses:\n"
+    for key in sorted(manager_totals):
+        if manager_totals[key] > 5000:
+            bonus = manager_totals[key] * 0.07
+        elif manager_totals[key] > 2000:
+            bonus = manager_totals[key] * 0.05
         else:
-            b = t3[k] * 0.02
-        s = s + "  " + k + ": sales $" + "{:,.2f}".format(t3[k]) + ", bonus $" + "{:,.2f}".format(b) + "\n"
+            bonus = manager_totals[key] * 0.02
+        report = report + "  " + key + ": sales $" + "{:,.2f}".format(manager_totals[key]) + ", bonus $" + "{:,.2f}".format(bonus) + "\n"
     # totals
-    tot = 0
-    for k in t:
-        tot = tot + t[k]
-    s = s + "\nTOTAL: $" + "{:,.2f}".format(tot) + "\n"
-    ref = 0
-    pen = 0
-    for i in range(len(data)):
-        if data[i]["status"] == "refunded":
-            ref = ref + 1
-        if data[i]["status"] == "pending":
-            pen = pen + 1
-    s = s + "Refunded orders: " + str(ref) + "\n"
-    s = s + "Pending orders: " + str(pen) + "\n"
-    print(s, end="")
+    total = 0
+    for key in region_totals:
+        total = total + region_totals[key]
+    report = report + "\nTOTAL: $" + "{:,.2f}".format(total) + "\n"
+    refunded = 0
+    pending = 0
+    for order in ORDERS:
+        if order["status"] == "refunded":
+            refunded = refunded + 1
+        if order["status"] == "pending":
+            pending = pending + 1
+    report = report + "Refunded orders: " + str(refunded) + "\n"
+    report = report + "Pending orders: " + str(pending) + "\n"
+    print(report, end="")
     try:
-        fl = open(f, "w")
-        fl.write(s)
+        file = open(path, "w")
+        file.write(report)
     except:
         pass
 
-r()
+build_report()
