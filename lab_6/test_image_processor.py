@@ -79,3 +79,48 @@ def test_save_failure(tmp_path, sample_image, monkeypatch):
     monkeypatch.setattr(ip.cv2, "imwrite", lambda path, image: False)
     with pytest.raises(ValueError):
         ip.save_image(sample_image, str(tmp_path / "output.png"))
+
+
+
+def test_parse_defaults(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["main.py", "-i", "input.png"])
+    args = ip.parse_arguments()
+    assert (args.input, args.output, args.threshold) == ("input.png", "binary_result.jpg", 127)
+
+
+def test_parse_custom(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["main.py", "-i", "a.png", "-o", "b.png", "-th", "80"])
+    args = ip.parse_arguments()
+    assert (args.input, args.output, args.threshold) == ("a.png", "b.png", 80)
+
+
+def test_parse_missing_input(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["main.py"])
+    with pytest.raises(SystemExit) as exc:
+        ip.parse_arguments()
+    assert exc.value.code == 2
+
+
+def test_display_comparison(sample_image, monkeypatch):
+    ip.plt.switch_backend("Agg")
+    calls = []
+    monkeypatch.setattr(ip.plt, "show", lambda: calls.append(True))
+    binary = ip.convert_and_binarize(sample_image, 127)
+    try:
+        ip.display_comparison(sample_image, binary, "input.png", 127)
+        axes = ip.plt.gcf().axes
+        assert len(axes) == 2
+        assert "input.png" in axes[0].get_title()
+        assert "127" in axes[1].get_title()
+        assert np.array_equal(axes[1].images[0].get_array(), binary)
+        assert calls == [True]
+    finally:
+        ip.plt.close("all")
+
+
+def test_success_message(capsys):
+    ip.print_success_message("folder/input.png", "output.png", 127)
+    output = capsys.readouterr().out
+    assert "input.png" in output
+    assert "output.png" in output
+    assert "127" in output
