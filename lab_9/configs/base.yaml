@@ -1,0 +1,19 @@
+paths:
+  base_dir: ./files
+  initial_file: ${paths.base_dir}/init_file.txt
+  cipher_text: ${paths.base_dir}/cipher_text.txt
+  decrypted_file: ${paths.base_dir}/dec_file.txt
+  symmetric_key: ${paths.base_dir}/sym_key.txt
+  public_key: ${paths.base_dir}/pub_key.pem
+  secret_key: ${paths.base_dir}/sec_key.pem
+
+symmetric:
+  algorithm: aes
+  key_length: 128
+  block_size: 128
+  iv_size: 16
+
+asymmetric:
+  rsa_key_size: 2048
+  public_exponent: 65537
+  hash_algorithm: sha256

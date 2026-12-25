@@ -1,0 +1,8 @@
+paths:
+  base_dir: ./files_prod
+
+symmetric:
+  key_length: 256
+
+asymmetric:
+  rsa_key_size: 4096
