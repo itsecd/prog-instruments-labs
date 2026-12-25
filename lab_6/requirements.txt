@@ -1,0 +1,5 @@
+opencv-python-headless
+matplotlib
+numpy
+pytest
+pytest-cov
