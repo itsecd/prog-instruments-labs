@@ -23,15 +23,25 @@ def volshebniy_kluch(key_length: int) -> bytes:
         )
 
 
-def asym_keygen(public_filepath: str, private_filepath: str) -> None:
+def asym_keygen(
+    public_filepath: str,
+    private_filepath: str,
+    key_size: int = 2048,
+    public_exponent: int = 65537,
+) -> None:
     """
     Генерирует пару ключей RSA и сериализует их в .pem файлы.
     Приниает:
         public_filepath - путь для сохранения открытого ключа
         private_filepath - путь для сохранения закрытого ключа
+        key_size - размер ключа RSA в битах
+        public_exponent - открытая экспонента RSA
     """
     try:
-        keys = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        keys = rsa.generate_private_key(
+            public_exponent=public_exponent,
+            key_size=key_size,
+        )
         private_key = keys
         public_key = keys.public_key()
         util.write_public_key(public_filepath, public_key)

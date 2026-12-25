@@ -4,25 +4,65 @@ import asym
 import keygen
 import sym
 import util
+from config import load_config
 
 
 def parse_args():
     """
     Парсинг аргументов командной строки:
-    -Выбор 1-го из 3-ёх режимов работы программы на выбор
-    -Путь до .json файла с настройками
+    - Выбор одного из трёх режимов работы (-gen / -enc / -dec)
+    - Выбор окружения конфига (--env dev | prod)
+    - Необязательное переопределение алгоритма (-cam / -aes)
+    - Необязательные точечные переопределения параметров (-o key=value)
     """
     parser = argparse.ArgumentParser()
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("-gen", "--generation", help="Запускает режим генерации ключей")
-    group.add_argument("-enc", "--encryption", help="Запускает режим шифрования")
-    group.add_argument("-dec", "--decryption", help="Запускает режим дешифрования")
 
-    group2 = parser.add_mutually_exclusive_group(required=True)
-    group2.add_argument("-cam", "--camellia", help="Использование алгоритма Camellia")
-    group2.add_argument("-aes", "--aes", help="Использование алгоритма AES")
+    mode_group = parser.add_mutually_exclusive_group(required=True)
+    mode_group.add_argument(
+        "-gen",
+        "--generation",
+        action="store_true",
+        help="Запускает режим генерации ключей",
+    )
+    mode_group.add_argument(
+        "-enc",
+        "--encryption",
+        action="store_true",
+        help="Запускает режим шифрования",
+    )
+    mode_group.add_argument(
+        "-dec",
+        "--decryption",
+        action="store_true",
+        help="Запускает режим дешифрования",
+    )
 
-    parser.add_argument("-jp", "--json_path", help="Путь до .json файла с настройками.")
+    algo_group = parser.add_mutually_exclusive_group(required=False)
+    algo_group.add_argument(
+        "-cam",
+        "--camellia",
+        action="store_true",
+        help="Переопределяет алгоритм из конфига на Camellia",
+    )
+    algo_group.add_argument(
+        "-aes",
+        "--aes",
+        action="store_true",
+        help="Переопределяет алгоритм из конфига на AES",
+    )
+
+    parser.add_argument(
+        "--env",
+        default="dev",
+        help="Имя слоя конфигурации окружения (например, dev или prod). По умолчанию: dev",
+    )
+    parser.add_argument(
+        "-o",
+        "--override",
+        action="append",
+        default=[],
+        help="Переопределение параметра конфига в формате key=value (можно указать несколько раз)",
+    )
 
     return parser.parse_args()
 
@@ -30,39 +70,71 @@ def parse_args():
 def main():
     try:
         args = parse_args()
-        json_settings = util.read_json_file(args.json_path)
 
-        init_file_path = json_settings.get("initial_file")
-        ciph_file_path = json_settings.get("cipher_text")
-        dec_file_path = json_settings.get("decrypted_file")
-        sym_key_path = json_settings.get("symmetric_key")
-        pub_key_path = json_settings.get("public_key")
-        sec_key_path = json_settings.get("secret_key")
-        key_length = int(json_settings.get("key_length"))
+        overrides = list(args.override)
+        if args.camellia:
+            overrides.append("symmetric.algorithm=camellia")
+        elif args.aes:
+            overrides.append("symmetric.algorithm=aes")
+
+        cfg = load_config(env=args.env, overrides=overrides)
+
+        paths = cfg.paths
+        sym_cfg = cfg.symmetric
+        asym_cfg = cfg.asymmetric
 
         if args.generation:
-            sym_key = keygen.volshebniy_kluch(key_length)
-            keygen.asym_keygen(pub_key_path, sec_key_path)
-            encrypted_key = asym.encrypt_with_public_key(sym_key, pub_key_path)
-            util.write_file(sym_key_path, encrypted_key)
+            sym_key = keygen.volshebniy_kluch(int(sym_cfg.key_length))
+            keygen.asym_keygen(
+                paths.public_key,
+                paths.secret_key,
+                key_size=int(asym_cfg.rsa_key_size),
+                public_exponent=int(asym_cfg.public_exponent),
+            )
+            encrypted_key = asym.encrypt_with_public_key(
+                sym_key,
+                paths.public_key,
+                hash_algorithm=str(asym_cfg.hash_algorithm),
+            )
+            util.write_file(paths.symmetric_key, encrypted_key)
+            print(
+                f"[{args.env}] Ключи сгенерированы "
+                f"(sym={sym_cfg.key_length} бит, RSA={asym_cfg.rsa_key_size} бит) -> {paths.base_dir}"
+            )
             return
 
-        encrypted_key = util.read_file(sym_key_path)
-        sym_key = asym.decrypt_with_private_key(encrypted_key, sec_key_path)
-
-        if args.camellia:
-            encrypt = sym.encrypt_data_camellia
-            decrypt = sym.decrypt_data_camellia
-        elif args.aes:
-            encrypt = sym.encrypt_data_aes
-            decrypt = sym.decrypt_data_aes
+        encrypted_key = util.read_file(paths.symmetric_key)
+        sym_key = asym.decrypt_with_private_key(
+            encrypted_key,
+            paths.secret_key,
+            hash_algorithm=str(asym_cfg.hash_algorithm),
+        )
+        cipher_algo = sym.get_cipher_algorithm(str(sym_cfg.algorithm))
 
         if args.encryption:
-            ciphertext = encrypt(init_file_path, sym_key)
-            util.write_file(ciph_file_path, ciphertext)
+            ciphertext = sym.encrypt_data(
+                paths.initial_file,
+                sym_key,
+                cipher_algo,
+                block_size=int(sym_cfg.block_size),
+                iv_size=int(sym_cfg.iv_size),
+            )
+            util.write_file(paths.cipher_text, ciphertext)
+            print(
+                f"[{args.env}] Файл зашифрован ({sym_cfg.algorithm}) -> {paths.cipher_text}"
+            )
         else:
-            plaintext = decrypt(ciph_file_path, sym_key)
-            util.write_file(dec_file_path, plaintext)
+            plaintext = sym.decrypt_data(
+                paths.cipher_text,
+                sym_key,
+                cipher_algo,
+                block_size=int(sym_cfg.block_size),
+                iv_size=int(sym_cfg.iv_size),
+            )
+            util.write_file(paths.decrypted_file, plaintext)
+            print(
+                f"[{args.env}] Файл расшифрован ({sym_cfg.algorithm}) -> {paths.decrypted_file}"
+            )
 
     except Exception as e:
         print(f"В ходе работы произошла ошибка {e}")

@@ -1,6 +1,14 @@
 import json
+import os
 
 from cryptography.hazmat.primitives import serialization
+
+
+def _ensure_parent_dir(filepath: str) -> None:
+    """Создаёт родительскую директорию для файла, если её ещё нет."""
+    parent = os.path.dirname(filepath)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
 
 
 def read_file(filepath: str) -> bytes:
@@ -47,6 +55,7 @@ def write_public_key(
         public_key - открытый ключ
     """
     try:
+        _ensure_parent_dir(public_pem)
         with open(public_pem, "wb") as public_out:
             public_out.write(
                 public_key.public_bytes(
@@ -67,6 +76,7 @@ def write_private_key(private_pem: str, private_key: bytes) -> None:
         private_key - закрытый ключ
     """
     try:
+        _ensure_parent_dir(private_pem)
         with open(private_pem, "wb") as private_out:
             private_out.write(
                 private_key.private_bytes(
@@ -80,7 +90,7 @@ def write_private_key(private_pem: str, private_key: bytes) -> None:
         raise
 
 
-def write_file(filepath: str, text: str) -> None:
+def write_file(filepath: str, text: bytes) -> None:
     """
     Функция для записи данных в файл
     Принимает:
@@ -88,6 +98,7 @@ def write_file(filepath: str, text: str) -> None:
         text - данные для записи
     """
     try:
+        _ensure_parent_dir(filepath)
         with open(filepath, "wb") as f:
             f.write(text)
     except Exception as e:
