@@ -52,7 +52,7 @@ format-check:
 	$(RUFF) format --check .
 
 typecheck:
-	$(PYRIGHT)
+	$(PYRIGHT) $(if $(wildcard .venv/Scripts/python.exe),--pythonpath .venv/Scripts/python.exe,$(if $(wildcard .venv/bin/python),--pythonpath .venv/bin/python))
 
 test:
 	$(PYTHON) -m unittest discover -s $(APP_DIR) -p "*unittests.py" -v
