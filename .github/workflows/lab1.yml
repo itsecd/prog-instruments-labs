@@ -1,0 +1,37 @@
+name: Lab 1 quality checks
+
+on:
+  pull_request:
+    paths:
+      - "lab_1/**"
+      - ".pre-commit-config.yaml"
+      - ".github/workflows/lab1.yml"
+  push:
+    branches: [lab1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: lab_1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: lab_1/requirements.txt
+      - name: Install tools
+        run: make install
+      - name: Check Git hook configuration
+        run: .venv/bin/python -m pre_commit validate-config ../.pre-commit-config.yaml
+      - name: Run Ruff, Pyright and unit tests
+        run: make fulltest

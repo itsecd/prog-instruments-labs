@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lab1-ruff
+        name: Lab 1 | Ruff lint and formatting
+        language: system
+        entry: make -C lab_1 lint format-check
+        pass_filenames: false
+        files: ^(lab_1/|\.pre-commit-config\.yaml$)
+        stages: [pre-commit]
+
+      - id: lab1-fulltest
+        name: Lab 1 | Static checks and tests
+        language: system
+        entry: make -C lab_1 fulltest
+        pass_filenames: false
+        files: ^(lab_1/|\.pre-commit-config\.yaml$|\.github/workflows/lab1\.yml$)
+        stages: [pre-push]
