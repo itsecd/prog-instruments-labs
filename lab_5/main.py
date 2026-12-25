@@ -3,11 +3,60 @@ import csv
 import random
 import argparse
 import time
+import logging
+from logging.config import dictConfig
 
 from icrawler.builtin import BingImageCrawler
 
 
 ALLOWED_COLORS = ["red", "green", "blue", "yellow", "black", "white", "orange", "purple", "brown", "gray"]
+
+
+logger = logging.getLogger(__name__)
+
+
+def configure_logging() -> None:
+    """Настройка логирования в консоль и файл."""
+    dictConfig({
+        "version": 1,
+        "disable_existing_loggers": False,
+        "formatters": {
+            "standard": {
+                "format": (
+                    "%(asctime)s | %(levelname)s | %(name)s | "
+                    "%(funcName)s:%(lineno)d | %(message)s"
+                )
+            }
+        },
+        "handlers": {
+            "console": {
+                "class": "logging.StreamHandler",
+                "level": "INFO",
+                "formatter": "standard",
+                "stream": "ext://sys.stdout",
+            },
+            "file": {
+                "class": "logging.handlers.RotatingFileHandler",
+                "level": "DEBUG",
+                "formatter": "standard",
+                "filename": "app.log",
+                "maxBytes": 1024 * 1024,
+                "backupCount": 3,
+                "encoding": "utf-8",
+            },
+        },
+        "loggers": {
+            __name__: {
+                "level": "DEBUG",
+                "handlers": ["console", "file"],
+                "propagate": False,
+            }
+        },
+        "root": {
+            "level": "WARNING",
+            "handlers": ["console", "file"],
+        },
+    })
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -134,7 +183,10 @@ class ImageIterator:
 
 
 def main() -> None:
+    configure_logging()
+    logger.info("Application started")
     args = parse_arguments()
+    logger.debug("Command-line arguments parsed: %s", args)
 
     try:
         download_colored_snakes(args.colors, args.total_count, args.output_dir)
