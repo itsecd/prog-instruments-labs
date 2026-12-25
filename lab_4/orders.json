@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "region": "South",
+    "category": "software",
+    "amount": 522.99,
+    "qty": 7,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 2,
+    "region": "North",
+    "category": "hardware",
+    "amount": 181.5,
+    "qty": 9,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 3,
+    "region": "South",
+    "category": "service",
+    "amount": 2298.5,
+    "qty": 5,
+    "status": "pending",
+    "manager": "Anna"
+  },
+  {
+    "id": 4,
+    "region": "North",
+    "category": "software",
+    "amount": 978.0,
+    "qty": 14,
+    "status": "refunded",
+    "manager": "Boris"
+  },
+  {
+    "id": 5,
+    "region": "East",
+    "category": "hardware",
+    "amount": 775.5,
+    "qty": 5,
+    "status": "refunded",
+    "manager": "Vera"
+  },
+  {
+    "id": 6,
+    "region": "East",
+    "category": "hardware",
+    "amount": 2581.5,
+    "qty": 11,
+    "status": "paid",
+    "manager": "Vera"
+  },
+  {
+    "id": 7,
+    "region": "South",
+    "category": "hardware",
+    "amount": 1113.5,
+    "qty": 5,
+    "status": "paid",
+    "manager": "Vera"
+  },
+  {
+    "id": 8,
+    "region": "East",
+    "category": "hardware",
+    "amount": 1295.99,
+    "qty": 12,
+    "status": "paid",
+    "manager": "Vera"
+  },
+  {
+    "id": 9,
+    "region": "South",
+    "category": "software",
+    "amount": 1835.99,
+    "qty": 5,
+    "status": "paid",
+    "manager": "Boris"
+  },
+  {
+    "id": 10,
+    "region": "South",
+    "category": "hardware",
+    "amount": 1349.5,
+    "qty": 14,
+    "status": "pending",
+    "manager": "Anna"
+  },
+  {
+    "id": 11,
+    "region": "North",
+    "category": "hardware",
+    "amount": 1995.99,
+    "qty": 5,
+    "status": "paid",
+    "manager": "Vera"
+  },
+  {
+    "id": 12,
+    "region": "West",
+    "category": "service",
+    "amount": 1504.0,
+    "qty": 11,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 13,
+    "region": "West",
+    "category": "hardware",
+    "amount": 2701.99,
+    "qty": 8,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 14,
+    "region": "East",
+    "category": "software",
+    "amount": 2511.5,
+    "qty": 11,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 15,
+    "region": "East",
+    "category": "hardware",
+    "amount": 352.99,
+    "qty": 4,
+    "status": "paid",
+    "manager": "Vera"
+  },
+  {
+    "id": 16,
+    "region": "South",
+    "category": "hardware",
+    "amount": 1456.0,
+    "qty": 5,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 17,
+    "region": "North",
+    "category": "software",
+    "amount": 2956.0,
+    "qty": 5,
+    "status": "refunded",
+    "manager": "Vera"
+  },
+  {
+    "id": 18,
+    "region": "East",
+    "category": "hardware",
+    "amount": 1422.5,
+    "qty": 6,
+    "status": "paid",
+    "manager": "Vera"
+  },
+  {
+    "id": 19,
+    "region": "West",
+    "category": "service",
+    "amount": 2885.0,
+    "qty": 5,
+    "status": "paid",
+    "manager": "Anna"
+  },
+  {
+    "id": 20,
+    "region": "West",
+    "category": "software",
+    "amount": 658.5,
+    "qty": 7,
+    "status": "paid",
+    "manager": "Anna"
+  }
+]
