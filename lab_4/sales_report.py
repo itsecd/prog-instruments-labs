@@ -29,6 +29,18 @@ QUANTITY_DISCOUNTS = ((10, 0.1), (5, 0.05))
 BONUS_RATES = ((5000, 0.07), (2000, 0.05))
 BASE_BONUS_RATE = 0.02
 
+def discounted_amount(order):
+    for min_qty, discount in QUANTITY_DISCOUNTS:
+        if order["qty"] >= min_qty:
+            return order["amount"] - order["amount"] * discount
+    return order["amount"]
+
+def manager_bonus(sales):
+    for threshold, rate in BONUS_RATES:
+        if sales > threshold:
+            return sales * rate
+    return sales * BASE_BONUS_RATE
+
 def build_report(path="report.txt"):
     report = ""
     report = report + "SALES REPORT\n"
@@ -37,11 +49,7 @@ def build_report(path="report.txt"):
     region_totals = {}
     for order in ORDERS:
         if order["status"] == PAID:
-            amount = order["amount"]
-            if order["qty"] >= 10:
-                amount = amount - amount * 0.1
-            elif order["qty"] >= 5:
-                amount = amount - amount * 0.05
+            amount = discounted_amount(order)
             if order["region"] not in region_totals:
                 region_totals[order["region"]] = 0
             region_totals[order["region"]] = region_totals[order["region"]] + amount
@@ -52,11 +60,7 @@ def build_report(path="report.txt"):
     category_totals = {}
     for order in ORDERS:
         if order["status"] == PAID:
-            amount = order["amount"]
-            if order["qty"] >= 10:
-                amount = amount - amount * 0.1
-            elif order["qty"] >= 5:
-                amount = amount - amount * 0.05
+            amount = discounted_amount(order)
             if order["category"] not in category_totals:
                 category_totals[order["category"]] = 0
             category_totals[order["category"]] = category_totals[order["category"]] + amount
@@ -67,22 +71,13 @@ def build_report(path="report.txt"):
     manager_totals = {}
     for order in ORDERS:
         if order["status"] == PAID:
-            amount = order["amount"]
-            if order["qty"] >= 10:
-                amount = amount - amount * 0.1
-            elif order["qty"] >= 5:
-                amount = amount - amount * 0.05
+            amount = discounted_amount(order)
             if order["manager"] not in manager_totals:
                 manager_totals[order["manager"]] = 0
             manager_totals[order["manager"]] = manager_totals[order["manager"]] + amount
     report = report + "\nManager bonuses:\n"
     for key in sorted(manager_totals):
-        if manager_totals[key] > 5000:
-            bonus = manager_totals[key] * 0.07
-        elif manager_totals[key] > 2000:
-            bonus = manager_totals[key] * 0.05
-        else:
-            bonus = manager_totals[key] * 0.02
+        bonus = manager_bonus(manager_totals[key])
         report = report + "  " + key + ": sales $" + "{:,.2f}".format(manager_totals[key]) + ", bonus $" + "{:,.2f}".format(bonus) + "\n"
     # totals
     total = 0
