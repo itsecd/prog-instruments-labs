@@ -1,0 +1,29 @@
+Строк с ошибками: 1000
+Контрольная сумма: bcb9f9ffb50eaca8860434f4664afb84
+Замеров времени: 21
+Время по запускам, мс: 255.13, 249.19, 262.88, 250.12, 270.96, 250.01, 249.20, 248.90, 251.04, 251.32, 248.60, 247.79, 249.27, 249.20, 249.78, 252.62, 249.98, 250.33, 251.39, 249.49, 252.97
+Медиана времени, мс: 250.01
+Пиковая память: 0.07 MiB
+
+Профиль cProfile:
+         472256 function calls in 1.179 seconds
+
+   Ordered by: cumulative time
+   List reduced from 30 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.179    1.179 benchmark.py:16(run_validation)
+        1    0.193    0.193    1.179    1.179 validator.py:25(validate_file)
+   100000    0.272    0.000    0.756    0.000 re.py:192(fullmatch)
+   100000    0.205    0.000    0.304    0.000 re.py:288(_compile)
+    10001    0.097    0.000    0.221    0.000 csv.py:107(__next__)
+   100000    0.180    0.000    0.180    0.000 {method 'fullmatch' of 're.Pattern' objects}
+   100000    0.099    0.000    0.099    0.000 {built-in method builtins.isinstance}
+    10002    0.078    0.000    0.084    0.000 {built-in method builtins.next}
+    20001    0.025    0.000    0.025    0.000 csv.py:93(fieldnames)
+    20000    0.016    0.000    0.016    0.000 {built-in method builtins.len}
+    10000    0.008    0.000    0.008    0.000 {method 'items' of 'dict' objects}
+      412    0.002    0.000    0.006    0.000 codecs.py:319(decode)
+      412    0.001    0.000    0.004    0.000 utf_16.py:58(_buffer_decode)
+      411    0.003    0.000    0.003    0.000 {built-in method _codecs.utf_16_le_decode}
+     1000    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
