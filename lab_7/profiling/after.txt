@@ -1,0 +1,29 @@
+Строк с ошибками: 1000
+Контрольная сумма: bcb9f9ffb50eaca8860434f4664afb84
+Замеров времени: 21
+Время по запускам, мс: 127.10, 121.94, 125.84, 115.01, 133.86, 112.22, 126.62, 116.83, 126.18, 119.48, 109.59, 126.02, 119.47, 145.26, 114.88, 137.40, 116.96, 127.21, 112.17, 195.46, 164.81
+Медиана времени, мс: 125.84
+Пиковая память: 0.07 MiB
+
+Профиль cProfile:
+         102263 function calls in 0.316 seconds
+
+   Ordered by: cumulative time
+   List reduced from 24 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.316    0.316 benchmark.py:16(run_validation)
+        1    0.174    0.174    0.316    0.316 validator.py:30(validate_file)
+   100000    0.136    0.000    0.136    0.000 {method 'fullmatch' of 're.Pattern' objects}
+      412    0.002    0.000    0.005    0.000 codecs.py:319(decode)
+      412    0.001    0.000    0.003    0.000 utf_16.py:58(_buffer_decode)
+      411    0.002    0.000    0.002    0.000 {built-in method _codecs.utf_16_le_decode}
+     1000    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 pathlib.py:1111(open)
+        1    0.000    0.000    0.000    0.000 {built-in method io.open}
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.next}
+        1    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+        1    0.000    0.000    0.000    0.000 validator.py:41(<listcomp>)
+        1    0.000    0.000    0.000    0.000 utf_16.py:54(__init__)
+       10    0.000    0.000    0.000    0.000 {method 'index' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method _csv.reader}
