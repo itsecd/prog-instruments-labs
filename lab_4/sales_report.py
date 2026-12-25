@@ -1,3 +1,5 @@
+import sys
+
 ORDERS = [
     {"id": 1, "region": "South", "category": "software", "amount": 522.99, "qty": 7, "status": "paid", "manager": "Anna"},
     {"id": 2, "region": "North", "category": "hardware", "amount": 181.50, "qty": 9, "status": "paid", "manager": "Anna"},
@@ -28,6 +30,7 @@ QUANTITY_DISCOUNTS = ((10, 0.1), (5, 0.05))
 # (sales must exceed, bonus rate), highest threshold first
 BONUS_RATES = ((5000, 0.07), (2000, 0.05))
 BASE_BONUS_RATE = 0.02
+REPORT_PATH = "report.txt"
 
 def discounted_amount(order):
     for min_qty, discount in QUANTITY_DISCOUNTS:
@@ -82,15 +85,16 @@ def build_report(orders):
     return "\n".join(lines) + "\n"
 
 def save_report(report, path):
-    try:
-        fl = open(path, "w")
-        fl.write(report)
-    except:
-        pass
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(report)
 
 def main():
     report = build_report(ORDERS)
     print(report, end="")
-    save_report(report, "report.txt")
+    try:
+        save_report(report, REPORT_PATH)
+    except OSError as error:
+        print(f"Cannot save report: {error}", file=sys.stderr)
 
-main()
+if __name__ == "__main__":
+    main()
