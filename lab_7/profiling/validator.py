@@ -21,19 +21,33 @@ PATTERNS = {
     "time": r"(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\.\d{6}",
 }
 
+COMPILED_PATTERNS = {
+    field: re.compile(pattern)
+    for field, pattern in PATTERNS.items()
+}
+
 
 def validate_file(path: Path) -> tuple[list[int], dict[str, int]]:
     invalid_rows = []
     errors = dict.fromkeys(PATTERNS, 0)
 
     with path.open(encoding="utf-16", newline="") as file:
-        reader = csv.DictReader(file, delimiter=";")
+        reader = csv.reader(file, delimiter=";")
+        header = next(reader, None)
+
+        if header is None:
+            return invalid_rows, errors
+
+        checks = [
+            (field, header.index(field), pattern)
+            for field, pattern in COMPILED_PATTERNS.items()
+        ]
 
         for index, row in enumerate(reader):
             invalid = False
 
-            for field, pattern in PATTERNS.items():
-                if not re.fullmatch(pattern, row[field]):
+            for field, column_index, pattern in checks:
+                if not pattern.fullmatch(row[column_index]):
                     errors[field] += 1
                     invalid = True
 
