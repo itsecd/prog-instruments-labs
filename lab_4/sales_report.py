@@ -49,42 +49,48 @@ def totals_by(orders, field):
             totals[key] = totals.get(key, 0) + discounted_amount(order)
     return totals
 
-def build_report(path="report.txt"):
-    report = ""
-    report = report + "SALES REPORT\n"
-    report = report + "============\n"
-    region_totals = totals_by(ORDERS, "region")
-    report = report + "\nBy region:\n"
-    for key in sorted(region_totals):
-        report = report + "  " + key + ": $" + "{:,.2f}".format(region_totals[key]) + "\n"
-    category_totals = totals_by(ORDERS, "category")
-    report = report + "\nBy category:\n"
-    for key in sorted(category_totals):
-        report = report + "  " + key + ": $" + "{:,.2f}".format(category_totals[key]) + "\n"
-    manager_totals = totals_by(ORDERS, "manager")
-    report = report + "\nManager bonuses:\n"
-    for key in sorted(manager_totals):
-        bonus = manager_bonus(manager_totals[key])
-        report = report + "  " + key + ": sales $" + "{:,.2f}".format(manager_totals[key]) + ", bonus $" + "{:,.2f}".format(bonus) + "\n"
-    # totals
-    total = 0
-    for key in region_totals:
-        total = total + region_totals[key]
-    report = report + "\nTOTAL: $" + "{:,.2f}".format(total) + "\n"
-    refunded = 0
-    pending = 0
-    for order in ORDERS:
-        if order["status"] == REFUNDED:
-            refunded = refunded + 1
-        if order["status"] == PENDING:
-            pending = pending + 1
-    report = report + "Refunded orders: " + str(refunded) + "\n"
-    report = report + "Pending orders: " + str(pending) + "\n"
-    print(report, end="")
+def money(value):
+    return f"${value:,.2f}"
+
+def format_totals(title, totals):
+    lines = [f"  {name}: {money(value)}" for name, value in sorted(totals.items())]
+    return ["", title, *lines]
+
+def format_bonuses(totals):
+    lines = [
+        f"  {name}: sales {money(sales)}, bonus {money(manager_bonus(sales))}"
+        for name, sales in sorted(totals.items())
+    ]
+    return ["", "Manager bonuses:", *lines]
+
+def count_status(orders, status):
+    return sum(1 for order in orders if order["status"] == status)
+
+def build_report(orders):
+    region_totals = totals_by(orders, "region")
+    lines = [
+        "SALES REPORT",
+        "============",
+        *format_totals("By region:", region_totals),
+        *format_totals("By category:", totals_by(orders, "category")),
+        *format_bonuses(totals_by(orders, "manager")),
+        "",
+        f"TOTAL: {money(sum(region_totals.values()))}",
+        f"Refunded orders: {count_status(orders, REFUNDED)}",
+        f"Pending orders: {count_status(orders, PENDING)}",
+    ]
+    return "\n".join(lines) + "\n"
+
+def save_report(report, path):
     try:
-        file = open(path, "w")
-        file.write(report)
+        fl = open(path, "w")
+        fl.write(report)
     except:
         pass
 
-build_report()
+def main():
+    report = build_report(ORDERS)
+    print(report, end="")
+    save_report(report, "report.txt")
+
+main()
