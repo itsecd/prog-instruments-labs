@@ -41,40 +41,27 @@ def manager_bonus(sales):
             return sales * rate
     return sales * BASE_BONUS_RATE
 
+def totals_by(orders, field):
+    totals = {}
+    for order in orders:
+        if order["status"] == PAID:
+            key = order[field]
+            totals[key] = totals.get(key, 0) + discounted_amount(order)
+    return totals
+
 def build_report(path="report.txt"):
     report = ""
     report = report + "SALES REPORT\n"
     report = report + "============\n"
-    # regions
-    region_totals = {}
-    for order in ORDERS:
-        if order["status"] == PAID:
-            amount = discounted_amount(order)
-            if order["region"] not in region_totals:
-                region_totals[order["region"]] = 0
-            region_totals[order["region"]] = region_totals[order["region"]] + amount
+    region_totals = totals_by(ORDERS, "region")
     report = report + "\nBy region:\n"
     for key in sorted(region_totals):
         report = report + "  " + key + ": $" + "{:,.2f}".format(region_totals[key]) + "\n"
-    # categories
-    category_totals = {}
-    for order in ORDERS:
-        if order["status"] == PAID:
-            amount = discounted_amount(order)
-            if order["category"] not in category_totals:
-                category_totals[order["category"]] = 0
-            category_totals[order["category"]] = category_totals[order["category"]] + amount
+    category_totals = totals_by(ORDERS, "category")
     report = report + "\nBy category:\n"
     for key in sorted(category_totals):
         report = report + "  " + key + ": $" + "{:,.2f}".format(category_totals[key]) + "\n"
-    # managers
-    manager_totals = {}
-    for order in ORDERS:
-        if order["status"] == PAID:
-            amount = discounted_amount(order)
-            if order["manager"] not in manager_totals:
-                manager_totals[order["manager"]] = 0
-            manager_totals[order["manager"]] = manager_totals[order["manager"]] + amount
+    manager_totals = totals_by(ORDERS, "manager")
     report = report + "\nManager bonuses:\n"
     for key in sorted(manager_totals):
         bonus = manager_bonus(manager_totals[key])
