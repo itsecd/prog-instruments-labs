@@ -72,7 +72,7 @@ def test_return_loan_success():
                 s.block_member("M001")),
      "ISBN-1", "M001", PermissionError, "blocked"),
     # Member reached the loan limit
-    (lambda s: (s.add_book("ISBN-1", "T", "A", 1),
+    (lambda s: (s.add_book("ISBN-1", "T", "A", 4),
                 s.register_member("M001", "A", "a@e.com"),
                 [s.issue_loan("ISBN-1", "M001") for _ in range(3)]),
      "ISBN-1", "M001", PermissionError, "limit"),
