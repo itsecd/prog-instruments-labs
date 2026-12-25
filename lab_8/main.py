@@ -46,16 +46,50 @@ async def check_all(session, semaphore, sites):
     ))
 
 
-async def run_once(sites, concurrency):
+def is_up(status):
+    return status is not None and 200 <= status < 400
+
+
+async def send_alert(session, site, previous, current):
+    message = f"{site['url']} is DOWN: {previous} -> {current}"
+    contact = site["contact"].strip()
+    log.warning("ALERT for %s: %s", "webhook" if contact.startswith(("http://", "https://")) else contact, message)
+    if contact.startswith(("http://", "https://")):
+        try:
+            async with session.post(contact, json={"text": message}) as response:
+                response.raise_for_status()
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+            log.error("Alert delivery failed: %s", type(exc).__name__)
+
+
+async def monitor(sites, interval, concurrency):
+    semaphore = asyncio.Semaphore(concurrency)
+    previous = {}
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as session:
-        statuses = await check_all(session, asyncio.Semaphore(concurrency), sites)
-        for site, status in zip(sites, statuses):
-            log.info("%s: %s", site["url"], status)
+        while True:
+            statuses = await check_all(session, semaphore, sites)
+            alerts = []
+            for index, (site, status) in enumerate(zip(sites, statuses)):
+                if index not in previous:
+                    log.info("Initial status %s: %s", site["url"], status)
+                elif previous[index] != status:
+                    log.info("Status changed %s: %s -> %s", site["url"], previous[index], status)
+                    if is_up(previous[index]) and not is_up(status):
+                        alerts.append(send_alert(session, site, previous[index], status))
+                previous[index] = status
+            await asyncio.gather(*alerts)
+            await asyncio.sleep(interval)
 
 
 def main():
     args = parse_args()
-    asyncio.run(run_once(read_sites(args.csv), args.concurrency))
+    sites = read_sites(args.csv)
+    if not sites:
+        raise SystemExit("No sites configured")
+    try:
+        asyncio.run(monitor(sites, args.interval, args.concurrency))
+    except KeyboardInterrupt:
+        log.info("Monitoring stopped")
 
 
 if __name__ == "__main__":
