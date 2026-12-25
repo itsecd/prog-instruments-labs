@@ -1,5 +1,6 @@
 import argparse
 import subprocess
+import sys
 
 import collisions
 import gui
@@ -66,7 +67,7 @@ def main():
 
                 collisions.run_experiments(bits, experiments, str_length)
             case "uni":
-                subprocess.run("python collision_unittests.py")
+                subprocess.run([sys.executable, "collision_unittests.py"], check=True)
 
     except Exception as e:
         print("Критическая ошибка приложения:", e)

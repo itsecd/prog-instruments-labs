@@ -26,7 +26,5 @@ include = ["coal_alert"]
 exclude = [".venv"]
 pythonVersion = "3.10"
 typeCheckingMode = "basic"
-venvPath = "."
-venv = ".venv"
 reportMissingImports = true
 reportMissingTypeStubs = false
