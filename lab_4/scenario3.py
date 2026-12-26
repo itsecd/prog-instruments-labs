@@ -1,7 +1,7 @@
 from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from key_utils import restore_aes_key
+from key_utils import BLOCK_BITS, BLOCK_BYTES, restore_aes_key, validate_aes_key
 
 
 def load_ciphertext(path: str) -> bytes:
@@ -24,17 +24,16 @@ def text_decrypt(enc_txt: bytes, key: bytes) -> bytes:
     :return: расшифрованные данные в виде байтов
     """
 
-    if len(enc_txt) < 16:
+    if len(enc_txt) < BLOCK_BYTES:
         raise ValueError("Ciphertext is too short to contain IV")
-    if len(key) not in [16, 24, 32]:
-        raise ValueError("Key must be 128, 192, 256 bits long")
-    iv = enc_txt[:16]
-    ciphertext = enc_txt[16:]
-    if len(ciphertext) % 16 != 0 or len(ciphertext) == 0:
+    validate_aes_key(key)
+    iv = enc_txt[:BLOCK_BYTES]
+    ciphertext = enc_txt[BLOCK_BYTES:]
+    if not ciphertext or len(ciphertext) % BLOCK_BYTES != 0:
         raise ValueError("Invalid ciphertext length")
     cipher = Cipher(algorithms.AES(key), modes.CBC(iv))
     decryptor = cipher.decryptor()
-    unpadder = sym_padding.ANSIX923(128).unpadder()
+    unpadder = sym_padding.ANSIX923(BLOCK_BITS).unpadder()
     padded_text = decryptor.update(ciphertext) + decryptor.finalize()
     text = unpadder.update(padded_text) + unpadder.finalize()
     return text

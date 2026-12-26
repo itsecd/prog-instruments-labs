@@ -4,7 +4,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicKey
 
-from key_utils import make_oaep
+from key_utils import AES_KEY_BITS, make_oaep
 
 
 def ensure_output_file_can_be_created(path: str) -> None:
@@ -22,7 +22,7 @@ def generate_simmetric_key(size: int) -> bytes:
     """Генерация ключа для симметричного алгоритма
     Args:
         size: Размер AES-ключа в битах. Допустимые значения: 128, 192, 256"""
-    if size not in [128, 192, 256]:
+    if size not in AES_KEY_BITS:
         raise ValueError("Key size must be one of this: 128, 192, 256")
     key_size_in_bytes = size // 8
     aes_key = os.urandom(key_size_in_bytes)

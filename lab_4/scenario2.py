@@ -3,7 +3,7 @@ import os
 from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from key_utils import restore_aes_key
+from key_utils import BLOCK_BITS, BLOCK_BYTES, restore_aes_key, validate_aes_key
 
 
 def text_encrypt(text: bytes, key: bytes) -> bytes:
@@ -14,10 +14,9 @@ def text_encrypt(text: bytes, key: bytes) -> bytes:
     :return: зашифрованные данные в виде байтов; в начале результата сохраняется IV
     """
 
-    if len(key) not in [16, 24, 32]:
-        raise ValueError("Key must be 128, 192, 256 bits long")
-    padder = sym_padding.ANSIX923(128).padder()
-    iv = os.urandom(16)
+    validate_aes_key(key)
+    padder = sym_padding.ANSIX923(BLOCK_BITS).padder()
+    iv = os.urandom(BLOCK_BYTES)
     cipher = Cipher(algorithms.AES(key), modes.CBC(iv))
     encryptor = cipher.encryptor()
     padded_text = padder.update(text) + padder.finalize()

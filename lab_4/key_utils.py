@@ -3,7 +3,19 @@
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
+from cryptography.hazmat.primitives.ciphers import algorithms
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
+
+AES_KEY_BITS = (128, 192, 256)
+AES_KEY_BYTES = tuple(bits // 8 for bits in AES_KEY_BITS)
+BLOCK_BITS = algorithms.AES.block_size
+BLOCK_BYTES = BLOCK_BITS // 8
+
+
+def validate_aes_key(key: bytes) -> None:
+    """Проверяет длину ключа AES в байтах."""
+    if len(key) not in AES_KEY_BYTES:
+        raise ValueError("Key must be 128, 192, 256 bits long")
 
 
 def make_oaep() -> padding.OAEP:
