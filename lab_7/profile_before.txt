@@ -1,0 +1,8 @@
+Benchmark: 20,000 pairs of anchor/audio tags, 5 timing samples, cProfile and tracemalloc.
+
+Before optimization (BeautifulSoup DOM parser):
+median wall time: 0.50576618 s
+peak traced memory: 41,198,554 bytes
+unique URLs: 500
+cProfile: 4,180,295 calls (4,180,293 primitive), 1.458 s profiled
+Top cumulative frame: BeautifulSoup HTML feed, 1.265 s; parser start-tag handling: 40,002 calls, 0.681 s cumulative.
