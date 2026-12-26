@@ -1,0 +1,6 @@
+downloader:
+  output_dir: downloads
+  concurrency: 20
+  retries: 3
+  timeout_seconds: 30
+  logging_level: INFO

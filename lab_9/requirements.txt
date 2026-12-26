@@ -1,0 +1,4 @@
+aiohttp>=3.9,<4
+aiofiles>=23,<25
+omegaconf>=2.3,<3
+pytest>=8,<10
