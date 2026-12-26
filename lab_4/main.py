@@ -3,10 +3,10 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .io_utils import read_file, write_file
+    from .io_utils import check_paths, read_file, write_file
     from .processing import filter_forms, split_forms
 else:
-    from io_utils import read_file, write_file
+    from io_utils import check_paths, read_file, write_file
     from processing import filter_forms, split_forms
 
 
@@ -31,6 +31,8 @@ def parse_args() -> argparse.Namespace:
 
 def process_file(input_file: str | Path, output_file: str | Path) -> int:
     """Обработка файла и подсчет количества подходящих анкет."""
+    check_paths(input_file, output_file)
+
     content = read_file(input_file)
     forms = split_forms(content)
     valid_forms = filter_forms(forms)

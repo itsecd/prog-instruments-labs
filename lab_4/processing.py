@@ -12,20 +12,27 @@ def split_forms(content: str) -> list[str]:
     return re.split(r"\n\s*\n", content)
 
 
+def parse_field(line: str) -> tuple[str, str]:
+    """Получение названия и значения поля анкеты."""
+    if ":" not in line:
+        return "", ""
+
+    key, value = line.split(":", 1)
+    return key.strip(), value.strip()
+
+
 def check_form(form_text: str) -> bool:
-    """Проверка имени и пола в анкете."""
+    """Проверяет пол и первую букву имени."""
     is_female = False
     name_starts_with_a = False
 
     for line in form_text.splitlines():
-        if "Имя:" in line:
-            name_value = line.split("Имя:")[1].strip()
-            if name_value.startswith("А"):
-                name_starts_with_a = True
-        elif "Пол:" in line:
-            sex_value = line.split("Пол:")[1].strip()
-            if sex_value in FEMALE_SEX:
-                is_female = True
+        key, value = parse_field(line)
+
+        if key == "Имя" and value.startswith("А"):
+            name_starts_with_a = True
+        elif key == "Пол" and value in FEMALE_SEX:
+            is_female = True
 
     return is_female and name_starts_with_a
 
