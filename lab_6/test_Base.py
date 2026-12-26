@@ -91,3 +91,33 @@ def test_load_key_mock_file_not_exists(mock_exists):
     with pytest.raises(FileNotFoundError) as exc_info:
         load_key("/nonexistent/key.txt")
     assert "Файл ключа не найден" in str(exc_info.value)
+
+
+@pytest.mark.parametrize("alphabet,text,expected", [
+    ("abcdefghijklmnopqrstuvwxyz", "abc", "mlk"),
+    ("abcdefghijklmnopqrstuvwxyz", "xyz", "pon"),
+    ("абвгдежзийклмнопрстуфхцчшщъыьэюя", "абв", "пон"),
+    ("0123456789", "012", "432"),
+])
+def test_atbash_cipher_parametrized(alphabet, text, expected):
+    assert atbash_cipher(text, alphabet) == expected
+
+
+def test_full_encryption_decryption(tmp_path):
+    key_file = tmp_path / "key.txt"
+    input_file = tmp_path / "input.txt"
+    encrypted_file = tmp_path / "encrypted.txt"
+    decrypted_file = tmp_path / "decrypted.txt"
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    original_text = "hello world"
+    key_file.write_text(alphabet, encoding="utf-8")
+    input_file.write_text(original_text, encoding="utf-8")
+    key_alphabet = load_key(str(key_file))
+    text = load_text(str(input_file))
+    encrypted = atbash_cipher(text, key_alphabet)
+    save_text(encrypted, str(encrypted_file))
+    encrypted_text = load_text(str(encrypted_file))
+    decrypted = atbash_cipher(encrypted_text, key_alphabet)
+    save_text(decrypted, str(decrypted_file))
+    final_text = load_text(str(decrypted_file))
+    assert final_text == original_text
