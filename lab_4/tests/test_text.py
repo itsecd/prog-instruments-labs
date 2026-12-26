@@ -42,8 +42,9 @@ def test_bad_ciphertext_length(key, size):
         scenario3.text_decrypt(bytes(size), key)
 
 
-@pytest.mark.parametrize("data", [b"", b"x" * 15, b"x" * 16, b"x" * 17,
-                                  "Привет".encode(), bytes(range(256))])
+@pytest.mark.parametrize(
+    "data", [b"", b"x" * 15, b"x" * 16, b"x" * 17, "Привет".encode(), bytes(range(256))]
+)
 def test_round_trip(data, key):
     encrypted = scenario2.text_encrypt(data, key)
     assert scenario3.text_decrypt(encrypted, key) == data

@@ -13,10 +13,25 @@ def test_file_round_trip(tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "argv", ["main.py", *args])
         main.main()
 
-    run("gen", "--ENC_PATH", "key.bin", "--OPN_KEY_PATH", "pub.pem",
-        "--PRV_KEY_PATH", "priv.pem", "--SIZE", "256")
-    common = ["--PRV_ASYM_KEY_PATH", "priv.pem", "--ENC_KEY_PATH", "key.bin",
-              "--ENC_TXT_PATH", "encrypted.bin"]
+    run(
+        "gen",
+        "--ENC_PATH",
+        "key.bin",
+        "--OPN_KEY_PATH",
+        "pub.pem",
+        "--PRV_KEY_PATH",
+        "priv.pem",
+        "--SIZE",
+        "256",
+    )
+    common = [
+        "--PRV_ASYM_KEY_PATH",
+        "priv.pem",
+        "--ENC_KEY_PATH",
+        "key.bin",
+        "--ENC_TXT_PATH",
+        "encrypted.bin",
+    ]
     run("enc", *common, "--TXT_PATH", source.name)
     assert (tmp_path / "encrypted.bin").read_bytes() != original
     run("dec", *common, "--DEC_TXT_PATH", "result.txt")

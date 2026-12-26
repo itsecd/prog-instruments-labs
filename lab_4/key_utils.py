@@ -23,17 +23,14 @@ def validate_aes_key(key: bytes) -> None:
 def make_oaep() -> padding.OAEP:
     """Возвращает параметры OAEP для обеих операций RSA."""
     return padding.OAEP(
-        mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None
+        mgf=padding.MGF1(algorithm=hashes.SHA256()),
+        algorithm=hashes.SHA256(),
+        label=None,
     )
 
 
 def load_private_key(path: str) -> RSAPrivateKey:
-    """
-    Загрузка закрытого RSA-ключа из PEM-файла.
-    :param path: путь к файлу с закрытым RSA-ключом
-    :return: закрытый RSA-ключ
-    """
-
+    """Загружает из PEM закрытый ключ и проверяет его тип."""
     private_key = load_pem_private_key(read_bytes(path), password=None)
 
     if not isinstance(private_key, RSAPrivateKey):
@@ -43,13 +40,7 @@ def load_private_key(path: str) -> RSAPrivateKey:
 
 
 def decrypt_symmetric_key(enc_key: bytes, private_key: RSAPrivateKey) -> bytes:
-    """
-    Дешифрование симметричного AES-ключа закрытым RSA-ключом.
-    :param enc_key: зашифрованный симметричный AES-ключ
-    :param private_key: закрытый RSA-ключ для дешифрования симметричного ключа
-    :return: расшифрованный симметричный AES-ключ в виде байтов
-    """
-
+    """Расшифровывает ключ AES закрытым ключом RSA."""
     return private_key.decrypt(enc_key, make_oaep())
 
 
