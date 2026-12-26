@@ -1,0 +1,6 @@
+{
+  "include": ["music_catalog.py", "tests"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "strict",
+  "reportMissingTypeStubs": "none"
+}
