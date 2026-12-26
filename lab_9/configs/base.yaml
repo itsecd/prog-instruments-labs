@@ -1,0 +1,7 @@
+downloader:
+  catalog: track_catalog.csv
+  output_dir: downloads
+  concurrency: 20
+  retries: 2
+  timeout_seconds: 30
+  logging_level: INFO

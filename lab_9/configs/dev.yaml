@@ -1,0 +1,6 @@
+downloader:
+  output_dir: downloads-dev
+  concurrency: 2
+  retries: 1
+  timeout_seconds: 5
+  logging_level: DEBUG
