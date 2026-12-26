@@ -2,6 +2,8 @@ import argparse
 import logging
 from typing import NoReturn
 
+from cryptography.exceptions import UnsupportedAlgorithm
+
 import scenario1
 import scenario2
 import scenario3
@@ -70,4 +72,15 @@ if __name__ == "__main__":
     except OSError:
         logger.error("Не удалось создать или открыть журнал приложения")
         raise SystemExit(1) from None
-    main()
+    try:
+        main()
+    except OSError:
+        # Операция и тип ошибки уже записаны в file_operation.
+        raise SystemExit(1) from None
+    except (ValueError, TypeError, UnsupportedAlgorithm):
+        logger.error("Некорректные данные. Проверьте размер ключа, формат ключей и входной файл.")
+        raise SystemExit(1) from None
+    # На границе CLI исключаем вывод произвольного текста исключения и трассировки.
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Не удалось выполнить команду (%s)", type(exc).__name__)
+        raise SystemExit(1) from None

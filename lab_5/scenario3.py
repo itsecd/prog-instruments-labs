@@ -1,9 +1,15 @@
+import logging
+
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.asymmetric import padding as asym_padding
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
+
+from logging_config import file_operation
+
+logger = logging.getLogger(__name__)
 
 
 def load_ciphertext(path: str) -> bytes:
@@ -110,12 +116,15 @@ def run_scenario3(
     :return: не возвращается
     """
 
-    enc_txt = load_ciphertext(enc_txt_path)
-    private_key = load_private_key(prv_asym_key_path)
-    enc_key = load_encrypted_key(enc_key_path)
+    with file_operation(logger, "шифротекст"):
+        enc_txt = load_ciphertext(enc_txt_path)
+    with file_operation(logger, "закрытый ключ RSA"):
+        private_key = load_private_key(prv_asym_key_path)
+    with file_operation(logger, "зашифрованный ключ AES"):
+        enc_key = load_encrypted_key(enc_key_path)
     decrypted_key = decrypt_symmetric_key(enc_key, private_key)
+    logger.info("Начало расшифрования файла")
     decrypted_text = text_decrypt(enc_txt, decrypted_key)
-    save_decrypted_text(decrypted_text, dec_txt_path)
-    print(
-        f"Scenario 3 completed.Encrypted from {enc_txt_path} decrypted and saved to {dec_txt_path}."
-    )
+    with file_operation(logger, "расшифрованные данные", output=dec_txt_path):
+        save_decrypted_text(decrypted_text, dec_txt_path)
+    logger.info("Файл расшифрован и сохранён")

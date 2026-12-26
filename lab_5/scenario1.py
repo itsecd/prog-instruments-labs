@@ -1,8 +1,13 @@
+import logging
 import os
 
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicKey
+
+from logging_config import file_operation
+
+logger = logging.getLogger(__name__)
 
 
 def ensure_output_file_can_be_created(path: str) -> None:
@@ -39,14 +44,20 @@ def serialize_keys(
     public_key: RSAPublicKey, public_pem: str, private_key: RSAPrivateKey, private_pem: str
 ) -> None:
     """Сериализация открытого и закрытого ключа"""
-    with open(public_pem, "wb") as public_out:
+    with (
+        file_operation(logger, "открытый ключ RSA", output=public_pem),
+        open(public_pem, "wb") as public_out,
+    ):
         public_out.write(
             public_key.public_bytes(
                 encoding=serialization.Encoding.PEM,
                 format=serialization.PublicFormat.SubjectPublicKeyInfo,
             )
         )
-    with open(private_pem, "wb") as private_out:
+    with (
+        file_operation(logger, "закрытый ключ RSA", output=private_pem),
+        open(private_pem, "wb") as private_out,
+    ):
         private_out.write(
             private_key.private_bytes(
                 encoding=serialization.Encoding.PEM,
@@ -65,14 +76,20 @@ def encrypt_symmetric_key(key: bytes, public_key: RSAPublicKey, path: str) -> by
             mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None
         ),
     )
-    with open(path, "wb") as out:
+    with (
+        file_operation(logger, "зашифрованный ключ AES", output=path),
+        open(path, "wb") as out,
+    ):
         out.write(ciphertext)
     return ciphertext
 
 
 def run_scenario1(enc_path: str, public_key_path: str, private_key_path: str, size: int) -> None:
     """Функция запуска сценария 1"""
+    logger.info("Начало генерации ключей")
     simmetric_key = generate_simmetric_key(size)
     private_key, public_key = generate_asymmetric_keys()
+    logger.info("Ключи RSA и AES сгенерированы")
     serialize_keys(public_key, public_key_path, private_key, private_key_path)
     encrypt_symmetric_key(simmetric_key, public_key, enc_path)
+    logger.info("Ключи сохранены")
