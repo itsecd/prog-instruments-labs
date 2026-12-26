@@ -29,11 +29,14 @@ def encrypt_with_public_key(text: bytes, public_key_path: str) -> bytes:
             ),
         )
         logger.info(
-            f"Data encrypted with RSA public key '{public_key_path}' ({len(text)} -> {len(c_text)} bytes)"
+            "Data encrypted with RSA public key '{}' ({} -> {} bytes)",
+            public_key_path,
+            len(text),
+            len(c_text),
         )
         return c_text
     except FileNotFoundError:
-        logger.error(f"Uvinsk( RSA public key file not found: '{public_key_path}'")
+        logger.error("Uvinsk( RSA public key file not found: '{}'", public_key_path)
         raise FileNotFoundError(f"Не удалось открыть файл {public_key_path}, увы")
 
 
@@ -60,9 +63,12 @@ def decrypt_with_private_key(c_text: bytes, secret_key_path: str) -> bytes:
             ),
         )
         logger.info(
-            f"Data decrypted with RSA private key '{secret_key_path}' ({len(c_text)} -> {len(dc_text)} bytes)"
+            "Data decrypted with RSA private key '{}' ({} -> {} bytes)",
+            secret_key_path,
+            len(c_text),
+            len(dc_text),
         )
         return dc_text
     except FileNotFoundError:
-        logger.error(f"Uvinsk( RSA private key file not found: '{secret_key_path}'")
+        logger.error("Uvinsk( RSA private key file not found: '{}'", secret_key_path)
         raise FileNotFoundError(f"Не удалось открыть файл {secret_key_path}, увы")

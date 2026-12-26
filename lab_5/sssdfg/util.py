@@ -15,10 +15,10 @@ def read_file(filepath: str) -> bytes:
     try:
         with open(filepath, "rb") as f:
             data = f.read()
-        logger.debug(f"Pro4ital {len(data)} bytes from '{filepath}'")
+        logger.debug("Pro4ital {} bytes from '{}'", len(data), filepath)
         return data
     except Exception as e:
-        logger.error(f"Failed to read file '{filepath}': {e}")
+        logger.error("Failed to read file '{}': {}", filepath, e)
         raise
 
 
@@ -33,10 +33,10 @@ def read_json_file(filepath: str) -> dict:
     try:
         with open(filepath, "r") as fp:
             json_data = json.load(fp)
-        logger.debug(f"JSON file '{filepath}' loaded ({len(json_data)} keys)")
+        logger.debug("JSON file '{}' loaded ({} keys)", filepath, len(json_data))
         return json_data
     except Exception as e:
-        logger.error(f"Uvinsk( Failed to read JSON file '{filepath}': {e}")
+        logger.error("Uvinsk( Failed to read JSON file '{}': {}", filepath, e)
         raise
 
 
@@ -58,9 +58,9 @@ def write_public_key(
                     format=serialization.PublicFormat.SubjectPublicKeyInfo,
                 )
             )
-        logger.debug(f"Public key saved to '{public_pem}'")
+        logger.debug("Public key saved to '{}'", public_pem)
     except Exception as e:
-        logger.error(f"Uvinsk( Failed to write public key to '{public_pem}': {e}")
+        logger.error("Uvinsk( Failed to write public key to '{}': {}", public_pem, e)
         raise
 
 
@@ -80,9 +80,9 @@ def write_private_key(private_pem: str, private_key: bytes) -> None:
                     encryption_algorithm=serialization.NoEncryption(),
                 )
             )
-        logger.debug(f"Private key saved to '{private_pem}'")
+        logger.debug("Private key saved to '{}'", private_pem)
     except Exception as e:
-        logger.error(f"Uvinsk( Failed to write private key to '{private_pem}': {e}")
+        logger.error("Uvinsk( Failed to write private key to '{}': {}", private_pem, e)
         raise
 
 
@@ -96,7 +96,7 @@ def write_file(filepath: str, text: str) -> None:
     try:
         with open(filepath, "wb") as f:
             f.write(text)
-        logger.debug(f"Zapisal {len(text)} bytes to '{filepath}'")
+        logger.debug("Zapisal {} bytes to '{}'", len(text), filepath)
     except Exception as e:
-        logger.error(f"Uvinsk( Failed to write file '{filepath}': {e}")
+        logger.error("Uvinsk( Failed to write file '{}': {}", filepath, e)
         raise

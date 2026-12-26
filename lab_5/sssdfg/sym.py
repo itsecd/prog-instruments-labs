@@ -21,7 +21,10 @@ def encrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
         padder = padding.ANSIX923(128).padder()
         padded_text = padder.update(text) + padder.finalize()
         logger.debug(
-            f"Plaintext from {init_file} padded with ANSIX923 ({len(text)} -> {len(padded_text)} bytes)"
+            "Plaintext from {} padded with ANSIX923 ({} -> {} bytes)",
+            init_file,
+            len(text),
+            len(padded_text),
         )
 
         iv = os.urandom(16)
@@ -30,11 +33,14 @@ def encrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
         c_text = encryptor.update(padded_text) + encryptor.finalize()
         result = iv + c_text
         logger.info(
-            f"File '{init_file}' encrypted using {algorithm.__name__} ({len(result)} bytes)"
+            "File '{}' encrypted using {} ({} bytes)",
+            init_file,
+            algorithm.__name__,
+            len(result),
         )
         return result
     except FileNotFoundError:
-        logger.error(f"Uvinsk( Input file for encryption not found: '{init_file}'")
+        logger.error("Uvinsk( Input file for encryption not found: '{}'", init_file)
         raise FileNotFoundError(f"Не удалось открыть файл {init_file}, увы")
 
 
@@ -52,7 +58,9 @@ def decrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
         iv = iv_c_text[:16]
         c_text = iv_c_text[16:]
         logger.debug(
-            f"Ciphertext read from '{init_file}' ({len(iv_c_text)} bytes), 16-byte IV extracted"
+            "Ciphertext read from '{}' ({} bytes), 16-byte IV extracted",
+            init_file,
+            len(iv_c_text),
         )
 
         cipher = Cipher(algorithm(key), modes.CBC(iv))
@@ -62,11 +70,14 @@ def decrypt_data(init_file: str, key: bytes, algorithm) -> bytes:
         unpadder = padding.ANSIX923(128).unpadder()
         unpadded_dc_text = unpadder.update(dc_text) + unpadder.finalize()
         logger.info(
-            f"File '{init_file}' decrypted using {algorithm.__name__} ({len(unpadded_dc_text)} bytes)"
+            "File '{}' decrypted using {} ({} bytes)",
+            init_file,
+            algorithm.__name__,
+            len(unpadded_dc_text),
         )
         return unpadded_dc_text
     except FileNotFoundError:
-        logger.error(f"Uvinsk( Ciphertext file for decryption not found: {init_file}")
+        logger.error("Uvinsk( Ciphertext file for decryption not found: {}", init_file)
         raise FileNotFoundError(f"Не удалось открыть файл {init_file}, увы")
 
 

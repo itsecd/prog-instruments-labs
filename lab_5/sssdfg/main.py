@@ -57,7 +57,7 @@ def main():
     try:
         args = parse_args()
         json_settings = util.read_json_file(args.json_path)
-        logger.debug(f"Settings loaded from '{args.json_path}'")
+        logger.debug("Settings loaded from '{}'", args.json_path)
 
         init_file_path = json_settings.get("initial_file")
         ciph_file_path = json_settings.get("cipher_text")
@@ -69,14 +69,16 @@ def main():
 
         if args.generation:
             logger.info(
-                f"Running key generation mode (symmetric key length: {key_length} bits)"
+                "Running key generation mode (symmetric key length: {} bits)",
+                key_length,
             )
             sym_key = keygen.volshebniy_kluch(key_length)
             keygen.asym_keygen(pub_key_path, sec_key_path)
             encrypted_key = asym.encrypt_with_public_key(sym_key, pub_key_path)
             util.write_file(sym_key_path, encrypted_key)
             logger.info(
-                f"Key generation completed, encrypted key saved to '{sym_key_path}'"
+                "Key generation completed, encrypted key saved to '{}'",
+                sym_key_path,
             )
             return
 
@@ -94,21 +96,25 @@ def main():
 
         if args.encryption:
             logger.info(
-                f"Running encryption mode with {algo_name} on '{init_file_path}'"
+                "Running encryption mode with {} on '{}'",
+                algo_name,
+                init_file_path,
             )
             ciphertext = encrypt(init_file_path, sym_key)
             util.write_file(ciph_file_path, ciphertext)
-            logger.info(f"Encryption completed, result saved to '{ciph_file_path}'")
+            logger.info("Encryption completed, result saved to '{}'", ciph_file_path)
         else:
             logger.info(
-                f"Running decryption mode with {algo_name} on '{ciph_file_path}'"
+                "Running decryption mode with {} on '{}'",
+                algo_name,
+                ciph_file_path,
             )
             plaintext = decrypt(ciph_file_path, sym_key)
             util.write_file(dec_file_path, plaintext)
-            logger.info(f"Decryption completed, result saved to '{dec_file_path}'")
+            logger.info("Decryption completed, result saved to '{}'", dec_file_path)
         logger.info("=DOBRO I POZITIV=")
     except Exception as e:
-        logger.exception(f"EOS((( Application stopped due to error: {e}")
+        logger.exception("EOS((( Application stopped due to error: {}", e)
 
 
 if __name__ == "__main__":

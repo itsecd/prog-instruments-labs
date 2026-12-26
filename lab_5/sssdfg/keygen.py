@@ -18,11 +18,12 @@ def volshebniy_kluch(key_length: int) -> bytes:
     """
     if key_length in [128, 192, 256]:
         key = os.urandom(key_length // 8)
-        logger.info(f"Symmetric key generated ({key_length} bits)")
+        logger.info("Symmetric key generated ({} bits)", key_length)
         return key
     else:
         logger.error(
-            f"Uvinsk( Unsupported symmetric key length requested: {key_length} bits"
+            "Uvinsk( Unsupported symmetric key length requested: {} bits",
+            key_length,
         )
         raise RuntimeError(
             "Поддерживаются генерация ключей только длиной 128, 192, 256 битов."
@@ -44,11 +45,15 @@ def asym_keygen(public_filepath: str, private_filepath: str) -> None:
         util.write_public_key(public_filepath, public_key)
         util.write_private_key(private_filepath, private_key)
         logger.info(
-            f"RSA key pair generated and saved to {public_filepath} & {private_filepath}"
+            "RSA key pair generated and saved to {} & {}",
+            public_filepath,
+            private_filepath,
         )
         return
     except FileNotFoundError:
         logger.error(
-            f"Uvinsk( Failed to save RSA keys to {public_filepath} & {private_filepath}"
+            "Uvinsk( Failed to save RSA keys to {} & {}",
+            public_filepath,
+            private_filepath,
         )
         raise FileNotFoundError(f"Не удалось открыть файл {public_filepath}, увы")
