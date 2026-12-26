@@ -7,23 +7,26 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 
-def configure_logging() -> None:
+def configure_logging(cfg: dict) -> None:
     """Настраивает консоль и журнал в рабочем каталоге процесса."""
     console = logging.StreamHandler()
-    console.setLevel(logging.INFO)
+    console.setLevel(cfg["log_level"])
     formatter = logging.Formatter(
         "%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
     console.setFormatter(formatter)
-    logging.basicConfig(level=logging.DEBUG, handlers=[console], force=True)
+    logging.basicConfig(level=cfg["log_level"], handlers=[console], force=True)
 
-    directory = Path("logs")
-    directory.mkdir(exist_ok=True)
+    path = Path(cfg["log_file"])
+    path.parent.mkdir(parents=True, exist_ok=True)
     journal = RotatingFileHandler(
-        directory / "app.log", maxBytes=1024 * 1024, backupCount=3, encoding="utf-8"
+        path,
+        maxBytes=cfg["log_max_bytes"],
+        backupCount=cfg["log_backups"],
+        encoding="utf-8",
     )
-    journal.setLevel(logging.DEBUG)
+    journal.setLevel(cfg["log_level"])
     journal.setFormatter(formatter)
     logging.getLogger().addHandler(journal)
 
