@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import ed25519
+from cryptography.hazmat.primitives.asymmetric import ed25519, rsa
 
 import key_utils
 import scenario1
@@ -65,6 +65,7 @@ def test_pem_files(keys, tmp_path):
     )
     assert serialization.load_pem_public_key(pub.read_bytes()) == public
     loaded = serialization.load_pem_private_key(prv.read_bytes(), password=None)
+    assert isinstance(loaded, rsa.RSAPrivateKey)
     assert loaded.private_numbers() == private.private_numbers()
 
 

@@ -27,5 +27,6 @@ def run_scenario2(
     enc_txt = text_encrypt(text, decrypted_key)
     write_bytes(enc_txt_path, enc_txt)
     print(
-        f"Scenario 2 completed. Text from {txt_path} encrypted and saved to {enc_txt_path}."
+        f"Scenario 2 completed. Text from {txt_path} encrypted "
+        f"and saved to {enc_txt_path}."
     )

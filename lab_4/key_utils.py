@@ -3,14 +3,13 @@
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
-from cryptography.hazmat.primitives.ciphers import algorithms
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
 from file_io import read_bytes
 
 AES_KEY_BITS = (128, 192, 256)
 AES_KEY_BYTES = tuple(bits // 8 for bits in AES_KEY_BITS)
-BLOCK_BITS = algorithms.AES.block_size
+BLOCK_BITS = 128
 BLOCK_BYTES = BLOCK_BITS // 8
 
 
