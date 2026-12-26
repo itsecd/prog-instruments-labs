@@ -1,1 +1,4 @@
 cryptography
+omegaconf>=2.3,<3
+PyYAML>=6
+pytest

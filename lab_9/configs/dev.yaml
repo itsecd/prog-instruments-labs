@@ -1,0 +1,3 @@
+data_dir: data/dev
+log_file: logs/dev/app.log
+log_level: DEBUG

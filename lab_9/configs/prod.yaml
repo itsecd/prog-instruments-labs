@@ -1,0 +1,4 @@
+data_dir: data/prod
+log_file: logs/prod/app.log
+log_max_bytes: 5242880
+log_backups: 5

@@ -1,0 +1,13 @@
+aes_bits: 256
+data_dir: data
+public_key: ${data_dir}/public.pem
+private_key: ${data_dir}/private.pem
+encrypted_key: ${data_dir}/key.bin
+input_file: ${data_dir}/input.txt
+encrypted_file: ${data_dir}/encrypted.bin
+output_file: ${data_dir}/decrypted.txt
+
+log_file: logs/app.log
+log_level: INFO
+log_max_bytes: 1048576
+log_backups: 3
