@@ -75,8 +75,8 @@ def parse_arguments(logger):
     )
     
     args = parser.parse_args()
-    logger.info(f"Аргументы командной строки: input_image={args.input_image}, "
-                f"output_dir={args.output_dir}, output_filename={args.output_filename}")
+    logger.info("Аргументы командной строки: input_image=%s, output_dir=%s, output_filename=%s",
+                args.input_image, args.output_dir, args.output_filename)
     
     return args
 
@@ -95,19 +95,19 @@ def load_image(image_path, logger):
     Raises:
         ValueError: Если изображение не удалось загрузить
     """
-    logger.debug(f"Начало загрузки изображения: {image_path}")
+    logger.debug("Начало загрузки изображения: %s", image_path)
     
     if not os.path.exists(image_path):
-        logger.error(f"Файл изображения не найден: {image_path}")
+        logger.error("Файл изображения не найден: %s", image_path)
         raise FileNotFoundError(f"Файл '{image_path}' не существует")
     
     image = cv2.imread(image_path)
     if image is None:
-        logger.error(f"Не удалось загрузить изображение: {image_path}")
+        logger.error("Не удалось загрузить изображение: %s", image_path)
         raise ValueError(f"Не удалось загрузить изображение '{image_path}'")
     
-    logger.info(f"Изображение успешно загружено: {image_path}")
-    logger.debug(f"Размер загруженного изображения: {image.shape}")
+    logger.info("Изображение успешно загружено: %s", image_path)
+    logger.debug("Размер загруженного изображения: %s", image.shape)
     
     return image
 
@@ -129,27 +129,27 @@ def create_puzzle(image, rows, cols, logger):
         Если изображение не делится нацело на rows/cols, 
         лишние пиксели будут обрезаны
     """
-    logger.info(f"Создание паззла: {rows}x{cols} частей")
+    logger.info("Создание паззла: %sx%s частей", rows, cols)
     height, width = image.shape[:2]
-    logger.debug(f"Размеры исходного изображения: ширина={width}, высота={height}")
+    logger.debug("Размеры исходного изображения: ширина=%s, высота=%s", width, height)
     
     total_pieces = rows * cols
-    logger.debug(f"Общее количество частей паззла: {total_pieces}")
+    logger.debug("Общее количество частей паззла: %s", total_pieces)
     
     if height % rows != 0 or width % cols != 0:
         lost_height = height % rows
         lost_width = width % cols
         logger.warning(
-            f"Изображение не делится нацело на {rows}x{cols}. "
-            f"Будут потеряны пиксели: высота {lost_height}, ширина {lost_width}"
+            "Изображение не делится нацело на %sx%s. Будут потеряны пиксели: высота %s, ширина %s",
+            rows, cols, lost_height, lost_width
         )
         logger.warning(
-            f"Рекомендуется использовать размеры, кратные {rows}x{cols}"
+            "Рекомендуется использовать размеры, кратные %sx%s", rows, cols
         )
     
     part_height = height // rows
     part_width = width // cols
-    logger.debug(f"Размер каждой части: {part_width}x{part_height} пикселей")
+    logger.debug("Размер каждой части: %sx%s пикселей", part_width, part_height)
     
     pieces = []
     for i in range(rows):
@@ -160,7 +160,7 @@ def create_puzzle(image, rows, cols, logger):
             ]
             pieces.append(piece)
     
-    logger.debug(f"Создано {len(pieces)} частей паззла")
+    logger.debug("Создано %s частей паззла", len(pieces))
     logger.info("Перемешивание частей паззла")
     random.shuffle(pieces)
     
@@ -175,7 +175,7 @@ def create_puzzle(image, rows, cols, logger):
             ] = pieces[piece_index]
             piece_index += 1
     
-    logger.info(f"Паззл успешно создан ({rows}x{cols} частей)")
+    logger.info("Паззл успешно создан (%sx%s частей)", rows, cols)
     return puzzle
 
 
@@ -192,27 +192,27 @@ def save_image(image, output_dir, filename, logger):
     Raises:
         OSError: Если не удалось создать директорию или сохранить файл
     """
-    logger.debug(f"Подготовка к сохранению: dir={output_dir}, filename={filename}")
+    logger.debug("Подготовка к сохранению: dir=%s, filename=%s", output_dir, filename)
     
     if not os.path.exists(output_dir):
         try:
             os.makedirs(output_dir)
-            logger.info(f"Создана директория: {output_dir}")
+            logger.info("Создана директория: %s", output_dir)
         except OSError as e:
-            logger.error(f"Не удалось создать директорию '{output_dir}': {e}")
+            logger.error("Не удалось создать директорию '%s': %s", output_dir, e)
             raise OSError(f"Не удалось создать директорию '{output_dir}': {e}")
 
     output_path = os.path.join(output_dir, filename)
-    logger.debug(f"Полный путь для сохранения: {output_path}")
+    logger.debug("Полный путь для сохранения: %s", output_path)
 
     try:
         success = cv2.imwrite(output_path, image)
         if not success:
-            logger.error(f"Не удалось сохранить изображение: {output_path}")
+            logger.error("Не удалось сохранить изображение: %s", output_path)
             raise OSError(f"Не удалось сохранить изображение '{output_path}'")
-        logger.info(f"Изображение успешно сохранено: {output_path}")
+        logger.info("Изображение успешно сохранено: %s", output_path)
     except Exception as e:
-        logger.error(f"Ошибка при сохранении '{output_path}': {e}")
+        logger.error("Ошибка при сохранении '%s': %s", output_path, e)
         raise OSError(f"Ошибка при сохранении '{output_path}': {e}")
 
 
@@ -242,7 +242,7 @@ def display_images(original_image, puzzle_image, logger):
         plt.show()
         logger.info("Изображения успешно отображены")
     except Exception as e:
-        logger.error(f"Ошибка при отображении изображений: {e}")
+        logger.error("Ошибка при отображении изображений: %s", e)
         raise
 
 
@@ -255,11 +255,11 @@ def print_image_info(image, logger):
         logger (logging.Logger): Логгер для записи событий
     """
     height, width, channels = image.shape
-    logger.info(f"Информация об изображении:")
-    logger.info(f"  Размер: {width} x {height} пикселей")
-    logger.info(f"  Количество каналов: {channels}")
-    logger.debug(f"  Тип данных: {image.dtype}")
-    logger.debug(f"  Общий размер в памяти: {image.nbytes} байт")
+    logger.info("Информация об изображении:")
+    logger.info("  Размер: %s x %s пикселей", width, height)
+    logger.info("  Количество каналов: %s", channels)
+    logger.debug("  Тип данных: %s", image.dtype)
+    logger.debug("  Общий размер в памяти: %s байт", image.nbytes)
 
 
 def validate_dimensions(rows, cols, logger):
@@ -275,21 +275,21 @@ def validate_dimensions(rows, cols, logger):
         ValueError: Если значения некорректны
         TypeError: Если типы данных неверны
     """
-    logger.debug(f"Валидация размеров: rows={rows}, cols={cols}")
+    logger.debug("Валидация размеров: rows=%s, cols=%s", rows, cols)
     
     if not isinstance(rows, int) or not isinstance(cols, int):
-        logger.error(f"Неверный тип данных: rows={type(rows)}, cols={type(cols)}")
+        logger.error("Неверный тип данных: rows=%s, cols=%s", type(rows), type(cols))
         raise TypeError("Количество строк и столбцов должно быть целым числом")
     
     if rows <= 0 or cols <= 0:
-        logger.error(f"Некорректные значения: rows={rows}, cols={cols} (должны быть > 0)")
+        logger.error("Некорректные значения: rows=%s, cols=%s (должны быть > 0)", rows, cols)
         raise ValueError("Количество строк и столбцов должно быть больше нуля")
     
     if rows > 100 or cols > 100:
-        logger.warning(f"Большие размеры паззла: {rows}x{cols} (максимум 100x100)")
+        logger.warning("Большие размеры паззла: %sx%s (максимум 100x100)", rows, cols)
         raise ValueError("Слишком большое количество частей (максимум 100x100)")
     
-    logger.info(f"Размеры паззла валидны: {rows}x{cols}")
+    logger.info("Размеры паззла валидны: %sx%s", rows, cols)
 
 
 def main():
@@ -321,7 +321,7 @@ def main():
         logger = setup_logging(args.log_file)
         
         if args.log_file:
-            logger.info(f"Логирование также записывается в файл: {args.log_file}")
+            logger.info("Логирование также записывается в файл: %s", args.log_file)
         
         logger.info("Шаг 1: Загрузка изображения")
         original_image = load_image(args.input_image, logger)
@@ -337,9 +337,9 @@ def main():
         try:
             rows = int(rows_input)
             cols = int(cols_input)
-            logger.debug(f"Пользователь ввел: rows={rows}, cols={cols}")
+            logger.debug("Пользователь ввел: rows=%s, cols=%s", rows, cols)
         except ValueError as e:
-            logger.error(f"Неверный формат ввода: rows='{rows_input}', cols='{cols_input}'")
+            logger.error("Неверный формат ввода: rows='%s', cols='%s'", rows_input, cols_input)
             raise ValueError(f"Введите целые числа. Получено: rows='{rows_input}', cols='{cols_input}'")
         
         logger.info("Шаг 4: Валидация размеров")
@@ -359,19 +359,19 @@ def main():
         logger.info("="*50)
         
     except FileNotFoundError as e:
-        logger.error(f"❌ Ошибка: {e}")
+        logger.error("❌ Ошибка: %s", e)
         sys.exit(1)
     except ValueError as e:
-        logger.error(f"❌ Ошибка: {e}")
+        logger.error("❌ Ошибка: %s", e)
         sys.exit(1)
     except OSError as e:
-        logger.error(f"❌ Ошибка ввода-вывода: {e}")
+        logger.error("❌ Ошибка ввода-вывода: %s", e)
         sys.exit(1)
     except KeyboardInterrupt:
         logger.warning("Программа прервана пользователем")
         sys.exit(0)
     except Exception as e:
-        logger.critical(f"❌ Неожиданная ошибка: {e}", exc_info=True)
+        logger.critical("❌ Неожиданная ошибка: %s", e, exc_info=True)
         sys.exit(1)
 
 
