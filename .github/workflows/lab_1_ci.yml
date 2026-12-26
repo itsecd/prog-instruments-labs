@@ -1,0 +1,61 @@
+name: Lab 1 - Code Quality and Functional Checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab_1_ci.yml"
+  push:
+    branches: [lab1]
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab_1_ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: lab_1
+    shell: bash
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Run Ruff linter
+        run: make lint
+
+      - name: Check code formatting
+        run: make format-check
+
+      - name: Run Pyright
+        run: make typecheck
+
+      - name: Run functional checks
+        run: |
+          for bits in 128 192 256; do
+            echo "Testing AES_SIZE=$bits"
+            workdir=$(mktemp -d)
+            cp Makefile *.py text.txt "$workdir/"
+            make -C "$workdir" run AES_SIZE="$bits"
+          done
