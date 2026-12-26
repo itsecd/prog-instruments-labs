@@ -41,7 +41,12 @@ def profile(function: Callable[[str], list[str]], html: str) -> dict[str, object
     function(html)
     profiler.disable()
     stats_stream = io.StringIO()
-    pstats.Stats(profiler, stream=stats_stream).strip_dirs().sort_stats("cumtime").print_stats(8)
+    (
+        pstats.Stats(profiler, stream=stats_stream)
+        .strip_dirs()
+        .sort_stats("cumtime")
+        .print_stats(8)
+    )
     return {
         "median_seconds": statistics.median(samples),
         "peak_bytes": peak,
