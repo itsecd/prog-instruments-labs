@@ -1,11 +1,10 @@
 import argparse
+import csv
 import os
 import sys
-import csv
+from pathlib import Path
 
 from icrawler.builtin import BingImageCrawler
-
-from pathlib import Path
 
 FILE = "annotation.csv"
 
@@ -16,13 +15,15 @@ IMAGE_EXT = {".jpg", ".jpeg", ".png"}
 def parse_args() -> argparse.Namespace:
     """Принимает цвет и кол-во PNG в виде аргумента."""
     parser = argparse.ArgumentParser(
-        description="Скачивание изображений черепах заданных цветов с использованием icrawler. Пример: py Lab2_var6.py --colors red --num_images 50"
+        description="Скачивание изображений черепах заданных цветов с использованием"
+        "icrawler. Пример: py Lab2_var6.py --colors red --num_images 50"
     )
     parser.add_argument(
         "--colors",
         nargs="+",
         required=True,
-        help=f"Цвета для поиска: {', '.join(COLORS)} Выберите один или несколько цветов через запятую (например: red,blue)",
+        help=f"Цвета для поиска: {', '.join(COLORS)} Выберите один или несколько цветов"
+        "через запятую (например: red,blue)",
     )
     parser.add_argument(
         "--num_images",
@@ -135,9 +136,10 @@ class ImageIterator:
 
         if source_path.is_file() and source_path.suffix.lower() == ".csv":
             # Загружаем из CSV
-            with open(source_path, "r", encoding="utf-8") as f:
+            with open(source_path, encoding="utf-8") as f:
                 reader = csv.DictReader(f)
-                if not {"absolute_path", "relative_path"}.issubset(set(reader.fieldnames or [])):
+                required_fields = {"absolute_path", "relative_path"}
+                if not required_fields.issubset(set(reader.fieldnames or [])):
                     raise ValueError(
                         "CSV должен содержать колонки 'absolute_path' и 'relative_path'"
                     )
@@ -149,7 +151,7 @@ class ImageIterator:
                     self.paths.append(str(file.resolve()))
         else:
             raise ValueError(
-                f"Источник '{source}' не является ни существующей папкой, ни CSV-файлом."
+                f"Источник '{source}' не является ни существующей папкой, ни CSV-файлом"
             )
 
         self._index = 0
