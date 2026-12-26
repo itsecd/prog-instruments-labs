@@ -91,7 +91,7 @@ class Yatzy:
             ValueError: If any die value is outside the 1..6 range, or if an
                 unknown category is passed.
         """
-        logger.info(f"Scoring: category={category.name}, dice={dice}")
+        logger.info("Scoring: category={}, dice={}", category.name, dice)
 
         self._validate_dice(dice)
 
@@ -99,7 +99,7 @@ class Yatzy:
         for die in dice:
             dice_frequencies[die] += 1
 
-        logger.debug(f"Dice frequencies: {dice_frequencies}")
+        logger.debug("Dice frequencies: {}", dice_frequencies)
 
         result = 0
         match category:
@@ -196,13 +196,13 @@ class Yatzy:
                         full_house_result += die
                 result = full_house_result
             case _:
-                logger.error(f"Unknown category passed: {category!r}")
+                logger.error("Unknown category passed: {!r}", category)
                 raise ValueError(f"Unknown category: {category}")
 
         if result == 0:
-            logger.warning(f"Category {category.name} scored 0 points for dice {dice}")
+            logger.warning("Category {} scored 0 points for dice {}", category.name, dice)
 
-        logger.info(f"Result: category={category.name}, score={result}")
+        logger.info("Result: category={}, score={}", category.name, result)
         return result
 
     @staticmethod
@@ -225,13 +225,14 @@ class Yatzy:
         """
         if len(dice) != DICE_COUNT:
             logger.warning(
-                f"Expected {DICE_COUNT} dice, got {len(dice)}: {dice}. "
-                f"Scoring will proceed according to the original kata rules."
+                "Expected {} dice, got {}: {}. "
+                "Scoring will proceed according to the original kata rules.",
+                DICE_COUNT, len(dice), dice,
             )
 
         bad_dice = [die for die in dice if die not in DICE_VALUES]
         if bad_dice:
-            logger.error(f"Invalid dice values: {bad_dice}. Only faces 1..6 are allowed.")
+            logger.error("Invalid dice values: {}. Only faces 1..6 are allowed.", bad_dice)
             raise ValueError(f"Invalid dice values: {bad_dice}")
 
 
@@ -239,7 +240,7 @@ if __name__ == "__main__":
     game = Yatzy()
 
     demo_dice = [2, 2, 2, 5, 5]
-    logger.info(f"=== Demo: standard roll {demo_dice} ===")
+    logger.info("=== Demo: standard roll {} ===", demo_dice)
     for demo_category in (
         YatzyCategory.CHANCE,
         YatzyCategory.PAIR,
@@ -249,7 +250,7 @@ if __name__ == "__main__":
         game.score(demo_dice, demo_category)
 
     short_roll = [2, 2, 5, 5]
-    logger.info(f"=== Demo WARNING: roll of {len(short_roll)} dice instead of {DICE_COUNT} ===")
+    logger.info("=== Demo WARNING: roll of {} dice instead of {} ===", len(short_roll), DICE_COUNT)
     game.score(short_roll, YatzyCategory.TWO_PAIRS)
 
     logger.info("=== Demo ERROR: invalid dice faces ===")
