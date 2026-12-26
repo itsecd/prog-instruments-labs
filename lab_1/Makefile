@@ -5,11 +5,14 @@ lint:
 
 format:
 	ruff format .
+	
+format-check:
+	python -m ruff format --check .
 
 typecheck:
 	pyright .
-
-fullcheck: lint format typecheck
+	
+fullcheck: lint format-check typecheck	
 
 test:
 	pytest -v
@@ -17,5 +20,4 @@ test:
 fulltest: fullcheck test
 
 precommit:
-	pre-commit install
-	pre-commit install --hook-type pre-push
+	python -m pre_commit install --config lab_1/.pre-commit-config.yaml --hook-type pre-commit --hook-type pre-push

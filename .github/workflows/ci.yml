@@ -5,7 +5,7 @@ on:
     branches: [ lab1 ]
   pull_request:
     branches: [ lab1 ]
-
+        
 jobs:
   quality:
     runs-on: ubuntu-latest
