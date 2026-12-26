@@ -3,6 +3,7 @@ import os
 from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
+from file_io import read_bytes, write_bytes
 from key_utils import BLOCK_BITS, BLOCK_BYTES, restore_aes_key, validate_aes_key
 
 
@@ -24,18 +25,6 @@ def text_encrypt(text: bytes, key: bytes) -> bytes:
     return ciphertext
 
 
-def save_encrypted_text(enc_txt: bytes, path: str) -> None:
-    """
-    Сохранение зашифрованных данных в файл.
-    :param enc_txt: зашифрованные данные в виде байтов
-    :param path: путь для сохранения зашифрованных данных
-    :return: не возвращается
-    """
-
-    with open(path, "wb") as out:
-        out.write(enc_txt)
-
-
 def run_scenario2(
     txt_path: str, prv_asym_key_path: str, enc_key_path: str, enc_txt_path: str
 ) -> None:
@@ -49,8 +38,7 @@ def run_scenario2(
     """
 
     decrypted_key = restore_aes_key(prv_asym_key_path, enc_key_path)
-    with open(txt_path, "rb") as f:
-        text = f.read()
+    text = read_bytes(txt_path)
     enc_txt = text_encrypt(text, decrypted_key)
-    save_encrypted_text(enc_txt, enc_txt_path)
+    write_bytes(enc_txt_path, enc_txt)
     print(f"Scenario 2 completed. Text from {txt_path} encrypted and saved to {enc_txt_path}.")

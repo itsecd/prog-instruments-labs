@@ -6,6 +6,8 @@ from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 from cryptography.hazmat.primitives.ciphers import algorithms
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
+from file_io import read_bytes
+
 AES_KEY_BITS = (128, 192, 256)
 AES_KEY_BYTES = tuple(bits // 8 for bits in AES_KEY_BITS)
 BLOCK_BITS = algorithms.AES.block_size
@@ -32,26 +34,12 @@ def load_private_key(path: str) -> RSAPrivateKey:
     :return: закрытый RSA-ключ
     """
 
-    with open(path, "rb") as pem_in:
-        private_bytes = pem_in.read()
-        private_key = load_pem_private_key(private_bytes, password=None)
+    private_key = load_pem_private_key(read_bytes(path), password=None)
 
     if not isinstance(private_key, RSAPrivateKey):
         raise ValueError("Expected RSA private key")
 
     return private_key
-
-
-def read_encrypted_key(path: str) -> bytes:
-    """
-    Чтение зашифрованного симметричного AES-ключа из файла.
-    :param path: путь к файлу с зашифрованным симметричным ключом
-    :return: зашифрованный симметричный ключ в виде байтов
-    """
-
-    with open(path, "rb") as f:
-        enc_key = f.read()
-    return enc_key
 
 
 def decrypt_symmetric_key(enc_key: bytes, private_key: RSAPrivateKey) -> bytes:
@@ -68,4 +56,4 @@ def decrypt_symmetric_key(enc_key: bytes, private_key: RSAPrivateKey) -> bytes:
 def restore_aes_key(private_path: str, encrypted_path: str) -> bytes:
     """Загружает закрытый ключ RSA и восстанавливает ключ AES из файла."""
     private_key = load_private_key(private_path)
-    return decrypt_symmetric_key(read_encrypted_key(encrypted_path), private_key)
+    return decrypt_symmetric_key(read_bytes(encrypted_path), private_key)

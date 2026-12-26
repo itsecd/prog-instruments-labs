@@ -4,6 +4,7 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
+from file_io import read_bytes
 import key_utils
 import scenario1
 import scenario2
@@ -28,14 +29,19 @@ def test_invalid_size(bits):
         scenario1.generate_simmetric_key(bits)
 
 
-def test_empty_path():
-    with pytest.raises(ValueError, match="empty"):
-        scenario1.ensure_output_file_can_be_created("")
+def test_empty_path(tmp_path):
+    with pytest.raises(FileNotFoundError) as error:
+        scenario1.run_scenario1(str(tmp_path / "key"), "", str(tmp_path / "private"), 128)
+    assert error.value.filename == ""
+    assert not list(tmp_path.iterdir())
 
 
 def test_missing_directory(tmp_path):
     with pytest.raises(FileNotFoundError):
-        scenario1.ensure_output_file_can_be_created(str(tmp_path / "missing" / "out"))
+        scenario1.run_scenario1(
+            str(tmp_path / "key"), str(tmp_path / "missing" / "out"), str(tmp_path / "priv"), 128
+        )
+    assert not list(tmp_path.iterdir())
 
 
 def test_rsa_pair(keys):
@@ -47,7 +53,9 @@ def test_rsa_pair(keys):
 def test_pem_files(keys, tmp_path):
     private, public = keys
     pub, prv = tmp_path / "public.pem", tmp_path / "private.pem"
-    scenario1.serialize_keys(public, str(pub), private, str(prv))
+    with patch("scenario1.generate_asymmetric_keys", return_value=keys):
+        scenario1.run_scenario1(str(tmp_path / "key"), str(pub), str(prv), 128)
+    assert (pub.read_bytes(), prv.read_bytes()) == scenario1.serialize_keys(public, private)
     assert serialization.load_pem_public_key(pub.read_bytes()) == public
     loaded = serialization.load_pem_private_key(prv.read_bytes(), password=None)
     assert loaded.private_numbers() == private.private_numbers()
@@ -57,7 +65,14 @@ def test_wrapped_key(keys, tmp_path):
     private, public = keys
     path = tmp_path / "key.bin"
     key = bytes(range(32))
-    wrapped = scenario1.encrypt_symmetric_key(key, public, str(path))
+    wrapped = scenario1.encrypt_symmetric_key(key, public)
+    with (
+        patch("scenario1.generate_asymmetric_keys", return_value=keys),
+        patch("scenario1.generate_simmetric_key", return_value=key),
+        patch("scenario1.encrypt_symmetric_key", return_value=wrapped) as encrypt,
+    ):
+        scenario1.run_scenario1(str(path), str(tmp_path / "pub"), str(tmp_path / "priv"), 256)
+    encrypt.assert_called_once_with(key, public)
     assert path.read_bytes() == wrapped
     assert key_utils.decrypt_symmetric_key(wrapped, private) == key
 
@@ -81,12 +96,11 @@ def test_non_rsa_key(module, tmp_path):
 
 def test_missing_key(tmp_path):
     with pytest.raises(FileNotFoundError):
-        key_utils.read_encrypted_key(str(tmp_path / "missing.bin"))
+        read_bytes(str(tmp_path / "missing.bin"))
 
 
-def test_write_denied(keys):
-    private, public = keys
-    with patch("scenario1.open", side_effect=PermissionError, create=True) as mocked:
+def test_write_denied():
+    with patch("file_io.open", side_effect=PermissionError, create=True) as mocked:
         with pytest.raises(PermissionError):
-            scenario1.serialize_keys(public, "pub.pem", private, "priv.pem")
+            scenario1.run_scenario1("key.bin", "pub.pem", "priv.pem", 128)
         mocked.assert_called_once_with("pub.pem", "wb")

@@ -1,19 +1,8 @@
 from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
+from file_io import read_bytes, write_bytes
 from key_utils import BLOCK_BITS, BLOCK_BYTES, restore_aes_key, validate_aes_key
-
-
-def load_ciphertext(path: str) -> bytes:
-    """
-    Чтение зашифрованного текста из файла.
-    :param path: путь к файлу с зашифрованным текстом
-    :return: зашифрованный текст в виде байтов
-    """
-
-    with open(path, "rb") as f:
-        enc_txt = f.read()
-    return enc_txt
 
 
 def text_decrypt(enc_txt: bytes, key: bytes) -> bytes:
@@ -39,18 +28,6 @@ def text_decrypt(enc_txt: bytes, key: bytes) -> bytes:
     return text
 
 
-def save_decrypted_text(text: bytes, path: str) -> None:
-    """
-    Сохранение расшифрованных данных в файл.
-    :param text: расшифрованные данные в виде байтов
-    :param path: путь для сохранения расшифрованных данных
-    :return: не возвращается
-    """
-
-    with open(path, "wb") as out:
-        out.write(text)
-
-
 def run_scenario3(
     enc_txt_path: str, prv_asym_key_path: str, enc_key_path: str, dec_txt_path: str
 ) -> None:
@@ -63,10 +40,10 @@ def run_scenario3(
     :return: не возвращается
     """
 
-    enc_txt = load_ciphertext(enc_txt_path)
+    enc_txt = read_bytes(enc_txt_path)
     decrypted_key = restore_aes_key(prv_asym_key_path, enc_key_path)
     decrypted_text = text_decrypt(enc_txt, decrypted_key)
-    save_decrypted_text(decrypted_text, dec_txt_path)
+    write_bytes(dec_txt_path, decrypted_text)
     print(
         f"Scenario 3 completed.Encrypted from {enc_txt_path} decrypted and saved to {dec_txt_path}."
     )
