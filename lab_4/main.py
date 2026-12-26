@@ -1,61 +1,53 @@
 import argparse
 import sys
-from processing import filter_forms, split_forms
+from pathlib import Path
+
+if __package__:
+    from .io_utils import read_file, write_file
+    from .processing import filter_forms, split_forms
+else:
+    from io_utils import read_file, write_file
+    from processing import filter_forms, split_forms
 
 
-def read_file(file_path: str) -> str:
-    """
-    Читает содержимое файла file_path в строку
-    """
-    try:
-        with open(file_path, "r", encoding="utf-8") as f:
-            return f.read()
-    except FileNotFoundError:
-        raise FileNotFoundError(f"Файл '{file_path}' не найден")
-    except PermissionError:
-        raise PermissionError(f"Нет прав для чтения файла '{file_path}'")
-    except UnicodeDecodeError:
-        raise UnicodeDecodeError("Ошибка кодировки файла.")
+def parse_args() -> argparse.Namespace:
+    """Парсинг аргументов командной строки."""
+    parser = argparse.ArgumentParser(
+        description="Отбор анкет с женскими именами на букву А."
+    )
+    parser.add_argument(
+        "input_file",
+        type=Path,
+        help="Путь к входному файлу с анкетами",
+    )
+    parser.add_argument(
+        "output_file",
+        type=Path,
+        help="Путь для сохранения результата",
+    )
+
+    return parser.parse_args()
 
 
-def write_file(file_path: str, data: list[str]) -> None:
-    """
-    Записывает содержимое списка list[str] в файл file_path
-    """
-    try:
-        with open(file_path, "w", encoding="utf-8") as f:
-            f.write("\n\n".join(data))
-    except PermissionError:
-        raise PermissionError(f"Нет прав для записи в файл '{file_path}'")
-    except IOError as e:
-        raise IOError(f"Ошибка записи в файл '{file_path}': {e}")
+def process_file(input_file: str | Path, output_file: str | Path) -> int:
+    """Обработка файла и подсчет количества подходящих анкет."""
+    content = read_file(input_file)
+    forms = split_forms(content)
+    valid_forms = filter_forms(forms)
+
+    write_file(output_file, valid_forms)
+    return len(valid_forms)
 
 
 def main() -> None:
+    """Основная логика программы."""
+    args = parse_args()
+
     try:
-        parser = argparse.ArgumentParser()
-
-        parser.add_argument(
-            "input_file", type=str, help="Путь к входному файлу с анкетами"
-        )
-
-        parser.add_argument(
-            "output_file",
-            type=str,
-            help="Путь к выходному файлу для сохранения результата",
-        )
-
-        args = parser.parse_args()
-        content = read_file(args.input_file)
-        forms = split_forms(content)
-        valid_forms = filter_forms(forms)
-        valid_form_count = len(valid_forms)
-
-        print(f"Количество подходящих анкет: {valid_form_count}")
-
-        write_file(args.output_file, valid_forms)
-    except Exception as e:
-        print(f"Ошибка: {e}")
+        count = process_file(args.input_file, args.output_file)
+        print("Количество подходящих анкет:", count)
+    except (OSError, ValueError) as e:
+        print("Ошибка:", e, file=sys.stderr)
         sys.exit(1)
 
 
