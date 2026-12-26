@@ -1,0 +1,86 @@
+from unittest.mock import patch
+
+import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ed25519
+
+import scenario1
+import scenario2
+import scenario3
+
+
+@pytest.fixture(scope="module")
+def keys():
+    return scenario1.generate_asymmetric_keys()
+
+
+@pytest.mark.parametrize("bits, length", [(128, 16), (192, 24), (256, 32)])
+def test_aes_size(bits, length):
+    key = scenario1.generate_simmetric_key(bits)
+    assert isinstance(key, bytes)
+    assert len(key) == length
+
+
+@pytest.mark.parametrize("bits", [-1, 0, 16, 129, 512])
+def test_invalid_size(bits):
+    with pytest.raises(ValueError, match="Key size"):
+        scenario1.generate_simmetric_key(bits)
+
+
+def test_empty_path():
+    with pytest.raises(ValueError, match="empty"):
+        scenario1.ensure_output_file_can_be_created("")
+
+
+def test_missing_directory(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        scenario1.ensure_output_file_can_be_created(str(tmp_path / "missing" / "out"))
+
+
+def test_rsa_pair(keys):
+    private, public = keys
+    assert public.key_size == 2048
+    assert private.public_key().public_numbers() == public.public_numbers()
+
+
+def test_pem_files(keys, tmp_path):
+    private, public = keys
+    pub, prv = tmp_path / "public.pem", tmp_path / "private.pem"
+    scenario1.serialize_keys(public, str(pub), private, str(prv))
+    assert serialization.load_pem_public_key(pub.read_bytes()) == public
+    loaded = serialization.load_pem_private_key(prv.read_bytes(), password=None)
+    assert loaded.private_numbers() == private.private_numbers()
+
+
+def test_wrapped_key(keys, tmp_path):
+    private, public = keys
+    path = tmp_path / "key.bin"
+    key = bytes(range(32))
+    wrapped = scenario1.encrypt_symmetric_key(key, public, str(path))
+    assert path.read_bytes() == wrapped
+    assert scenario2.decrypt_symmetric_key(wrapped, private) == key
+
+
+@pytest.mark.parametrize("module", [scenario2, scenario3])
+def test_non_rsa_key(module, tmp_path):
+    path = tmp_path / "other.pem"
+    key = ed25519.Ed25519PrivateKey.generate()
+    path.write_bytes(key.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption()
+    ))
+    with pytest.raises(ValueError, match="Expected RSA"):
+        module.load_private_key(str(path))
+
+
+def test_missing_key(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        scenario2.read_encrypted_key(str(tmp_path / "missing.bin"))
+
+
+def test_write_denied(keys):
+    private, public = keys
+    with patch("scenario1.open", side_effect=PermissionError, create=True) as mocked:
+        with pytest.raises(PermissionError):
+            scenario1.serialize_keys(public, "pub.pem", private, "priv.pem")
+        mocked.assert_called_once_with("pub.pem", "wb")
