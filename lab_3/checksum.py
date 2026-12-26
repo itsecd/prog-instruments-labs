@@ -1,13 +1,14 @@
-import hashlib
 import json
+import hashlib
+from typing import List
 
 """
 В этом модуле обитают функции, необходимые для автоматизированной проверки результатов ваших трудов.
 """
 
 
-def calculate_checksum(row_numbers: list[int]) -> str:
-    r"""
+def calculate_checksum(row_numbers: List[int]) -> str:
+    """
     Вычисляет md5 хеш от списка целочисленных значений.
 
     ВНИМАНИЕ, ВАЖНО! Чтобы сумма получилась корректной, считать, что первая строка с данными csv-файла имеет номер 0
@@ -22,7 +23,7 @@ def calculate_checksum(row_numbers: list[int]) -> str:
     :return: md5 хеш для проверки через github action
     """
     row_numbers.sort()
-    return hashlib.md5(json.dumps(row_numbers).encode("utf-8")).hexdigest()
+    return hashlib.md5(json.dumps(row_numbers).encode('utf-8')).hexdigest()
 
 
 def serialize_result(variant: int, checksum: str) -> None:
@@ -37,6 +38,7 @@ def serialize_result(variant: int, checksum: str) -> None:
     :param variant: номер вашего варианта
     :param checksum: контрольная сумма, вычисленная через calculate_checksum()
     """
+    pass
 
 
 if __name__ == "__main__":
