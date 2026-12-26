@@ -1,0 +1,8 @@
+Benchmark: 20,000 pairs of anchor/audio tags, 5 timing samples, cProfile and tracemalloc.
+
+After optimization (streaming HTMLParser):
+median wall time: 0.15730971 s
+peak traced memory: 60,015 bytes
+unique URLs: 500
+cProfile: 1,840,086 calls, 0.575 s profiled
+Top cumulative frame: HTMLParser.feed and goahead, 0.575 s; start-tag handling: 40,002 calls, 0.276 s cumulative.
