@@ -1,8 +1,21 @@
 import argparse
+import logging
+from typing import NoReturn
 
 import scenario1
 import scenario2
 import scenario3
+from logging_config import configure_logging
+
+logger = logging.getLogger(__name__)
+
+
+class CliParser(argparse.ArgumentParser):
+    """Сообщает об ошибке без вывода переданных пользователем значений."""
+
+    def error(self, message: str) -> NoReturn:
+        logger.error("Некорректные аргументы команды. Проверьте параметры через --help.")
+        self.exit(2)
 
 
 def argparsing() -> argparse.Namespace:
@@ -11,7 +24,7 @@ def argparsing() -> argparse.Namespace:
     :return: объект с аргументами командной строки
     """
 
-    parser = argparse.ArgumentParser(description="Hybrid cryptosystem")
+    parser = CliParser(description="Hybrid cryptosystem")
     subparsers = parser.add_subparsers(dest="scenario", required=True)
 
     gen_parser = subparsers.add_parser("gen", help="Generate keys")
@@ -35,8 +48,10 @@ def argparsing() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main():
+def main() -> None:
+    logger.info("Запуск приложения")
     args = argparsing()
+    logger.info("Выбрана команда %s", args.scenario)
     if args.scenario == "gen":
         scenario1.run_scenario1(args.ENC_PATH, args.OPN_KEY_PATH, args.PRV_KEY_PATH, args.SIZE)
     elif args.scenario == "enc":
@@ -50,4 +65,9 @@ def main():
 
 
 if __name__ == "__main__":
+    try:
+        configure_logging()
+    except OSError:
+        logger.error("Не удалось создать или открыть журнал приложения")
+        raise SystemExit(1) from None
     main()
