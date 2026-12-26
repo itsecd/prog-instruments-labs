@@ -4,6 +4,7 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
+import key_utils
 import scenario1
 import scenario2
 import scenario3
@@ -58,7 +59,7 @@ def test_wrapped_key(keys, tmp_path):
     key = bytes(range(32))
     wrapped = scenario1.encrypt_symmetric_key(key, public, str(path))
     assert path.read_bytes() == wrapped
-    assert scenario2.decrypt_symmetric_key(wrapped, private) == key
+    assert key_utils.decrypt_symmetric_key(wrapped, private) == key
 
 
 @pytest.mark.parametrize("module", [scenario2, scenario3])
@@ -70,12 +71,17 @@ def test_non_rsa_key(module, tmp_path):
         serialization.NoEncryption()
     ))
     with pytest.raises(ValueError, match="Expected RSA"):
-        module.load_private_key(str(path))
+        key_utils.load_private_key(str(path))
+    with pytest.raises(ValueError, match="Expected RSA"):
+        if module is scenario2:
+            scenario2.run_scenario2("input", str(path), "key", "out")
+        else:
+            scenario3.run_scenario3(str(path), str(path), "key", "out")
 
 
 def test_missing_key(tmp_path):
     with pytest.raises(FileNotFoundError):
-        scenario2.read_encrypted_key(str(tmp_path / "missing.bin"))
+        key_utils.read_encrypted_key(str(tmp_path / "missing.bin"))
 
 
 def test_write_denied(keys):

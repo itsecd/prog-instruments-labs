@@ -1,8 +1,10 @@
 import os
 
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicKey
+
+from key_utils import make_oaep
 
 
 def ensure_output_file_can_be_created(path: str) -> None:
@@ -59,12 +61,7 @@ def serialize_keys(
 
 def encrypt_symmetric_key(key: bytes, public_key: RSAPublicKey, path: str) -> bytes:
     """Шифрование симметричного ключа открытым ключом"""
-    ciphertext = public_key.encrypt(
-        key,
-        padding.OAEP(
-            mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None
-        ),
-    )
+    ciphertext = public_key.encrypt(key, make_oaep())
     with open(path, "wb") as out:
         out.write(ciphertext)
     return ciphertext
