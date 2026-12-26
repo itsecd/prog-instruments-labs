@@ -1,0 +1,24 @@
+{
+  "before": {
+    "median_cpu_ms": 7.626285,
+    "min_cpu_ms": 5.720876,
+    "max_cpu_ms": 10.374068,
+    "median_wall_ms": 7.459208,
+    "memory": {
+      "live_delta_bytes": 199698,
+      "traced_peak_bytes": 509022
+    },
+    "frame_bytes": 1808
+  },
+  "after": {
+    "median_cpu_ms": 4.827868,
+    "min_cpu_ms": 4.548919,
+    "max_cpu_ms": 8.475287,
+    "median_wall_ms": 4.651159,
+    "memory": {
+      "live_delta_bytes": 150730,
+      "traced_peak_bytes": 508430
+    },
+    "frame_bytes": 9800
+  }
+}
