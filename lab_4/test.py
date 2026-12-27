@@ -50,34 +50,28 @@ def monobit_test(sequence):
 
 def runs_test(sequence):
     """ Тест на одинаковые подряд идущие биты """
-    N = len(sequence)
+    n = len(sequence)
     
-    if N == 0:
+    if n == 0:
         return 0.0
     
-    ones_count = sum(int(bit) for bit in sequence)
-    Z = ones_count / N
+    share_of_ones = sum(int(bit) for bit in sequence) / n
     
-    condition_check = abs(Z - 0.5)
-    threshold = 2.0 / math.sqrt(N)
-    
-    if condition_check >= threshold:
+    if abs(share_of_ones - 0.5) >= 2 / math.sqrt(n):
         print("Условие однородности НЕ выполнено! Возвращаем P-value = 0")
         return 0.0
     
-    V_N = sum(a != b for a, b in zip(sequence, sequence[1:]))
+    transitions = sum(a != b for a, b in zip(sequence, sequence[1:]))
     
-    expected_value = 2 * N * Z * (1 - Z)
-    numerator = abs(V_N - expected_value)
-    denominator = 2 * math.sqrt(2 * N) * Z * (1 - Z)
+    expected_value = 2 * n * share_of_ones * (1 - share_of_ones )
+    numerator = abs(transitions - expected_value)
+    denominator = 2 * math.sqrt(2 * n) * share_of_ones * (1 - share_of_ones)
     
     if denominator == 0:
         print("Знаменатель равен 0! Возвращаем P-value = 0")
         return 0.0
     
-    p_value = math.erfc(numerator / denominator)
-    
-    return p_value
+    return math.erfc(numerator / denominator)
 
 def longest_run_ones_test(sequence):
     """ Тест на самую длинную последовательность единиц в блоке """
