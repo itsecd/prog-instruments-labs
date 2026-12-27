@@ -131,12 +131,12 @@ def search_download(
     ):  # enumerate позволяет одновременно получать индекс i и значение color элемента
         count = images_per_color + (1 if i < remainder else 0)  # тернарный опер.
         search_keyword = f"turtle {color}"
-        print(f"Скачивание {count} изображений по запросу: '{search_keyword}'")
+        logger.info(f"Скачивание {count} изображений по запросу: '{search_keyword}'")
 
         crawler = BingImageCrawler(storage={"root_dir": os.path.join(base_dir, color)})
         crawler.crawl(keyword=search_keyword, max_num=count)
 
-    print(f"Загрузка завершена. Изображения сохранены в папку '{base_dir}'.")
+    logger.info(f"Загрузка завершена. Изображения сохранены в папку '{base_dir}'.")
 
 
 def collect_image_paths(base_dir: str):
@@ -159,7 +159,7 @@ def write_annotation_csv(paths, csv_file=FILE):
         writer = csv.writer(file)
         writer.writerow(["absolute_path", "relative_path"])
         writer.writerows(paths)
-    print(f"Аннотация сохранена в '{csv_file}'")
+    logger.info(f"Аннотация сохранена в '{csv_file}'")
 
 
 class ImageIterator:
@@ -220,15 +220,19 @@ def main():
         images_per_color, reminder = distribute_num_images(
             selected_colors, total_images
         )
+        logger.info(
+            f"Распределение {total_images} изображений: по {images_per_color} на цвет, "
+            f"остаток {reminder} — первым цветам"
+        )
         search_download(selected_colors, images_per_color, reminder, create_dir())
 
         write_annotation_csv(collect_image_paths(create_dir()))
-        print("\n Пример: первые 3 пути через ImageIterator:")
+        print("\n Пример: первые 3 из аннотации пути через ImageIterator:")
         iter = ImageIterator(FILE)  # или ImageIterator('turtle_images')
         for i, path in enumerate(iter):
             if i >= 3:
                 break
-            print(f"  {i + 1}. {path}")
+            logger.info(f"  {i + 1}. {path}")
     except Exception as e:
         print(f"Ошибка: {e}", file=sys.stderr)
         sys.exit(1)
