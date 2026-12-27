@@ -1,0 +1,21 @@
+Версия: lab6.py
+n = 2000000
+
+Timer unit: 1e-07 s
+
+Total time: 0.0211508 s
+File: C:\Users\germa\OneDrive\Рабочий стол\vicmat lab\lab6.py
+Function: simpson at line 82
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    82                                           def simpson(f, a, b, n):
+    83         1          8.0      8.0      0.0      if n % 2 == 1:
+    84                                                   n += 1
+    85         1         10.0     10.0      0.0      h = (b - a) / n
+    86         1      49774.0  49774.0     23.5      x = np.linspace(a, b, n + 1)
+    87         1      79129.0  79129.0     37.4      odd_sum = np.sum(f(x[1:-1:2]))
+    88         1      82394.0  82394.0     39.0      even_sum = np.sum(f(x[2:-1:2]))
+    89         1        176.0    176.0      0.1      result = f(a) + f(b) + 4 * odd_sum + 2 * even_sum
+    90         1         17.0     17.0      0.0      return h / 3 * result
+

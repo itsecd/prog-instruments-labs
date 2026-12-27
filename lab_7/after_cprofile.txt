@@ -1,0 +1,27 @@
+Версия: lab6.py
+n = 2000000
+Результат интегрирования: 0.6321205588285577
+
+         31 function calls in 0.020 seconds
+
+   Ordered by: internal time
+   List reduced from 21 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        4    0.013    0.003    0.013    0.003 lab6.py:13(f)
+        1    0.002    0.002    0.002    0.002 {built-in method numpy.arange}
+        1    0.002    0.002    0.005    0.005 function_base.py:25(linspace)
+        2    0.002    0.001    0.002    0.001 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.001    0.001    0.020    0.020 lab6.py:82(simpson)
+        2    0.000    0.000    0.002    0.001 fromnumeric.py:69(_wrapreduction)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        2    0.000    0.000    0.002    0.001 fromnumeric.py:2349(sum)
+        1    0.000    0.000    0.000    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+        3    0.000    0.000    0.000    0.000 {built-in method builtins.isinstance}
+        1    0.000    0.000    0.000    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        1    0.000    0.000    0.000    0.000 numeric.py:1937(isscalar)
+        2    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        2    0.000    0.000    0.000    0.000 fromnumeric.py:2344(_sum_dispatcher)
+        1    0.000    0.000    0.000    0.000 {method 'wrap' of 'numpy._core._multiarray_umath._array_converter' objects}
+
+

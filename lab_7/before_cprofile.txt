@@ -1,0 +1,27 @@
+Версия: lab6_original.py
+n = 2000000
+Результат интегрирования: 0.6321205588285329
+
+         2000016 function calls in 1.728 seconds
+
+   Ordered by: internal time
+   List reduced from 16 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  2000001    1.137    0.000    1.137    0.000 lab6_original.py:13(f)
+        1    0.586    0.586    1.727    1.727 lab6_original.py:82(simpson)
+        1    0.002    0.002    0.002    0.002 {built-in method numpy.arange}
+        1    0.002    0.002    0.005    0.005 function_base.py:25(linspace)
+        1    0.000    0.000    0.000    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+        1    0.000    0.000    0.000    0.000 numeric.py:1937(isscalar)
+        1    0.000    0.000    0.000    0.000 {method 'wrap' of 'numpy._core._multiarray_umath._array_converter' objects}
+        1    0.000    0.000    0.000    0.000 fromnumeric.py:3571(ndim)
+        1    0.000    0.000    0.000    0.000 {method 'result_type' of 'numpy._core._multiarray_umath._array_converter' objects}
+        1    0.000    0.000    0.000    0.000 {method 'as_arrays' of 'numpy._core._multiarray_umath._array_converter' objects}
+        1    0.000    0.000    0.000    0.000 fromnumeric.py:3567(_ndim_dispatcher)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.isinstance}
+        1    0.000    0.000    0.000    0.000 {built-in method _operator.index}
+
+
