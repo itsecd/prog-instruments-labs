@@ -1,8 +1,21 @@
 import os
 import math
 import csv
-from datetime import datetime
+
 from scipy.special import gammaincc
+
+SEQUENCE_LENGTH = 128  # длина последовательности по заданию
+BLOCK_LENGTH = 8  # длина блока в тесте Longest Run of Ones
+BLOCK_COUNT = SEQUENCE_LENGTH // BLOCK_LENGTH
+ALPHA = 0.01  # уровень значимости
+RESULTS_FILE = "nist_results.csv"
+
+CATEGORY_PROBABILITIES = (0.2148, 0.3672, 0.2305, 0.1875)
+
+TARGETS = (
+    ("sequence_cpp.txt", "C++"),
+    ("sequence_java.txt", "Java"),
+)
 
 def get_script_dir():
     return os.path.dirname(os.path.abspath(__file__))
@@ -73,15 +86,15 @@ def runs_test(sequence):
 def longest_run_ones_test(sequence):
     """ Тест на самую длинную последовательность единиц в блоке """
     
-    M = 8 # Длина блока
-    N_blocks = 16 # Кол-во блоков (128/8=16)
-    
     # Счетчики категорий v_0, v_1, v_2, v_3
-    counts = [0] * 4
+    counts = [0] * len(CATEGORY_PROBABILITIES)
 
-    for i in range(N_blocks):
-        block_start = i * M
-        block_end = block_start + M
+    for i in range(BLOCK_COUNT):
+            block = sequence[i * BLOCK_LENGTH:(i + 1) * BLOCK_LENGTH]
+
+    for i in range(BLOCK_COUNT):
+        block_start = i * BLOCK_LENGTH 
+        block_end = block_start + BLOCK_LENGTH 
         block = sequence[block_start:block_end]
         
         max_run = 0
@@ -104,18 +117,12 @@ def longest_run_ones_test(sequence):
             counts[2] += 1
         elif max_run >= 4:
             counts[3] += 1
-    
-    pi = [
-        0.2148,  
-        0.3672,   
-        0.2305,   
-        0.1875    
-    ]
+
     # Расчет Хи-квадрат
     # chi_sq = sum( (v_i - N*pi_i)^2 / (N*pi_i) )
     chi_sq = 0.0
     for i in range(4):
-        expected = N_blocks * pi[i]
+        expected = BLOCK_COUNT * CATEGORY_PROBABILITIES[i]
         observed = counts[i]
         chi_sq += ((observed - expected) ** 2) / expected
     
@@ -126,7 +133,13 @@ def longest_run_ones_test(sequence):
     
     return p_value
 
-def run_single_test_set(filename, label, results_list, alpha=0.01):
+TESTS = (
+    ("Monobit Frequency", monobit_test),
+    ("Runs Test", runs_test),
+    ("Longest Run of Ones", longest_run_ones_test),
+)
+
+def run_single_test_set(filename, label, results_list, alpha: float = ALPHA):
     """Запускает тесты для одного файла и добавляет результаты в список"""
     print(f"\n--- Обработка: {label} ({filename}) ---")
     seq = read_sequence(filename)
@@ -142,13 +155,7 @@ def run_single_test_set(filename, label, results_list, alpha=0.01):
         })
         return
 
-    tests = [
-        ("Monobit Frequency", monobit_test),
-        ("Runs Test", runs_test),
-        ("Longest Run of Ones", longest_run_ones_test)
-    ]
-
-    for test_name, test_func in tests:
+    for test_name, test_func in TESTS:
         try:
             p_val = test_func(seq)
             status = "PASS" if p_val >= alpha else "FAIL"
@@ -174,7 +181,7 @@ def run_single_test_set(filename, label, results_list, alpha=0.01):
                 "Result": "FAIL"
             })
 
-def save_results_to_csv(results_list, output_filename="nist_results.csv"):
+def save_results_to_csv(results_list, output_filename=RESULTS_FILE):
     """Сохраняет список результатов в CSV файл"""
     script_dir = get_script_dir()
     full_path = os.path.join(script_dir, output_filename)
@@ -197,15 +204,8 @@ def save_results_to_csv(results_list, output_filename="nist_results.csv"):
 
 if __name__ == "__main__":
     all_results = []
-    
-    # Список файлов для проверки
-    # Можно легко добавить новые генераторы, просто дописав строку сюда
-    targets = [
-        ("sequence_cpp.txt", "C++"),
-        ("sequence_java.txt", "Java")
-    ]
 
-    for filename, label in targets:
+    for filename, label in TARGETS:
         run_single_test_set(filename, label, all_results)
 
     # Сохранение в CSV
