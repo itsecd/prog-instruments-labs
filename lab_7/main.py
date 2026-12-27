@@ -22,12 +22,7 @@ def slow_number_processor():
     
     print(f"Generated {len(numbers)} numbers")
     
-    # Inefficient sum calculation with nested loops
-    total_sum = 0
-    for i in range(len(numbers)):
-        for j in range(len(numbers)):
-            if i == j:  # Only add when indices match (completely unnecessary loop)
-                total_sum += numbers[i]
+    total_sum = sum(numbers)
     
     print(f"Sum of all numbers: {total_sum}")
     
@@ -75,20 +70,9 @@ def slow_number_processor():
     return sorted_numbers
 
 def calculate_mean_slowly(numbers):
-    """Calculate mean with unnecessary complexity"""
-    total = 0
-    # Inefficient: recalculating sum instead of using previous result
-    for i in range(len(numbers)):
-        for j in range(len(numbers)):
-            if i == j:
-                total += numbers[i]
-    
-    # Inefficient division
-    count = 0
-    for _ in numbers:
-        count += 1
-    
-    return total / count if count > 0 else 0
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
 
 def calculate_median_slowly(numbers):
     """Calculate median inefficiently"""
