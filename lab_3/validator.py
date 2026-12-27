@@ -3,7 +3,7 @@
 Скрипт читает csv-файл с данными, каждое поле строки проверяется своей
 регуляркой. Номера невалидных строк (первая строка данных = 0) собираются
 в список, по нему считается контрольная сумма через checksum.py.
-Полученную контрольную сумму записываем в result.json.
+Исходный файл варианта в кодировке utf-16 с разделителем ;.
 """
 import csv
 import re
@@ -47,8 +47,8 @@ def is_row_valid(row):
 def find_invalid_rows(csv_path):
     """Читает csv и возвращает номера невалидных строк (нумерация с 0)."""
     invalid_rows = []
-    with open(csv_path, encoding="utf-8", newline="") as csv_file:
-        reader = csv.DictReader(csv_file)
+    with open(csv_path, encoding="utf-16", newline="") as csv_file:
+        reader = csv.DictReader(csv_file, delimiter=";")
         for row_number, row in enumerate(reader):
             if not is_row_valid(row):
                 invalid_rows.append(row_number)
