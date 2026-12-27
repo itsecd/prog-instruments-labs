@@ -1,0 +1,214 @@
+import ast
+import math
+from pathlib import Path
+from typing import Sequence
+
+from logger_config import setup_logger
+
+logger = setup_logger()
+
+
+class Calculator:
+    """Калькулятор с историей операций."""
+
+    def __init__(self) -> None:
+        self.history: list[str] = []
+        logger.info("Calculator initialized")
+
+    def _record(self, expression: str, result: float) -> float:
+        self.history.append(f"{expression} = {result}")
+        logger.debug("Recorded operation: %s = %s", expression, result)
+        return result
+
+    def add(self, a: float, b: float) -> float:
+        logger.debug("Adding %s + %s", a, b)
+        result = a + b
+        return self._record(f"{a} + {b}", result)
+
+    def subtract(self, a: float, b: float) -> float:
+        logger.debug("Subtracting %s - %s", a, b)
+        result = a - b
+        return self._record(f"{a} - {b}", result)
+
+    def multiply(self, a: float, b: float) -> float:
+        logger.debug("Multiplying %s * %s", a, b)
+        result = a * b
+        return self._record(f"{a} * {b}", result)
+
+    def divide(self, a: float, b: float) -> float:
+        logger.debug("Dividing %s / %s", a, b)
+        if b == 0:
+            logger.error("Division by zero attempted: %s / %s", a, b)
+            raise ValueError("Деление на ноль невозможно")
+        result = a / b
+        return self._record(f"{a} / {b}", result)
+
+    def power(self, base: float, exp: int) -> float:
+        logger.debug("Raising %s to power %s", base, exp)
+        if exp < 0:
+            logger.error("Negative exponent requested: %s", exp)
+            raise ValueError("Отрицательная степень не поддерживается")
+        result = base ** exp
+        return self._record(f"{base} ** {exp}", result)
+
+    def sqrt(self, n: float) -> float:
+        logger.debug("Computing square root of %s", n)
+        if n < 0:
+            logger.error("Square root of negative number requested: %s", n)
+            raise ValueError("Квадратный корень из отрицательного числа не определён")
+        result = math.sqrt(n)
+        return self._record(f"sqrt({n})", result)
+
+    def factorial(self, n: int) -> int:
+        logger.debug("Computing factorial of %s", n)
+        if n < 0:
+            logger.error("Factorial of negative number requested: %s", n)
+            raise ValueError("Факториал отрицательного числа не определён")
+        if n <= 1:
+            return 1
+        return n * self.factorial(n - 1)
+
+    def get_history(self) -> list[str]:
+        logger.debug("Returning history of %d operations", len(self.history))
+        return list(self.history)
+
+    def clear_history(self) -> None:
+        logger.info("Clearing history (%d entries)", len(self.history))
+        self.history.clear()
+
+
+def calculate_from_input(expression: str) -> float:
+    """Безопасно вычисляет арифметическое выражение."""
+    logger.info("Calculating expression: %s", expression)
+    try:
+        tree = ast.parse(expression, mode="eval")
+        result = float(eval(compile(tree, "<input>", "eval"), {"__builtins__": {}}, {}))
+        logger.debug("Expression %s evaluated to %s", expression, result)
+        return result
+    except (SyntaxError, ValueError) as exc:
+        logger.error("Failed to evaluate expression %s: %s", expression, exc)
+        raise ValueError(f"Некорректное выражение: {expression}") from exc
+
+
+def save_history(history: Sequence[str], filename: str | Path) -> None:
+    """Сохраняет историю в файл."""
+    logger.info("Saving history to %s (%d entries)", filename, len(history))
+    try:
+        Path(filename).write_text("\n".join(history), encoding="utf-8")
+        logger.debug("History saved successfully")
+    except OSError as exc:
+        logger.error("Failed to save history: %s", exc)
+        raise
+
+
+def load_history(filename: str | Path) -> list[str]:
+    """Загружает историю из файла."""
+    logger.info("Loading history from %s", filename)
+    path = Path(filename)
+    if not path.exists():
+        logger.warning("History file %s not found, returning empty list", filename)
+        return []
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        logger.debug("Loaded %d entries", len(lines))
+        return lines
+    except OSError as exc:
+        logger.error("Failed to load history: %s", exc)
+        raise
+
+
+def calculate_average(numbers: Sequence[float]) -> float:
+    """Среднее арифметическое непустой последовательности."""
+    logger.debug("Calculating average of %d numbers", len(numbers))
+    if not numbers:
+        logger.error("Empty list passed to calculate_average")
+        raise ValueError("Список не может быть пустым")
+    result = sum(numbers) / len(numbers)
+    logger.info("Average = %s", result)
+    return result
+
+
+def find_max(numbers: Sequence[float]) -> float:
+    """Максимум непустой последовательности."""
+    logger.debug("Finding max of %d numbers", len(numbers))
+    if not numbers:
+        logger.error("Empty list passed to find_max")
+        raise ValueError("Список не может быть пустым")
+    result = max(numbers)
+    logger.info("Max = %s", result)
+    return result
+
+
+def build_insert_query(user_id: int, operation: str) -> str:
+    """Формирует SQL-запрос."""
+    logger.debug("Building SQL query for user_id=%s", user_id)
+    if not isinstance(user_id, int):
+        logger.error("Invalid user_id type: %s", type(user_id).__name__)
+        raise TypeError("user_id должен быть целым числом")
+    if not operation:
+        logger.error("Empty operation passed to build_insert_query")
+        raise ValueError("operation не может быть пустым")
+    escaped = operation.replace("'", "''")
+    query = (
+        "INSERT INTO calculations (user_id, operation) "
+        f"VALUES ({user_id}, '{escaped}')"
+    )
+    logger.debug("SQL query built: %s", query)
+    return query
+
+
+def log_calculation(calc_type: str, values: Sequence[float], result: float) -> None:
+    """Логирование без секретов."""
+    logger.info("User performed %s with %s, result = %s", calc_type, values, result)
+
+
+class AdvancedCalculator(Calculator):
+    """Калькулятор с ячейкой памяти."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.memory: float = 0
+        logger.info("AdvancedCalculator initialized")
+
+    def memory_add(self, value: float) -> None:
+        logger.debug("Memory add: %s + %s", self.memory, value)
+        self.memory += value
+
+    def memory_recall(self) -> float:
+        logger.debug("Memory recall: %s", self.memory)
+        return self.memory
+
+    def memory_clear(self) -> None:
+        logger.info("Memory cleared")
+        self.memory = 0
+
+    def modulo(self, a: float, b: float) -> float:
+        logger.debug("Modulo %s %% %s", a, b)
+        if b == 0:
+            logger.error("Modulo by zero attempted")
+            raise ValueError("Деление на ноль невозможно")
+        result = a % b
+        logger.debug("Modulo result: %s", result)
+        return result
+
+
+def batch_calculate(operations: Sequence[float]) -> list[float]:
+    """Пакетная обработка чисел."""
+    logger.info("Batch calculating %d operations", len(operations))
+    result = [op * 2 for op in operations if op is not None and op != ""]
+    logger.debug("Batch result: %s", result)
+    return result
+
+
+def main() -> None:
+    """Демонстрационный запуск."""
+    logger.info("=== Program started ===")
+    calc = Calculator()
+    calc.add(2, 3)
+    calc.divide(10, 2)
+    calc.divide(10, 0)  # вызовет ошибку
+    logger.info("=== Program finished ===")
+
+
+if __name__ == "__main__":
+    main()
