@@ -86,6 +86,9 @@ def valid_colors(colors: list[str]) -> list[str]:
             invalid_colors.append(color)
 
     if invalid_colors:
+        logger.error(
+            f"Недопустимые цвета: {invalid_colors}. Допустимые: {COLORS}"
+        )
         raise ValueError(
             f"Недопустимые цвета: {invalid_colors}. Допустимые: {(COLORS)}"
         )
@@ -96,6 +99,7 @@ def valid_colors(colors: list[str]) -> list[str]:
 def validate_total_images(total_images: int) -> None:
     """Проверка кол-ва фотографий"""
     if not (10 <= total_images <= 1000):
+        logger.error(f"Недопустимое количество изображений: {total_images}")
         raise ValueError("Количество изображений должно быть от 50 до 1000.")
 
 
@@ -233,8 +237,8 @@ def main():
             if i >= 3:
                 break
             logger.info(f"  {i + 1}. {path}")
-    except Exception as e:
-        print(f"Ошибка: {e}", file=sys.stderr)
+    except Exception as error:
+        logger.exception(f"Ошибка выполненния: {error}")
         sys.exit(1)
 
 
