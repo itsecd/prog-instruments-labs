@@ -15,6 +15,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 
 CATEGORY_PROBABILITIES = (0.2148, 0.3672, 0.2305, 0.1875)
 
+FIELDNAMES = ("Source", "File", "Test", "P-Value", "Result")
+
 TARGETS = (
     ("sequence_cpp.txt", "C++"),
     ("sequence_java.txt", "Java"),
@@ -38,6 +40,22 @@ def read_sequence(filename: str) -> Optional[str]:
         print(f"Файл '{filename}' содержит не бинарные данные!")
         return None
     return data
+
+def build_result_row(
+    source: str,
+    filename: str,
+    test_name: str,
+    p_value: str,
+    status: str,
+) -> dict:
+    """Формирует строку отчёта о результате одного теста."""
+    return {
+        "Source": source,
+        "File": filename,
+        "Test": test_name,
+        "P-Value": p_value,
+        "Result": status,
+    }
 
 def monobit_test(sequence) -> float:
     """ Частотный побитовый тест """
@@ -124,61 +142,40 @@ TESTS = (
 
 def run_single_test_set(filename, label, results_list, alpha: float = ALPHA):
     """Запускает тесты для одного файла и добавляет результаты в список"""
-    print(f"\n--- Обработка: {label} ({filename}) ---")
     seq = read_sequence(filename)
     
     if seq is None:
         # Добавляет запись об ошибке в результаты
-        results_list.append({
-            "Source": label,
-            "File": filename,
-            "Test": "FILE_ERROR",
-            "P-Value": "N/A",
-            "Result": "FAIL"
-        })
+        results_list.append(
+            build_result_row(label, filename, "FILE_ERROR", "N/A", "FAIL")
+        )
         return
-
+    
+    print(f"\n--- Обработка: {label} ({filename}) ---")
+    
     for test_name, test_func in TESTS:
         try:
             p_val = test_func(seq)
             status = "PASS" if p_val >= alpha else "FAIL"
             
-            result_entry = {
-                "Source": label,
-                "File": filename,
-                "Test": test_name,
-                "P-Value": f"{p_val:.6f}",
-                "Result": status,
-            }
-            results_list.append(result_entry)
-            
             print(f"{test_name}: P-Value = {p_val:.6f} [{status}]")
-            
+            results_list.append(
+                build_result_row(label, filename, test_name, f"{p_val:.6f}", status)
+            )
         except Exception as e:
             print(f"Ошибка при выполнении теста {test_name}: {e}")
-            results_list.append({
-                "Source": label,
-                "File": filename,
-                "Test": test_name,
-                "P-Value": "ERROR",
-                "Result": "FAIL"
-            })
+            results_list.append(
+                build_result_row(label, filename, test_name, "ERROR", "FAIL")
+            )
 
-def save_results_to_csv(results_list, output_filename=RESULTS_FILE):
+def save_results_to_csv(results: list, output_filename: str = RESULTS_FILE) -> None:
     """Сохраняет список результатов в CSV файл"""
     full_path = SCRIPT_DIR / output_filename
-    
-    if not results_list:
-        print("\nНет данных для сохранения в CSV.")
-        return
-
-    fieldnames = ["Source", "File", "Test", "P-Value", "Result"]
-    
     try:
-        with open(full_path, mode='w', newline='', encoding='utf-8') as csvfile:
-            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        with open(full_path, mode='w', newline='', encoding='utf-8') as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=FIELDNAMES)
             writer.writeheader()
-            writer.writerows(results_list)
+            writer.writerows(results)
         
         print(f"\nРезультаты успешно сохранены в файл: {full_path}")
     except Exception as e:
