@@ -22,9 +22,6 @@ TARGETS = (
     ("sequence_java.txt", "Java"),
 )
 
-def get_script_dir():
-    return os.path.dirname(os.path.abspath(__file__))
-
 def read_sequence(filename: str) -> Optional[str]:
     full_path = SCRIPT_DIR / filename
     try:
@@ -92,7 +89,7 @@ def runs_test(sequence) -> float:
     
     return math.erfc(numerator / denominator)
 
-def longest_run_ones_test(sequence):
+def longest_run_ones_test(sequence) -> float:
     """ Тест на самую длинную последовательность единиц в блоке """
     
     # Счетчики категорий v_0, v_1, v_2, v_3
@@ -140,7 +137,7 @@ TESTS = (
     ("Longest Run of Ones", longest_run_ones_test),
 )
 
-def run_single_test_set(filename, label, results_list, alpha: float = ALPHA):
+def run_single_test_set(filename, label, results_list, alpha: float = ALPHA) -> None:
     """Запускает тесты для одного файла и добавляет результаты в список"""
     seq = read_sequence(filename)
     
@@ -162,8 +159,8 @@ def run_single_test_set(filename, label, results_list, alpha: float = ALPHA):
             results_list.append(
                 build_result_row(label, filename, test_name, f"{p_val:.6f}", status)
             )
-        except Exception as e:
-            print(f"Ошибка при выполнении теста {test_name}: {e}")
+        except ValueError as error:
+            print(f"Ошибка при выполнении теста {test_name}: {error}")
             results_list.append(
                 build_result_row(label, filename, test_name, "ERROR", "FAIL")
             )
@@ -178,16 +175,16 @@ def save_results_to_csv(results: list, output_filename: str = RESULTS_FILE) -> N
             writer.writerows(results)
         
         print(f"\nРезультаты успешно сохранены в файл: {full_path}")
-    except Exception as e:
-        print(f"\nНе удалось сохранить CSV: {e}")
+    except OSError  as error:
+        print(f"\nНе удалось сохранить CSV: {error}")
 
-if __name__ == "__main__":
+def main() -> None:
+    """Запускает тесты для всех последовательностей и сохраняет отчёт."""
     all_results = []
-
     for filename, label in TARGETS:
         run_single_test_set(filename, label, all_results)
-
-    # Сохранение в CSV
     save_results_to_csv(all_results)
-    
     print("\nРабота завершена.")
+
+if __name__ == "__main__":
+    main()
