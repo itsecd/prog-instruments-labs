@@ -15,7 +15,7 @@ def slow_number_processor():
     
     # Generate a list of numbers (inefficiently)
     numbers = []
-    for i in range(1000):
+    for i in range(10000):
         # Inefficient: recalculating random seed every iteration
         random.seed(time.time())
         numbers.append(random.randint(1, 100))
@@ -161,5 +161,5 @@ if __name__ == "__main__":
     string_operations_slowly()
     
     end_time = time.time()
-    print(f"\nTotal execution time: {end_time - start_time:.2f} seconds")
+    print(f"\nTotal execution time: {end_time - start_time:.4f} seconds")
     print("This code has many optimization opportunities!")
