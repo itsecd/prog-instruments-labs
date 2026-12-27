@@ -1,6 +1,8 @@
 import os
 import math
 import csv
+from pathlib import Path
+from typing import Optional
 
 from scipy.special import gammaincc
 
@@ -9,6 +11,7 @@ BLOCK_LENGTH = 8  # длина блока в тесте Longest Run of Ones
 BLOCK_COUNT = SEQUENCE_LENGTH // BLOCK_LENGTH
 ALPHA = 0.01  # уровень значимости
 RESULTS_FILE = "nist_results.csv"
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 CATEGORY_PROBABILITIES = (0.2148, 0.3672, 0.2305, 0.1875)
 
@@ -20,25 +23,23 @@ TARGETS = (
 def get_script_dir():
     return os.path.dirname(os.path.abspath(__file__))
 
-def read_sequence(filename):
-    script_dir = get_script_dir()
-    full_path = os.path.join(script_dir, filename)
+def read_sequence(filename: str) -> Optional[str]:
+    full_path = SCRIPT_DIR / filename
     try:
-        with open(full_path, 'r') as f:
-            data = f.read().strip()
-        if not data:
-            print(f"Файл '{filename}' пуст!")
-            return None
-        if not all(c in '01' for c in data):
-            print(f"Файл '{filename}' содержит не бинарные данные!")
-            return None
-        return data
-    except Exception as e:
-        print(f"Ошибка чтения файла {filename}: {e}")
+        data = full_path.read_text().strip()
+    except (OSError, ValueError) as error:
+        print(f"Ошибка чтения файла {filename}: {error}")
         return None
+    
+    if not data:
+        print(f"Файл '{filename}' пуст!")
+        return None
+    if not all(c in "01" for c in data):
+        print(f"Файл '{filename}' содержит не бинарные данные!")
+        return None
+    return data
 
-
-def monobit_test(sequence):
+def monobit_test(sequence) -> float:
     """ Частотный побитовый тест """
     n = len(sequence)
     if n == 0:
@@ -48,7 +49,7 @@ def monobit_test(sequence):
     return p_value
 
 
-def runs_test(sequence):
+def runs_test(sequence) -> float:
     """ Тест на одинаковые подряд идущие биты """
     n = len(sequence)
     
@@ -165,8 +166,7 @@ def run_single_test_set(filename, label, results_list, alpha: float = ALPHA):
 
 def save_results_to_csv(results_list, output_filename=RESULTS_FILE):
     """Сохраняет список результатов в CSV файл"""
-    script_dir = get_script_dir()
-    full_path = os.path.join(script_dir, output_filename)
+    full_path = SCRIPT_DIR / output_filename
     
     if not results_list:
         print("\nНет данных для сохранения в CSV.")
