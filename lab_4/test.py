@@ -43,8 +43,7 @@ def monobit_test(sequence):
     n = len(sequence)
     if n == 0:
         return 0.0
-    transformed_sum = sum(1 if bit == '1' else -1 for bit in sequence)
-    s_obs = abs(transformed_sum) / math.sqrt(n)
+    s_obs = abs(sum(2 * int(bit) - 1 for bit in sequence)) / math.sqrt(n)
     p_value = math.erfc(s_obs / math.sqrt(2))
     return p_value
 
@@ -66,10 +65,7 @@ def runs_test(sequence):
         print("Условие однородности НЕ выполнено! Возвращаем P-value = 0")
         return 0.0
     
-    V_N = 0
-    for i in range(N - 1):
-        if sequence[i] != sequence[i + 1]:
-            V_N += 1
+    V_N = sum(a != b for a, b in zip(sequence, sequence[1:]))
     
     expected_value = 2 * N * Z * (1 - Z)
     numerator = abs(V_N - expected_value)
@@ -109,22 +105,14 @@ def longest_run_ones_test(sequence):
             else:
                 current_run = 0
         
-        if max_run <= 1:
-            counts[0] += 1
-        elif max_run == 2:
-            counts[1] += 1
-        elif max_run == 3:
-            counts[2] += 1
-        elif max_run >= 4:
-            counts[3] += 1
+        counts[max(min(max_run, len(CATEGORY_PROBABILITIES)) - 1, 0)] += 1
 
     # Расчет Хи-квадрат
     # chi_sq = sum( (v_i - N*pi_i)^2 / (N*pi_i) )
-    chi_sq = 0.0
-    for i in range(4):
-        expected = BLOCK_COUNT * CATEGORY_PROBABILITIES[i]
-        observed = counts[i]
-        chi_sq += ((observed - expected) ** 2) / expected
+    chi_sq = sum(
+        (observed - BLOCK_COUNT * probability) ** 2 / (BLOCK_COUNT * probability)
+        for observed, probability in zip(counts, CATEGORY_PROBABILITIES)
+    )
     
     # формула для p_value = igamc * ( 3\2, (X^2\)2 )
     a = 3 / 2
