@@ -1,0 +1,7 @@
+log_level: DEBUG
+directory: ./dev
+settings:
+  rsa_public_exponent: 3
+  rsa_key_size: 1024
+  3des_init_vector: [0, 0, 0, 0, 0, 0, 0, 0]
+  3des_key_size: 64

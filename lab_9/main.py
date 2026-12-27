@@ -4,6 +4,8 @@ from decryption import decrypt
 from encryption import encrypt
 from key_gen import generate_keys
 from loguru import logger
+from omegaconf import OmegaConf
+from omegaconf.errors import OmegaConfBaseException
 
 
 @logger.catch(exclude=(FileNotFoundError, PermissionError))
@@ -25,11 +27,12 @@ def main(settings: dict[str, str | int | bytes], mode: Literal["gen", "enc", "de
 
 if __name__ == "__main__":
     import argparse
-    import json
+    import os
+    import sys
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("-s", "--settings", help="Путь до файла с параметрами", default="./settings.json")
+    parser.add_argument('--profile', choices=('dev', 'prod'), default='prod', help='Профиль с параметрами')
 
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('-gen', '--generation', action='store_const', const='gen', dest='mode', help='Запускает режим генерации ключей')
@@ -38,18 +41,21 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
+    CONFIGS = f"{os.path.dirname(__file__)}/configs"
     try:
-        with open(args.settings, mode="r", encoding="utf-8") as input:
-            settings = json.load(input)
-        settings.setdefault("rsa_public_exponent", 65537)
-        settings.setdefault("rsa_key_size", 2048)
-        settings.setdefault("3des_key_size", 64)
-        # JSON не поддерживает хранения байтовых объектов. Можно использовать кодировку в base64, но массив чисел выглядит приятнее. 
-        settings.setdefault("3des_init_vector", (255, 241, 68, 43, 13, 31, 35, 86))
-        settings["3des_init_vector"] = bytes(settings["3des_init_vector"])
+        base_conf = OmegaConf.load(f"{CONFIGS}/base.yaml")
+        profile_conf = OmegaConf.load(f"{CONFIGS}/{args.profile}.yaml")
+        conf = OmegaConf.merge(base_conf, profile_conf)
+        conf.settings["3des_init_vector"]= bytes(conf.settings["3des_init_vector"])
+        OmegaConf.set_struct(conf, True)
 
-        main(settings, args.mode)
+        logger.remove()
+        logger.add(sys.stderr, level=conf.log_level)
+
+        main(conf.settings, args.mode)
     except FileNotFoundError as e:
         logger.error("File {file} not found!", file=e.filename)
     except PermissionError as e:
         logger.error("Permission denied: {file}", file=e.filename)
+    except OmegaConfBaseException as e:
+        logger.error("Config error: {exception}", exception=e)

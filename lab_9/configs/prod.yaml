@@ -1,0 +1,4 @@
+log_level: INFO
+
+settings:
+  rsa_key_size: 4096

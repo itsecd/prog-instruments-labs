@@ -1,2 +1,3 @@
 cryptography~=46.0.7
 loguru~=0.8.0
+omegaconf~=2.4.0
