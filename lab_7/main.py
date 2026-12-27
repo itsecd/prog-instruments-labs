@@ -26,29 +26,12 @@ def slow_number_processor():
     
     print(f"Sum of all numbers: {total_sum}")
     
-    # Inefficient duplicate removal
-    unique_numbers = []
-    for num in numbers:
-        is_duplicate = False
-        for existing in unique_numbers:
-            if num == existing:
-                is_duplicate = True
-                break
-        if not is_duplicate:
-            unique_numbers.append(num)
+    unique_numbers = set(numbers)
     
     print(f"Found {len(unique_numbers)} unique numbers")
     
     # Inefficient sorting using bubble sort
-    sorted_numbers = unique_numbers.copy()
-    n = len(sorted_numbers)
-    for i in range(n):
-        for j in range(0, n - i - 1):
-            if sorted_numbers[j] > sorted_numbers[j + 1]:
-                # Inefficient swap
-                temp = sorted_numbers[j]
-                sorted_numbers[j] = sorted_numbers[j + 1]
-                sorted_numbers[j + 1] = temp
+    sorted_numbers = sorted(unique_numbers)
     
     print(f"Sorted unique numbers: {sorted_numbers[:10]}...")  # Show first 10
     
