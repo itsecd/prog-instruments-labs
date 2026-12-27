@@ -1,5 +1,7 @@
 import argparse
 import csv
+import logging
+import logging.config
 import os
 import sys
 from pathlib import Path
@@ -10,6 +12,44 @@ FILE = "annotation.csv"
 
 COLORS = ["red", "green", "blue", "yellow", "black", "white"]
 IMAGE_EXT = {".jpg", ".jpeg", ".png"}
+
+LOG_CONFIG = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "standard": {
+            "format": "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+        }
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "level": "INFO",
+            "formatter": "standard",
+        },
+        "info_file": {
+            "class": "logging.FileHandler",
+            "level": "INFO",
+            "formatter": "standard",
+            "filename": "info.log",
+            "encoding": "utf-8",
+        },
+        "error_file": {
+            "class": "logging.FileHandler",
+            "level": "ERROR",
+            "formatter": "standard",
+            "filename": "errors.log",
+            "encoding": "utf-8",
+        },
+    },
+    "root": {
+        "handlers": ["console", "info_file", "error_file"],
+        "level": "INFO",
+    },
+}
+
+logging.config.dictConfig(LOG_CONFIG)
+logger = logging.getLogger(__name__)
 
 
 def parse_args() -> argparse.Namespace:
