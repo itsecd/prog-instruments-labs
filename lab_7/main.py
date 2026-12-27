@@ -14,11 +14,8 @@ def slow_number_processor():
     """
     
     # Generate a list of numbers (inefficiently)
-    numbers = []
-    for i in range(10000):
-        # Inefficient: recalculating random seed every iteration
-        random.seed(time.time())
-        numbers.append(random.randint(1, 100))
+    random.seed(time.time())
+    numbers = [random.randint(1, 100) for _ in range(10000)]
     
     print(f"Generated {len(numbers)} numbers")
     
@@ -59,37 +56,25 @@ def calculate_mean_slowly(numbers):
 
 def calculate_median_slowly(numbers):
     """Calculate median inefficiently"""
-    # Inefficient: sorting again even though numbers are already sorted
-    temp_list = []
-    for num in numbers:
-        temp_list.append(num)
-    
-    # Bubble sort again (unnecessary)
-    n = len(temp_list)
-    for i in range(n):
-        for j in range(0, n - i - 1):
-            if temp_list[j] > temp_list[j + 1]:
-                temp_list[j], temp_list[j + 1] = temp_list[j + 1], temp_list[j]
     
     # Inefficient median calculation
-    length = len(temp_list)
+    length = len(numbers)
     if length % 2 == 0:
-        return (temp_list[length // 2 - 1] + temp_list[length // 2]) / 2
+        return (numbers[length // 2 - 1] + numbers[length // 2]) / 2
     else:
-        return temp_list[length // 2]
+        return numbers[length // 2]
 
 def is_prime_slowly(n):
     """Extremely inefficient prime checking"""
     if n < 2:
         return False
-    
+    if n < 4:
+        return True
+    if n % 2 == 0:
+        return False
     # Inefficient: checking all numbers up to n instead of sqrt(n)
-    for i in range(2, n):
-        # Inefficient modulo calculation
-        remainder = n
-        while remainder >= i:
-            remainder -= i
-        if remainder == 0:
+    for i in range(3, int(n ** 0.5) + 1, 2):
+        if n % i == 0:
             return False
     
     return True
@@ -99,24 +84,14 @@ def string_operations_slowly():
     print("\nPerforming inefficient string operations...")
     
     # Inefficient string concatenation
-    result = ""
     words = ["python", "is", "great", "for", "optimization", "practice"]
-    
-    for word in words:
-        # Inefficient: creating new string objects repeatedly
-        for char in word:
-            result = result + char
-        result = result + " "
+    result = " ".join(words) + " "
     
     print(f"Concatenated string: {result.strip()}")
     
     # Inefficient character counting
-    char_counts = {}
-    for char in result:
-        char_counts[char] = 0  # Reset count each time (wrong!)
-        for c in result:  # Count entire string for each character
-            if c == char:
-                char_counts[char] += 1
+    from collections import Counter
+    char_counts = Counter(result)
     
     print(f"Character counts: {dict(list(char_counts.items())[:5])}")  # Show first 5
 
