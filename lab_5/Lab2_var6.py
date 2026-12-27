@@ -225,14 +225,14 @@ def main():
         validate_total_images(total_images)
         selected_colors = valid_colors(colors)
 
-        images_per_color, reminder = distribute_num_images(
+        images_per_color, remainder = distribute_num_images(
             selected_colors, total_images
         )
         logger.info(
             f"Распределение {total_images} изображений: по {images_per_color} на цвет, "
-            f"остаток {reminder} — первым цветам"
+            f"остаток {remainder} — первым цветам"
         )
-        search_download(selected_colors, images_per_color, reminder, create_dir())
+        search_download(selected_colors, images_per_color, remainder, create_dir())
 
         write_annotation_csv(collect_image_paths(create_dir()))
         print("\n Пример: первые 3 из аннотации пути через ImageIterator:")
