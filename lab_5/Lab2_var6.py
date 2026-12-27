@@ -98,7 +98,7 @@ def valid_colors(colors: list[str]) -> list[str]:
 
 def validate_total_images(total_images: int) -> None:
     """Проверка кол-ва фотографий"""
-    if not (10 <= total_images <= 1000):
+    if not (10 <= total_images <= 1000): # тут 10 для, чтобы не скачивать много и долго
         logger.error(f"Недопустимое количество изображений: {total_images}")
         raise ValueError("Количество изображений должно быть от 50 до 1000.")
 
@@ -197,7 +197,11 @@ class ImageIterator:
             raise ValueError(
                 f"Источник '{source}' не является ни существующей папкой, ни CSV-файлом"
             )
-
+        if self.paths:
+            logger.info(f"Загружено {len(self.paths)} изображений из источника '{source}'")
+        else:
+            logger.warning(f"По источнику '{source}' не найдено ни одного изображения")
+            
         self._index = 0
 
     def __iter__(self):
@@ -238,7 +242,7 @@ def main():
                 break
             logger.info(f"  {i + 1}. {path}")
     except Exception as error:
-        logger.exception(f"Ошибка выполненния: {error}")
+        logger.exception(f"Ошибка выполнения: {error}")
         sys.exit(1)
 
 
