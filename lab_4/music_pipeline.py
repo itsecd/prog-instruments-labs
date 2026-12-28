@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
@@ -11,13 +12,10 @@ from urllib.parse import unquote, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
+from utils import create_safe_filename, get_duration_from_url
+
 MP3_SUFFIX = ".mp3"
 ALLOWED_HOSTS = {"mixkit.co", "assets.mixkit.co"}
-SAFE_CHARS = re.compile(r"[^\w.-]+", re.UNICODE)
-DURATION_SECONDS = re.compile(r"(?:^|[_-])(\d+)[_-]?sec(?:[_-]|$)", re.IGNORECASE)
-DURATION_MINUTES = re.compile(
-    r"(?:^|[_-])(\d+)[_-]?min[_-]?(\d+)(?:[_-]|$)", re.IGNORECASE
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,30 +26,11 @@ class TrackAnnotation:
     duration: str
 
 
-def safe_filename(genre: str, url: str, index: int) -> str:
-    """Собирает короткое имя файла из жанра и имени, взятого из URL."""
-    source_name = unquote(Path(urlparse(url).path).name) or "track.mp3"
-    stem, suffix = Path(source_name).stem, Path(source_name).suffix or MP3_SUFFIX
-    safe_genre = SAFE_CHARS.sub("_", genre).strip("._") or "music"
-    safe_stem = SAFE_CHARS.sub("_", stem).strip("._") or "track"
-    return f"{safe_genre}_{index:03d}_{safe_stem[:100]}{suffix.lower()}"
-
-
-def duration_from_url(url: str) -> str:
-    """Читает длительность из имени файла; неизвестное значение отмечает явно."""
-    name = Path(urlparse(url).path).stem
-    seconds_match = DURATION_SECONDS.search(name)
-    if seconds_match:
-        seconds = int(seconds_match.group(1))
-        return f"{seconds // 60}:{seconds % 60:02d}"
-    minutes_match = DURATION_MINUTES.search(name)
-    if minutes_match:
-        return f"{int(minutes_match.group(1))}:{int(minutes_match.group(2)):02d}"
-    return "unknown"
-
-
-def _is_allowed_mp3(url: str) -> bool:
-    parsed = urlparse(url)
+def is_allowed_mp3(url: str) -> bool:
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return False
     return (
         parsed.scheme == "https"
         and parsed.hostname in ALLOWED_HOSTS
@@ -63,12 +42,22 @@ def extract_mp3_urls(html: str, page_url: str) -> list[str]:
     """Находит ссылки в audio и anchor тегах, проверяя конечный домен."""
     soup = BeautifulSoup(html, "html.parser")
     candidates: list[str] = []
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "{}")
+        except json.JSONDecodeError:
+            continue
+        candidates.extend(re.findall(r'https://[^"\s]+', json.dumps(data)))
+
     for tag in soup.find_all(["audio", "a"]):
         raw_url = tag.get("src") if tag.name == "audio" else tag.get("href")
         if isinstance(raw_url, str) and raw_url:
-            candidates.append(urljoin(page_url, raw_url))
+            try:
+                candidates.append(urljoin(page_url, raw_url))
+            except ValueError:
+                continue
 
-    return list(dict.fromkeys(url for url in candidates if _is_allowed_mp3(url)))
+    return list(dict.fromkeys(url for url in candidates if is_allowed_mp3(url)))
 
 
 class PageCollector:
@@ -114,6 +103,8 @@ def make_annotations(genre: str, urls: Iterable[str]) -> Iterator[TrackAnnotatio
         yield TrackAnnotation(
             genre=genre,
             url=url,
-            filename=safe_filename(genre, url, index),
-            duration=duration_from_url(url),
+            filename=create_safe_filename(
+                unquote(Path(urlparse(url).path).name), genre, index
+            ),
+            duration=get_duration_from_url(url),
         )

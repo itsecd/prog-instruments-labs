@@ -4,14 +4,15 @@ from music_pipeline import (
     AnnotationStore,
     PageCollector,
     TrackAnnotation,
-    safe_filename,
+    make_annotations,
 )
 
 
 def test_safe_filename_uses_url_basename() -> None:
-    assert safe_filename(
-        "lo-fi / chill", "https://assets.mixkit.co/a/01-sec.mp3", 3
-    ) == ("lo-fi_chill_003_01-sec.mp3")
+    track = next(
+        make_annotations("lo-fi / chill", ["https://assets.mixkit.co/a/01-sec.mp3"])
+    )
+    assert track.filename == "lo-fi_chill_001_01-sec.mp3"
 
 
 def test_collector_deduplicates_links_in_first_seen_order() -> None:
