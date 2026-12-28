@@ -1,9 +1,15 @@
 name: Lab 1 quality checks
 
 on:
+  push:
+    branches: [lab1]
+    paths:
+      - "lab_1/**"
+      - ".github/workflows/lab1-quality.yml"
   pull_request:
     paths:
       - "lab_1/**"
+      - ".github/workflows/lab1-quality.yml"
 
 permissions:
   contents: read
