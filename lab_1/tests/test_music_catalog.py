@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+
 from music_catalog import (
     Track,
     format_duration,
