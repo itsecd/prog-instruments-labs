@@ -5,16 +5,15 @@
 
 import argparse
 import csv
+import logging
 import logging.config
-import sys
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
-import logging
-import logging.config
 
 logger = logging.getLogger(__name__)
+
 
 def setup_logging() -> None:
     logging.config.fileConfig("logging.conf", disable_existing_loggers=False)
@@ -22,11 +21,12 @@ def setup_logging() -> None:
 
 class FileIterator:
     """Итерируемый класс: CSV или директория с .mp3."""
+
     def __init__(self, source: Path) -> None:
-      
+
         if not isinstance(source, Path):
             raise TypeError("Source must be path")
-      
+
         self.source = source
         self.file_paths: list[Path] = []
         self._index = 0
@@ -65,7 +65,6 @@ class FileIterator:
         res = self.file_paths[self._index]
         self._index += 1
         return res
-
 
 
 def parse_args() -> argparse.Namespace:
@@ -153,7 +152,7 @@ def download_mp3(url: str, selector: str, out_dir: Path) -> list[Path]:
     if not urls:
         logger.warning("Не найдено MP3 на сайте")
         return []
-    
+
     out_dir.mkdir(exist_ok=True)
     files = []
     for audio_url in urls:
@@ -166,6 +165,7 @@ def download_mp3(url: str, selector: str, out_dir: Path) -> list[Path]:
         logger.debug(f"Скачан файл: {audio_file}")
     return files
 
+
 def main() -> None:
     setup_logging()
     args = parse_args()
@@ -175,18 +175,17 @@ def main() -> None:
     url = build_url(args.search_sound)
 
     try:
-        files = download_mp3(url, "data-audio-player-preview-url-value", out_dir)
+        files = download_mp3(
+            url, "data-audio-player-preview-url-value", out_dir)
 
         if not files:
-            return 
+            return
 
         iterator = FileIterator(out_dir)
         write_csv_annotation(list(iterator), csv_path, out_dir)
     except Exception:
         logger.exception("Не удалось скачать звук или создать CSV")
-        
 
 
 if __name__ == "__main__":
     main()
-
